@@ -29,6 +29,7 @@
       "typeID": 134,
       "character_Maximum_Length": 130,
       "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
       "orderNr": 2,
       "anonymize": 0
     },
