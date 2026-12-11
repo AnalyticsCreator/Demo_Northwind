@@ -1,0 +1,78 @@
+{
+  "hashkey": "IMP.V_CRO_CHECKS",
+  "hashkeyParent": "IMP_CARDIO",
+  "table_hash": "IMP.V_CRO_CHECKS",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.V_CRO_CHECKS",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "DECLARE @StartDateStr varchar(30) = CONVERT(varchar(30), GETDATE(), 121)\r\n\t\r\nEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t@PackageName = 'IMP_CARDIO', \r\n\t@TableName = '[IMP].[V_CRO_CHECKS_PostScript]', \r\n\t@StartTimeStr = @StartDateStr, \r\n\t@Inserted = NULL, \r\n\t@Updated = NULL, \r\n\t@Deleted = NULL\r\n\r\nDELETE C\r\nFROM\r\n\t[IMP].[CARDIO_INSERT_USER] C\r\n\tINNER JOIN STG.WH_USER U ON\r\n\t\tU.ACCOUNTID = C.ACCOUNT_ID AND\r\n\t\tU.DAT_BIS_HIST = '99991231'\r\n\tINNER JOIN STG.WH_ORGANIZATION O ON\r\n\t\tO.ID = U.ORGANIZATION_ID\r\n\tINNER JOIN \r\n\t(\r\n\t\tSELECT \r\n\t\t\tORG_ID,\r\n\t\t\tDATA_DATE = MAX(DATA_DATE)\r\n\t\tFROM \r\n\t\t\tIMP.V_CRO_CHECKS\r\n\t\tWHERE\r\n\t\t\tFILTER_MASK IN (1,16) AND\r\n\t\t\tFRZ_ROLES = TOTAL_ROLES\r\n\t\tGROUP BY\r\n\t\t\tORG_ID\r\n\t) T ON\r\n\t\tT.ORG_ID = O.ORGID AND\r\n\t\tT.DATA_DATE > C.DATE\r\n\r\nEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t@PackageName = 'IMP_CARDIO', \r\n\t@TableName = '[IMP].[V_CRO_CHECKS_PostScript]', \r\n\t@StartTimeStr = @StartDateStr, \r\n\t@Inserted = 0, \r\n\t@Updated = 0, \r\n\t@Deleted = @@ROWCOUNT\r\n",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.CC_ID.CARDIO_ID",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "CC_ID",
+      "table_column_name": "CARDIO_ID"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.CC_WO_FK.ORG_ID",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "CC_WO_FK",
+      "table_column_name": "ORG_ID"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.DATA_DATE.DATA_DATE",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "DATA_DATE",
+      "table_column_name": "DATA_DATE"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.DEPT.ORGANIZATION_DURING_CONTROL",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "DEPT",
+      "table_column_name": "ORGANIZATION_DURING_CONTROL"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.FILTER_MASK.FILTER_MASK",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "FILTER_MASK",
+      "table_column_name": "FILTER_MASK"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.FRZ_ROLES.FRZ_ROLES",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "FRZ_ROLES",
+      "table_column_name": "FRZ_ROLES"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.INS_DATE.START_DATE",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "INS_DATE",
+      "table_column_name": "START_DATE"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.IS_MOR.IS_MOR",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "IS_MOR",
+      "table_column_name": "IS_MOR"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.LAST_FRZ_DATE.LAST_FRZ_DATE",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "LAST_FRZ_DATE",
+      "table_column_name": "LAST_FRZ_DATE"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.SCOPE_SINCE.SCOPE_SINCE",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "SCOPE_SINCE",
+      "table_column_name": "SCOPE_SINCE"
+    },
+    {
+      "hashkey": "IMP.V_CRO_CHECKS.TOTAL_ROLES.TOTAL_ROLES",
+      "hashkeyParent": "IMP.V_CRO_CHECKS",
+      "source_column_name": "TOTAL_ROLES",
+      "table_column_name": "TOTAL_ROLES"
+    }
+  ]
+}

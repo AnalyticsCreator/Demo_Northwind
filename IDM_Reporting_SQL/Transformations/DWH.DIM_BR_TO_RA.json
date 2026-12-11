@@ -1,0 +1,966 @@
+{
+  "hashkey": "DWH.DIM_BR_TO_RA",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_BR_TO_RA",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_BR_TO_RA] AS\r\nSELECT\r\n\t[FK_RA] = [FK_RA],\r\n\t[FK_BR] = [FK_BR],\r\n\t[FK_BR_RA] = [FK_BR_RA],\r\n\t[cert_option_1] = [cert_option_1],\r\n\t[cert_option_2] = [cert_option_2],\r\n\t[cert_option_3] = [cert_option_3],\r\n\t[cert_waiting] = [cert_waiting],\r\n\t[certificate_date] = [certificate_date],\r\n\t[certificate_status_flag] = [certificate_status_flag],\r\n\t[is_br_certified] = [is_br_certified],\r\n\t[br__countries] = [br__countries],\r\n\t[br_cat_created] = [br_cat_created],\r\n\t[br_cat_created_by] = [br_cat_created_by],\r\n\t[br_cat_id] = [br_cat_id],\r\n\t[br_cat_Is_enabled_for_certification] = [br_cat_Is_enabled_for_certification],\r\n\t[br_cat_name] = [br_cat_name],\r\n\t[br_cat_owner_account_id] = [br_cat_owner_account_id],\r\n\t[br_cat_owner_department] = [br_cat_owner_department],\r\n\t[br_cat_owner_location] = [br_cat_owner_location],\r\n\t[br_cat_owner_org_id] = [br_cat_owner_org_id],\r\n\t[br_cat_owner_user_id] = [br_cat_owner_user_id],\r\n\t[br_created] = [br_created],\r\n\t[br_description] = [br_description],\r\n\t[br_divisions] = [br_divisions],\r\n\t[br_id] = [br_id],\r\n\t[br_locations] = [br_locations],\r\n\t[br_name] = [br_name],\r\n\t[br_owner_org_id] = [br_owner_org_id],\r\n\t[FK_BR_CAT] = [FK_BR_CAT],\r\n\t[br_owner_department] = [br_owner_department],\r\n\t[KeyName] = CONCAT(br_name, ' (', br_id, ')'),\r\n\t[is_br_assignment] = 0,\r\n\t[UseInOrganizationNames] = [UseInOrganizationNames]\r\nFROM\r\n\t[TRN].[BR_RA_TO_RA]\r\nUNION ALL SELECT\r\n\t0,\r\n\t0,\r\n\t0,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\t0,\r\n\tNULL,\r\n\tNULL,\r\n\t0,\r\n\tNULL\r\nFROM\r\n\t[TRN].[BR_TO_RA_0]\r\nUNION ALL SELECT\r\n\t[FK_RA],\r\n\t[FK_BR],\r\n\t[FK_BR_RA],\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\t[br_cat_created],\r\n\t[br_cat_created_by],\r\n\t[br_cat_id],\r\n\t[br_cat_is_enabled_for_certification],\r\n\t[br_cat_name],\r\n\t[br_cat_owner_account_id],\r\n\t[br_cat_owner_department],\r\n\t[br_cat_owner_location],\r\n\t[br_cat_owner_org_id],\r\n\t[br_cat_owner_user_id],\r\n\t[br_created],\r\n\t[br_description],\r\n\t[br_divisions],\r\n\t[br_id],\r\n\t[br_locations],\r\n\t[br_name],\r\n\t[br_owner_org_id],\r\n\t[FK_BR_CAT],\r\n\t[br_owner_department],\r\n\tCONCAT(br_name, ' (', br_id, ')'),\r\n\t1,\r\n\t[UseInOrganizationNames]\r\nFROM\r\n\t[TRN].[BR_TO_RA]",
+  "persistTable_Name": "DIM_BR_TO_RA_T",
+  "persistPackage_Name": "PERS_DIM_BR_TO_RA",
+  "table_hash": "DWH.DIM_BR_TO_RA",
+  "persistTable_hash": "DWH.DIM_BR_TO_RA_T",
+  "persistPackage_hash": "PERS_DIM_BR_TO_RA",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.BR_RA_TO_RA",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "sequenceNumber": 2,
+      "table_hash": "TRN.BR_TO_RA_0",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "sequenceNumber": 3,
+      "table_hash": "TRN.BR_TO_RA",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR",
+      "isAggregate": false,
+      "description": "WH_ROLE_ASSIGNMENT: Surrogate key",
+      "sequenceNumber": 3,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_BR",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR_CAT.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR_CAT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR_CAT",
+      "isAggregate": false,
+      "description": "ISNULL([T11].[SATZ_ID], 0)",
+      "sequenceNumber": 31,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR_CAT.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR_CAT",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR_CAT.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR_CAT",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_BR_CAT",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR_RA.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR_RA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR_RA",
+      "isAggregate": false,
+      "description": "[T8].[SATZ_ID] * 1000 + [SNAPSHOTS].[SnapshotID]",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR_RA.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR_RA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_BR_RA.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_BR_RA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_BR_RA",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_RA.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_RA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_RA",
+      "isAggregate": false,
+      "description": "WH_ROLE_ASSIGNMENT: Surrogate key",
+      "sequenceNumber": 2,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_RA.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_RA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.FK_RA.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "FK_RA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_RA",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.KeyName.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "KeyName",
+      "transTable_SequenceNumber": 1,
+      "statement": "CONCAT(br_name, ' (', br_id, ')')",
+      "isAggregate": false,
+      "description": "CONCAT(br_name, ' (', br_id, ')')",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.KeyName.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "KeyName",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.KeyName.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "KeyName",
+      "transTable_SequenceNumber": 3,
+      "statement": "CONCAT(br_name, ' (', br_id, ')')",
+      "isAggregate": false,
+      "description": "CONCAT(br_name, ' (', br_id, ')')",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.UseInOrganizationNames.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "UseInOrganizationNames",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseInOrganizationNames",
+      "isAggregate": false,
+      "description": "(\r\n    SELECT STRING_AGG(O.DEPARTMENT, ';') WITHIN GROUP ( ORDER BY O.DEPARTMENT)\r\n    FROM\r\n        STRING_SPLIT(T9.[UseInOrganizationIds], ';') S\r\n        INNER JOIN FLT.WH_ORGANIZATION O ON\r\n            O.ORGID = S.value AND\r\n            T1.DAT_BIS_HIST BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n    )",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.UseInOrganizationNames.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "UseInOrganizationNames",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.UseInOrganizationNames.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "UseInOrganizationNames",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "UseInOrganizationNames",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br__countries.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br__countries",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br__countries",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br__countries.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br__countries",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br__countries.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br__countries",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_Is_enabled_for_certification.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_Is_enabled_for_certification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_Is_enabled_for_certification",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_Is_enabled_for_certification.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_Is_enabled_for_certification",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_Is_enabled_for_certification.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_Is_enabled_for_certification",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_is_enabled_for_certification",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_created.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_created",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_created",
+      "isAggregate": false,
+      "description": "CONVERT(date, [T11].[CreatedUTC])",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_created.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_created",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_created.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_created",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_created",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_created_by.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_created_by",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_created_by",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_created_by.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_created_by",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_created_by.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_created_by",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_created_by",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_id.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_id",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_id.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_id",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_id.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_id",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_id",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_name.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_name",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_name.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_name",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_name.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_name",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_name",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_account_id.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_account_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_owner_account_id",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_account_id.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_account_id",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_account_id.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_account_id",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_owner_account_id",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_department.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_department",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_owner_department",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_department.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_department",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_department.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_department",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_owner_department",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_location.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_location",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_owner_location",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_location.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_location",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_location.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_location",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_owner_location",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_org_id.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_org_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_owner_org_id",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_org_id.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_org_id",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_org_id.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_org_id",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_owner_org_id",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_user_id.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_user_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_cat_owner_user_id",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_user_id.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_user_id",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_cat_owner_user_id.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_cat_owner_user_id",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_cat_owner_user_id",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_created.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_created",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_created",
+      "isAggregate": false,
+      "description": "CONVERT(date, [T9].[CreatedUTC])",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_created.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_created",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_created.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_created",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_created",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_description.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_description",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_description",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T1].[Description])",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_description.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_description",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_description.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_description",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_description",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_divisions.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_divisions",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_divisions",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_divisions.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_divisions",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_divisions.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_divisions",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_divisions",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_id.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_id",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_id.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_id",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_id.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_id",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_id",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_locations.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_locations",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_locations",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_locations.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_locations",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_locations.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_locations",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_locations",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_name.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_name",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_name.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_name",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_name.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_name",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_name",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_owner_department.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_owner_department",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_owner_department",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_owner_department.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_owner_department",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_owner_department.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_owner_department",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_owner_department",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_owner_org_id.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_owner_org_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "br_owner_org_id",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_owner_org_id.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_owner_org_id",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.br_owner_org_id.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "br_owner_org_id",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "br_owner_org_id",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_1.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_option_1",
+      "isAggregate": false,
+      "description": "CASE WHEN [T5].[CertificationDecision] = 'AcceptWithDelegate' THEN 1 ELSE 0 END",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_1.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_1",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_1.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_1",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_2.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_option_2",
+      "isAggregate": false,
+      "description": "CASE WHEN [T5].[CertificationDecision] = 'AcceptWithConfirmation' THEN 1 ELSE 0 END",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_2.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_2",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_2.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_2",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_3.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_3",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_option_3",
+      "isAggregate": false,
+      "description": "CASE WHEN [T5].[CertificationDecision] = 'Reject' THEN 1 ELSE 0 END",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_3.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_3",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_option_3.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_option_3",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_waiting.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_waiting",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_waiting",
+      "isAggregate": false,
+      "description": "CASE WHEN [T5].[CertificationDecision] IS NULL AND [T5].IsCertificationStarted = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_waiting.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_waiting",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.cert_waiting.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "cert_waiting",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.certificate_date.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "certificate_date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "certificate_date",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[ApprovedDateUTC])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.certificate_date.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "certificate_date",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.certificate_date.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "certificate_date",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.certificate_status_flag.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "certificate_status_flag",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "certificate_status_flag",
+      "isAggregate": false,
+      "description": "CASE \r\n\tWHEN [T5].[CertificationDecision] = 'Reject' THEN 'Option 3 ??? Reject & Delete'\r\n\tWHEN [T5].[CertificationDecision] IS NULL THEN 'No decision taken'\r\n\tWHEN [T5].[CertificationDecision] = 'AcceptWithDelegate' THEN 'Option 1 ??? Accept & Delegate' \r\n\tWHEN [T5].[CertificationDecision] = 'AcceptWithConfirmation' THEN 'Option 2 ??? Accept' \r\n\tWHEN [T5].[IsCertificationStarted] = 0 THEN 'No certification started'\r\n\tELSE '(unknown option)'\r\nEND",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.certificate_status_flag.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "certificate_status_flag",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.certificate_status_flag.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "certificate_status_flag",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.is_br_assignment.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "is_br_assignment",
+      "transTable_SequenceNumber": 1,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.is_br_assignment.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "is_br_assignment",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.is_br_assignment.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "is_br_assignment",
+      "transTable_SequenceNumber": 3,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.is_br_certified.1",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "is_br_certified",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_br_certified",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN [T11].[LAC_CERT] = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.is_br_certified.2",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "is_br_certified",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.is_br_certified.3",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "columnName": "is_br_certified",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 12
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_BR_TO_RA.IDM.IDMWAREHOUSE.DIM_BR_TO_RA",
+      "hashkeyParent": "DWH.DIM_BR_TO_RA",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_BR_TO_RA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_BR_TO_RA",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

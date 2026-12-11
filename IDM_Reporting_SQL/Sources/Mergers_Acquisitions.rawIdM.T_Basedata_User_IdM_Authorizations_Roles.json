@@ -1,0 +1,169 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+  "hashkeyParent": "Mergers_Acquisitions",
+  "sourceTypeID": 1,
+  "source_Schema": "rawIdM",
+  "source_Name": "T_Basedata_User_IdM_Authorizations_Roles",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.ApplicationID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "ApplicationID",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.ID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "ID",
+      "typeID": 115,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Is in IdM Catalog",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Is in IdM Catalog",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Master of Role",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Master of Role",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role Risks ADA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role Risks ADA",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role Risks CAA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role Risks CAA",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role Risks CCA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role Risks CCA",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role Risks CUA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role Risks CUA",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role Risks SEA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role Risks SEA",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role long description DE",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role long description DE",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role long description EN",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role long description EN",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role name",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role name",
+      "typeID": 120,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role short description DE",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role short description DE",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.Role short description EN",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "Role short description EN",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.RoleID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "RoleID",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.WF type",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+      "column_Name": "WF type",
+      "typeID": 134,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

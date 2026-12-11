@@ -1,0 +1,26 @@
+{
+  "hashkey": "IMP_OneIDM_X1",
+  "packageName": "IMP_OneIDM_X1",
+  "packageTypeID": 1,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": [
+    {
+      "hashkey": "IMP_OneIDM_X1.DeletedDate",
+      "hashkeyParent": "IMP_OneIDM_X1",
+      "package_hash": "IMP_OneIDM_X1",
+      "varName": "DeletedDate",
+      "varType": 1,
+      "expression": "\"1900-01-01\""
+    },
+    {
+      "hashkey": "IMP_OneIDM_X1.wh_group_date",
+      "hashkeyParent": "IMP_OneIDM_X1",
+      "package_hash": "IMP_OneIDM_X1",
+      "varName": "wh_group_date",
+      "varType": 1,
+      "expression": "\"1900-01-01\""
+    }
+  ]
+}

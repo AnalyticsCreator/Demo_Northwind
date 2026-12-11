@@ -1,0 +1,424 @@
+{
+  "hashkey": "DWH.DIM_ACCOUNT_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ACCOUNT_V",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ACCOUNT_V] AS\r\nSELECT\r\n\t[CREATED] = CONVERT(date, [T1].[CREATED]),\r\n\t[LASTMODIFIED] = CONVERT(date, [T1].[LASTMODIFIED]),\r\n\t[ACCOUNT_ID] = LEFT([T1].[ACCOUNT_ID], 70),\r\n\t[LINKEDTOIDM] = ISNULL([T1].[LINKEDTOIDM], 0),\r\n\t[NAME] = LEFT([T1].[NAME], 70),\r\n\t[REALACCOUNT_ID] = LEFT([T1].[REALACCOUNT_ID], 120),\r\n\t[account_valid_from] = CAST(T1.VALID_FROM AS date),\r\n\t[account_valid_to] = CAST(T1.VALID_TO AS date),\r\n\t[TARGET_SYSTEM_ID] = RTRIM(LTRIM(ISNULL([T1].[TARGET_SYSTEM_ID], ''))),\r\n\t[USER_ID] = RTRIM(LTRIM(ISNULL([T1].[USER_ID], ''))),\r\n\t[usr_type] = RTRIM(LTRIM(ISNULL([T1].[US_TYP], ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL([T1].[ID], ''))),\r\n\t[valid_account] = CONVERT(bit, CASE\r\n\tWHEN T1.VALID_FROM > GETDATE() OR  T1.VALID_TO < GETDATE() THEN 0\r\n\tELSE 1\r\nEND),\r\n\t[valid_account_flag] = CASE\r\n\tWHEN T1.VALID_FROM > GETDATE() OR  T1.VALID_TO < GETDATE() THEN 'Invalid'\r\n\tELSE 'Valid'\r\nEND,\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[DELETEDSINCE] = CONVERT(date, [T1].[DELETEDSINCE]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[is_oneidm] = ISNULL([T1].[is_oneidm], 0),\r\n\t[licence] = RTRIM(LTRIM(ISNULL([T1].[Licence], ''))),\r\n\t[application_account_id] = RTRIM(LTRIM(ISNULL([T1].[NAME], ''))),\r\n\t[password_last_set] = CONVERT(date, [T1].[PasswordLastSet]),\r\n\t[password_never_expires] = ISNULL([T1].[PasswordNeverExpires], 0),\r\n\t[last_logon_date] = CONVERT(date, [T1].[LastLogonDate]),\r\n\t[account_disabled] = ISNULL([T1].[AccountDisabled], 0)\r\nFROM\r\n\t[FLT].[WH_ACCOUNT] [T1] (NOLOCK)\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[CREATED] = CONVERT(date, NULL),\r\n\t[LASTMODIFIED] = CONVERT(date, NULL),\r\n\t[ACCOUNT_ID] = '(account not available)',\r\n\t[LINKEDTOIDM] = ISNULL(NULL, 0),\r\n\t[NAME] = NULL,\r\n\t[REALACCOUNT_ID] = '(account not available)',\r\n\t[account_valid_from] = NULL,\r\n\t[account_valid_to] = NULL,\r\n\t[TARGET_SYSTEM_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[USER_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[usr_type] = RTRIM(LTRIM(ISNULL('(undefined - missing user master data)', ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL(0, ''))),\r\n\t[valid_account] = NULL,\r\n\t[valid_account_flag] = NULL,\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[DELETEDSINCE] = CONVERT(date, NULL),\r\n\t[SATZ_ID] = 0,\r\n\t[is_oneidm] = ISNULL(NULL, 0),\r\n\t[licence] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[application_account_id] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[password_last_set] = CONVERT(date, NULL),\r\n\t[password_never_expires] = ISNULL(NULL, 0),\r\n\t[last_logon_date] = CONVERT(date, NULL),\r\n\t[account_disabled] = ISNULL(NULL, 0)",
+  "table_hash": "DWH.DIM_ACCOUNT_V",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Zuordnung von accounts zu target systems",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -256,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ACCOUNT",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.ACCOUNT_ID.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "statement": "LEFT(@this, 70)",
+      "isAggregate": false,
+      "defaultValue": "'(account not available)'",
+      "description": "LEFT([T1].[ACCOUNT_ID], 70)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.CREATED.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CREATED])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_ACCOUNT: End of validity period",
+      "sequenceNumber": 16,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_ACCOUNT: Start of validity period",
+      "sequenceNumber": 17,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CAST(NULL AS datetime)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.ID.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "CONVERT(nvarchar(38), [T1].[ID])",
+      "sequenceNumber": 13,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.LINKEDTOIDM.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "LINKEDTOIDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LINKEDTOIDM",
+      "isAggregate": false,
+      "description": "CAST(NULLIF(1, 0) AS INT)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.NAME.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NAME",
+      "statement": "LEFT(@this, 70)",
+      "isAggregate": false,
+      "description": "LEFT([T1].[NAME], 70)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.REALACCOUNT_ID.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "REALACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REALACCOUNT_ID",
+      "statement": "LEFT(@this, 120)",
+      "isAggregate": false,
+      "defaultValue": "'(account not available)'",
+      "description": "LEFT([T1].[REALACCOUNT_ID], 120)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ACCOUNT: Surrogate key",
+      "sequenceNumber": 19,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "T1.TARGET_SYSTEM_ID",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.USER_ID.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "USER_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "T1.USER_ID",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.account_disabled.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "account_disabled",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AccountDisabled",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.account_valid_from.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "account_valid_from",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_FROM",
+      "statement": "CAST(T1.VALID_FROM AS date)",
+      "isAggregate": false,
+      "description": "CAST(T1.VALID_FROM AS date)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.account_valid_to.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "account_valid_to",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_TO",
+      "statement": "CAST(T1.VALID_TO AS date)",
+      "isAggregate": false,
+      "description": "CAST(T1.VALID_TO AS date)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.application_account_id.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "application_account_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NAME",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CASE \r\nWHEN LEFT([T1].[REALACCOUNT_ID], 3) = 'CN=' THEN\r\n\tCASE \r\n\t\tWHEN CHARINDEX(',', [T1].[REALACCOUNT_ID]) > 0 THEN SUBSTRING([T1].[REALACCOUNT_ID], 4, CHARINDEX(',', [T1].[REALACCOUNT_ID]) - 4)\r\n\t\tELSE RIGHT([T1].[REALACCOUNT_ID], LEN([T1].[REALACCOUNT_ID]) - 3) END\r\nWHEN LEFT([T1].[REALACCOUNT_ID], 5) = 'user=' THEN\r\n\tCASE \r\n\t\tWHEN CHARINDEX(',', [T1].[REALACCOUNT_ID]) > 0 THEN SUBSTRING([T1].[REALACCOUNT_ID], 6, CHARINDEX(',', [T1].[REALACCOUNT_ID]) - 6)\r\n\t\tELSE RIGHT([T1].[REALACCOUNT_ID], LEN([T1].[REALACCOUNT_ID]) - 5) END\r\nWHEN CHARINDEX('\\', [T1].[REALACCOUNT_ID]) > 0 THEN RIGHT([T1].[REALACCOUNT_ID], LEN([T1].[REALACCOUNT_ID]) - CHARINDEX('\\', [T1].[REALACCOUNT_ID]))\r\nELSE [T1].[REALACCOUNT_ID] END",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.is_oneidm.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.last_logon_date.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "last_logon_date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastLogonDate",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.licence.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "licence",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Licence",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(67), NULL)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.password_last_set.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "password_last_set",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PasswordLastSet",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.password_never_expires.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "password_never_expires",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PasswordNeverExpires",
+      "isAggregate": false,
+      "description": "CONVERT(bit, NULL)",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.usr_type.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "usr_type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "US_TYP",
+      "isAggregate": false,
+      "defaultValue": "'(undefined - missing user master data)'",
+      "description": "CAST([T1].[US_TYP] AS NVARCHAR (1))",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.valid_account.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "valid_account",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_FROM",
+      "statement": "CONVERT(bit, CASE\r\n\tWHEN T1.VALID_FROM > GETDATE() OR  T1.VALID_TO < GETDATE() THEN 0\r\n\tELSE 1\r\nEND)",
+      "isAggregate": false,
+      "description": "CASE\r\n\tWHEN T1.VALID_FROM > GETDATE() OR  T1.VALID_TO < GETDATE() THEN 0\r\n\tELSE 1\r\nEND",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.valid_account_flag.1",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "columnName": "valid_account_flag",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_FROM",
+      "statement": "CASE\r\n\tWHEN T1.VALID_FROM > GETDATE() OR  T1.VALID_TO < GETDATE() THEN 'Invalid'\r\n\tELSE 'Valid'\r\nEND",
+      "isAggregate": false,
+      "description": "CONVERT(bit, CASE\r\n\tWHEN T1.VALID_FROM > GETDATE() OR  T1.VALID_TO < GETDATE() THEN 'Invalid'\r\n\tELSE 'Valid'\r\nEND)",
+      "sequenceNumber": 15
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.Anonymization",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.NumberNULLToZero",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.Trim",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.XmlToString",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.IDM.IDMWAREHOUSE.Account Acc",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Account Acc",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Account Acc",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.IDM.IDMWAREHOUSE.Account BOA",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Account BOA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Account BOA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.IDM.IDMWAREHOUSE.Account BR",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Account BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Account BR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.IDM.IDMWAREHOUSE.Account BR Assignment",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Account BR Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Account BR Assignment",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.IDM.IDMWAREHOUSE.Account RQS",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Account RQS",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Account RQS",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ACCOUNT_V.IDM.IDMWAREHOUSE.DIM_ACCOUNT",
+      "hashkeyParent": "DWH.DIM_ACCOUNT_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ACCOUNT",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ACCOUNT",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

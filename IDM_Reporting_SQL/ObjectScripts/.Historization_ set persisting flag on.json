@@ -1,0 +1,7 @@
+{
+  "hashkey": ".Historization: set persisting flag on",
+  "name": "Historization: set persisting flag on",
+  "statement": "UPDATE R\r\nSET PersistSource = 1\r\nFROM\r\n\tCFG.HIST_TABLE_REFERENCES R\r\n\tINNER JOIN CFG.TABLES HT ON\r\n\t\tHT.TableID = R.TableID\r\n\tINNER JOIN CFG.TABLES T ON\r\n\t\tT.TableID = HT.HistOftableID\r\n\tINNER JOIN INTERN.TABLE_TYPES TT ON\r\n\t\tTT.TableTypeID = T.TableTypeID AND\r\n\t\tTT.isVIEW = 1\r\nWHERE\r\n\tR.PersistSource = 0",
+  "iObjectScriptParams": [],
+  "use_existing": 0
+}

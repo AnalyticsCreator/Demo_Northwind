@@ -1,0 +1,395 @@
+{
+  "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "CARDIO_ROLE_ASSIGNMENTS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[CARDIO_ROLE_ASSIGNMENTS] AS\r\nSELECT\r\n\t[CCRA_ID] = [T1].[CCRA_ID],\r\n\t[ACCOUNT_ID] = [T1].[ACCOUNT_ID],\r\n\t[CARDIO_ID] = [T1].[CCRA_CC_FK],\r\n\t[CCRA_RO_FK] = [T1].[CCRA_RO_FK],\r\n\t[CCRA_WO_FK] = [T1].[CCRA_WO_FK],\r\n\t[CCRA_WROA_FK] = [T1].[CCRA_WROA_FK],\r\n\t[CCRA_WTS_FK] = [T1].[CCRA_WTS_FK],\r\n\t[CHK_DATE] = [T1].[CHK_DATE],\r\n\t[CHK_IS_REJECTED] = [T1].[CHK_IS_REJECTED],\r\n\t[CHK_USER] = [T1].[CHK_USER],\r\n\t[DATA_DATE] = [T2].[DATA_DATE],\r\n\t[FILTER_MASK] = [T2].[FILTER_MASK],\r\n\t[FRZ_DATE] = [T1].[FRZ_DATE],\r\n\t[FRZ_USER] = [T1].[FRZ_USER],\r\n\t[INS_DATE] = [T1].[INS_DATE],\r\n\t[INS_USER] = [T1].[INS_USER],\r\n\t[IS_ADA] = [T1].[IS_ADA],\r\n\t[IS_CAA] = [T1].[IS_CAA],\r\n\t[IS_CCA] = [T1].[IS_CCA],\r\n\t[IS_CUA] = [T1].[IS_CUA],\r\n\t[IS_GROUP] = [T1].[IS_GROUP],\r\n\t[IS_MOR] = [T1].[IS_MOR],\r\n\t[IS_PREV_REJECTED] = [T1].[IS_PREV_REJECTED],\r\n\t[IS_SEA] = [T1].[IS_SEA],\r\n\t[LAST_ASSIGNED] = [T1].[LAST_ASSIGNED],\r\n\t[LAST_ORG_CHANGE] = [T1].[LAST_ORG_CHANGE],\r\n\t[MAIL_SENT_ON] = [T1].[MAIL_SENT_ON],\r\n\t[UPD_DATE] = [T1].[UPD_DATE],\r\n\t[UPD_USER] = [T1].[UPD_USER],\r\n\t[VERSION] = [T1].[VERSION],\r\n\t[IDM_REQ_ID] = [T1].[IDM_REQ_ID],\r\n\t[ACCOUNT_VALID_TO] = [T1].[ACCOUNT_VALID_TO],\r\n\t[DEPT] = [T1].[DEPT],\r\n\t[PERS_CATEGORY] = [T1].[PERS_CATEGORY],\r\n\t[ROLE_NAME] = [T1].[ROLE_NAME],\r\n\t[ROLE_VALID_TO] = [T1].[ROLE_VALID_TO],\r\n\t[SYSTEM_NAME] = [T1].[SYSTEM_NAME_SHORT],\r\n\t[USER_NAME] = [T1].[USER_NAME]\r\nFROM\r\n\t[IMP].[CRO_CHECK_ROLE_ASSIGNMENTS] [T1] (NOLOCK)\r\n\tLEFT JOIN [IMP].[V_CRO_CHECKS] [T2] (NOLOCK) ON \r\n\t\tT2.CARDIO_ID = T1.CCRA_CC_FK\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.2",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "sequenceNumber": 2,
+      "table_hash": "IMP.V_CRO_CHECKS",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.CARDIO_ID = T1.CCRA_CC_FK",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.ACCOUNT_ID.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.ACCOUNT_VALID_TO.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "ACCOUNT_VALID_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_VALID_TO",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CARDIO_ID.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CARDIO_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCRA_CC_FK",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CCRA_ID.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CCRA_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCRA_ID",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CCRA_RO_FK.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CCRA_RO_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCRA_RO_FK",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CCRA_WO_FK.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CCRA_WO_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCRA_WO_FK",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CCRA_WROA_FK.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CCRA_WROA_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCRA_WROA_FK",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CCRA_WTS_FK.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CCRA_WTS_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCRA_WTS_FK",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CHK_DATE.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CHK_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CHK_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CHK_IS_REJECTED.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CHK_IS_REJECTED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CHK_IS_REJECTED",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.CHK_USER.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "CHK_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CHK_USER",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.DATA_DATE.2",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "DATA_DATE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DATA_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.DEPT.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "DEPT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPT",
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.FILTER_MASK.2",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "FILTER_MASK",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FILTER_MASK",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.FRZ_DATE.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "FRZ_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FRZ_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.FRZ_USER.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "FRZ_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FRZ_USER",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IDM_REQ_ID.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IDM_REQ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IDM_REQ_ID",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.INS_DATE.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "INS_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "INS_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.INS_USER.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "INS_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "INS_USER",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_ADA.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_ADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_ADA",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_CAA.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_CAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CAA",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_CCA.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_CCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CCA",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_CUA.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_CUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CUA",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_GROUP.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_GROUP",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_GROUP",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_MOR.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_MOR",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_PREV_REJECTED.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_PREV_REJECTED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_PREV_REJECTED",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.IS_SEA.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "IS_SEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_SEA",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.LAST_ASSIGNED.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "LAST_ASSIGNED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ASSIGNED",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.LAST_ORG_CHANGE.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.MAIL_SENT_ON.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "MAIL_SENT_ON",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAIL_SENT_ON",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.PERS_CATEGORY.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "PERS_CATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERS_CATEGORY",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.ROLE_NAME.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "ROLE_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.ROLE_VALID_TO.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "ROLE_VALID_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_VALID_TO",
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.SYSTEM_NAME.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "SYSTEM_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SYSTEM_NAME_SHORT",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.UPD_DATE.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "UPD_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UPD_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.UPD_USER.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "UPD_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UPD_USER",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.USER_NAME.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "USER_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "IMP.CARDIO_ROLE_ASSIGNMENTS.VERSION.1",
+      "hashkeyParent": "IMP.CARDIO_ROLE_ASSIGNMENTS",
+      "columnName": "VERSION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VERSION",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

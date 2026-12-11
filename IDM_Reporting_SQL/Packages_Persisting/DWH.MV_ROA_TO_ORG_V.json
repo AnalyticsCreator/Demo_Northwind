@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.MV_ROA_TO_ORG_V",
+  "hashkeyParent": "PERS_MV_ROA_TO_ORG",
+  "package_hash": "PERS_MV_ROA_TO_ORG",
+  "transformation_hash": "DWH.MV_ROA_TO_ORG_V",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

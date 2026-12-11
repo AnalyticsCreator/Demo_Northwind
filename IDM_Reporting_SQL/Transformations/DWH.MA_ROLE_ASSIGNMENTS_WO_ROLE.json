@@ -1,0 +1,106 @@
+{
+  "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_ROLE_ASSIGNMENTS_WO_ROLE",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_ROLE_ASSIGNMENTS_WO_ROLE] AS\r\nSELECT\r\n\t[UserID] = [T2].[ACCOUNTID],\r\n\t[GUID_Users] = CONVERT(nvarchar(38), [T2].[ID]),\r\n\t[ApplicationID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[Acc valid to] = CASE WHEN [T1].[VALID_TO] > '20500101' THEN NULL ELSE [T1].[VALID_TO] END\r\nFROM\r\n\t[FLT].[WH_ACCOUNT] [T1] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_USER] [T2] (NOLOCK) ON \r\n\t\t[T2].[ACCOUNTID] = T1.[ACCOUNT_ID] AND \r\n\t\tT2.DELETEDSINCE IS NULL AND\r\nT2.DISABLED = 0 AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\tT1.DELETEDSINCE IS NULL AND\r\nNOT EXISTS (SELECT 1 FROM [FLT].[WH_ROLE_ASSIGNMENT] A WHERE  A.ACCOUNT_ID = T1.ID AND A.DAT_BIS_HIST = '99991231') AND\r\n\t1 = 1",
+  "table_hash": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.DELETEDSINCE IS NULL AND\r\nNOT EXISTS (SELECT 1 FROM [FLT].[WH_ROLE_ASSIGNMENT] A WHERE  A.ACCOUNT_ID = T1.ID AND A.DAT_BIS_HIST = '99991231')",
+  "description": "Zuordnung von accounts zu target systems",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ACCOUNT",
+      "tableAlias": "T1",
+      "joinHistTypeID": 2,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T2",
+      "joinHistTypeID": 2,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "filter_Statement": "T2.DELETEDSINCE IS NULL AND\r\nT2.DISABLED = 0",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.Acc valid to.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "columnName": "Acc valid to",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_TO",
+      "statement": "CASE WHEN @this > '20500101' THEN NULL ELSE @this END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[VALID_TO] > '29990101' THEN NULL ELSE [T1].[VALID_TO] END",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.ApplicationID.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "columnName": "ApplicationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.GUID_Users.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "columnName": "GUID_Users",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "statement": "CONVERT(nvarchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T3].[ID])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.UserID.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "columnName": "UserID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ACCOUNTID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 1
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE.2.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_USER",
+      "tableRef_Table2_hash": "FLT.WH_ACCOUNT",
+      "tableRef_Description": "FK_WH_USER_WH_ACCOUNT_1830494836727135874"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

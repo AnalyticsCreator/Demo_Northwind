@@ -1,0 +1,122 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+  "hashkeyParent": "Mergers_Acquisitions",
+  "sourceTypeID": 1,
+  "source_Schema": "rawIdM",
+  "source_Name": "T_Basedata_User_IdM_Authorizations_Users",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.BatchID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "BatchID",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Cost Center",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Cost Center",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Full Name",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Full Name",
+      "typeID": 120,
+      "character_Maximum_Length": 400,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.GUID_Users",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "GUID_Users",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.ID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "ID",
+      "typeID": 115,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Identity Type",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Identity Type",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Is User in IdM",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Is User in IdM",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Last Org Change",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Last Org Change",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Location",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Location",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.Org",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "Org",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.UserID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+      "column_Name": "UserID",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

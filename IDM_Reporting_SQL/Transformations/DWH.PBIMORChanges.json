@@ -1,0 +1,123 @@
+{
+  "hashkey": "DWH.PBIMORChanges",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBIMORChanges",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBIMORChanges] AS\r\nSELECT\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[FK_ORGANIZAITON_FROM] = [T1].[FK_ORGANIZAITON_FROM],\r\n\t[FK_ORGANIZAITON_TO] = [T1].[FK_ORGANIZAITON_TO],\r\n\t[FK_ROLE] = [T1].[FK_ROLE],\r\n\t[FK_SNAPSHOT] = [T1].[FK_SNAPSHOT],\r\n\t[FK_TARGET_SYSTEM] = [T1].[FK_TARGET_SYSTEM],\r\n\t[MOR_ID] = [T1].[MOR_ID],\r\n\t[Role Date] = CONVERT(nvarchar(20), T1.[DAT_VON_HIST], 112) + '-' + CONVERT(nvarchar(12), T1.[FK_ROLE])\r\nFROM\r\n\t[PBI].[PBIMORChanges] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBIMORChanges",
+  "isCreated": true,
+  "isFact": true,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBIMORChanges.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBIMORChanges",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBIMORChanges.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.FK_ORGANIZAITON_FROM.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "FK_ORGANIZAITON_FROM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANIZAITON_FROM",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.FK_ORGANIZAITON_TO.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "FK_ORGANIZAITON_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANIZAITON_TO",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.FK_ROLE.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.FK_SNAPSHOT.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 5,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.FK_TARGET_SYSTEM.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.MOR_ID.1",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "MOR_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOR_ID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.PBIMORChanges.Role Date",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "columnName": "Role Date",
+      "statement": "CONVERT(nvarchar(20), T1.[DAT_VON_HIST], 112) + '-' + CONVERT(nvarchar(12), T1.[FK_ROLE])",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(20), T1.[DAT_VON_HIST], 112) + '-' + CONVERT(nvarchar(12), T1.[FK_ROLE])",
+      "sequenceNumber": 8
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBIMORChanges.ANALYTICS.ANALYTICS.PBIMORChanges",
+      "hashkeyParent": "DWH.PBIMORChanges",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBIMORChanges",
+      "star_TransformationID_hash": "ANALYTICS.PBIMORChanges",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

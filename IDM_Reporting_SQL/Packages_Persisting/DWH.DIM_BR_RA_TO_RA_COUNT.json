@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.DIM_BR_RA_TO_RA_COUNT",
+  "hashkeyParent": "PERS_BR_RA_COUNT",
+  "package_hash": "PERS_BR_RA_COUNT",
+  "transformation_hash": "DWH.DIM_BR_RA_TO_RA_COUNT",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

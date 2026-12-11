@@ -1,0 +1,136 @@
+{
+  "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_TARGET_SYSTEM_APP_OWNER",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_TARGET_SYSTEM_APP_OWNER] AS\r\nSELECT\r\n\t[APPLICATION_OWNER_ID] = [T1].[APPLICATION_OWNER_ID],\r\n\t[APPLICATION_OWNER_ORGID] = [T1].[APPLICATION_OWNER_ORGID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[ORDER_IDX] = [T1].[ORDER_IDX],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGETSYSTEM_ID] = [T1].[TARGETSYSTEM_ID],\r\n\t[UPDATEAKTIV] = [T1].[UPDATEAKTIV]\r\nFROM\r\n\t[STG].[WH_TARGET_SYSTEM_APP_OWNER] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.TARGETSYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n\t1 = 1",
+  "table_hash": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.TARGETSYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4')",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_TARGET_SYSTEM_APP_OWNER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.APPLICATION_OWNER_ID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "APPLICATION_OWNER_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "APPLICATION_OWNER_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[APPLICATION_OWNER_ID])",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.APPLICATION_OWNER_ORGID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "APPLICATION_OWNER_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "APPLICATION_OWNER_ORGID",
+      "isAggregate": false,
+      "description": "ISNULL([T3].[ORGID], TRY_CONVERT(int, REPLACE(T5.ORGID, 'M', '-')))",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM_APP_OWNER: End of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM_APP_OWNER: Start of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.ORDER_IDX.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "ORDER_IDX",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORDER_IDX",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ORDER_IDX], 0)",
+      "sequenceNumber": 6,
+      "pK_Ordinal_Position": 3
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM_APP_OWNER: Surrogate key",
+      "sequenceNumber": 7,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.TARGETSYSTEM_ID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "TARGETSYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGETSYSTEM_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGETSYSTEM_ID])",
+      "sequenceNumber": 8,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.UPDATEAKTIV.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "UPDATEAKTIV",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UPDATEAKTIV",
+      "isAggregate": false,
+      "description": "NULLIF(CAST(1 AS int), 0)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM_APP_OWNER.is_oneidm.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 5
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

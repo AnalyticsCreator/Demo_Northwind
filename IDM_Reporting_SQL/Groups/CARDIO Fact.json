@@ -1,0 +1,78 @@
+{
+  "hashkey": "CARDIO Fact",
+  "name": "CARDIO Fact",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "CARDIO Fact.DWH.F_CARDIO_HISTORY",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;4;DWH.F_CARDIO_HISTORY",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO Fact.IDMWAREHOUSE.BOA Role Parent Assignment CARDIO",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;8;IDMWAREHOUSE.BOA Role Parent Assignment CARDIO",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO Fact.IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS_CARDIO",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS_CARDIO",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO Fact.IDMWAREHOUSE.FACT_CARDIO",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_CARDIO",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO Fact.IDMWAREHOUSE.FACT_CARDIO_ROLE_ASSIGNMENTS",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_CARDIO_ROLE_ASSIGNMENTS",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO Fact.IDMWAREHOUSE.Organization Parent CARDIO",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent CARDIO",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO Fact.IDMWAREHOUSE.Organization Parent CARDIO check",
+      "hashkeyParent": "CARDIO Fact",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent CARDIO check",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.WH_ROLE_MOR_NOT_IN_IDM",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "WH_ROLE_MOR_NOT_IN_IDM",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[WH_ROLE_MOR_NOT_IN_IDM] AS\r\nSELECT \r\n\tID = CONVERT(nvarchar(55), T2.ID),\r\n\tMASTER_OF_ROLE_ID = CONVERT(nvarchar(38), T2.MASTER_OF_ROLE_ID),\r\n\tT2.MASTER_OF_ROLE_ORGID\r\nFROM\r\n\t(\r\n\t\tSELECT \r\n\t\t\tID,\r\n\t\t\tSATZ_ID = MAX(SATZ_ID)\r\n\t\tFROM\r\n\t\t\t[FLT].[WH_ROLE_MOR]\r\n\t\tWHERE\r\n\t\t\tis_in_idm_catalog = 1 AND\r\n\t\t\tDAT_BIS_HIST > DATEADD(dd, -3, GETDATE())\r\n\t\tGROUP BY\r\n\t\t\tID\r\n\t) T1\r\n\tINNER JOIN [FLT].[WH_ROLE_MOR] T2 ON\r\n\t\tT2.SATZ_ID = T1.SATZ_ID\r\nWHERE\r\n\tNOT EXISTS (SELECT 1 FROM IMP.WH_ROLE_T R WHERE R.ID = T1.ID) AND\r\n\tNOT EXISTS (SELECT 1 FROM IMP.WH_ROLE_MOR_AD_ORG A WHERE A.ID = T1.ID)",
+  "table_hash": "IMP.WH_ROLE_MOR_NOT_IN_IDM",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,53 @@
+{
+  "hashkey": "TRN.RA_SAMPLES",
+  "hashkeyParent": "TRN",
+  "transTypeID": 5,
+  "schema_Name": "TRN",
+  "transformation_Name": "RA_SAMPLES",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "EXEC TRN.GET_RA_SAMPLES",
+  "persistPackage_Name": "GET_RA_SAMPLES",
+  "table_hash": "TRN.RA_SAMPLES",
+  "persistPackage_hash": "GET_RA_SAMPLES",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": true,
+  "isDistinct": false,
+  "scriptTypeID": 1,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.RA_SAMPLES.1",
+      "hashkeyParent": "TRN.RA_SAMPLES",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.RBA_STATISTICS_T",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.RA_SAMPLES.2",
+      "hashkeyParent": "TRN.RA_SAMPLES",
+      "sequenceNumber": 2,
+      "table_hash": "DWH.MV_ROA_TO_ORG_T",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

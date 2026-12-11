@@ -1,0 +1,8 @@
+{
+  "hashkey": "FLT",
+  "schema_Name": "FLT",
+  "layer_Name": "Persisted staging layer",
+  "schemaTypeID": 2,
+  "description": "Filter historizised data",
+  "use_existing": 0
+}

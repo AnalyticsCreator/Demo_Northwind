@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.RA_FILESHARE_CLEAN",
+  "hashkeyParent": "PERS_RA_FILESHARE_CLEAN",
+  "package_hash": "PERS_RA_FILESHARE_CLEAN",
+  "transformation_hash": "TRN.RA_FILESHARE_CLEAN",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

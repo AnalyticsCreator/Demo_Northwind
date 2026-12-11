@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION.FLT.BRM_BusinessRole.FK_BRM_BusinessRole_WH_ORGANIZATION_197660430966405896.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_ORGANIZATION",
+  "table2_hash": "FLT.BRM_BusinessRole",
+  "description": "FK_BRM_BusinessRole_WH_ORGANIZATION_197660430966405896",
+  "parentDescription": "FK_BRM_BusinessRole_WH_ORGANIZATION_197660430966405896",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.FLT.BRM_BusinessRole.FK_BRM_BusinessRole_WH_ORGANIZATION_197660430966405896.ORGID.OWNER_ORG_ID",
+      "hashkeyParent": "FLT.WH_ORGANIZATION.FLT.BRM_BusinessRole.FK_BRM_BusinessRole_WH_ORGANIZATION_197660430966405896.OneToMany",
+      "column_Name1": "ORGID",
+      "column_Name2": "OWNER_ORG_ID"
+    }
+  ]
+}

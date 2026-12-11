@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_TARGET_SYSTEM.FLT.KPI_TARGET_SYSTEM.RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.WH_TARGET_SYSTEM",
+  "table2_hash": "FLT.KPI_TARGET_SYSTEM",
+  "description": "RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID",
+  "parentDescription": "RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.FLT.KPI_TARGET_SYSTEM.RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID.ID.ID",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM.FLT.KPI_TARGET_SYSTEM.RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "ID"
+    }
+  ]
+}

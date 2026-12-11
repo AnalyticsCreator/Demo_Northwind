@@ -1,0 +1,88 @@
+{
+  "hashkey": "SSRS Reports",
+  "name": "SSRS Reports",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "SSRS Reports.REPORTS.C_ISP User Master Data by Organization ID",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.C_ISP User Master Data by Organization ID",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.CardioFileshares",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.CardioFileshares",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.Consistency_Log",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.Consistency_Log",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.OrganizationalRolesReport",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.OrganizationalRolesReport",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.OrganizationalRolesStatistics",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.OrganizationalRolesStatistics",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.RoleCatalogExportReport",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.RoleCatalogExportReport",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.USERS_Disabled",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;9;REPORTS.USERS_Disabled",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "SSRS Reports.REPORTS.User_Master_Data_CMS",
+      "hashkeyParent": "SSRS Reports",
+      "object_hash": "Object;8;REPORTS.User_Master_Data_CMS",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

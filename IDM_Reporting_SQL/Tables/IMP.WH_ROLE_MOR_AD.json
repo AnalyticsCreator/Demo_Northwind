@@ -1,0 +1,51 @@
+{
+  "hashkey": "IMP.WH_ROLE_MOR_AD",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 3,
+  "schema_Name": "IMP",
+  "table_Name": "WH_ROLE_MOR_AD",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD.ID",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD",
+      "column_Name": "ID",
+      "typeID": 120,
+      "character_Maximum_Length": 55,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD.MASTER_OF_ROLE_ORGID",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD",
+      "column_Name": "MASTER_OF_ROLE_ORGID",
+      "description": "MAX([T1].[MoROrgID])",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

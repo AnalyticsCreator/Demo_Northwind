@@ -1,0 +1,78 @@
+{
+  "hashkey": "Mergers & Acquisitions",
+  "name": "Mergers & Acquisitions",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.Applications",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.Applications",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.MA_Finish",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.MA_Finish",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.MA_Start",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.MA_Start",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.Organizations",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.Organizations",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.Role_Assignments",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.Role_Assignments",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.Roles",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.Roles",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Mergers & Acquisitions.M_A.Users",
+      "hashkeyParent": "Mergers & Acquisitions",
+      "object_hash": "Object;8;M_A.Users",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

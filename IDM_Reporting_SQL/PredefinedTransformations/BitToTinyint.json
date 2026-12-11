@@ -1,0 +1,7 @@
+{
+  "hashkey": "BitToTinyint",
+  "name": "BitToTinyint",
+  "checkStatement": "SrcType = 'bit'",
+  "transStatement": "'CONVERT(tinyint, ' + Column_Name + ')'",
+  "use_existing": 0
+}

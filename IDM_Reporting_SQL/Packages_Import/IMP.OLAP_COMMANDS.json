@@ -1,0 +1,77 @@
+{
+  "hashkey": "IMP.OLAP_COMMANDS",
+  "hashkeyParent": "IMP_OLAP_STATISTICS",
+  "table_hash": "IMP.OLAP_COMMANDS",
+  "source_hash": "OLAP.OLAP.OLAP_COMMANDS",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_CPU_TIME_MS.COMMAND_CPU_TIME_MS",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_CPU_TIME_MS",
+      "table_column_name": "COMMAND_CPU_TIME_MS"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_ELAPSED_TIME_MS.COMMAND_ELAPSED_TIME_MS",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_ELAPSED_TIME_MS",
+      "table_column_name": "COMMAND_ELAPSED_TIME_MS"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_END_TIME.COMMAND_END_TIME",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_END_TIME",
+      "table_column_name": "COMMAND_END_TIME"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_READS.COMMAND_READS",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_READS",
+      "table_column_name": "COMMAND_READS"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_READ_KB.COMMAND_READ_KB",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_READ_KB",
+      "table_column_name": "COMMAND_READ_KB"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_START_TIME.COMMAND_START_TIME",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_START_TIME",
+      "table_column_name": "COMMAND_START_TIME"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_TEXT.COMMAND_TEXT",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_TEXT",
+      "table_column_name": "COMMAND_TEXT"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_WRITES.COMMAND_WRITES",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_WRITES",
+      "table_column_name": "COMMAND_WRITES"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.COMMAND_WRITE_KB.COMMAND_WRITE_KB",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "COMMAND_WRITE_KB",
+      "table_column_name": "COMMAND_WRITE_KB"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.SESSION_COMMAND_COUNT.SESSION_COMMAND_COUNT",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "SESSION_COMMAND_COUNT",
+      "table_column_name": "SESSION_COMMAND_COUNT"
+    },
+    {
+      "hashkey": "IMP.OLAP_COMMANDS.SESSION_SPID.SESSION_SPID",
+      "hashkeyParent": "IMP.OLAP_COMMANDS",
+      "source_column_name": "SESSION_SPID",
+      "table_column_name": "SESSION_SPID"
+    }
+  ]
+}

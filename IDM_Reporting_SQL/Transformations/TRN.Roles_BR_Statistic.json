@@ -1,0 +1,67 @@
+{
+  "hashkey": "TRN.Roles_BR_Statistic",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "Roles_BR_Statistic",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [TRN].[Roles_BR_Statistic] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[ROLE_ID] = [T1].[ROLE_ID],\r\n\t[COUNT_BR] = COUNT(*)\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tLEFT JOIN [FLT].[BRM_BusinessRoles_to_Roles] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\nWHERE\r\n\tT1.ApprovedByUserId IS NOT NULL AND\r\n\tSNAPSHOTS.SnapshotID IN (1)\r\nGROUP BY\r\n\t\t[SNAPSHOTS].[SnapshotID],\r\n\t[T1].[ROLE_ID]",
+  "table_hash": "TRN.Roles_BR_Statistic",
+  "isCreated": true,
+  "isFact": true,
+  "filter": "T1.ApprovedByUserId IS NOT NULL",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.Roles_BR_Statistic.1",
+      "hashkeyParent": "TRN.Roles_BR_Statistic",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.BRM_BusinessRoles_to_Roles",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.Roles_BR_Statistic.COUNT_BR",
+      "hashkeyParent": "TRN.Roles_BR_Statistic",
+      "columnName": "COUNT_BR",
+      "statement": "COUNT(*)",
+      "isAggregate": true,
+      "description": "COUNT(*)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "TRN.Roles_BR_Statistic.ROLE_ID.1",
+      "hashkeyParent": "TRN.Roles_BR_Statistic",
+      "columnName": "ROLE_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ID",
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 2,
+      "friendlyName": "BRM_BusinessRoles_to_Roles"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": [
+    {
+      "hashkey": "TRN.Roles_BR_StatisticActual Date",
+      "hashkeyParent": "TRN.Roles_BR_Statistic",
+      "snapshot_hash": "Actual Date"
+    }
+  ]
+}

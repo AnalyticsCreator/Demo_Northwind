@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.VIEW_CUSTOMERPORTALS.FLT.WH_TARGET_SYSTEM.FK_VIEW_CUSTOMERPORTALS_WH_TARGET_SYSTEM_changed1.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.VIEW_CUSTOMERPORTALS",
+  "table2_hash": "FLT.WH_TARGET_SYSTEM",
+  "description": "FK_VIEW_CUSTOMERPORTALS_WH_TARGET_SYSTEM_changed1",
+  "parentDescription": "FK_VIEW_CUSTOMERPORTALS_WH_TARGET_SYSTEM_changed1",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.VIEW_CUSTOMERPORTALS.FLT.WH_TARGET_SYSTEM.FK_VIEW_CUSTOMERPORTALS_WH_TARGET_SYSTEM_changed1.SYSTEM.IDMID",
+      "hashkeyParent": "FLT.VIEW_CUSTOMERPORTALS.FLT.WH_TARGET_SYSTEM.FK_VIEW_CUSTOMERPORTALS_WH_TARGET_SYSTEM_changed1.ManyToOne",
+      "column_Name1": "SYSTEM",
+      "column_Name2": "IDMID"
+    }
+  ]
+}

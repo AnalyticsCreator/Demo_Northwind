@@ -1,0 +1,103 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+  "hashkeyParent": "Mergers_Acquisitions",
+  "sourceTypeID": 1,
+  "source_Schema": "rawIdM",
+  "source_Name": "T_Basedata_User_IdM_Authorizations_Relations",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.Acc valid to",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "Acc valid to",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.ApplicationID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "ApplicationID",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.Ass valid to",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "Ass valid to",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.BatchID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "BatchID",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.GUID_Users",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "GUID_Users",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.ID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "ID",
+      "typeID": 101,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.RoleID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "RoleID",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.SAP_Risks",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "SAP_Risks",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations.UserID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Relations",
+      "column_Name": "UserID",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

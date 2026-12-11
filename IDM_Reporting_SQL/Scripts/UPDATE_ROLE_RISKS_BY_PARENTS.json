@@ -1,0 +1,9 @@
+{
+  "hashkey": "UPDATE_ROLE_RISKS_BY_PARENTS",
+  "scriptTypeID": 2,
+  "script_Name": "UPDATE_ROLE_RISKS_BY_PARENTS",
+  "seqNr": 1,
+  "script1": "CREATE PROCEDURE STG.UPDATE_ROLE_RISKS_BY_PARENTS AS\r\nBEGIN\r\n\tCREATE TABLE #T(RoleID nvarchar(55), ISADA bit, ISCAA bit, ISCCA bit, ISCUA bit, ISSEA bit)\r\n\r\n\tINSERT INTO #T(RoleID, ISADA, ISCAA, ISCCA, ISCUA, ISSEA)\r\n\tSELECT \r\n\t\tP.ChildID, \r\n\t\tISADA = CONVERT(bit, MAX(CONVERT(int, R.ISADA))),\r\n\t\tISCAA = CONVERT(bit, MAX(CONVERT(int, R.ISCAA))),\r\n\t\tISCCA = CONVERT(bit, MAX(CONVERT(int, R.ISCCA))),\r\n\t\tISCUA = CONVERT(bit, MAX(CONVERT(int, R.ISCUA))),\r\n\t\tISSEA = CONVERT(bit, MAX(CONVERT(int, R.ISSEA)))\r\n\tFROM \r\n\t\tSTG.WH_GROUP_PARENTS P\r\n\t\tINNER JOIN STG.WH_ROLE R ON\r\n\t\t\tR.ID = P.ParentID AND\r\n\t\t\tR.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tP.DAT_BIS_HIST = '99991231'\r\n\tGROUP BY\r\n\t\tP.ChildID\r\n\tHAVING\r\n\t\tMAX(CONVERT(int, R.ISADA)) > 0 OR\r\n\t\tMAX(CONVERT(int, R.ISCAA)) > 0 OR\r\n\t\tMAX(CONVERT(int, R.ISCCA)) > 0 OR\r\n\t\tMAX(CONVERT(int, R.ISCUA)) > 0 OR\r\n\t\tMAX(CONVERT(int, R.ISSEA)) > 0\r\n\r\n\tUPDATE\r\n\t\tR\r\n\tSET\r\n\t\tISADA = R.ISADA | T.ISADA,\r\n\t\tISCAA = R.ISCAA | T.ISCAA,\r\n\t\tISCCA = R.ISCCA | T.ISCCA,\r\n\t\tISCUA = R.ISCUA | T.ISCUA,\r\n\t\tISSEA = R.ISSEA | T.ISSEA\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN STG.WH_ROLE R ON\r\n\t\t\tR.ID = T.RoleID AND\r\n\t\t\tR.DAT_BIS_HIST = '99991231'\r\n\r\n\tDROP TABLE #T\t\r\nEND\r\n",
+  "inactive": false,
+  "use_existing": 0
+}

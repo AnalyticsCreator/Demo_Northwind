@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_is_br_approved",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_is_br_approved",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_is_br_approved] AS\r\nSELECT 0 as 'ID', 'Business role Not Approved' as 'BR_Approval'\r\nUNION ALL SELECT  1, 'Business role Approved'\r\nUNION ALL SELECT  2, 'Not assigned via Business role'",
+  "table_hash": "DWH.DIM_is_br_approved",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_is_br_approved.IDM.IDMWAREHOUSE.Approval from Business Role",
+      "hashkeyParent": "DWH.DIM_is_br_approved",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Approval from Business Role",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Approval from Business Role",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

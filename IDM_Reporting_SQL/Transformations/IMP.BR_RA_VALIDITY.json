@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.BR_RA_VALIDITY",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "BR_RA_VALIDITY",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[BR_RA_VALIDITY] AS\r\nSELECT \r\n\tROLE_ASSIGNMENT_ID = T8.ID,\r\n\tVALID_FROM = CONVERT(datetime, MIN(CASE WHEN T2.VALID_FROM < ISNULL(T8.VALID_FROM, '99991231') THEN T2.VALID_FROM ELSE T8.VALID_FROM END)),\r\n\tVALID_TO = CONVERT(datetime, MAX(CASE WHEN T2.VALID_TO > ISNULL(T8.VALID_TO, '19000101') THEN T2.VALID_TO ELSE T8.VALID_TO END))\r\nFROM\r\n\t[IMP_ONEIDM].[WH_TARGET_SYSTEM] [T1] (NOLOCK)\r\n\tINNER HASH JOIN [IMP_ONEIDM].[WH_ROLE_ASSIGNMENT_V] [T2] (NOLOCK) ON \r\n\t\t[T2].[TARGET_SYSTEM_ID] = T1.[ID]\r\n\tINNER HASH JOIN [IMP_ONEIDM].[WH_ACCOUNT] [T3] (NOLOCK) ON \r\n\t\t[T3].[ID] = T2.[ACCOUNT_ID] \r\n\tINNER HASH JOIN [IMP_ONEIDM].[WH_ROLE] [T4] (NOLOCK) ON \r\n\t\t[T4].[ID] = T2.[ROLE_ID]\r\n\tINNER HASH JOIN [IMP].[BRM_BusinessRoles_to_Roles] [T5] (NOLOCK) ON \r\n\t\tCONVERT(nvarchar(38), T5.BusinessRoleId) = T4.TECHNICALNAME \r\n\tINNER HASH JOIN [IMP_ONEIDM].[WH_ROLE] [T6] (NOLOCK) ON \r\n\t\t[T6].[ID] = T5.[ROLE_ID]\r\n\tINNER HASH JOIN [IMP_ONEIDM].[WH_ACCOUNT] [T7] (NOLOCK) ON \r\n\t\tT7.ACCOUNT_ID = T3.ACCOUNT_ID AND\r\n\t\tT7.TARGET_SYSTEM_ID = T6.TARGET_SYSTEM_ID\r\n\tINNER HASH JOIN [IMP_ONEIDM].[WH_ROLE_ASSIGNMENT_V] [T8] (NOLOCK) ON \r\n\t\tT8.ACCOUNT_ID = T7.ID AND\r\n\t\t(T8.ROLE_ID = T6.ID OR T8.ROLE_NAME = T6.TECHNICALNAME OR T8.ROLE_REALNAME = T6.TECHNICALNAME)\r\nWHERE\r\n\tT1.TECHNICALNAME IN ('Business Role', 'Business Roles') AND\r\n\t(\r\n\t\tT2.VALID_FROM < ISNULL(T8.VALID_FROM, '99991231') OR\r\n\t\tT2.VALID_TO > ISNULL(T8.VALID_TO, '19000101')\r\n\t)\r\nGROUP BY\r\n\tT8.ID",
+  "table_hash": "IMP.BR_RA_VALIDITY",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

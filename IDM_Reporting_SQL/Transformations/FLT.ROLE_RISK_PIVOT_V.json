@@ -1,0 +1,126 @@
+{
+  "hashkey": "FLT.ROLE_RISK_PIVOT_V",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "ROLE_RISK_PIVOT_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[ROLE_RISK_PIVOT_V] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[IS_ADA_AIS] = [T1].[IS_ADA_AIS],\r\n\t[IS_CAA_AIS] = [T1].[IS_CAA_AIS],\r\n\t[IS_CCA_AIS] = [T1].[IS_CCA_AIS],\r\n\t[IS_CUA_AIS] = [T1].[IS_CUA_AIS],\r\n\t[IS_SEA_AIS] = [T1].[IS_SEA_AIS],\r\n\t[ROLE_ASSIGNMENT_ID] = [T1].[ROLE_ASSIGNMENT_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[ROLE_RISK_PIVOT_V] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.ROLE_RISK_PIVOT_V",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "sequenceNumber": 1,
+      "table_hash": "STG.ROLE_RISK_PIVOT_V",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "ROLE_RISK_PIVOT_V: End of validity period",
+      "sequenceNumber": 1,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "ROLE_RISK_PIVOT_V: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.IS_ADA_AIS.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "IS_ADA_AIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_ADA_AIS",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.IS_CAA_AIS.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "IS_CAA_AIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CAA_AIS",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.IS_CCA_AIS.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "IS_CCA_AIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CCA_AIS",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.IS_CUA_AIS.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "IS_CUA_AIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CUA_AIS",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.IS_SEA_AIS.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "IS_SEA_AIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_SEA_AIS",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.ROLE_ASSIGNMENT_ID.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "ROLE_ASSIGNMENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ASSIGNMENT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 8,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.SATZ_ID.1",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "ROLE_RISK_PIVOT_V: Surrogate key",
+      "sequenceNumber": 9,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

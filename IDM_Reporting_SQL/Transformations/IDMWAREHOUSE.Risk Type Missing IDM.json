@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Risk Type Missing IDM",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Risk Type Missing IDM",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Risk Type Missing IDM] AS\r\nSELECT\r\n\tT1.[ID],\r\n\tT1.[RISK],\r\n\tT1.[RiskTypeID]\r\nFROM\r\n\t[DWH].[NORISKS_V] T1",
+  "table_hash": "IDMWAREHOUSE.Risk Type Missing IDM",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.NORISKS_V",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

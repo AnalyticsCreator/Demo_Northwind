@@ -1,0 +1,7 @@
+{
+  "hashkey": "FIRST_SNAPSHOT",
+  "macroName": "FIRST_SNAPSHOT",
+  "languageID": 2,
+  "statement": "(SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT)",
+  "use_existing": 0
+}

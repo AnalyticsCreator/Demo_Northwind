@@ -1,0 +1,51 @@
+{
+  "hashkey": "IDMWAREHOUSE.Comparison ResOw",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "Comparison ResOw",
+  "friendlyName": "Comparison ResOw",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Comparison ResOw.SATZ_ID",
+      "hashkeyParent": "IDMWAREHOUSE.Comparison ResOw",
+      "column_Name": "SATZ_ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Comparison ResOw.text",
+      "hashkeyParent": "IDMWAREHOUSE.Comparison ResOw",
+      "column_Name": "text",
+      "typeID": 134,
+      "character_Maximum_Length": 13,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

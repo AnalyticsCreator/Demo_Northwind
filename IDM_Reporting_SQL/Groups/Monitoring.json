@@ -1,0 +1,48 @@
+{
+  "hashkey": "Monitoring",
+  "name": "Monitoring",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Monitoring.MONITORING.Date",
+      "hashkeyParent": "Monitoring",
+      "object_hash": "Object;8;MONITORING.Date",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Monitoring.MONITORING.Missing Tables",
+      "hashkeyParent": "Monitoring",
+      "object_hash": "Object;9;MONITORING.Missing Tables",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Monitoring.MONITORING.Report Check Data",
+      "hashkeyParent": "Monitoring",
+      "object_hash": "Object;9;MONITORING.Report Check Data",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Monitoring.MONITORING.Response Stat",
+      "hashkeyParent": "Monitoring",
+      "object_hash": "Object;9;MONITORING.Response Stat",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

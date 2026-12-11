@@ -1,0 +1,21 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.IX_PARENT_ID",
+  "table_hash": "IMP_ONEIDM.WH_ORGANIZATION",
+  "index_Name": "IX_PARENT_ID",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": false,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "WH_ORGANIZATION.IX_PARENT_ID.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION.IX_PARENT_ID",
+      "column_Name": "PARENT_ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

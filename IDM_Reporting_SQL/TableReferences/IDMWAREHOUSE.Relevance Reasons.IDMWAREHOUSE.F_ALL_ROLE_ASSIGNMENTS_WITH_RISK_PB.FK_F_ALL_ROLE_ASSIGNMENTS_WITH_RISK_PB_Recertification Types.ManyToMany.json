@@ -1,0 +1,20 @@
+{
+  "hashkey": "IDMWAREHOUSE.Relevance Reasons.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Recertification Types.ManyToMany",
+  "cardinalityTypeID": 5,
+  "joinTypeID": 3,
+  "table1_hash": "IDMWAREHOUSE.Relevance Reasons",
+  "table2_hash": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+  "description": "FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Recertification Types",
+  "parentDescription": "",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Relevance Reasons.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Recertification Types.Flag.relevance_reason_flag",
+      "hashkeyParent": "IDMWAREHOUSE.Relevance Reasons.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Recertification Types.ManyToMany",
+      "column_Name1": "Flag",
+      "column_Name2": "relevance_reason_flag"
+    }
+  ]
+}

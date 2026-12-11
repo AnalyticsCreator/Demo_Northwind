@@ -1,0 +1,9 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL",
+  "connectorName": "RBW_CARDIO_EXTERNAL",
+  "connectionString": "Provider=OraOLEDB.Oracle;Data Source=(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=rb0orarac99.de.bosch.com)(PORT=38000)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=p03a2326_app.de.bosch.com)));User Id=RBW_CARDIO_EXTERNAL;Password=\"#CARDIO#\";",
+  "connectorTypeID": 2,
+  "quotedIdentifier": "\"",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

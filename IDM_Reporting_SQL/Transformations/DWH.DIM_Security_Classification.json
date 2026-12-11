@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_Security_Classification",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_Security_Classification",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_Security_Classification] AS\r\nSELECT \r\n\tID = CONVERT(tinyint, 0), \r\n\tCSC = 'Unknown'\r\nUNION ALL SELECT \r\n\tID = CONVERT(tinyint, 1), \r\n\t'C-SC0 ??? Public'\r\nUNION ALL SELECT \r\n\tID = CONVERT(tinyint, 2), \r\n\t'C-SC1 ??? Internal'\r\nUNION ALL SELECT \r\n\tID = CONVERT(tinyint, 3), \r\n\t'C-SC2 ??? Confidential'\r\nUNION ALL SELECT \r\n\tID = CONVERT(tinyint, 4), \r\n\t'C-SC3 ??? Strictly Confidential'",
+  "table_hash": "DWH.DIM_Security_Classification",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_Security_Classification.IDM.IDMWAREHOUSE.DIM_Security_Classification",
+      "hashkeyParent": "DWH.DIM_Security_Classification",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_Security_Classification",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_Security_Classification",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

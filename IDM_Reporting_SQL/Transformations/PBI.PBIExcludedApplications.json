@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIExcludedApplications",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIExcludedApplications",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIExcludedApplications] AS\r\nSELECT TARGET_SYSTEM_ID = '18730'\r\nUNION ALL SELECT '323bc446-8eaa-41f1-ba85-2b03fe714611'\r\nUNION ALL SELECT '16693'\r\nUNION ALL SELECT '8332'\r\nUNION ALL SELECT 'f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4'\r\nUNION ALL SELECT '8810'\r\nUNION ALL SELECT 'f2cc8794-eb05-4162-8843-1faab9541e14'\r\nUNION ALL SELECT '809'",
+  "table_hash": "PBI.PBIExcludedApplications",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

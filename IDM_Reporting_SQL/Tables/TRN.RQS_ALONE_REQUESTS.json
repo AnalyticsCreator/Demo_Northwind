@@ -1,0 +1,34 @@
+{
+  "hashkey": "TRN.RQS_ALONE_REQUESTS",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 3,
+  "schema_Name": "TRN",
+  "table_Name": "RQS_ALONE_REQUESTS",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "TRN.RQS_ALONE_REQUESTS.SinglerequestID",
+      "hashkeyParent": "TRN.RQS_ALONE_REQUESTS",
+      "column_Name": "SinglerequestID",
+      "typeID": 120,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

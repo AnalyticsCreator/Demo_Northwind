@@ -1,0 +1,9 @@
+{
+  "hashkey": "PostWorkflow",
+  "scriptTypeID": 4,
+  "script_Name": "PostWorkflow",
+  "seqNr": 1,
+  "script1": "DELETE H\r\nFROM LOG.ETL_HISTORY H\r\nWHERE NOT EXISTS (SELECT 1 FROM LOG.PACKAGE_RUN_LOG L WHERE L.ETLID = H.ETLID AND L.PackageName = 'IMP_OneIDM_X1')\r\n\r\nUPDATE LOG.PACKAGE_RUN_LOG\r\nSET ETLID = NULL\r\nWHERE \r\n\tETLID IS NOT NULL AND\r\n\tETLID NOT IN (SELECT ETLID FROM LOG.ETL_HISTORY)\r\n\r\nDELETE\r\nFROM \r\n\tLOG.PACKAGE_RUN_LOG\r\nWHERE\r\n\tPackageName = 'SSAS_Performance' AND\r\n\tStartTime < DATEADD(mm, -1, GETDATE()) AND\r\n\tDATEPART(mi, StartTime) % 10 <> 0\r\n",
+  "inactive": false,
+  "use_existing": 0
+}

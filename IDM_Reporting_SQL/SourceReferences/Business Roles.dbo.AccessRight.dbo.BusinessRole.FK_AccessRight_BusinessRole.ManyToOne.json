@@ -1,0 +1,20 @@
+{
+  "hashkey": "Business Roles.dbo.AccessRight.dbo.BusinessRole.FK_AccessRight_BusinessRole.ManyToOne",
+  "hashkeyParent": "Business Roles",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 1,
+  "source_Schema1": "dbo",
+  "source_Name1": "AccessRight",
+  "source_Schema2": "dbo",
+  "source_Name2": "BusinessRole",
+  "description": "FK_AccessRight_BusinessRole",
+  "inheritance": 0,
+  "iSourceReferenceColumns": [
+    {
+      "hashkey": "Business Roles.dbo.AccessRight.dbo.BusinessRole.FK_AccessRight_BusinessRole.BusinessRoleId.Id",
+      "column_Name1": "BusinessRoleId",
+      "column_Name2": "Id"
+    }
+  ],
+  "use_existing": 0
+}

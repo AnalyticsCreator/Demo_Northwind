@@ -1,0 +1,271 @@
+{
+  "hashkey": "DWH.DIM_RISK_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RISK_V",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RISK_V] AS\r\nSELECT\r\n\t[CREATED] = CONVERT(date, [T1].[CREATED]),\r\n\t[DELETEDSINCE] = CONVERT(date, [T1].[DELETEDSINCE]),\r\n\t[LASTMODIFIED] = CONVERT(date, [T1].[LASTMODIFIED]),\r\n\t[NAME] = RTRIM(LTRIM(ISNULL([T1].[NAME], ''))),\r\n\t[TYPE] = RTRIM(LTRIM(ISNULL([T1].[TYPE], ''))),\r\n\t[TARGET_SYSTEM_ID] = RTRIM(LTRIM(ISNULL([T1].[TARGET_SYSTEM_ID], ''))),\r\n\t[LANGU1] = RTRIM(LTRIM(ISNULL([T1].[LANGU1], ''))),\r\n\t[LANGU2] = RTRIM(LTRIM(ISNULL([T1].[LANGU2], ''))),\r\n\t[TEXT1] = RTRIM(LTRIM(ISNULL([T1].[TEXT1], ''))),\r\n\t[TEXT2] = RTRIM(LTRIM(ISNULL([T1].[TEXT2], ''))),\r\n\t[LOCNUM] = RTRIM(LTRIM(ISNULL([T1].[LOCNUM], ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL([T1].[ID], ''))),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[is_oneidm] = ISNULL([T1].[is_oneidm], 0)\r\nFROM\r\n\t[FLT].[WH_RISK] [T1] (NOLOCK)\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[CREATED] = CONVERT(date, NULL),\r\n\t[DELETEDSINCE] = CONVERT(date, NULL),\r\n\t[LASTMODIFIED] = CONVERT(date, NULL),\r\n\t[NAME] = RTRIM(LTRIM(ISNULL('(no details available)', ''))),\r\n\t[TYPE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[TARGET_SYSTEM_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[LANGU1] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[LANGU2] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[TEXT1] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[TEXT2] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[LOCNUM] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL(0, ''))),\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[SATZ_ID] = 0,\r\n\t[is_oneidm] = ISNULL(NULL, 0)",
+  "table_hash": "DWH.DIM_RISK_V",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Risks f?r verschiedene Targetsysteme",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_RISK_V.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_RISK",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_RISK_V.CREATED.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "description": "NULLIF([T1].[CREATED], 0) ",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_RISK: End of validity period",
+      "sequenceNumber": 13,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_RISK: Start of validity period",
+      "sequenceNumber": 14,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CAST(NULL AS datetime)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.ID.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "CONVERT(nvarchar(38), [T1].[ID])",
+      "sequenceNumber": 12,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.LANGU1.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "LANGU1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LANGU1",
+      "isAggregate": false,
+      "description": "CAST([T1].[LANGU1] AS NVARCHAR (20))",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.LANGU2.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "LANGU2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LANGU2",
+      "isAggregate": false,
+      "description": "CAST([T1].[LANGU2] AS NVARCHAR (20))",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.LOCNUM.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "LOCNUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOCNUM",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [LOCNUM])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.NAME.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NAME",
+      "isAggregate": false,
+      "defaultValue": "'(no details available)'",
+      "description": "CAST([T1].[NAME] AS NVARCHAR (100))",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_RISK: Surrogate key",
+      "sequenceNumber": 15,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "T1.TARGET_SYSTEM_ID",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.TEXT1.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "TEXT1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TEXT1",
+      "isAggregate": false,
+      "description": "CAST([T1].[TEXT1] AS NVARCHAR (1000))",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.TEXT2.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "TEXT2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TEXT2",
+      "isAggregate": false,
+      "description": "CAST([T1].[TEXT2] AS NVARCHAR (1000))",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.TYPE.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.is_oneidm.1",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 16
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_RISK_V.Anonymization",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.NumberNULLToZero",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.Trim",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_RISK_V.XmlToString",
+      "hashkeyParent": "DWH.DIM_RISK_V",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

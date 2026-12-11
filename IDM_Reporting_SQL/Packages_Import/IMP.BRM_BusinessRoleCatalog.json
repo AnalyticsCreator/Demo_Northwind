@@ -1,0 +1,48 @@
+{
+  "hashkey": "IMP.BRM_BusinessRoleCatalog",
+  "hashkeyParent": "IMP_Business Roles1",
+  "table_hash": "IMP.BRM_BusinessRoleCatalog",
+  "source_hash": "Business Roles.dbo.BusinessRoleCatalog",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "INSERT INTO IMP.BRM_BusinessRoleCatalog (Id, CreatedBy, CreatedUTC,\tIsEnabledForCertification, Name, OwnerUserId)\r\nVALUES ('00000000-0000-0000-0000-0000000000000', 'IDT7FE', '20250101', 1, 'OneIDM', 'IDT7FE')",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.CreatedBy.CreatedBy",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog",
+      "source_column_name": "CreatedBy",
+      "table_column_name": "CreatedBy"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.CreatedUTC.CreatedUTC",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog",
+      "source_column_name": "CreatedUTC",
+      "table_column_name": "CreatedUTC"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.Id.Id",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog",
+      "source_column_name": "Id",
+      "table_column_name": "Id"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.IsEnabledForCertification.IsEnabledForCertification",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog",
+      "source_column_name": "IsEnabledForCertification",
+      "table_column_name": "IsEnabledForCertification"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.Name.Name",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog",
+      "source_column_name": "Name",
+      "table_column_name": "Name"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.OwnerUserId.OwnerUserId",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog",
+      "source_column_name": "OwnerUserId",
+      "table_column_name": "OwnerUserId"
+    }
+  ]
+}

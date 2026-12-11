@@ -1,0 +1,100 @@
+{
+  "hashkey": "FLT.WH_ROLE_TSRA",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_ROLE_TSRA",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_ROLE_TSRA] AS\r\nSELECT\r\n\t[ACCOUNT_ID] = [T1].[ACCOUNT_ID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ID] = [T1].[ID],\r\n\t[ROLE_ID] = [T1].[ROLE_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG_ONEIDM].[WH_ROLE_TSRA] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.WH_ROLE_TSRA",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "sequenceNumber": 1,
+      "table_hash": "STG_ONEIDM.WH_ROLE_TSRA",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.ACCOUNT_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_ROLE_TSRA: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_ROLE_TSRA: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.ROLE_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "columnName": "ROLE_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ID",
+      "isAggregate": false,
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TSRA.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_TSRA",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ROLE_TSRA: Surrogate key",
+      "sequenceNumber": 6,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

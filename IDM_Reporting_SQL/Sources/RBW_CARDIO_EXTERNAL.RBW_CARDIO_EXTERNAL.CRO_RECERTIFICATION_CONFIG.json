@@ -1,0 +1,142 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+  "hashkeyParent": "RBW_CARDIO_EXTERNAL",
+  "sourceTypeID": 1,
+  "source_Schema": "RBW_CARDIO_EXTERNAL",
+  "source_Name": "CRO_RECERTIFICATION_CONFIG",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "bgColor": -983041,
+  "fgColor": -16777216,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.CONFIG_TYPE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "CONFIG_TYPE",
+      "typeID": 225,
+      "character_Maximum_Length": 80,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.CONFIG_YEAR",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "CONFIG_YEAR",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.CRC_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "CRC_ID",
+      "typeID": 207,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.END_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "END_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.INS_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "INS_DATE",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.INS_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "INS_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": false,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.IS_ACTIVE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "IS_ACTIVE",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": false,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.SEND_EMAIL",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "SEND_EMAIL",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": false,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.SEND_EMAIL_COPY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "SEND_EMAIL_COPY",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": false,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.START_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "START_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.UPD_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "UPD_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.UPD_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "UPD_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG.WO_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+      "column_Name": "WO_ID",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "REPORTS.Check_Data",
+  "hashkeyParent": "REPORTS",
+  "transTypeID": 3,
+  "schema_Name": "REPORTS",
+  "transformation_Name": "Check_Data",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [REPORTS].[Check_Data] AS\r\nSELECT\r\n\tT1.[Application],\r\n\tT1.[is_oneidm],\r\n\tT1.[LastSuccesfullySyncDate],\r\n\tT1.[Indicator],\r\n\tT1.[Actual Date],\r\n\tT1.[Day-01],\r\n\tT1.[Day-02],\r\n\tT1.[Month-01],\r\n\tT1.[Month-02],\r\n\tT1.[Month-03],\r\n\tT1.[Month-06],\r\n\tT1.[Month-09],\r\n\tT1.[IsDeleted]\r\nFROM\r\n\t[DWH].[Check_Data] T1",
+  "table_hash": "REPORTS.Check_Data",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.Check_Data",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

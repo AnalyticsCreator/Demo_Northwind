@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.SnapshotHash",
+  "hashkeyParent": "PERS_SNAPSHOT",
+  "package_hash": "PERS_SNAPSHOT",
+  "transformation_hash": "DWH.SnapshotHash",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

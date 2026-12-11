@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.BRM_BusinessRole.TRN.BR_USER.FK_BR_USER_BUSINESS_ROLES.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.BRM_BusinessRole",
+  "table2_hash": "TRN.BR_USER",
+  "description": "FK_BR_USER_BUSINESS_ROLES",
+  "parentDescription": "FK_BR_USER_BUSINESS_ROLES",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.BRM_BusinessRole.TRN.BR_USER.FK_BR_USER_BUSINESS_ROLES.SATZ_ID.FK_BR",
+      "hashkeyParent": "FLT.BRM_BusinessRole.TRN.BR_USER.FK_BR_USER_BUSINESS_ROLES.OneToMany",
+      "column_Name1": "SATZ_ID",
+      "column_Name2": "FK_BR"
+    }
+  ]
+}

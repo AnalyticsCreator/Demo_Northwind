@@ -1,0 +1,9 @@
+{
+  "hashkey": "TRN.GET_FILESHARE_SAMPLES",
+  "scriptTypeID": 2,
+  "script_Name": "TRN.GET_FILESHARE_SAMPLES",
+  "seqNr": 7,
+  "script1": "CREATE PROCEDURE [TRN].[GET_FILESHARE_SAMPLES] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\r\n\tDECLARE @D TABLE([GBKRZ] nvarchar(24), PRIMARY KEY CLUSTERED([GBKRZ]))\r\n\r\n\tDECLARE \r\n\t\t@s varchar(8000),\r\n\t\t@ORGID int = -1\r\n\r\n\tSELECT @s = MoR_Division FROM [IMP].[CHECK_RBA_RULES] WHERE App_Name = 'Fileshare' AND MoR = 1 AND Relevant = 0 AND MoR_Division IS NOT NULL AND (DateTo IS NULL OR DateTo = '99991231')\r\n\tINSERT INTO @D([GBKRZ])\r\n\tSELECT CASE WHEN LEFT(S.value, 1) = '''' AND RIGHT(S.value, 1) = '''' THEN SUBSTRING(S.value, 2, LEN(value) - 2) ELSE S.value END\r\n\tFROM\r\n\t\tSTRING_SPLIT(@s, ',') S\r\n\r\n\tTRUNCATE TABLE TRN.FILESHARE_SAMPLES\r\n\r\n\tINSERT INTO TRN.FILESHARE_SAMPLES(WROA_ID)\r\n\tSELECT WROA_ID\r\n\tFROM\r\n\t(\r\n\t\tSELECT \r\n\t\t\tWROA_ID,\r\n\t\t\trnk = ROW_NUMBER() OVER (PARTITION BY WRO_WO_FK ORDER BY IS_RISKY DESC, CASE WHEN PERS_CATEGORY = 'PersCat_03' THEN 0 ELSE 1 END, NEWID()) \r\n\t\tFROM\r\n\t\t\tDWH.MV_ROA_TO_ORG_T M\r\n\t\t\tINNER JOIN @D S ON\r\n\t\t\t\tS.GBKRZ = M.GBKRZ_MOR\r\n\t\tWHERE\r\n\t\t\tM.SYSTEM_NAME = 'Fileshare' AND\r\n\t\t\tM.relevant_uad_mor_rba <= 0 AND\r\n\t\t\tM.IS_RISKY = 1\r\n\t) T\r\n\tWHERE\r\n\t\trnk <= 75\r\nEND\r\nGO",
+  "inactive": false,
+  "use_existing": 0
+}

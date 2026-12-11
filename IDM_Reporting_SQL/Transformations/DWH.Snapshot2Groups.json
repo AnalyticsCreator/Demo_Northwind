@@ -1,0 +1,31 @@
+{
+  "hashkey": "DWH.Snapshot2Groups",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Snapshot2Groups",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Snapshot2Groups] AS\r\nSELECT SnapshotID = SATZ_ID, GroupID = 1\r\nFROM \r\n\tDWH.DIM_Snapshot\r\nWHERE\r\n\tisDaily = 1\r\nUNION ALL SELECT SATZ_ID, GroupID = 2\r\nFROM \r\n\tDWH.DIM_Snapshot\r\nWHERE\r\n\tIsMonthly = 1",
+  "table_hash": "DWH.Snapshot2Groups",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Snapshot2Groups.IDM.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "DWH.Snapshot2Groups",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Snapshot2Groups",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Snapshot2Groups",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

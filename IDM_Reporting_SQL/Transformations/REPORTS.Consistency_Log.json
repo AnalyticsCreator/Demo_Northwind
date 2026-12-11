@@ -1,0 +1,23 @@
+{
+  "hashkey": "REPORTS.Consistency_Log",
+  "hashkeyParent": "REPORTS",
+  "transTypeID": 3,
+  "schema_Name": "REPORTS",
+  "transformation_Name": "Consistency_Log",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [REPORTS].[Consistency_Log] AS\r\nSELECT\r\n\tT1.[Category],\r\n\tT1.[Key],\r\n\tT1.[Message],\r\n\tT1.[Message_ToDo],\r\n\tT1.[Object1],\r\n\tT1.[Object2],\r\n\tT1.[Source1],\r\n\tT1.[Source2],\r\n\tT1.[Text1],\r\n\tT1.[Text2],\r\n\tT1.[Text3]\r\nFROM\r\n\t[IMP].[CONSISTENCY_LOG_T] T1",
+  "table_hash": "REPORTS.Consistency_Log",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "IMP.CONSISTENCY_LOG",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

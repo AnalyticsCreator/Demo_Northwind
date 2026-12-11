@@ -1,0 +1,179 @@
+{
+  "hashkey": "FLT.BRM_BusinessRoleCatalog",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "BRM_BusinessRoleCatalog",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[BRM_BusinessRoleCatalog] AS\r\nSELECT\r\n\t[CreatedBy] = [T1].[CreatedBy],\r\n\t[CreatedUTC] = [T1].[CreatedUTC],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ID] = [T1].[ID],\r\n\t[IsEnabledForCertification] = [T1].[IsEnabledForCertification],\r\n\t[Name] = [T1].[Name],\r\n\t[OWNER_ACCOUNT_ID] = [T1].[OWNER_ACCOUNT_ID],\r\n\t[OWNER_DEPARTMENT] = [T1].[OWNER_DEPARTMENT],\r\n\t[OWNER_LOCATION] = [T1].[OWNER_LOCATION],\r\n\t[OWNER_ORG_ID] = [T1].[OWNER_ORG_ID],\r\n\t[OWNER_USER_ID] = [T1].[OWNER_USER_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[Source] = CASE WHEN Name = 'OneIDM' THEN 'OneIDM' ELSE 'AccessHub' END\r\nFROM\r\n\t[STG].[BRM_BusinessRoleCatalog] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.BRM_BusinessRoleCatalog",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "sequenceNumber": 1,
+      "table_hash": "STG.BRM_BusinessRoleCatalog",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.CreatedBy.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "CreatedBy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CreatedBy",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.CreatedUTC.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "CreatedUTC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CreatedUTC",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CreatedUTC])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "BRM_BusinessRoleCatalog: End of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "BRM_BusinessRoleCatalog: Start of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.IsEnabledForCertification.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "IsEnabledForCertification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsEnabledForCertification",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.Name.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.OWNER_ACCOUNT_ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "OWNER_ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.OWNER_DEPARTMENT.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "OWNER_DEPARTMENT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.OWNER_LOCATION.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "OWNER_LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_LOCATION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.OWNER_ORG_ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "OWNER_ORG_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_ORG_ID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.OWNER_USER_ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "OWNER_USER_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_USER_ID",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.SATZ_ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "BRM_BusinessRoleCatalog: Surrogate key",
+      "sequenceNumber": 13,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.Source.1",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog",
+      "columnName": "Source",
+      "transTable_SequenceNumber": 1,
+      "statement": "CASE WHEN Name = 'OneIDM' THEN 'OneIDM' ELSE 'AccessHub' END",
+      "isAggregate": false,
+      "description": "CASE WHEN Name = 'OneIDM' THEN 'OneIDM' ELSE 'AccessHub' END",
+      "sequenceNumber": 14
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

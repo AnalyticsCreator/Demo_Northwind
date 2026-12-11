@@ -1,0 +1,72 @@
+{
+  "hashkey": "STG.CMS_RECIPIENT_TYPE",
+  "hashkeyParent": "HIST_CMS",
+  "table_hash": "STG.CMS_RECIPIENT_TYPE",
+  "insertOnly": false,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": false,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_CMS_RECIPIENT_TYPE] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_CMS_RECIPIENT_TYPE', \r\n\t\t@TableName = '[STG].[CMS_RECIPIENT_TYPE]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[CMS_RECIPIENT_TYPE] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[CMS_RECIPIENT_TYPE](\r\n\t\t\t[ASSISTANT],\r\n\t\t\t[ASSISTANT_PHONE],\r\n\t\t\t[BEN_ID],\r\n\t\t\t[BEN_SID],\r\n\t\t\t[DOMAIN],\r\n\t\t\t[MSXRECIPIENTTYPDET],\r\n\t\t\t[PID],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[ASSISTANT],\r\n\t\t\tI.[ASSISTANT_PHONE],\r\n\t\t\tI.[BEN_ID],\r\n\t\t\tI.[BEN_SID],\r\n\t\t\tI.[DOMAIN],\r\n\t\t\tI.[MSXRECIPIENTTYPDET],\r\n\t\t\tI.[PID], \r\n\t\t\t@StartDate, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t[IMP].[CMS_RECIPIENT_TYPE] I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tCREATE TABLE #T \r\n\t(\r\n\t\t[ASSISTANT] nvarchar(240),\r\n\t\t[ASSISTANT_PHONE] nvarchar(150),\r\n\t\t[BEN_ID] nvarchar(60),\r\n\t\t[BEN_SID] int,\r\n\t\t[DOMAIN] nvarchar(120),\r\n\t\t[MSXRECIPIENTTYPDET] nvarchar(4000),\r\n\t\t[PID] int,\r\n\t\t[SATZ_ID] bigint, \r\n\t\t[DAT_VON_HIST] datetime,\r\n\t\tHIST_SCD_TYPE int,\r\n\t\t[DAT_BIS_HIST_PREV] datetime\r\n\t)\r\n\r\n\tCREATE CLUSTERED COLUMNSTORE INDEX CSI_T ON #T\r\n\r\n\tINSERT INTO #T([ASSISTANT],\r\n\t\t[ASSISTANT_PHONE],\r\n\t\t[BEN_ID],\r\n\t\t[BEN_SID],\r\n\t\t[DOMAIN],\r\n\t\t[MSXRECIPIENTTYPDET],\r\n\t\t[PID], \r\n\t\t[SATZ_ID], \r\n\t\t[DAT_VON_HIST], \r\n\t\tHIST_SCD_TYPE, \r\n\t\t[DAT_BIS_HIST_PREV])\r\n\tSELECT\r\n\t\tI.[ASSISTANT],\r\n\t\tI.[ASSISTANT_PHONE],\r\n\t\tI.[BEN_ID],\r\n\t\tI.[BEN_SID],\r\n\t\tI.[DOMAIN],\r\n\t\tI.[MSXRECIPIENTTYPDET],\r\n\t\tI.[PID], \r\n\t\tS.[SATZ_ID],\r\n\t\tS.[DAT_VON_HIST],\r\n\t\t2 HIST_SCD_TYPE,\r\n\t\tNULL\r\n\tFROM\r\n\t(\r\n\t\tSELECT\r\n\t\t\t[ASSISTANT],\r\n\t\t\t[ASSISTANT_PHONE],\r\n\t\t\t[BEN_ID],\r\n\t\t\t[BEN_SID],\r\n\t\t\t[DOMAIN],\r\n\t\t\t[MSXRECIPIENTTYPDET],\r\n\t\t\t[PID]\r\n\t\tFROM\r\n\t\t\t[IMP].[CMS_RECIPIENT_TYPE] I\r\n\t\tEXCEPT SELECT \r\n\t\t\t[ASSISTANT],\r\n\t\t\t[ASSISTANT_PHONE],\r\n\t\t\t[BEN_ID],\r\n\t\t\t[BEN_SID],\r\n\t\t\t[DOMAIN],\r\n\t\t\t[MSXRECIPIENTTYPDET],\r\n\t\t\t[PID]\r\n\t\tFROM\r\n\t\t\t[STG].[CMS_RECIPIENT_TYPE] S (NOLOCK)\r\n\t\tWHERE \r\n\t\t\t[DAT_BIS_HIST] = '99991231'\r\n\t) I\r\n\tLEFT JOIN [STG].[CMS_RECIPIENT_TYPE] S (NOLOCK) ON\r\n\t\tS.[DAT_BIS_HIST] = '99991231' AND\r\n\t\t((S.[BEN_SID] = I.[BEN_SID]) OR (S.[BEN_SID] IS NULL AND I.[BEN_SID] IS NULL))\r\n\r\n\tUPDATE H\r\n\tSET [DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN [STG].[CMS_RECIPIENT_TYPE] H ON\r\n\t\t\tH.[SATZ_ID] = T.[SATZ_ID]\r\n\tWHERE\r\n\t\tT.[SATZ_ID] IS NOT NULL AND\r\n\t\tT.HIST_SCD_TYPE = 2 AND\r\n\t\tT.[DAT_VON_HIST] < @StartDate\r\n\r\n\tSET @Updated = @Updated + @@ROWCOUNT\r\n\r\n\tINSERT INTO [STG].[CMS_RECIPIENT_TYPE]([ASSISTANT],\r\n\t\t[ASSISTANT_PHONE],\r\n\t\t[BEN_ID],\r\n\t\t[BEN_SID],\r\n\t\t[DOMAIN],\r\n\t\t[MSXRECIPIENTTYPDET],\r\n\t\t[PID], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[ASSISTANT],\r\n\t\t[ASSISTANT_PHONE],\r\n\t\t[BEN_ID],\r\n\t\t[BEN_SID],\r\n\t\t[DOMAIN],\r\n\t\t[MSXRECIPIENTTYPDET],\r\n\t\t[PID], @StartDate, '99991231'\r\n\tFROM \r\n\t\t#T T\r\n\tWHERE\r\n\t\t([SATZ_ID] IS NULL OR HIST_SCD_TYPE = 2)\r\n\r\n\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\tUPDATE S\r\n\tSET \r\n\t\t[DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t[STG].[CMS_RECIPIENT_TYPE] S\r\n\tWHERE\r\n\t\t[DAT_BIS_HIST] = '99991231' AND\r\n\t\t[DAT_VON_HIST] < @StartDate AND\r\n\t\tNOT EXISTS \r\n\t\t(\r\n\t\tSELECT 1 FROM\r\n\t\t\t[IMP].[CMS_RECIPIENT_TYPE] I (NOLOCK)\r\n\t\tWHERE\r\n\t\t\t((S.[BEN_SID] = I.[BEN_SID]) OR (S.[BEN_SID] IS NULL AND I.[BEN_SID] IS NULL))\r\n\t\t)\r\n\r\n\tSET @Deleted = @Deleted + @@ROWCOUNT\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[CMS_RECIPIENT_TYPE]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_CMS_RECIPIENT_TYPE', \r\n\t\t@TableName = '[STG].[CMS_RECIPIENT_TYPE]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "persistSource": false,
+  "exceptionIfEmptySource": 0,
+  "useHashJoin": 0,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.ASSISTANT",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "ASSISTANT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.ASSISTANT_PHONE",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "ASSISTANT_PHONE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.BEN_ID",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "BEN_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.BEN_SID",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "BEN_SID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.DOMAIN",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "DOMAIN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.MSXRECIPIENTTYPDET",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "MSXRECIPIENTTYPDET",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_RECIPIENT_TYPE.PID",
+      "hashkeyParent": "STG.CMS_RECIPIENT_TYPE",
+      "table_column_name": "PID",
+      "scD_Type": 2,
+      "emptyValue": "0",
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

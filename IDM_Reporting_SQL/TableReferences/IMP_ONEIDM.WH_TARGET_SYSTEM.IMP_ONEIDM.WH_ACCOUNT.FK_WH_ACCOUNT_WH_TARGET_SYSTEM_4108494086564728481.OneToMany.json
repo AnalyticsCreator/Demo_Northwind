@@ -1,0 +1,21 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.IMP_ONEIDM.WH_ACCOUNT.FK_WH_ACCOUNT_WH_TARGET_SYSTEM_4108494086564728481.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+  "table2_hash": "IMP_ONEIDM.WH_ACCOUNT",
+  "description": "FK_WH_ACCOUNT_WH_TARGET_SYSTEM_4108494086564728481",
+  "parentDescription": "FK_v_WH_ACCOUNT_v_WH_TARGET_SYSTEM",
+  "autoCreated": true,
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.IMP_ONEIDM.WH_ACCOUNT.FK_WH_ACCOUNT_WH_TARGET_SYSTEM_4108494086564728481.ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM.IMP_ONEIDM.WH_ACCOUNT.FK_WH_ACCOUNT_WH_TARGET_SYSTEM_4108494086564728481.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "TARGET_SYSTEM_ID"
+    }
+  ]
+}

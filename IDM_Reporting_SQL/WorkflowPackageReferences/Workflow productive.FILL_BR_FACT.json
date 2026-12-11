@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.FILL_BR_FACT",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "FILL_BR_FACT",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

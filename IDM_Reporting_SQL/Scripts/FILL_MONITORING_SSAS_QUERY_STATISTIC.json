@@ -1,0 +1,9 @@
+{
+  "hashkey": "FILL_MONITORING_SSAS_QUERY_STATISTIC",
+  "scriptTypeID": 2,
+  "script_Name": "FILL_MONITORING_SSAS_QUERY_STATISTIC",
+  "seqNr": 21,
+  "script1": "CREATE PROCEDURE [LOG].[FILL_MONITORING_SSAS_QUERY_STATISTIC] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\r\n\t-- Delete data older than 30 days (Incremental approach)\r\n\tDELETE FROM MONITORING.SSAS_QUERY_STATISTIC WHERE DateFrom < DATEADD(day, -30, GETDATE());\r\n\r\n\tDECLARE \r\n\t\t@dt datetime,\r\n\t\t@dt1 datetime\r\n\r\n\tSELECT @dt = MAX(DateTo) FROM MONITORING.SSAS_QUERY_STATISTIC\r\n\tIF @dt IS NULL SET @dt = CONVERT(date, GETDATE() - 30)  -- IF table is empty, @dt is set to 30 days ago\r\n\r\n\tWHILE @dt < CONVERT(date, GETDATE())\r\n\tBEGIN\r\n\t\tSET @dt1 = DATEADD(dd, 1, @dt)\r\n\t\r\n\t\tINSERT INTO MONITORING.SSAS_QUERY_STATISTIC(DateFrom, DateTo, ReportName, CountQueries, AverageDurationSec, [0-5], [5-30], [30-60], [60-120], [120-180], [180-240], [240-300], [300-600], [600-1800], [1800-3600], [>3600], [CountAborted])\r\n\t\tEXEC LOG.GET_SSAS_QUERY_STATISTIC @dt, @dt1\r\n\t\r\n\t\tSET @dt = @dt1\r\n\tEND\r\nEND\r\nGO",
+  "inactive": false,
+  "use_existing": 0
+}

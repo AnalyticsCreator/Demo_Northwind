@@ -1,0 +1,557 @@
+{
+  "hashkey": "IMP.CMS_ACCOUNT",
+  "hashkeyParent": "IMP_CMS",
+  "table_hash": "IMP.CMS_ACCOUNT",
+  "source_hash": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ACCOUNTDISABLE.ACCOUNTDISABLE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ACCOUNTDISABLE",
+      "table_column_name": "ACCOUNTDISABLE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ACCOUNT_EXPIRES.ACCOUNT_EXPIRES",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ACCOUNT_EXPIRES",
+      "table_column_name": "ACCOUNT_EXPIRES"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.AUTO_UPDATE.AUTO_UPDATE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "AUTO_UPDATE",
+      "table_column_name": "AUTO_UPDATE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_COMPANY.A_COMPANY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_COMPANY",
+      "table_column_name": "A_COMPANY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_COUNTRY.A_COUNTRY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_COUNTRY",
+      "table_column_name": "A_COUNTRY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_COUNTRY_CODE.A_COUNTRY_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_COUNTRY_CODE",
+      "table_column_name": "A_COUNTRY_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_LOCATION.A_LOCATION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_LOCATION",
+      "table_column_name": "A_LOCATION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_LOCATION_CODE.A_LOCATION_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_LOCATION_CODE",
+      "table_column_name": "A_LOCATION_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_LOCATION_ID.A_LOCATION_ID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_LOCATION_ID",
+      "table_column_name": "A_LOCATION_ID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_LOC_DELETED.A_LOC_DELETED",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_LOC_DELETED",
+      "table_column_name": "A_LOC_DELETED"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_POSTAL_CODE.A_POSTAL_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_POSTAL_CODE",
+      "table_column_name": "A_POSTAL_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_REGION.A_REGION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_REGION",
+      "table_column_name": "A_REGION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_STATE.A_STATE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_STATE",
+      "table_column_name": "A_STATE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.A_STREET.A_STREET",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "A_STREET",
+      "table_column_name": "A_STREET"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.BUSINESS_PHONE_NUM.BUSINESS_PHONE_NUM",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "BUSINESS_PHONE_NUM",
+      "table_column_name": "BUSINESS_PHONE_NUM"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CC_AREA.CC_AREA",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CC_AREA",
+      "table_column_name": "CC_AREA"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CC_LEGAL_UNIT.CC_LEGAL_UNIT",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CC_LEGAL_UNIT",
+      "table_column_name": "CC_LEGAL_UNIT"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CC_TEXT.CC_TEXT",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CC_TEXT",
+      "table_column_name": "CC_TEXT"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CC_VALID.CC_VALID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CC_VALID",
+      "table_column_name": "CC_VALID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CONT_DIVISION.CONT_DIVISION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CONT_DIVISION",
+      "table_column_name": "CONT_DIVISION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.COSTCENTER.COSTCENTER",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "COSTCENTER",
+      "table_column_name": "COSTCENTER"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.COST_CENTER.COST_CENTER",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "COST_CENTER",
+      "table_column_name": "COST_CENTER"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CREATE_DATE.CREATE_DATE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CREATE_DATE",
+      "table_column_name": "CREATE_DATE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.CUSTOMNOTE.CUSTOMNOTE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "CUSTOMNOTE",
+      "table_column_name": "CUSTOMNOTE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.C_IS_IT_PARTNER.C_IS_IT_PARTNER",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "C_IS_IT_PARTNER",
+      "table_column_name": "C_IS_IT_PARTNER"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.C_IS_PERSON.C_IS_PERSON",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "C_IS_PERSON",
+      "table_column_name": "C_IS_PERSON"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.C_IS_SAP_KEYUSER.C_IS_SAP_KEYUSER",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "C_IS_SAP_KEYUSER",
+      "table_column_name": "C_IS_SAP_KEYUSER"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.C_IS_VIP.C_IS_VIP",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "C_IS_VIP",
+      "table_column_name": "C_IS_VIP"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.C_ORGUNITNAME_VALIDITY.C_ORGUNITNAME_VALIDITY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "C_ORGUNITNAME_VALIDITY",
+      "table_column_name": "C_ORGUNITNAME_VALIDITY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.DELETED.DELETED",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "DELETED",
+      "table_column_name": "DELETED"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.DELETED_DATE.DELETED_DATE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "DELETED_DATE",
+      "table_column_name": "DELETED_DATE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.DISPLAY_NAME.DISPLAY_NAME",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "DISPLAY_NAME",
+      "table_column_name": "DISPLAY_NAME"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.DOMAIN.DOMAIN",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "DOMAIN",
+      "table_column_name": "DOMAIN"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EMAIL.EMAIL",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EMAIL",
+      "table_column_name": "EMAIL"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EMAIL2.EMAIL2",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EMAIL2",
+      "table_column_name": "EMAIL2"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EMAIL3.EMAIL3",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EMAIL3",
+      "table_column_name": "EMAIL3"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EMAIL4.EMAIL4",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EMAIL4",
+      "table_column_name": "EMAIL4"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EMPLOYEE_TYPE.EMPLOYEE_TYPE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EMPLOYEE_TYPE",
+      "table_column_name": "EMPLOYEE_TYPE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EXALLADRESSES.EXALLADRESSES",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EXALLADRESSES",
+      "table_column_name": "EXALLADRESSES"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EXFAXNUMMER.EXFAXNUMMER",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EXFAXNUMMER",
+      "table_column_name": "EXFAXNUMMER"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.EXFUNKTION.EXFUNKTION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "EXFUNKTION",
+      "table_column_name": "EXFUNKTION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.FAX_NUM.FAX_NUM",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "FAX_NUM",
+      "table_column_name": "FAX_NUM"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.FIRST_NAME.FIRST_NAME",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "FIRST_NAME",
+      "table_column_name": "FIRST_NAME"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.FOREIGNUSERDOMAIN.FOREIGNUSERDOMAIN",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "FOREIGNUSERDOMAIN",
+      "table_column_name": "FOREIGNUSERDOMAIN"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.FOREIGNUSERID.FOREIGNUSERID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "FOREIGNUSERID",
+      "table_column_name": "FOREIGNUSERID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.GID.GID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "GID",
+      "table_column_name": "GID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.HIDEFROMAB.HIDEFROMAB",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "HIDEFROMAB",
+      "table_column_name": "HIDEFROMAB"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.HOME_DRIVE.HOME_DRIVE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "HOME_DRIVE",
+      "table_column_name": "HOME_DRIVE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.HOME_SHARE.HOME_SHARE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "HOME_SHARE",
+      "table_column_name": "HOME_SHARE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ISMAILBOXENABLED.ISMAILBOXENABLED",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ISMAILBOXENABLED",
+      "table_column_name": "ISMAILBOXENABLED"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ISMSXFAXNUMBERREQUIRED.ISMSXFAXNUMBERREQUIRED",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ISMSXFAXNUMBERREQUIRED",
+      "table_column_name": "ISMSXFAXNUMBERREQUIRED"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.LAST_NAME.LAST_NAME",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "LAST_NAME",
+      "table_column_name": "LAST_NAME"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.LOGINSCRIPT.LOGINSCRIPT",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "LOGINSCRIPT",
+      "table_column_name": "LOGINSCRIPT"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.MAILSYSTEM.MAILSYSTEM",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "MAILSYSTEM",
+      "table_column_name": "MAILSYSTEM"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.MOBILE_PHONE_NUM.MOBILE_PHONE_NUM",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "MOBILE_PHONE_NUM",
+      "table_column_name": "MOBILE_PHONE_NUM"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.MODIFIED_DATE.MODIFIED_DATE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "MODIFIED_DATE",
+      "table_column_name": "MODIFIED_DATE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.NTUSER.NTUSER",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "NTUSER",
+      "table_column_name": "NTUSER"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.OFFICE.OFFICE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "OFFICE",
+      "table_column_name": "OFFICE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.OFFICE_LOCATION.OFFICE_LOCATION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "OFFICE_LOCATION",
+      "table_column_name": "OFFICE_LOCATION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ORGUNITNAME.ORGUNITNAME",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ORGUNITNAME",
+      "table_column_name": "ORGUNITNAME"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.ORG_TYPE.ORG_TYPE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "ORG_TYPE",
+      "table_column_name": "ORG_TYPE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.OWNERPID.OWNERPID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "OWNERPID",
+      "table_column_name": "OWNERPID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_COMPANY.O_COMPANY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_COMPANY",
+      "table_column_name": "O_COMPANY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_COUNTRY.O_COUNTRY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_COUNTRY",
+      "table_column_name": "O_COUNTRY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_COUNTRY_CODE.O_COUNTRY_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_COUNTRY_CODE",
+      "table_column_name": "O_COUNTRY_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_LOCATION.O_LOCATION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_LOCATION",
+      "table_column_name": "O_LOCATION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_LOCATION_CODE.O_LOCATION_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_LOCATION_CODE",
+      "table_column_name": "O_LOCATION_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_LOCATION_ID.O_LOCATION_ID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_LOCATION_ID",
+      "table_column_name": "O_LOCATION_ID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_LOC_DELETED.O_LOC_DELETED",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_LOC_DELETED",
+      "table_column_name": "O_LOC_DELETED"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_POSTAL_CODE.O_POSTAL_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_POSTAL_CODE",
+      "table_column_name": "O_POSTAL_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_REGION.O_REGION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_REGION",
+      "table_column_name": "O_REGION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_STATE.O_STATE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_STATE",
+      "table_column_name": "O_STATE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.O_STREET.O_STREET",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "O_STREET",
+      "table_column_name": "O_STREET"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.PAGER_NUM.PAGER_NUM",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "PAGER_NUM",
+      "table_column_name": "PAGER_NUM"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.PERSON_STATUS.PERSON_STATUS",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "PERSON_STATUS",
+      "table_column_name": "PERSON_STATUS"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.PERSON_STATUS_ID.PERSON_STATUS_ID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "PERSON_STATUS_ID",
+      "table_column_name": "PERSON_STATUS_ID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.PHONE_NUM.PHONE_NUM",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "PHONE_NUM",
+      "table_column_name": "PHONE_NUM"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.PID.PID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "PID",
+      "table_column_name": "PID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.RESCATEGORY.RESCATEGORY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "RESCATEGORY",
+      "table_column_name": "RESCATEGORY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.RESOURCE_CATEGORY_DISPLAY_NAME.RESOURCE_CATEGORY_DISPLAY_NAME",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "RESOURCE_CATEGORY_DISPLAY_NAME",
+      "table_column_name": "RESOURCE_CATEGORY_DISPLAY_NAME"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.R_P_DELETED.R_P_DELETED",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "R_P_DELETED",
+      "table_column_name": "R_P_DELETED"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.SALUTATION.SALUTATION",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "SALUTATION",
+      "table_column_name": "SALUTATION"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.SAPPNR.SAPPNR",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "SAPPNR",
+      "table_column_name": "SAPPNR"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.TITLE.TITLE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "TITLE",
+      "table_column_name": "TITLE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.UNIT_CODE.UNIT_CODE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "UNIT_CODE",
+      "table_column_name": "UNIT_CODE"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.UPN.UPN",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "UPN",
+      "table_column_name": "UPN"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.USER_CATEGORY.USER_CATEGORY",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "USER_CATEGORY",
+      "table_column_name": "USER_CATEGORY"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.USER_CATEGORY_NAME.USER_CATEGORY_NAME",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "USER_CATEGORY_NAME",
+      "table_column_name": "USER_CATEGORY_NAME"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.USER_ID.USER_ID",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "USER_ID",
+      "table_column_name": "USER_ID"
+    },
+    {
+      "hashkey": "IMP.CMS_ACCOUNT.USER_USAGE.USER_USAGE",
+      "hashkeyParent": "IMP.CMS_ACCOUNT",
+      "source_column_name": "USER_USAGE",
+      "table_column_name": "USER_USAGE"
+    }
+  ]
+}

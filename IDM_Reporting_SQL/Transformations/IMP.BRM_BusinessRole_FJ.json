@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.BRM_BusinessRole_FJ",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "BRM_BusinessRole_FJ",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[BRM_BusinessRole_FJ] AS\r\nSELECT \r\n\t[CatalogId] = ISNULL(T2.[CatalogId], '00000000-0000-0000-0000-000000000000'),\r\n\t[Countries] = ISNULL(T1.[Countries], T2.[Countries]),\r\n\t[CreatedUTC] = T2.[CreatedUTC],\r\n\t[Description] = ISNULL(T1.[DESCRIPTION_LONG_EN], T2.[Description]),\r\n\t[Divisions] = ISNULL(T1.[Divisions], T2.[Divisions]),\r\n\t[HasCertification] = CASE WHEN T1.[BusinessRoleName] IS NOT NULL THEN CONVERT(bit, 1) ELSE T2.[HasCertification] END,\r\n\t[ID] = ISNULL(T1.[BusinessRoleName], T2.[ID]),\r\n\t[Locations] = ISNULL(T1.[Locations], T2.[Locations]),\r\n\t[Name] = CASE WHEN T1.[BusinessRoleName] IS NOT NULL THEN ISNULL(T1.[DESCRIPTION_SHORT_EN], T1.BusinessRoleName) ELSE T2.[Name] END,\r\n\t[OWNER_ORG_ID] = ISNULL(T1.[OwnerORGID], T2.[OWNER_ORG_ID]),\r\n\t[Source] = CASE \r\n\t\tWHEN T1.[BusinessRoleName] IS NOT NULL AND T2.[ID] IS NOT NULL THEN 'Both'\r\n\t\tWHEN T1.[BusinessRoleName] IS NOT NULL THEN 'OneIDM' ELSE 'AccessHub' END,\r\n\t[UseHierarchy] = ISNULL(T2.[UseHierarchy], CONVERT(bit, 0)),\r\n\t[UseInOrganizationIds] = ISNULL(T1.[UsedInORGIDs], T2.[UseInOrganizationIds]),\r\n\t[IsDynamicBR] = ISNULL(T1.[IsDynamicBR], 0)\r\nFROM\r\n\t[IMP_ONEIDM].[WH_BusinessRoleDetails_v] T1\r\n\tFULL JOIN [IMP].[BRM_BusinessRole_V] T2 ON\r\n\t\tCONVERT(nvarchar(40), T2.Id) = [T1].[BusinessRoleName]\r\n\t\t--T2.Id = TRY_CONVERT(uniqueidentifier, [T1].[BusinessRoleName])",
+  "table_hash": "IMP.BRM_BusinessRole_FJ",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

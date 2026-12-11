@@ -1,0 +1,796 @@
+{
+  "hashkey": "DWH.DIM_USER_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_USER_V",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_USER_V] AS\r\nSELECT\r\n\t[ACCOUNTID] = LEFT([T1].[ACCOUNTID], 30),\r\n\t[COMPANY] = RTRIM(LTRIM(ISNULL([T1].[COMPANY], ''))),\r\n\t[COSTCENTER] = RTRIM(LTRIM(ISNULL([T1].[COSTCENTER], ''))),\r\n\t[COUNTRY] = RTRIM(LTRIM(ISNULL([T1].[COUNTRY], ''))),\r\n\t[CREATED] = CONVERT(date, [T1].[CREATED]),\r\n\t[DELETEDSINCE] = CONVERT(date, [T1].[DELETEDSINCE]),\r\n\t[DISABLED] = [T1].[DISABLED],\r\n\t[FIRSTNAME] = LEFT([T1].[FIRSTNAME], 80),\r\n\t[FULLNAME] = LEFT([T1].[FULLNAME], 200),\r\n\t[GID] = RTRIM(LTRIM(ISNULL([T1].[GID], ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL([T1].[ID], ''))),\r\n\t[LAST_ORG_CHANGE] = CONVERT(date, CASE WHEN [T1].[LAST_ORG_CHANGE] = '99991231' THEN NULL ELSE [T1].[LAST_ORG_CHANGE] END),\r\n\t[LASTMODIFIED] = CONVERT(date, [T1].[LASTMODIFIED]),\r\n\t[LASTNAME] = RTRIM(LTRIM(ISNULL([T1].[LASTNAME], ''))),\r\n\t[LOCATION] = RTRIM(LTRIM(ISNULL([T1].[LOCATION], ''))),\r\n\t[MAIL] = RTRIM(LTRIM(ISNULL([T1].[MAIL], ''))),\r\n\t[MOBILE] = RTRIM(LTRIM(ISNULL([T1].[MOBILE], ''))),\r\n\t[ORGANIZATION_ID] = RTRIM(LTRIM(ISNULL([T1].[ORGANIZATION_ID], ''))),\r\n\t[ORGANIZATION_ID_OLD] = RTRIM(LTRIM(ISNULL([T1].[ORGANIZATION_ID_OLD], ''))),\r\n\t[OTHERTELEPHONE] = RTRIM(LTRIM(ISNULL([T1].[OTHERTELEPHONE], ''))),\r\n\t[PERSONALCATEGORY] = RTRIM(LTRIM(ISNULL([T1].[PERSONALCATEGORY], ''))),\r\n\t[POSTALCODE] = RTRIM(LTRIM(ISNULL([T1].[POSTALCODE], ''))),\r\n\t[RBWTITLE] = RTRIM(LTRIM(ISNULL([T1].[RBWTITLE], ''))),\r\n\t[STATE] = RTRIM(LTRIM(ISNULL([T1].[STATE], ''))),\r\n\t[STREETADDRESS] = RTRIM(LTRIM(ISNULL([T1].[STREETADDRESS], ''))),\r\n\t[TELEPHONE] = RTRIM(LTRIM(ISNULL([T1].[TELEPHONE], ''))),\r\n\t[DESCRIPTION] = RTRIM(LTRIM(ISNULL([T1].[DESCRIPTION], ''))),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[url_bgn_search] = 'https://content.inside-share.bosch.com/Pages/peopleresults.aspx?k=' + [T1].[ACCOUNTID],\r\n\t[url_bgn_profile] = 'https://connect.bosch.com/profiles/html/profileView.do?email=' + [T1].[MAIL],\r\n\t[url_skype] = 'sip:' +  [T1].[MAIL],\r\n\t[url_idm] = 'https://rb-im.bosch.com/sim/account/modify.jsp?newView=true&id=' + [T1].[ACCOUNTID],\r\n\t[is_user_in_idm] = [T1].[is_user_in_idm],\r\n\t[last_orgid] = [T2].[ORGID],\r\n\t[last_organization] = RTRIM(LTRIM(ISNULL([T2].[DEPARTMENT], ''))),\r\n\t[last_division] = RTRIM(LTRIM(ISNULL([T2].[GBKRZ], ''))),\r\n\t[responsible_person] = RTRIM(LTRIM(ISNULL([T1].[ResponsiblePerson], ''))),\r\n\t[person_master_identity] = RTRIM(LTRIM(ISNULL([T1].[PersonMasterIdentity], ''))),\r\n\t[identity_group] = ISNULL([T3].[identity_group], '(unknown identity group)'),\r\n\t[external_company] = RTRIM(LTRIM(ISNULL([T1].[EXTERNALCOMPANY], ''))),\r\n\t[mail_contact] = RTRIM(LTRIM(ISNULL([T1].[MAILTOCONTACT], ''))),\r\n\t[count_business_roles] = ISNULL(T4.cnt, 0),\r\n\t[has_business_roles] = CASE WHEN T4.cnt = 0 OR T4.SATZ_ID IS NULL THEN 'no' ELSE 'yes' END,\r\n\t[valid_to] = CONVERT(date, [T1].[ValidTo]),\r\n\t[partner_tenant_id] = RTRIM(LTRIM(ISNULL([T1].[PartnerTenantID], ''))),\r\n\t[Building] = RTRIM(LTRIM(ISNULL([T1].[Building], '')))\r\nFROM\r\n\t[FLT].[WH_USER] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\tT2.ID = T1.ORGANIZATION_ID_OLD AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tLEFT JOIN [TRN].[IDENTITY_GROUPS] [T3] (NOLOCK) ON \r\n\t\tT3.[identity_type_in_idm] = T1.PERSONALCATEGORY\r\n\tLEFT JOIN (SELECT \r\n\tU.SATZ_ID, \r\n\tcnt = COUNT(*)\r\nFROM\r\n\tFLT.WH_USER U\r\n\tINNER JOIN FLT.WH_TARGET_SYSTEM T ON\r\n\t\tT.TECHNICALNAME IN ('Business Role', 'Business Roles') AND\r\n\t\tU.DAT_BIS_HIST BETWEEN T.DAT_VON_HIST AND T.DAT_BIS_HIST\r\n\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\tA.ACCOUNT_ID = U.ACCOUNTID AND \r\n\t\tA.TARGET_SYSTEM_ID = T.ID AND\r\n\t\tU.DAT_BIS_HIST BETWEEN A.DAT_VON_HIST AND A.DAT_BIS_HIST\r\n\tINNER JOIN FLT.WH_ROLE_ASSIGNMENT RA ON\r\n\t\tRA.ACCOUNT_ID = A.ID AND \r\n\t\tU.DAT_BIS_HIST BETWEEN RA.DAT_VON_HIST AND RA.DAT_BIS_HIST\r\nGROUP BY\r\n\tU.SATZ_ID) [T4] ON \r\n\t\tT4.SATZ_ID = T1.SATZ_ID\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[ACCOUNTID] = '(unavailable - missing user master data)',\r\n\t[COMPANY] = RTRIM(LTRIM(ISNULL('(unavailable - missing user master data)', ''))),\r\n\t[COSTCENTER] = RTRIM(LTRIM(ISNULL('(unavailable - missing user master data)', ''))),\r\n\t[COUNTRY] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[CREATED] = CONVERT(date, NULL),\r\n\t[DELETEDSINCE] = CONVERT(date, NULL),\r\n\t[DISABLED] = NULL,\r\n\t[FIRSTNAME] = NULL,\r\n\t[FULLNAME] = '(unavailable - missing user master data)',\r\n\t[GID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL(0, ''))),\r\n\t[LAST_ORG_CHANGE] = NULL,\r\n\t[LASTMODIFIED] = CONVERT(date, NULL),\r\n\t[LASTNAME] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[LOCATION] = RTRIM(LTRIM(ISNULL('(unavailable - missing user master data)', ''))),\r\n\t[MAIL] = RTRIM(LTRIM(ISNULL('(unavailable - missing user master data)', ''))),\r\n\t[MOBILE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ORGANIZATION_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ORGANIZATION_ID_OLD] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[OTHERTELEPHONE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[PERSONALCATEGORY] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[POSTALCODE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[RBWTITLE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[STATE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[STREETADDRESS] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[TELEPHONE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[DESCRIPTION] = RTRIM(LTRIM(ISNULL('(unavailable - missing user master data)', ''))),\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[SATZ_ID] = 0,\r\n\t[url_bgn_search] = NULL,\r\n\t[url_bgn_profile] = NULL,\r\n\t[url_skype] = NULL,\r\n\t[url_idm] = NULL,\r\n\t[is_user_in_idm] = NULL,\r\n\t[last_orgid] = NULL,\r\n\t[last_organization] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[last_division] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[responsible_person] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[person_master_identity] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[identity_group] = '(unavailable - missing user master data)',\r\n\t[external_company] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[mail_contact] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[count_business_roles] = 0,\r\n\t[has_business_roles] = NULL,\r\n\t[valid_to] = CONVERT(date, NULL),\r\n\t[partner_tenant_id] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Building] = RTRIM(LTRIM(ISNULL(NULL, '')))",
+  "table_hash": "DWH.DIM_USER_V",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_USER_V.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.2",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.ID = T1.ORGANIZATION_ID_OLD",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.3",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "sequenceNumber": 3,
+      "table_hash": "TRN.IDENTITY_GROUPS",
+      "tableAlias": "T3",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T3.[identity_type_in_idm] = T1.PERSONALCATEGORY",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.4",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "sequenceNumber": 4,
+      "tableAlias": "T4",
+      "subselect": "SELECT \r\n\tU.SATZ_ID, \r\n\tcnt = COUNT(*)\r\nFROM\r\n\tFLT.WH_USER U\r\n\tINNER JOIN FLT.WH_TARGET_SYSTEM T ON\r\n\t\tT.TECHNICALNAME IN ('Business Role', 'Business Roles') AND\r\n\t\tU.DAT_BIS_HIST BETWEEN T.DAT_VON_HIST AND T.DAT_BIS_HIST\r\n\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\tA.ACCOUNT_ID = U.ACCOUNTID AND \r\n\t\tA.TARGET_SYSTEM_ID = T.ID AND\r\n\t\tU.DAT_BIS_HIST BETWEEN A.DAT_VON_HIST AND A.DAT_BIS_HIST\r\n\tINNER JOIN FLT.WH_ROLE_ASSIGNMENT RA ON\r\n\t\tRA.ACCOUNT_ID = A.ID AND \r\n\t\tU.DAT_BIS_HIST BETWEEN RA.DAT_VON_HIST AND RA.DAT_BIS_HIST\r\nGROUP BY\r\n\tU.SATZ_ID",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T4.SATZ_ID = T1.SATZ_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_USER_V.ACCOUNTID.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "ACCOUNTID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "statement": "LEFT(@this, 30)",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "LEFT([T1].[ACCOUNTID], 30)",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.Building.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "Building",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Building",
+      "isAggregate": false,
+      "sequenceNumber": 59
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.COMPANY.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "COMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COMPANY",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[COMPANY] ELSE '(anonymized)' END",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.COSTCENTER.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "COSTCENTER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COSTCENTER",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[COSTCENTER] ELSE '(anonymized)' END",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.COUNTRY.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "COUNTRY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNTRY",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[COUNTRY] ELSE '(anonymized)' END",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.CREATED.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_USER: End of validity period",
+      "sequenceNumber": 37,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_USER: Start of validity period",
+      "sequenceNumber": 38,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.DESCRIPTION.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "DESCRIPTION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "ISNULL(T2.DESCRIPTION, '(unavailable - missing user master data)')",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.DISABLED.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "DISABLED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISABLED",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[DISABLED] ELSE -1 END",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.FIRSTNAME.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "FIRSTNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FIRSTNAME",
+      "statement": "LEFT(@this, 80)",
+      "isAggregate": false,
+      "description": "LEFT([T1].[FIRSTNAME], 80)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.FULLNAME.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "FULLNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FULLNAME",
+      "statement": "LEFT(@this, 200)",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "LEFT([T1].[FULLNAME], 200)",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.GID.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "GID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GID",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[GID] ELSE '(anonymized)' END",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.ID.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "sequenceNumber": 16,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.LASTNAME.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "LASTNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTNAME",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[LASTNAME] ELSE '(anonymized)' END",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.LAST_ORG_CHANGE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "statement": "CONVERT(date, CASE WHEN @this = '99991231' THEN NULL ELSE @this END)",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[LAST_ORG_CHANGE] ELSE NULL END",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.LOCATION.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOCATION",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[LOCATION] ELSE '(anonymized)' END",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.MAIL.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "MAIL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAIL",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[MAIL] ELSE '(anonymized)' END",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.MOBILE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "MOBILE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOBILE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[MOBILE] ELSE '(anonymized)' END",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.ORGANIZATION_ID.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "ORGANIZATION_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "T1.ORGANIZATION_ID",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.ORGANIZATION_ID_OLD.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "ORGANIZATION_ID_OLD",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ID_OLD",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[ORGANIZATION_ID_OLD] ELSE -1 END",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.OTHERTELEPHONE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "OTHERTELEPHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OTHERTELEPHONE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[OTHERTELEPHONE] ELSE '(anonymized)' END",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.PERSONALCATEGORY.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "PERSONALCATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERSONALCATEGORY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[PERSONALCATEGORY])",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.POSTALCODE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "POSTALCODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "POSTALCODE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[POSTALCODE] ELSE '(anonymized)' END",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.RBWTITLE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "RBWTITLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RBWTITLE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[RBWTITLE] ELSE '(anonymized)' END",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_USER: Surrogate key",
+      "sequenceNumber": 39,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.STATE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "STATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STATE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[STATE] ELSE '(anonymized)' END",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.STREETADDRESS.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "STREETADDRESS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STREETADDRESS",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[STREETADDRESS] ELSE '(anonymized)' END",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.TELEPHONE.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "TELEPHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TELEPHONE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[TELEPHONE] ELSE '(anonymized)' END",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.count_business_roles",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "count_business_roles",
+      "statement": "ISNULL(T4.cnt, 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL(T4.cnt, 0)",
+      "sequenceNumber": 54
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.external_company.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "external_company",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EXTERNALCOMPANY",
+      "isAggregate": false,
+      "sequenceNumber": 52
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.has_business_roles",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "has_business_roles",
+      "statement": "CASE WHEN T4.cnt = 0 OR T4.SATZ_ID IS NULL THEN 'no' ELSE 'yes' END",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.cnt = 0 OR T4.SATZ_ID IS NULL THEN 'no' ELSE 'yes' END",
+      "sequenceNumber": 55
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.identity_group.3",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "identity_group",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "identity_group",
+      "statement": "ISNULL(@this, '(unknown identity group)')",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable - missing user master data)'",
+      "description": "ISNULL([T3].[identity_group], '(unknown identity group)')",
+      "sequenceNumber": 51
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.is_user_in_idm.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "is_user_in_idm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_user_in_idm",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.last_division.2",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "last_division",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "GBKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.last_organization.2",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "last_organization",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.last_orgid.2",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "last_orgid",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.mail_contact.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "mail_contact",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAILTOCONTACT",
+      "isAggregate": false,
+      "sequenceNumber": 53
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.partner_tenant_id.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "partner_tenant_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PartnerTenantID",
+      "isAggregate": false,
+      "sequenceNumber": 58
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.person_master_identity.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "person_master_identity",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PersonMasterIdentity",
+      "isAggregate": false,
+      "sequenceNumber": 50
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.responsible_person.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "responsible_person",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ResponsiblePerson",
+      "isAggregate": false,
+      "sequenceNumber": 49
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.url_bgn_profile.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "url_bgn_profile",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAIL",
+      "statement": "'https://connect.bosch.com/profiles/html/profileView.do?email=' + @this",
+      "isAggregate": false,
+      "description": "'https://connect.bosch.com/profiles/html/profileView.do?email=' + [T1].[MAIL]",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.url_bgn_search.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "url_bgn_search",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "statement": "'https://content.inside-share.bosch.com/Pages/peopleresults.aspx?k=' + @this",
+      "isAggregate": false,
+      "description": "'https://content.inside-share.bosch.com/Pages/peopleresults.aspx?k=' + [T1].[ACCOUNTID]",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.url_idm.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "url_idm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "statement": "'https://rb-im.bosch.com/sim/account/modify.jsp?newView=true&id=' + @this",
+      "isAggregate": false,
+      "description": "'https://rb-im.bosch.com/sim/account/modify.jsp?newView=true&id=' + [T1].[ACCOUNTID]",
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.url_skype.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "url_skype",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAIL",
+      "statement": "'sip:' +  @this",
+      "isAggregate": false,
+      "description": "'SIP:' +  [T1].[MAIL]",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.valid_to.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "columnName": "valid_to",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidTo",
+      "isAggregate": false,
+      "sequenceNumber": 57
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.DIM_USER_V.2.1",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_USER",
+      "tableRef_Description": "FK_WH_ORGANIZATION_WH_USER_3697503938758649698"
+    }
+  ],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_USER_V.Anonymization",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.Trim",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.XmlToString",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_USER_V.ANALYTICS.ANALYTICS.PBI User",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI User",
+      "star_TransformationID_hash": "ANALYTICS.PBI User",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.Applicant",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Applicant",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Applicant",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.Approver",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Approver",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Approver",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.BR catalog admin",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "BR catalog admin",
+      "star_TransformationID_hash": "IDMWAREHOUSE.BR catalog admin",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.Beneficiary",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Beneficiary",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Beneficiary",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.Checker CARDIO check",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Checker CARDIO check",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Checker CARDIO check",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.DIM_USER",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_USER",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_USER",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User Acc",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User Acc",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User Acc",
+      "isFact": false,
+      "filter_Statement": "1=0"
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User BOA",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User BOA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User BOA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User BR",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User BR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User BR Assignment",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User BR Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User BR Assignment",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User BR Candidate",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User BR Candidate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User BR Candidate",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User CARDIO check",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User CARDIO check",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User CARDIO check",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User MPEC",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User MPEC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User Manager KPI",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User Manager KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User Manager KPI",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User Owner ResOw",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User Owner ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User Owner ResOw",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_USER_V.IDM.IDMWAREHOUSE.User Resource ResOw",
+      "hashkeyParent": "DWH.DIM_USER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "User Resource ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.User Resource ResOw",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,29 @@
+{
+  "hashkey": "IDMWAREHOUSE.CARDIO_Start_Date.YWD",
+  "table_hash": "IDMWAREHOUSE.CARDIO_Start_Date",
+  "name": "YWD",
+  "use_existing": 0,
+  "iHierarchyColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.CARDIO_Start_Date.YWD.1",
+      "hashkeyParent": "IDMWAREHOUSE.CARDIO_Start_Date.YWD",
+      "seqNr": 1,
+      "column_Name": "Year",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.CARDIO_Start_Date.YWD.2",
+      "hashkeyParent": "IDMWAREHOUSE.CARDIO_Start_Date.YWD",
+      "seqNr": 2,
+      "column_Name": "Week",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.CARDIO_Start_Date.YWD.3",
+      "hashkeyParent": "IDMWAREHOUSE.CARDIO_Start_Date.YWD",
+      "seqNr": 3,
+      "column_Name": "Day",
+      "use_existing": 0
+    }
+  ]
+}

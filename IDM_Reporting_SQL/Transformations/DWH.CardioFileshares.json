@@ -1,0 +1,36 @@
+{
+  "hashkey": "DWH.CardioFileshares",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "CardioFileshares",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[CardioFileshares] AS\r\nSELECT\r\n    [User ID] = C.ACCOUNT_ID,\r\n    [Identity Name] = C.[USER_NAME],\r\n    [Organisation of Identity] = C.[DEPT_NAME],\r\n    [Identity Type] = C.[PERS_CATEGORY],\r\n    [Access Right] = C.ROLE_NAME,\r\n    [Access Right Owner] = O.DEPARTMENT,\r\n    [Access Right Owner ID] = C.[WRO_WO_FK],\r\n    [Access Right Owner Division] = O.GBKRZ,\r\n    [Access Right Owner Location] = O.STKRZ,\r\n    [is group] = C.IS_GROUP,\r\n\t[Country/Region of Access Right Owner] = TRIM(LO.[ISO-Code]),\r\n\t[Location of Access Right Owner] = TRIM(LO.[Location code]),\r\n---\r\n\t[Root] = REPLACE(H.Level2 , ' (itself)', ''),\r\n\t[Top] = CASE \r\n\t\tWHEN REPLACE(H.Level3 , ' (itself)', '') = REPLACE(H.Level2 , ' (itself)', '') \r\n\t\tTHEN 'TOP' \r\n\t\tELSE REPLACE(H.Level3, ' (itself)', '') END,\r\n\t[Org Path] = CASE H.Level\r\nWHEN 2 THEN '|' + H.Level2 + '|'\r\nWHEN 3 THEN '|' + H.Level2 + '|' + H.Level3 + '|'\r\nWHEN 4 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|'\r\nWHEN 5 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|'\r\nWHEN 6 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|'\r\nWHEN 7 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|'\r\nWHEN 8 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|'\r\nWHEN 9 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|'\r\nWHEN 10 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|'\r\nWHEN 11 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|'\r\nWHEN 12 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|'\r\nWHEN 13 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|'\r\nWHEN 14 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|'\r\nWHEN 15 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|'\r\nWHEN 16 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|' + H.Level16 + '|'\r\nWHEN 17 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|' + H.Level16 + '|' + H.Level17 + '|'\r\nWHEN 18 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|' + H.Level16 + '|' + H.Level17 + '|' + H.Level18 + '|'\r\nELSE NULL END\r\nFROM\r\n\t[DWH].[MV_ROA_TO_ORG_T] C\r\n\tINNER HASH JOIN [FLT].[WH_ORGANIZATION] O ON\r\n\t\tO.ORGID = C.WRO_WO_FK AND\r\n        O.DELETEDSINCE IS NULL AND\r\n        O.DAT_BIS_HIST = '99991231'\r\n\tINNER HASH JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\tH.ID = O.ID AND\r\n\t\tH.Level1 = 'RBW' AND\r\n\t\tH.Level > 1 AND\r\n\t\tH.DAT_BIS_HIST = '99991231'\r\n\tLEFT HASH JOIN [FLT].[LOCATIONS] LO ON\r\n\t\tLO.[Location code] = O.STKRZ AND\r\n\t\tLO.DAT_BIS_HIST = '99991231'\r\nWHERE\r\n\tC.SYSTEM_NAME = 'Fileshare'\r\n",
+  "persistTable_Name": "CardioFilesharesT",
+  "persistPackage_Name": "PERS_DWH_REPORTS",
+  "table_hash": "DWH.CardioFileshares",
+  "persistTable_hash": "DWH.CardioFilesharesT",
+  "persistPackage_hash": "PERS_DWH_REPORTS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.CardioFileshares.REPORTS.REPORTS.CardioFileshares",
+      "hashkeyParent": "DWH.CardioFileshares",
+      "star_hash": "REPORTS",
+      "star_Transformation_Name": "CardioFileshares",
+      "star_TransformationID_hash": "REPORTS.CardioFileshares",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

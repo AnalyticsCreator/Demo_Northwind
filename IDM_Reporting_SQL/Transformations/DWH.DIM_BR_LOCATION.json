@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_BR_LOCATION",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_BR_LOCATION",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_BR_LOCATION] AS\r\nSELECT DISTINCT\r\n\tFK_BR = B.SATZ_ID,\r\n\tFK_LOCATION = L.[SATZ_ID], \r\n\t[DAT_VON_HIST] = CONVERT(date, B.[DAT_VON_HIST]), \r\n\t[DAT_BIS_HIST] = CONVERT(date, B.[DAT_BIS_HIST]), \r\n\tL.[Country (DE)], \r\n\tL.[Country (EN)], \r\n\tL.[ISO-Code], \r\n\tL.[Location (DE)], \r\n\tL.[Location (EN)], \r\n\tL.[Location code]\r\nFROM \r\n\t[FLT].[BRM_BusinessRole] B\r\n\tCROSS APPLY string_split(B.Locations, ',') S\r\n\tINNER JOIN [FLT].[LOCATIONS] L ON\r\n\t\tL.[Location code] = TRIM(S.value) AND\r\n\t\tB.DAT_BIS_HIST BETWEEN L.DAT_VON_HIST AND L.DAT_BIS_HIST\r\nWHERE\r\n\t[B].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE SNAPSHOTS.Date BETWEEN [B].[DAT_VON_HIST] AND [B].[DAT_BIS_HIST]) ",
+  "table_hash": "DWH.DIM_BR_LOCATION",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_BR_LOCATION.IDM.IDMWAREHOUSE.DIM_BR_LOCATION",
+      "hashkeyParent": "DWH.DIM_BR_LOCATION",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_BR_LOCATION",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_BR_LOCATION",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

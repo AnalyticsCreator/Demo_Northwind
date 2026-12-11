@@ -1,0 +1,28 @@
+{
+  "hashkey": "Manager KPI",
+  "name": "Manager KPI",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Manager KPI.IDMWAREHOUSE.F_KPI_MANAGER",
+      "hashkeyParent": "Manager KPI",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_KPI_MANAGER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Manager KPI.IDMWAREHOUSE.Organization Parent Manager KPI",
+      "hashkeyParent": "Manager KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Manager KPI",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

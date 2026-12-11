@@ -1,0 +1,49 @@
+{
+  "hashkey": "M_A.MA_Finish",
+  "hashkeyParent": "M_A",
+  "tableTypeID": 7,
+  "schema_Name": "M_A",
+  "table_Name": "MA_Finish",
+  "compressionTypeID": 0,
+  "doNotExport": true,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "M_A.MA_Finish.Date",
+      "hashkeyParent": "M_A.MA_Finish",
+      "column_Name": "Date",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "M_A.MA_Finish.Status",
+      "hashkeyParent": "M_A.MA_Finish",
+      "column_Name": "Status",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

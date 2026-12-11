@@ -1,0 +1,40 @@
+{
+  "hashkey": "DWH.DIM_ORG_ROLE_HOLDERS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ORG_ROLE_HOLDERS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ORG_ROLE_HOLDERS] AS\r\nSELECT \r\n\tT.ACCOUNT_ID,\r\n\tT.FK_ORGANIZATION,\r\n\tT.Type,\r\n\tU.FULLNAME,\r\n\tAMR = CASE WHEN T.Type = 'AMR' THEN T.ACCOUNT_ID ELSE NULL END,\r\n\tAMR_deputy = CASE WHEN T.Type = 'AMR Deputy' THEN T.ACCOUNT_ID ELSE NULL END,\r\n\tManager = CASE WHEN T.Type = 'Manager' THEN T.ACCOUNT_ID ELSE NULL END,\r\n\tManager_deputy = CASE WHEN T.Type = 'Manager Deputy' THEN T.ACCOUNT_ID ELSE NULL END\r\nFROM\r\n(\r\n\tSELECT \r\n\t\tFK_ORGANIZATION = SATZ_ID,\r\n\t\tACCOUNT_ID = S.value,\r\n\t\t[Type] = 'AMR'\r\n\tFROM\r\n\t\tDWH.DIM_ORGANIZATION_BOA_PIVOT_T T\r\n\t\tCROSS APPLY STRING_SPLIT(T.account_id_amr, ';') S\r\n\tWHERE\r\n\t\tT.account_id_amr IS NOT NULL\r\n\tUNION ALL SELECT \r\n\t\tSATZ_ID,\r\n\t\tACCOUNT_ID = S.value,\r\n\t\t'AMR Deputy'\r\n\tFROM\r\n\t\tDWH.DIM_ORGANIZATION_BOA_PIVOT_T T\r\n\t\tCROSS APPLY STRING_SPLIT(T.account_id_amr_deputy, ';') S\r\n\tWHERE\r\n\t\tT.account_id_amr_deputy IS NOT NULL\r\n\tUNION ALL SELECT \r\n\t\tSATZ_ID,\r\n\t\tACCOUNT_ID = S.value,\r\n\t\t'Manager'\r\n\tFROM\r\n\t\tDWH.DIM_ORGANIZATION_BOA_PIVOT_T T\r\n\t\tCROSS APPLY STRING_SPLIT(T.account_id_manager, ';') S\r\n\tWHERE\r\n\t\tT.account_id_manager IS NOT NULL\r\n\tUNION ALL SELECT \r\n\t\tSATZ_ID,\r\n\t\tACCOUNT_ID = S.value,\r\n\t\t'Manager Deputy'\r\n\tFROM\r\n\t\tDWH.DIM_ORGANIZATION_BOA_PIVOT_T T\r\n\t\tCROSS APPLY STRING_SPLIT(T.account_id_manager_deputy, ';') S\r\n\tWHERE\r\n\t\tT.account_id_manager_deputy IS NOT NULL\r\n) T\r\nINNER JOIN [FLT].[WH_ORGANIZATION] O ON\r\n\tO.SATZ_ID = T.FK_ORGANIZATION\r\nINNER JOIN [FLT].[WH_USER] U ON\r\n\tU.DISABLED = 0 AND\r\n\tO.DAT_BIS_HIST BETWEEN U.DAT_VON_HIST AND U.DAT_BIS_HIST AND\r\n\tU.ACCOUNTID = T.ACCOUNT_ID",
+  "table_hash": "DWH.DIM_ORG_ROLE_HOLDERS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ORG_ROLE_HOLDERS.IDM.IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS",
+      "hashkeyParent": "DWH.DIM_ORG_ROLE_HOLDERS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ORG_ROLE_HOLDERS",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORG_ROLE_HOLDERS.IDM.IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS_CARDIO",
+      "hashkeyParent": "DWH.DIM_ORG_ROLE_HOLDERS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ORG_ROLE_HOLDERS_CARDIO",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS_CARDIO",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

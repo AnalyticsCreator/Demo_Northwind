@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+  "hashkeyParent": "PERS_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+  "package_hash": "PERS_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+  "transformation_hash": "TRN.ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

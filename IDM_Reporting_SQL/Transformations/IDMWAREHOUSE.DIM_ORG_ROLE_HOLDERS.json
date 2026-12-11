@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_ORG_ROLE_HOLDERS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_ORG_ROLE_HOLDERS] AS\r\nSELECT\r\n\tT1.[ACCOUNT_ID],\r\n\tT1.[AMR],\r\n\tT1.[AMR_deputy],\r\n\tT1.[FK_ORGANIZATION],\r\n\tT1.[FULLNAME],\r\n\tT1.[Manager],\r\n\tT1.[Manager_deputy],\r\n\tT1.[Type]\r\nFROM\r\n\t[DWH].[DIM_ORG_ROLE_HOLDERS] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_ORG_ROLE_HOLDERS",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

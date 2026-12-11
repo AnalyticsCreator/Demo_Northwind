@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.OLAP_COMMANDS_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "OLAP_COMMANDS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[OLAP_COMMANDS_V] AS\r\nSELECT\n    [REPORT_NAME] = R.report_name,\n    [SESSION_SPID],\n    [COMMAND_CPU_TIME_MS],\n    [COMMAND_ELAPSED_TIME_MS],\n    [COMMAND_END_TIME],\n    [COMMAND_READ_KB],\n    [COMMAND_READS],\n    [COMMAND_START_TIME],\n    [COMMAND_TEXT],\n    [COMMAND_WRITE_KB],\n    [COMMAND_WRITES],\n    [SESSION_COMMAND_COUNT]\nFROM\n    [IMP].[OLAP_COMMANDS] O\nCROSS APPLY\n    (\n        SELECT\n            EndPos = CHARINDEX(N'}, ''PowerBI Reports''[id])', O.[COMMAND_TEXT])\n    ) E\nCROSS APPLY\n    (\n        SELECT\n            LeftPart = CASE\n                WHEN E.EndPos > 0\n                THEN LEFT(O.[COMMAND_TEXT], E.EndPos - 1)\n            END\n    ) L\nCROSS APPLY\n    (\n        SELECT\n            StartPos = CASE\n                WHEN L.LeftPart IS NOT NULL\n                THEN\n                    LEN(L.LeftPart) - CHARINDEX(\n                        REVERSE(N'TREATAS({'),\n                        REVERSE(L.LeftPart)\n                    ) - LEN(N'TREATAS({') + 2\n            END\n    ) X\nCROSS APPLY\n    (\n        SELECT\n            Report_ID = CONVERT(\n                SYSNAME,\n                CASE\n                    WHEN E.EndPos > 0 AND X.StartPos > 0 AND E.EndPos > X.StartPos\n                    THEN\n                        SUBSTRING(\n                            O.[COMMAND_TEXT],\n                            X.StartPos + LEN(N'TREATAS({'),\n                            E.EndPos - X.StartPos - LEN(N'TREATAS({')\n                        )\n                END\n            )\n    ) ID\nLEFT JOIN\n    [DWH].[PowerBI_Reports] R\n    ON ID.Report_ID = R.SATZ_ID\nWHERE\n    O.[COMMAND_TEXT] LIKE 'DEFINE%'\r\n\t\n",
+  "table_hash": "IMP.OLAP_COMMANDS_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

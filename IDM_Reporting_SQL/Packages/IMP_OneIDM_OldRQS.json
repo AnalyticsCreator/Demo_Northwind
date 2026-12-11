@@ -1,0 +1,18 @@
+{
+  "hashkey": "IMP_OneIDM_OldRQS",
+  "packageName": "IMP_OneIDM_OldRQS",
+  "packageTypeID": 1,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": [
+    {
+      "hashkey": "IMP_OneIDM_OldRQS.LastModified",
+      "hashkeyParent": "IMP_OneIDM_OldRQS",
+      "package_hash": "IMP_OneIDM_OldRQS",
+      "varName": "LastModified",
+      "varType": 1,
+      "expression": "\"1900-01-01\""
+    }
+  ]
+}

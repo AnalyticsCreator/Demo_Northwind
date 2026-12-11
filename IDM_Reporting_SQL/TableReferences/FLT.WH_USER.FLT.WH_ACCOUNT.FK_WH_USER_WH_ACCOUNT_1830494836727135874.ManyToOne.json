@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_USER.FLT.WH_ACCOUNT.FK_WH_USER_WH_ACCOUNT_1830494836727135874.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_USER",
+  "table2_hash": "FLT.WH_ACCOUNT",
+  "description": "FK_WH_USER_WH_ACCOUNT_1830494836727135874",
+  "parentDescription": "FK_WH_USER_WH_ACCOUNT_1830494836727135874",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_USER.FLT.WH_ACCOUNT.FK_WH_USER_WH_ACCOUNT_1830494836727135874.ACCOUNTID.ACCOUNT_ID",
+      "hashkeyParent": "FLT.WH_USER.FLT.WH_ACCOUNT.FK_WH_USER_WH_ACCOUNT_1830494836727135874.ManyToOne",
+      "column_Name1": "ACCOUNTID",
+      "column_Name2": "ACCOUNT_ID"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "hashkey": "IMP.OLAP_PARTITION.PK_IMP_OLAP_PARTITION",
+  "table_hash": "IMP.OLAP_PARTITION",
+  "index_Name": "PK_IMP_OLAP_PARTITION",
+  "isClustered": true,
+  "isUnique": true,
+  "isPK": true,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "OLAP_PARTITION.PK_IMP_OLAP_PARTITION.1",
+      "hashkeyParent": "IMP.OLAP_PARTITION.PK_IMP_OLAP_PARTITION",
+      "column_Name": "ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

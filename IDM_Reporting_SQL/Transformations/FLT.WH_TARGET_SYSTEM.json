@@ -1,0 +1,418 @@
+{
+  "hashkey": "FLT.WH_TARGET_SYSTEM",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_TARGET_SYSTEM",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_TARGET_SYSTEM] AS\r\nSELECT\r\n\t[ACCOUNTWORKFLOWTYPE] = [T1].[ACCOUNTWORKFLOWTYPE],\r\n\t[APP_OWNERS] = [T1].[APP_OWNERS],\r\n\t[AutoAccountCreation] = [T1].[AutoAccountCreation],\r\n\t[BOA_LINK] = [T1].[BOA_LINK],\r\n\t[CONNECTEDTOIDM] = [T1].[CONNECTEDTOIDM],\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[CUSTOMERPORTAL] = [T1].[CUSTOMERPORTAL],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETEDSINCE] = [T1].[DELETEDSINCE],\r\n\t[DESCRIPTION_SHORT_EN] = [T1].[DESCRIPTION_SHORT_EN],\r\n\t[DESCRIPTION_SHORT_LOCAL] = [T1].[DESCRIPTION_SHORT_LOCAL],\r\n\t[DISPLAYNAME] = [T1].[DISPLAYNAME],\r\n\t[ID] = [T1].[ID],\r\n\t[IDMID] = [T1].[IDMID],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[IS_SAP] = [T1].[IS_SAP],\r\n\t[IsDeleted] = [T1].[IsDeleted],\r\n\t[IsSyncDisabled] = [T1].[IsSyncDisabled],\r\n\t[LAST_RISK_RUN] = [T1].[LAST_RISK_RUN],\r\n\t[LASTMODIFIED] = [T1].[LASTMODIFIED],\r\n\t[LastSuccesfullySyncDate] = [T1].[LastSuccesfullySyncDate],\r\n\t[NEEDSAPPROVAL] = [T1].[NEEDSAPPROVAL],\r\n\t[NEEDSNONDISCLOSUREAGREEMENT] = [T1].[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t[PROVIDER] = [T1].[PROVIDER],\r\n\t[QSYSTEM] = [T1].[QSYSTEM],\r\n\t[RBAIS_VERSION] = [T1].[RBAIS_VERSION],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_TYPE] = [T1].[TARGET_SYSTEM_TYPE],\r\n\t[TECHNICALNAME] = [T1].[TECHNICALNAME],\r\n\t[USING_RBAIS] = [T1].[USING_RBAIS],\r\n\t[USING_ROLE_CAT] = [T1].[USING_ROLE_CAT],\r\n\t[ASC] = [T1].[ASC],\r\n\t[CSC] = [T1].[CSC],\r\n\t[ISA315Classification] = [T1].[ISA315Classification],\r\n\t[ISC] = [T1].[ISC],\r\n\t[CriticalityClassification] = [T1].[CriticalityClassification],\r\n\t[IntegrationFinished] = [T1].[IntegrationFinished],\r\n\t[LeanIX_ID] = [T1].[LeanIX_ID]\r\nFROM\r\n\t[STG].[WH_TARGET_SYSTEM] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n\t1 = 1",
+  "table_hash": "FLT.WH_TARGET_SYSTEM",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4')",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_TARGET_SYSTEM",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.ACCOUNTWORKFLOWTYPE.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "ACCOUNTWORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTWORKFLOWTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.APP_OWNERS.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "APP_OWNERS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "APP_OWNERS",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(8000), STUFF(\r\n(\r\n\tSELECT DISTINCT ', ' + O.DEPARTMENT\r\n\tFROM \r\n\t\t[IMP].[WH_TARGET_SYSTEM_APP_OWNER] A\r\n\t\tINNER JOIN [IMP].[WH_ORGANIZATION] O ON\r\n\t\t\tO.ID = A.APPLICATION_OWNER_ID\r\n\tWHERE \r\n\t\tA.TARGETSYSTEM_ID = T1.ID\r\n\tFOR XML PATH('')\r\n), \r\n1, 1, ''))",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.ASC.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASC",
+      "isAggregate": false,
+      "description": "CONVERT(int, NULL)",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.AutoAccountCreation.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "AutoAccountCreation",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AutoAccountCreation",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.BOA_LINK.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "BOA_LINK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BOA_LINK",
+      "isAggregate": false,
+      "description": "CONVERT(bit, ISNULL(T2.SYSTEM_IN_BOA, T3.[TARGET_SYSTEM_SYSTEM_IN_BOA]))",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.CONNECTEDTOIDM.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "CONNECTEDTOIDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONNECTEDTOIDM",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.CREATED.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.CSC.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CSC",
+      "isAggregate": false,
+      "description": "CONVERT(int, NULL)",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.CUSTOMERPORTAL.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "CUSTOMERPORTAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CUSTOMERPORTAL",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.CriticalityClassification.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "CriticalityClassification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CriticalityClassification",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(64), NULL)",
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM: End of validity period",
+      "sequenceNumber": 8,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM: Start of validity period",
+      "sequenceNumber": 9,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.DELETEDSINCE.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CAST(NULL as datetime)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.DISPLAYNAME.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "DISPLAYNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISPLAYNAME",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.ID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[ID])",
+      "sequenceNumber": 14,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.IDMID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "IDMID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IDMID",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.ISA315Classification.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "ISA315Classification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISA315Classification",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(8), NULL)",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.ISC.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISC",
+      "isAggregate": false,
+      "description": "CONVERT(int, NULL)",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.IS_SAP.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "IS_SAP",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_SAP",
+      "isAggregate": false,
+      "description": "CONVERT(bit, CASE WHEN [T1].[TARGET_SYSTEM_TYPE] = 'SAPDirect' THEN 1 ELSE 0 END)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.IntegrationFinished.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "IntegrationFinished",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IntegrationFinished",
+      "isAggregate": false,
+      "description": "CONVERT(bit, NULL)",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.IsDeleted.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "IsDeleted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsDeleted",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.IsSyncDisabled.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "IsSyncDisabled",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsSyncDisabled",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.LASTMODIFIED.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.LAST_RISK_RUN.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "LAST_RISK_RUN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_RISK_RUN",
+      "isAggregate": false,
+      "description": "CASE \r\nWHEN ISNULL(T2.USING_RBAIS, T3.[TARGET_SYSTEM_USING_RBAIS]) = 1 \r\nTHEN ISNULL(T2.LASTMODRISKRUN, T3.[TARGET_SYSTEM_LAST_RISK_RUN])\r\nELSE NULL END",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.LastSuccesfullySyncDate.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "LastSuccesfullySyncDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastSuccesfullySyncDate",
+      "isAggregate": false,
+      "description": "NULL",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.LeanIX_ID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "LeanIX_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LeanIX_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(64), NULL)",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.NEEDSAPPROVAL.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "NEEDSAPPROVAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NEEDSAPPROVAL",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.NEEDSNONDISCLOSUREAGREEMENT.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "NEEDSNONDISCLOSUREAGREEMENT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NEEDSNONDISCLOSUREAGREEMENT",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.PROVIDER.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "PROVIDER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PROVIDER",
+      "isAggregate": false,
+      "description": "'LEGACY'",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.QSYSTEM.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "QSYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "QSYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.RBAIS_VERSION.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "RBAIS_VERSION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RBAIS_VERSION",
+      "isAggregate": false,
+      "description": "CASE WHEN ISNULL(T2.USING_RBAIS, T3.[TARGET_SYSTEM_USING_RBAIS]) =  1 \r\nTHEN ISNULL(T2.VERSION, T3.[TARGET_SYSTEM_RBAIS_VERSION])\r\nELSE NULL END",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM: Surrogate key",
+      "sequenceNumber": 28,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.TARGET_SYSTEM_TYPE.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "TARGET_SYSTEM_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.TECHNICALNAME.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.USING_RBAIS.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "USING_RBAIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USING_RBAIS",
+      "isAggregate": false,
+      "description": "CONVERT(bit, ISNULL(T2.USING_RBAIS, T3.[TARGET_SYSTEM_USING_RBAIS]))",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.USING_ROLE_CAT.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "USING_ROLE_CAT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USING_ROLE_CAT",
+      "isAggregate": false,
+      "description": "CONVERT(bit, ISNULL(T2.USING_ROLE_CATALOG, T3.[TARGET_SYSTEM_USING_ROLE_CAT]))",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "FLT.WH_TARGET_SYSTEM.is_oneidm.1",
+      "hashkeyParent": "FLT.WH_TARGET_SYSTEM",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 16
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

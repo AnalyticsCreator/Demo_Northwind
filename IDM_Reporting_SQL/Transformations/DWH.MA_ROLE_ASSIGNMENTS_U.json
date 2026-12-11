@@ -1,0 +1,189 @@
+{
+  "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_ROLE_ASSIGNMENTS_U",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_ROLE_ASSIGNMENTS_U] AS\r\nSELECT\r\n\t[Acc valid to] = [Acc valid to],\r\n\t[ApplicationID] = [ApplicationID],\r\n\t[Ass valid to] = [Ass valid to],\r\n\t[GUID_Users] = [GUID_Users],\r\n\t[RoleID] = [RoleID],\r\n\t[UserID] = [UserID],\r\n\t[SAP_Risks] = [SAP_Risks]\r\nFROM\r\n\t[DWH].[MA_ROLE_ASSIGNMENTS]\r\nUNION ALL SELECT\r\n\t[Acc valid to],\r\n\t[ApplicationID],\r\n\tNULL,\r\n\t[GUID_Users],\r\n\tNULL,\r\n\t[UserID],\r\n\tNULL\r\nFROM\r\n\t[DWH].[MA_ROLE_ASSIGNMENTS_WO_ROLE]",
+  "table_hash": "DWH.MA_ROLE_ASSIGNMENTS_U",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.MA_ROLE_ASSIGNMENTS",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "sequenceNumber": 2,
+      "table_hash": "DWH.MA_ROLE_ASSIGNMENTS_WO_ROLE",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.Acc valid to.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "Acc valid to",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Acc valid to",
+      "isAggregate": false,
+      "description": "CASE WHEN [T2].[VALID_TO] > '29990101' THEN NULL ELSE [T2].[VALID_TO] END",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.Acc valid to.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "Acc valid to",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Acc valid to",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.ApplicationID.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "ApplicationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApplicationID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.ApplicationID.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "ApplicationID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ApplicationID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.Ass valid to.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "Ass valid to",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Ass valid to",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[VALID_TO] > '29990101' THEN NULL ELSE [T1].[VALID_TO] END",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.Ass valid to.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "Ass valid to",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.GUID_Users.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "GUID_Users",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GUID_Users",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T3].[ID])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.GUID_Users.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "GUID_Users",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "GUID_Users",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.RoleID.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "RoleID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleID",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.RoleID.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "RoleID",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.SAP_Risks.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "SAP_Risks",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SAP_Risks",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.SAP_Risks.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "SAP_Risks",
+      "transTable_SequenceNumber": 2,
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.UserID.1",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "UserID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UserID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.UserID.2",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "columnName": "UserID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "UserID",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_ROLE_ASSIGNMENTS_U.M_A.M_A.Role_Assignments",
+      "hashkeyParent": "DWH.MA_ROLE_ASSIGNMENTS_U",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "Role_Assignments",
+      "star_TransformationID_hash": "M_A.Role_Assignments",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

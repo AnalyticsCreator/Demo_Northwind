@@ -1,0 +1,748 @@
+{
+  "hashkey": "DWH.FACT_BUSINESS_ROLES_U",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "FACT_BUSINESS_ROLES_U",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[FACT_BUSINESS_ROLES_U] AS\r\nSELECT\r\n\t[FK_BUSINESS_ROLES] = [FK_BUSINESS_ROLES],\r\n\t[FK_CATALOG] = [FK_CATALOG],\r\n\t[FK_CATALOG_ADMIN] = [FK_CATALOG_ADMIN],\r\n\t[FK_CATALOG_ADMIN_LOCATION] = [FK_CATALOG_ADMIN_LOCATION],\r\n\t[FK_CATALOG_ADMIN_ORG] = [FK_CATALOG_ADMIN_ORG],\r\n\t[FK_CATALOG_OWNER] = [FK_CATALOG_OWNER],\r\n\t[FK_CATALOG_OWNER_LOCATION] = [FK_CATALOG_OWNER_LOCATION],\r\n\t[FK_LOCATION_MOBR] = [FK_LOCATION_MOBR],\r\n\t[FK_MOBR] = [FK_MOBR],\r\n\t[FK_SNAPSHOT] = [FK_SNAPSHOT],\r\n\t[FK_TARGET_SYSTEM] = [FK_TARGET_SYSTEM],\r\n\t[FK_WH_ROLE] = [FK_WH_ROLE],\r\n\t[is_ada] = [is_ada],\r\n\t[is_caa] = [is_caa],\r\n\t[is_cca] = [is_cca],\r\n\t[is_cua] = [is_cua],\r\n\t[is_sea] = [is_sea],\r\n\t[key] = [key],\r\n\t[role_risks] = [role_risks],\r\n\t[is_risky] = is_ada | is_caa | is_cca | is_cua | is_sea,\r\n\t[FK_MOR] = [FK_MOR],\r\n\t[actor] = [actor],\r\n\t[cert_option_1] = [cert_option_1],\r\n\t[certificate_date] = [certificate_date],\r\n\t[certificate_status_flag] = [certificate_status_flag],\r\n\t[delegates] = [delegates],\r\n\t[cert_waiting] = [cert_waiting],\r\n\t[cert_option_2] = [cert_option_2],\r\n\t[cert_option_3] = [cert_option_3],\r\n\t[transferred_to_mobr] = [transferred_to_mobr],\r\n\t[is_certified] = [is_certified],\r\n\t[is_role_excluded_from_br] = [is_role_excluded_from_br],\r\n\t[certification_state_id] = [certification_state_id],\r\n\t[is_dynamic_br] = [is_dynamic_br]\r\nFROM\r\n\t[DWH].[FACT_BUSINESS_ROLES]\r\nUNION ALL SELECT\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t[FK_LOCATION_MOBR],\r\n\t[FK_MOBR],\r\n\t[FK_SNAPSHOT],\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t-(FK_MOBR + 1000000000*CONVERT(bigint, FK_SNAPSHOT)),\r\n\t0,\r\n\t0,\r\n\t0,\r\n\tNULL,\r\n\t0,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0\r\nFROM\r\n\t[DWH].[FACT_BUSINESS_ROLES_ORG0]",
+  "table_hash": "DWH.FACT_BUSINESS_ROLES_U",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.FACT_BUSINESS_ROLES",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "sequenceNumber": 2,
+      "table_hash": "DWH.FACT_BUSINESS_ROLES_ORG0",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_BUSINESS_ROLES.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_BUSINESS_ROLES",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BUSINESS_ROLES",
+      "isAggregate": false,
+      "description": "ISNULL([T3].[SATZ_ID], 0)",
+      "sequenceNumber": 1,
+      "friendlyName": "BUSINESS_ROLES"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_BUSINESS_ROLES.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_BUSINESS_ROLES",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_CATALOG",
+      "isAggregate": false,
+      "description": "ISNULL([T9].[SATZ_ID], 0)",
+      "sequenceNumber": 2,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_ADMIN.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_ADMIN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_CATALOG_ADMIN",
+      "isAggregate": false,
+      "description": "ISNULL([T10].[SATZ_ID], 0)",
+      "sequenceNumber": 3,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_ADMIN.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_ADMIN",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_ADMIN_LOCATION.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_ADMIN_LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_CATALOG_ADMIN_LOCATION",
+      "isAggregate": false,
+      "description": "ISNULL([T12].[SATZ_ID], 0)",
+      "sequenceNumber": 4,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_ADMIN_LOCATION.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_ADMIN_LOCATION",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_ADMIN_ORG.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_ADMIN_ORG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_CATALOG_ADMIN_ORG",
+      "isAggregate": false,
+      "description": "ISNULL([T11].[SATZ_ID], 0)",
+      "sequenceNumber": 5,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_ADMIN_ORG.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_ADMIN_ORG",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_OWNER.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_OWNER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_CATALOG_OWNER",
+      "isAggregate": false,
+      "description": "ISNULL([T13].[SATZ_ID], 0)",
+      "sequenceNumber": 6,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_OWNER.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_OWNER",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_OWNER_LOCATION.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_OWNER_LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_CATALOG_OWNER_LOCATION",
+      "isAggregate": false,
+      "description": "ISNULL([T14].[SATZ_ID], 0)",
+      "sequenceNumber": 7,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_CATALOG_OWNER_LOCATION.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_CATALOG_OWNER_LOCATION",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_LOCATION_MOBR.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_LOCATION_MOBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_LOCATION_MOBR",
+      "isAggregate": false,
+      "description": "ISNULL([T7].[SATZ_ID], 0)",
+      "sequenceNumber": 9,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_LOCATION_MOBR.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_LOCATION_MOBR",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_LOCATION_MOBR",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_MOBR.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_MOBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_MOBR",
+      "isAggregate": false,
+      "description": "ISNULL([T6].[SATZ_ID], 0)",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_MOBR.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_MOBR",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_MOBR",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_MOR.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_MOR",
+      "isAggregate": false,
+      "description": "WH_ORGANIZATION: Surrogate key",
+      "sequenceNumber": 22,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_MOR.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_MOR",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_SNAPSHOT.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 11,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_SNAPSHOT.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_TARGET_SYSTEM.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "description": "ISNULL([T8].[SATZ_ID], 0)",
+      "sequenceNumber": 12,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_TARGET_SYSTEM.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_WH_ROLE.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_WH_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_WH_ROLE",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[SATZ_ID], 0)",
+      "sequenceNumber": 13,
+      "friendlyName": "WH_ROLE"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.FK_WH_ROLE.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "FK_WH_ROLE",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.actor.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "actor",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "actor",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.actor.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "actor",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_option_1.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_option_1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_option_1",
+      "isAggregate": false,
+      "description": "CASE WHEN T18.LAC_CERT_DATE IS NOT NULL AND T18.LAC_CERT = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_option_1.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_option_1",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_option_2.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_option_2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_option_2",
+      "isAggregate": false,
+      "description": "CASE WHEN T18.LAC_CERT_DATE IS NOT NULL AND T18.LAC_CERT = 2 THEN 1 ELSE 0 END",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_option_2.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_option_2",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_option_3.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_option_3",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_option_3",
+      "isAggregate": false,
+      "description": "CASE WHEN T18.LAC_CERT = -1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_option_3.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_option_3",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_waiting.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_waiting",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "cert_waiting",
+      "isAggregate": false,
+      "description": "CASE WHEN T18.LAC_CERT_DATE IS NULL AND T18.LAC_CERT = 0 THEN 1 ELSE 0 END",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.cert_waiting.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "cert_waiting",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.certificate_date.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "certificate_date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "certificate_date",
+      "isAggregate": false,
+      "description": "CONVERT(date, [T18].[LAC_CERT_DATE])",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.certificate_date.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "certificate_date",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.certificate_status_flag.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "certificate_status_flag",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "certificate_status_flag",
+      "isAggregate": false,
+      "description": "CASE \r\n\tWHEN [T18].[LAC_CERT] = 1 THEN 'Confirmed' \r\n\tWHEN [T18].[LAC_CERT] = 2 THEN 'Partly confirmed' \r\n\tELSE 'Waiting for confirmation'\r\nEND",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.certificate_status_flag.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "certificate_status_flag",
+      "transTable_SequenceNumber": 2,
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.certification_state_id.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "certification_state_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "certification_state_id",
+      "isAggregate": false,
+      "description": "CASE \r\n\tWHEN T3.HasCertification = 0 AND SUM(CASE WHEN T1.ApprovedByUserID IS NOT NULL OR T1.IsCertificationStarted = 1 THEN 1 ELSE 0 END) = 0 THEN 1\r\n\tWHEN T3.HasCertification = 1 AND SUM(CASE WHEN T1.ApprovedByUserID IS NULL THEN 1 ELSE 0 END) = 0 THEN 4\r\n\tWHEN T3.HasCertification = 0 AND SUM(CASE WHEN T1.ApprovedByUserID IS NOT NULL OR T1.IsCertificationStarted = 1 THEN 1 ELSE 0 END) > 0 THEN 2\r\n\tWHEN T3.HasCertification = 1 AND SUM(CASE WHEN T1.ApprovedByUserID IS NOT NULL OR T1.IsCertificationStarted = 1 THEN 1 ELSE 0 END) > 0 THEN 3\r\nELSE 0 END",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.certification_state_id.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "certification_state_id",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.delegates.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "delegates",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "delegates",
+      "isAggregate": false,
+      "description": "STRING_AGG([T1].[LAC_DEG], ',') WITHIN GROUP (ORDER BY [T1].[LAC_DEG])",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.delegates.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "delegates",
+      "transTable_SequenceNumber": 2,
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_ada.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_ada",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_ada",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ISADA], 0)",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_ada.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_ada",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_caa.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_caa",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_caa",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ISCAA], 0)",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_caa.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_caa",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_cca.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_cca",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_cca",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ISCCA], 0)",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_cca.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_cca",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_certified.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_certified",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_certified",
+      "isAggregate": false,
+      "description": "CASE [T3].[BR_CERTIFIED] WHEN 'T' THEN 1 ELSE 0 END",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_certified.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_certified",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_cua.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_cua",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_cua",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ISCUA], 0)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_cua.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_cua",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_dynamic_br.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_dynamic_br",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_dynamic_br",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_dynamic_br.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_dynamic_br",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_risky.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_risky",
+      "transTable_SequenceNumber": 1,
+      "statement": "is_ada | is_caa | is_cca | is_cua | is_sea",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ISADA], 0) | ISNULL([T2].[ISCAA], 0) | ISNULL([T2].[ISCCA], 0) | ISNULL([T2].[ISCUA], 0) | ISNULL([T2].[ISSEA], 0)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_risky.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_risky",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_role_excluded_from_br.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_role_excluded_from_br",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_role_excluded_from_br",
+      "isAggregate": false,
+      "description": "CASE WHEN [T18].[FK_ROLE] IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 32,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_role_excluded_from_br.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_role_excluded_from_br",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_sea.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_sea",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_sea",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ISSEA], 0)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.is_sea.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "is_sea",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.key.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "key",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "key",
+      "isAggregate": false,
+      "description": "T1.SATZ_ID + 1000000000*CONVERT(bigint, [SNAPSHOTS].[SnapshotID])",
+      "sequenceNumber": 19,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.key.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "key",
+      "transTable_SequenceNumber": 2,
+      "statement": "-(FK_MOBR + 1000000000*CONVERT(bigint, FK_SNAPSHOT))",
+      "isAggregate": false,
+      "description": "1000000000*CONVERT(bigint, FK_SNAPSHOT)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.role_risks.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "role_risks",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "role_risks",
+      "isAggregate": false,
+      "description": "T2.ISADA * 16 + T2.ISCAA * 8 + T2.ISCCA * 4 + T2.ISCUA * 2 + T2.ISSEA",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.role_risks.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "role_risks",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.transferred_to_mobr.1",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "transferred_to_mobr",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "transferred_to_mobr",
+      "isAggregate": false,
+      "description": "ISNULL([T1].[TRANSFERRED_TO_MOBR], 0)",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.transferred_to_mobr.2",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "columnName": "transferred_to_mobr",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 30
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.FACT_BUSINESS_ROLES_U.IDM.IDMWAREHOUSE.FACT_BUSINESS_ROLES",
+      "hashkeyParent": "DWH.FACT_BUSINESS_ROLES_U",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "FACT_BUSINESS_ROLES",
+      "star_TransformationID_hash": "IDMWAREHOUSE.FACT_BUSINESS_ROLES",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

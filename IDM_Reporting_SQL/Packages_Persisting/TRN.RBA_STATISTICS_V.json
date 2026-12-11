@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.RBA_STATISTICS_V",
+  "hashkeyParent": "PERS_TRN_RBA_STATISTICS",
+  "package_hash": "PERS_TRN_RBA_STATISTICS",
+  "transformation_hash": "TRN.RBA_STATISTICS_V",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

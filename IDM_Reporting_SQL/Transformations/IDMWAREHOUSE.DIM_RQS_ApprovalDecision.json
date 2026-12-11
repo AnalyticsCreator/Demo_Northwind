@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_RQS_ApprovalDecision",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_RQS_ApprovalDecision",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_RQS_ApprovalDecision] AS\r\nSELECT\r\n\tT1.[approval_decision],\r\n\tT1.[approval_decision_original],\r\n\tT1.[is_approved],\r\n\tT1.[is_approved_flag],\r\n\tT1.[SATZ_ID]\r\nFROM\r\n\t[DWH].[DIM_RQS_ApprovalDecision] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_RQS_ApprovalDecision",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_RQS_ApprovalDecision",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

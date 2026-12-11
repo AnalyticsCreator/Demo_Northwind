@@ -1,0 +1,93 @@
+{
+  "hashkey": "IDMWAREHOUSE.Risk Types IDM",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "Risk Types IDM",
+  "friendlyName": "Risk Types IDM",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Risk Types IDM.ID",
+      "hashkeyParent": "IDMWAREHOUSE.Risk Types IDM",
+      "column_Name": "ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "id",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Risk Types IDM.NORISKS",
+      "hashkeyParent": "IDMWAREHOUSE.Risk Types IDM",
+      "column_Name": "NORISKS",
+      "typeID": 134,
+      "character_Maximum_Length": 23,
+      "is_Nullable": false,
+      "friendlyName": "risks_missing",
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Risk Types IDM.RISKS",
+      "hashkeyParent": "IDMWAREHOUSE.Risk Types IDM",
+      "column_Name": "RISKS",
+      "typeID": 134,
+      "character_Maximum_Length": 23,
+      "is_Nullable": false,
+      "friendlyName": "risks",
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.Risk Types IDM...count_rows (Risk Types IDM)",
+      "hashkeyParent": "IDMWAREHOUSE.Risk Types IDM",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Risk Types IDM...count_rows (Risk Types IDM) delta",
+      "hashkeyParent": "IDMWAREHOUSE.Risk Types IDM",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "hashkey": "MONITORING.STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE",
+  "table_hash": "MONITORING.STG_ONEIDM_WH_RQS_TRACKING",
+  "index_Name": "UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE",
+  "isClustered": false,
+  "isUnique": true,
+  "isPK": false,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE.1",
+      "hashkeyParent": "MONITORING.STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE",
+      "column_Name": "SATZ_ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE.2",
+      "hashkeyParent": "MONITORING.STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE",
+      "column_Name": "CHANGED_DATE",
+      "ordinal_Position": 2,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE.3",
+      "hashkeyParent": "MONITORING.STG_ONEIDM_WH_RQS_TRACKING.UK_MONITORING_STG_ONEIDM_WH_RQS_TRACKING_DATE",
+      "column_Name": "CHANGED_TYPE",
+      "ordinal_Position": 3,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

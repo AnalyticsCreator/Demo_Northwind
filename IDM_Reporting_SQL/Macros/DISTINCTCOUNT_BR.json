@@ -1,0 +1,7 @@
+{
+  "hashkey": "DISTINCTCOUNT_BR",
+  "macroName": "DISTINCTCOUNT_BR",
+  "languageID": 4,
+  "statement": "CALCULATE(DISTINCTCOUNT(:1), :1 <> BLANK(), '_IT-Role Assignment facts'[is_assigned_by_business_role] = 1, '_IT-Role Assignment facts'[is_role_excluded_from_br] = 0)",
+  "use_existing": 0
+}

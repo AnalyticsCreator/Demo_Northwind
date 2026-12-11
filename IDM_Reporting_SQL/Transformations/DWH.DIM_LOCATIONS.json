@@ -1,0 +1,237 @@
+{
+  "hashkey": "DWH.DIM_LOCATIONS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_LOCATIONS",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_LOCATIONS] AS\r\nSELECT\r\n\t[Location code] = RTRIM(LTRIM(ISNULL([T1].[Location code], ''))),\r\n\t[Location (DE)] = RTRIM(LTRIM(ISNULL([T1].[Location (DE)], ''))),\r\n\t[Country (DE)] = RTRIM(LTRIM(ISNULL([T1].[Country (DE)], ''))),\r\n\t[Location (EN)] = RTRIM(LTRIM(ISNULL([T1].[Location (EN)], ''))),\r\n\t[Country (EN)] = RTRIM(LTRIM(ISNULL([T1].[Country (EN)], ''))),\r\n\t[ISO-Code] = RTRIM(LTRIM(ISNULL([T1].[ISO-Code], ''))),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[FLT].[LOCATIONS] [T1] (NOLOCK)\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[Location code] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Location (DE)] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Country (DE)] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Location (EN)] = RTRIM(LTRIM(ISNULL('(undefined - missing organization master data)', ''))),\r\n\t[Country (EN)] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ISO-Code] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[SATZ_ID] = 0",
+  "table_hash": "DWH.DIM_LOCATIONS",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.LOCATIONS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Country (DE).1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "Country (DE)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Country (DE)",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Country (EN).1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "Country (EN)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Country (EN)",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "LOCATIONS: End of validity period",
+      "sequenceNumber": 7,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "LOCATIONS: Start of validity period",
+      "sequenceNumber": 8,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.ISO-Code.1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "ISO-Code",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISO-Code",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ISO_Code])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Location (DE).1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "Location (DE)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Location (DE)",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Location (EN).1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "Location (EN)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Location (EN)",
+      "isAggregate": false,
+      "defaultValue": "'(undefined - missing organization master data)'",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Location code.1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "Location code",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Location code",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[LocationCode])",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "LOCATIONS: Surrogate key",
+      "sequenceNumber": 9,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Anonymization",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.NumberNULLToZero",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.Trim",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.XmlToString",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.IDM.IDMWAREHOUSE.DIM_LOCATIONS",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_LOCATIONS",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_LOCATIONS",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.IDM.IDMWAREHOUSE.Location BOA",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Location BOA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Location BOA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.IDM.IDMWAREHOUSE.Location BR Catalog Admin",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Location BR Catalog Admin",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Location BR Catalog Admin",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.IDM.IDMWAREHOUSE.Location BR Catalog Owner",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Location BR Catalog Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Location BR Catalog Owner",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_LOCATIONS.IDM.IDMWAREHOUSE.Location MoBR",
+      "hashkeyParent": "DWH.DIM_LOCATIONS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Location MoBR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Location MoBR",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

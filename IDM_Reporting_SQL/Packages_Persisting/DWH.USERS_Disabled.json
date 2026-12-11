@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.USERS_Disabled",
+  "hashkeyParent": "PERS_USERS_Disabled",
+  "package_hash": "PERS_USERS_Disabled",
+  "transformation_hash": "DWH.USERS_Disabled",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 1,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

@@ -1,0 +1,36 @@
+{
+  "hashkey": "DWH.User_Master_Data_CMS_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "User_Master_Data_CMS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[User_Master_Data_CMS_V] AS\r\nSELECT\r\n\tCMS.[CostCenter],\r\n\tCMS.[DISPLAY_NAME],\r\n\tCMS.[FIRST_NAME],\r\n\tCMS.[LAST_NAME],\r\n\tCMS.[DOMAIN],\r\n\tCMS.[Mobile_Phone_num],\r\n\tCMS.[EMAIL],\r\n\tCMS.[CREATE_DATE],\r\n\tCMS.[C_IS_PERSON],\r\n\tCMS.[USER_CATEGORY_NAME],\r\n\tCMS.[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\tCMS.[SAPPNR],\r\n\t[ACCOUNT_EXPIRES] = CASE WHEN CMS.[ACCOUNT_EXPIRES] < '19000101' THEN '19000101' ELSE CMS.[ACCOUNT_EXPIRES] END,\r\n\tCMS.[CONT_DIVISION],\r\n\tCMS.[ORGUNITNAME],\r\n\tCMS.[ACCOUNTDISABLE],\r\n\tCMS.[A_COMPANY],\r\n\tCMS.[EXFUNKTION],\r\n\tCMS.[USER_USAGE],\r\n\tCMS.[ISMAILBOXENABLED],\r\n\tCMS.[C_ORGUNITNAME_VALIDITY],\r\n\tCMS.[CC_VALID],\r\n\tCMS.[DELETED],\r\n\tCMS.[R_P_DELETED],\r\n\tCMS.[Person_Status],\r\n\tCMS.[EMPLOYEE_TYPE],\r\n\tCMS.[USER_ID],\r\n\tCMS.[A_LOCATION_CODE],\r\n\tCMS.[O_LOCATION_CODE],\r\n\tCMS.[A_LOCATION],\r\n\tCMS.[O_LOCATION],\r\n\tCMS.[A_COUNTRY_CODE],\r\n\tCMS.[O_COUNTRY_CODE],\r\n\tCMS.[LOGINSCRIPT],\r\n\tCMS.[TITLE],\r\n\tCMS.[PID],\r\n\tCMS.[GID],\r\n\tCMS.[OWNERPID], --stg.cms_acccount\r\n\tIMP.[PasswordLastSet],\r\n\tIMP.[PasswordNeverExpires],\r\n\tIMP.[TARGET_SYSTEM_ID], --imp_oneidm.wh_account\r\n\tIMP.[ACCOUNT_ID],\r\n\tORG.[ORGID], --STG.WH_ORGANIZATION\r\n\tORG.[PARENT_ID],\r\n\tORG.[DEPARTMENT],\r\n\tORG.[LASTMODIFIED],\r\n\tORG.[CREATED],\r\n\tUS.[Description], --STG.WH_USER\r\n\tUS.[ResponsiblePerson],\r\n\tUS.[ACCOUNTID],\r\n\tUS.[PERSONALCATEGORY],\r\n\tMG.[account_id_manager], --DWH.DIM_ORGANIZATION_BOA_PIVOT_T\r\n\tMG.[account_id_manager_deputy],\r\n\tMG.[fullname_manager],\r\n\tMG.[fullname_manager_deputy],\r\n\tMG.[Source],\r\n\tH.[Level1], --Organization_hierarchy\r\n\tH.[Level2],\r\n\tH.[Level3],\r\n\tH.[Level4],\r\n\tH.[Level5],\r\n\tH.[Level6],\r\n\tH.[Level7],\r\n\tT.[BEN_SID], ---STG.CMS_RECIPIENT_TYPE\r\n\tT.[ASSISTANT],\r\n\tT.[ASSISTANT_PHONE],\r\n\tT.[BEN_ID],\r\n\tT.[MSXRECIPIENTTYPDET],\r\n\t[InternetAccess] = CASE \r\n\t\tWHEN INTERNET_EXTENDED.ACCOUNT_ID IS NOT NULL THEN 'extended'\r\n\t\tWHEN INTERNET_BASIC.ACCOUNT_ID IS NOT NULL THEN 'basic'\r\n\t\tELSE 'no'\r\n\tEND,\r\n\t[Is Corason] = CASE WHEN ROLE_CORASON.ACCOUNT_ID IS NOT NULL THEN 'yes' ELSE 'no' END,\r\n\t[Is Extrason] = CASE WHEN ROLE_EXTRASON.ACCOUNT_ID IS NOT NULL THEN 'yes' ELSE 'no' END,\r\n\t[Is Extras] = CASE WHEN ROLE_EXTRAS.ACCOUNT_ID IS NOT NULL THEN 'yes' ELSE 'no' END,\r\n\tCMS.[PERSON_STATUS_ID],\r\n\tIMP.[LastLogonDate]\r\nFROM\r\n\tFLT.CMS_ACCOUNT CMS\r\n\tINNER JOIN \r\n\t(\r\n\t\tSELECT\r\n\t\t\tIMP.[PasswordLastSet],\r\n\t\t\tIMP.[PasswordNeverExpires],\r\n\t\t\tIMP.[TARGET_SYSTEM_ID],\r\n\t\t\tIMP.[ACCOUNT_ID],\r\n\t\t\tIMP.[LastLogonDate],\r\n\t\t\trn = ROW_NUMBER() OVER (PARTITION BY IMP.[ACCOUNT_ID] ORDER BY IMP.[PasswordLastSet] DESC)\r\n\t\tFROM\r\n\t\t\t[FLT].[WH_ACCOUNT] IMP \r\n\t\tWHERE\r\n\t\t\tIMP.PasswordNeverExpires IS NOT NULL AND\r\n\t\t\tIMP.[TARGET_SYSTEM_ID] IN\r\n\t\t\t(\r\n\t\t\t\t'9fbd8960-abad-4ca3-b575-4393fddcfdfa'\r\n\t\t\t\t,'9fbd8960-abad-4ca3-b575-4393fddcfdfa'\r\n\t\t\t\t,'a9e79757-3f45-4c0f-9d0d-c3125ad31dc5'\r\n\t\t\t\t,'ccaafc74-b66e-497e-baab-25f13014d4d1'\r\n\t\t\t\t,'78218570-462b-438d-b016-7dd47544a2f9'\r\n\t\t\t\t,'6858b08c-99ad-4db8-b816-a69e9856877e'\r\n\t\t\t\t, '6ab259b8-3eb7-4e42-922b-0a7961aa21e4'\r\n\t\t\t) AND\r\n\t\t\tIMP.DAT_BIS_HIST = '99991231'\r\n\t) IMP ON \r\n\t\tIMP.[ACCOUNT_ID] = CMS.[USER_ID] AND\r\n\t\tIMP.rn = 1\r\n\tLEFT JOIN FLT.[WH_ORGANIZATION] ORG\tON\r\n\t\tORG.[DEPARTMENT] = CMS.[ORGUNITNAME] AND\r\n\t\tORG.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN FLT.WH_USER US ON\t   \r\n\t\tUS.[ACCOUNTID] = CMS.[USER_ID] AND\r\n\t\tUS.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN DWH.DIM_ORGANIZATION_BOA_PIVOT_T MG ON\r\n\t\tMG.[SATZ_ID] = ORG.[SATZ_ID]\r\n\tLEFT JOIN FLT.ORGANIZATION_HIERARCHY H ON\r\n\t\tH.ORGID = ORG.ORGID AND\r\n\t\tH.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN\r\n\t(\r\n\t\tSELECT DISTINCT \r\n\t\t\tA.ACCOUNT_ID\r\n\t\tFROM\r\n\t\t\tFLT.WH_ROLE_ASSIGNMENT RA\r\n\t\t\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tWHERE\r\n\t\t\tRA.ROLE_NAME = 'RB_InternetAccess' AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\t) INTERNET_BASIC ON\r\n\t\tINTERNET_BASIC.ACCOUNT_ID = CMS.[USER_ID]\r\n\tLEFT JOIN\r\n\t(\r\n\t\tSELECT DISTINCT \r\n\t\t\tA.ACCOUNT_ID\r\n\t\tFROM\r\n\t\t\tFLT.WH_ROLE_ASSIGNMENT RA\r\n\t\t\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tWHERE\r\n\t\t\tRA.ROLE_NAME LIKE 'RB_ExtendedInternet_%' AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\t) INTERNET_EXTENDED ON\r\n\t\tINTERNET_EXTENDED.ACCOUNT_ID = CMS.[USER_ID]\r\n\tLEFT JOIN\r\n\t(\r\n\t\tSELECT DISTINCT \r\n\t\t\tA.ACCOUNT_ID\r\n\t\tFROM\r\n\t\t\tFLT.WH_ROLE_ASSIGNMENT RA\r\n\t\t\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tWHERE\r\n\t\t\tRA.ROLE_NAME LIKE 'RB_EXTRASON[_][0-9][0-9][0-9][0-9][_]UG' AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\t) ROLE_EXTRASON ON\r\n\t\tROLE_EXTRASON.ACCOUNT_ID = CMS.[USER_ID]\r\n\tLEFT JOIN\r\n\t(\r\n\t\tSELECT DISTINCT \r\n\t\t\tA.ACCOUNT_ID\r\n\t\tFROM\r\n\t\t\tFLT.WH_ROLE_ASSIGNMENT RA\r\n\t\t\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tWHERE\r\n\t\t\tRA.ROLE_NAME LIKE 'RB_CORASONUSR[_][0-9][0-9][0-9][0-9][_]UG' AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\t) ROLE_CORASON ON\r\n\t\tROLE_CORASON.ACCOUNT_ID = CMS.[USER_ID]\r\n\tLEFT JOIN\r\n\t(\r\n\t\tSELECT DISTINCT \r\n\t\t\tA.ACCOUNT_ID\r\n\t\tFROM\r\n\t\t\tFLT.WH_ROLE_ASSIGNMENT RA\r\n\t\t\tINNER JOIN FLT.WH_ACCOUNT A ON\r\n\t\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tWHERE\r\n\t\t\tRA.ROLE_NAME LIKE 'RB_ExtRAS[_][0-9][0-9][0-9][0-9][_]UG' AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\t) ROLE_EXTRAS ON\r\n\t\tROLE_EXTRAS.ACCOUNT_ID = CMS.[USER_ID]\r\n\tLEFT JOIN FLT.CMS_RECIPIENT_TYPE T ON\r\n\t\tT.[BEN_ID] = CMS.[USER_ID] AND\r\n\t\tT.DAT_BIS_HIST = '99991231'\r\nWHERE\r\n\tCMS.[DAT_BIS_HIST] = '99991231'",
+  "persistTable_Name": "User_Master_Data_CMS_T",
+  "persistPackage_Name": "PERS_DWH_REPORTS",
+  "table_hash": "DWH.User_Master_Data_CMS_V",
+  "persistTable_hash": "DWH.User_Master_Data_CMS_T",
+  "persistPackage_hash": "PERS_DWH_REPORTS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.User_Master_Data_CMS_V.REPORTS.REPORTS.User_Master_Data_CMS",
+      "hashkeyParent": "DWH.User_Master_Data_CMS_V",
+      "star_hash": "REPORTS",
+      "star_Transformation_Name": "User_Master_Data_CMS",
+      "star_TransformationID_hash": "REPORTS.User_Master_Data_CMS",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

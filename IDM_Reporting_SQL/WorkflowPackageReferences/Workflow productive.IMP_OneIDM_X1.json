@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.IMP_OneIDM_X1",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "IMP_OneIDM_X1",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

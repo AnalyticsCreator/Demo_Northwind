@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.RQS_ACCOUNT_V",
+  "hashkeyParent": "PERS_RQS_ACCOUNT",
+  "package_hash": "PERS_RQS_ACCOUNT",
+  "transformation_hash": "TRN.RQS_ACCOUNT_V",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

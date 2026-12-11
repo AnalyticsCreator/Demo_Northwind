@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+  "hashkeyParent": "PERS_DWH_ORG_BOA_PIVOT",
+  "package_hash": "PERS_DWH_ORG_BOA_PIVOT",
+  "transformation_hash": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

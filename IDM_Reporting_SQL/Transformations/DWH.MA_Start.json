@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.MA_Start",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_Start",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_Start] AS\r\nSELECT [Date] = GETDATE(), [Status] = 0",
+  "table_hash": "DWH.MA_Start",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_Start.M_A.M_A.MA_Start",
+      "hashkeyParent": "DWH.MA_Start",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "MA_Start",
+      "star_TransformationID_hash": "M_A.MA_Start",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

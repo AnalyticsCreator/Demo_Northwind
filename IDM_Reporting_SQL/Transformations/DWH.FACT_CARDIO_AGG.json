@@ -1,0 +1,178 @@
+{
+  "hashkey": "DWH.FACT_CARDIO_AGG",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "FACT_CARDIO_AGG",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[FACT_CARDIO_AGG] AS\r\nSELECT\r\n\t[mgr_status] = (SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (1, 5) THEN FK_STATUS ELSE 0 END)),\r\n\t[mor_status] = (SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (2, 6, 12) THEN FK_STATUS ELSE 0 END)),\r\n\t[mover_mgr_status] = (SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (3, 7, 13) THEN FK_STATUS ELSE 0 END)),\r\n\t[mover_mor_status] = (SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (4, 8) THEN FK_STATUS ELSE 0 END)),\r\n\t[summary_status] = (SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(FK_STATUS)),\r\n\t[ID] = [T1].[ID],\r\n\t[summary_priority] = MAX(FK_STATUS),\r\n\t[is_provided_by_cardio] = MAX([T1].[is_provided_by_cardio]),\r\n\t[mgr_priority] = MAX(CASE WHEN FK_CONTROL IN (1, 5) THEN FK_STATUS ELSE 0 END),\r\n\t[mor_priority] = MAX(CASE WHEN FK_CONTROL IN (2, 6, 12) THEN FK_STATUS ELSE 0 END),\r\n\t[mover_mgr_priority] = MAX(CASE WHEN FK_CONTROL IN (3, 7, 13) THEN FK_STATUS ELSE 0 END),\r\n\t[mover_mor_priority] = MAX(CASE WHEN FK_CONTROL IN (4, 8) THEN FK_STATUS ELSE 0 END),\r\n\t[consolidated_summary_status] = (SELECT [Consolidated name] FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(FK_STATUS)),\r\n\t[consolidated_summary_priority] = CASE MAX(FK_STATUS) WHEN 0 THEN 0 WHEN 1 THEN 1 ELSE 2 END\r\nFROM\r\n\t[DWH].[FACT_CARDIO] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1\r\nGROUP BY\r\n\t [T1].[ID]",
+  "table_hash": "DWH.FACT_CARDIO_AGG",
+  "isCreated": true,
+  "isFact": true,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.1",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.FACT_CARDIO",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.ID.1",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "T1.SATZ_ID * 1000 + [SNAPSHOTS].[SnapshotID]",
+      "sequenceNumber": 15,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.consolidated_summary_priority",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "consolidated_summary_priority",
+      "statement": "CASE MAX(FK_STATUS) WHEN 0 THEN 0 WHEN 1 THEN 1 ELSE 2 END",
+      "isAggregate": true,
+      "description": "CASE MAX(FK_STATUS) WHEN 0 THEN 0 WHEN 1 THEN 1 ELSE 2 END",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.consolidated_summary_status",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "consolidated_summary_status",
+      "statement": "(SELECT [Consolidated name] FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(FK_STATUS))",
+      "isAggregate": true,
+      "description": "(SELECT [Consolidated name] FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(FK_STATUS))",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.is_provided_by_cardio.1",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "is_provided_by_cardio",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_provided_by_cardio",
+      "statement": "MAX(@this)",
+      "isAggregate": true,
+      "description": "MAX([T1].[is_provided_by_cardio])",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mgr_priority",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mgr_priority",
+      "statement": "MAX(CASE WHEN FK_CONTROL IN (1, 5) THEN FK_STATUS ELSE 0 END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN FK_CONTROL = 1 THEN FK_STATUS ELSE 0 END)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mgr_status",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mgr_status",
+      "statement": "(SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (1, 5) THEN FK_STATUS ELSE 0 END))",
+      "isAggregate": true,
+      "description": "MAX([T1].[mgr_status])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mor_priority",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mor_priority",
+      "statement": "MAX(CASE WHEN FK_CONTROL IN (2, 6, 12) THEN FK_STATUS ELSE 0 END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN FK_CONTROL = 2 THEN FK_STATUS ELSE 0 END)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mor_status",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mor_status",
+      "statement": "(SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (2, 6, 12) THEN FK_STATUS ELSE 0 END))",
+      "isAggregate": true,
+      "description": "MAX([T1].[mor_status])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mover_mgr_priority",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mover_mgr_priority",
+      "statement": "MAX(CASE WHEN FK_CONTROL IN (3, 7, 13) THEN FK_STATUS ELSE 0 END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN FK_CONTROL = 3 THEN FK_STATUS ELSE 0 END)",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mover_mgr_status",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mover_mgr_status",
+      "statement": "(SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (3, 7, 13) THEN FK_STATUS ELSE 0 END))",
+      "isAggregate": true,
+      "description": "MAX([T1].[mover_mgr_status])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mover_mor_priority",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mover_mor_priority",
+      "statement": "MAX(CASE WHEN FK_CONTROL IN (4, 8) THEN FK_STATUS ELSE 0 END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN FK_CONTROL = 4 THEN FK_STATUS ELSE 0 END)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.mover_mor_status",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "mover_mor_status",
+      "statement": "(SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(CASE WHEN FK_CONTROL IN (4, 8) THEN FK_STATUS ELSE 0 END))",
+      "isAggregate": true,
+      "description": "MAX([T1].[mover_mor_status])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.summary_priority",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "summary_priority",
+      "statement": "MAX(FK_STATUS)",
+      "isAggregate": true,
+      "description": "MAX(FK_STATUS)",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.summary_status",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "columnName": "summary_status",
+      "statement": "(SELECT Name FROM DWH.DIM_CARDIO_STATUS WHERE SATZ_ID = MAX(FK_STATUS))",
+      "isAggregate": true,
+      "description": "MAX([T1].[summary_status])",
+      "sequenceNumber": 14
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.FACT_CARDIO_AGG.IDM.IDMWAREHOUSE.FACT_CARDIO_aggregated",
+      "hashkeyParent": "DWH.FACT_CARDIO_AGG",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "FACT_CARDIO_aggregated",
+      "star_TransformationID_hash": "IDMWAREHOUSE.FACT_CARDIO_aggregated",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

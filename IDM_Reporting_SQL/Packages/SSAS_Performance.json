@@ -1,0 +1,9 @@
+{
+  "hashkey": "SSAS_Performance",
+  "packageName": "SSAS_Performance",
+  "packageTypeID": 1,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": []
+}

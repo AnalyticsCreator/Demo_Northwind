@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_GROUP_TO_ROLE",
+  "hashkeyParent": "IMP_ONEIDM",
+  "transTypeID": 2,
+  "schema_Name": "IMP_ONEIDM",
+  "transformation_Name": "WH_GROUP_TO_ROLE",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP_ONEIDM].[WH_GROUP_TO_ROLE] AS\r\nSELECT \r\n\tG.ID, \r\n\tG.TARGET_SYSTEM_ID, \r\n\tTECHNICALNAME = ISNULL(GA.TECHNICALNAME, G.ROLE_NAME), \r\n\tDISPLAYNAME = COALESCE(GA.DisplayName, GA.TECHNICALNAME, G.ROLE_NAME),\r\n\tDISTINGUISHED_NAME = ISNULL(GA.DistinguishedName, G.ROLE_REALNAME),\r\n\tG.XDateUpdated,\r\n\tT.ISREPORTABLE,\r\n\tGA.CanonicalName,\r\n\tGA.SAMAccountName\r\nFROM\r\n\tIMP_ONEIDM.WH_GROUP_BCD G\r\n\tINNER JOIN IMP_ONEIDM.WH_TARGET_SYSTEM_BCD T ON\r\n\t\tT.ID = G.TARGET_SYSTEM_ID AND\r\n\t\tT.ISREPORTABLE >= CASE WHEN DB_NAME() = 'DB_IDM_Reporting_SQL' THEN 2 ELSE 1 END AND\r\n\t\tT.TECHNICALNAME IN ('Fileshare',  'BCD')\r\n\tLEFT JOIN IMP_ONEIDM.WH_GROUP_AD GA ON\r\n\t\tGA.ID = G.ID\r\nWHERE\r\n\tG.XMarkedForDeletion = 0 AND\r\n\tNOT EXISTS\r\n\t(\r\n\t\tSELECT 1 \r\n\t\tFROM \r\n\t\t\tIMP_ONEIDM.WH_ROLE_BCD R \r\n\t\tWHERE \r\n\t\t\tR.TARGET_SYSTEM_ID = G.TARGET_SYSTEM_ID AND\r\n\t\t\tR.TECHNICALNAME = G.ROLE_NAME\r\n\t) AND\r\n\tNOT EXISTS\r\n\t(\r\n\t\tSELECT 1 \r\n\t\tFROM \r\n\t\t\tIMP_ONEIDM.WH_ROLE_BCD R \r\n\t\tWHERE \r\n\t\t\tR.ID = G.ID\r\n\t) ",
+  "table_hash": "IMP_ONEIDM.WH_GROUP_TO_ROLE",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

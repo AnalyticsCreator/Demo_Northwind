@@ -1,0 +1,271 @@
+{
+  "hashkey": "DWH.F_CARDIO_HISTORY",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "F_CARDIO_HISTORY",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [DWH].[F_CARDIO_HISTORY] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[ID] = ISNULL(T1.SATZ_ID, 0) * 10000 + 10*[SNAPSHOTS].[SnapshotID] + \r\nCASE [T2].[FILTER_MASK] WHEN 16 THEN 1 WHEN 32 THEN 2 WHEN 64 THEN 4 WHEN 128 THEN 8 ELSE ISNULL([T2].[FILTER_MASK], 0) END,\r\n\t[organization_during_control] = [T2].[ORGANIZATION_DURING_CONTROL],\r\n\t[progress] = [T2].[PROGRESS],\r\n\t[total_roles] = [T2].[TOTAL_ROLES],\r\n\t[FK_START_DATE] = CASE\r\n    WHEN [T2].[START_DATE] < '19800101' THEN 0 \r\n    WHEN [T2].[START_DATE] > '21001231' THEN CONVERT(bigint, DATEDIFF(DD, '19800101',  '21001231') + 1)\r\n    ELSE CONVERT(bigint, ISNULL(DATEDIFF(DD, '19800101', CONVERT(date, [T2].[START_DATE])) + 1, 0))\r\nEND,\r\n\t[started] = CONVERT(date, [T2].[START_DATE]),\r\n\t[finished] = CONVERT(date, [T2].[FINISH_DATE]),\r\n\t[date_from] = CONVERT(date, [T2].[DATA_DATE]),\r\n\t[status] = CASE [T2].[STATUS] WHEN 1 THEN 'Finished' WHEN 2 THEN 'Not finished' ELSE 'Not available' END,\r\n\t[cardio_control] = [T3].[Name],\r\n\t[control_type] = [T3].[risk_based_approach],\r\n\t[organization] = [T1].[DEPARTMENT],\r\n\t[cardio_id] = [T2].[CARDIO_ID],\r\n\t[url] = CASE WHEN DB_NAME() IN ('DB_IDM_Reporting_D_SQL', 'IDM_Reporting_DB_Learning') \r\nTHEN 'https://oneidm.bosch.com/recertification/train/check/'\r\nELSE 'https://oneidm.bosch.com/recertification/prod/check/' END + CONVERT(varchar(12), [T2].[CARDIO_ID]),\r\n\t[status_priority] = [T2].[STATUS],\r\n\t[cardio_key] = ISNULL(CONVERT(bigint, T2.CARDIO_ID) * 1000 + [SNAPSHOTS].[SnapshotID], 0),\r\n\t[is_actual] = CASE WHEN T4.SATZ_ID IS NOT NULL THEN 1 ELSE 0 END\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[CARDIO_HISTORY] [T2] (NOLOCK) ON \r\n\t\t[T2].[ORG_ID] = T1.[ORGID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tLEFT JOIN [DWH].[DIM_CARDIO_CONTROL] [T3] (NOLOCK) ON \r\n\t\tT3.SATZ_ID = CASE \r\nWHEN YEAR([T2].[DATA_DATE]) >= 2026 AND [T2].[FILTER_MASK] IN (2, 32) THEN 12\r\nWHEN YEAR([T2].[DATA_DATE]) >= 2026 AND [T2].[FILTER_MASK] IN (4, 64) THEN 13\r\nWHEN [T2].[FILTER_MASK] IN (1,2,4,8,16,32,64,128) THEN CONVERT(int, LOG([T2].[FILTER_MASK], 2)) + 1\r\nELSE 0 END\r\n\tLEFT JOIN [FLT].[V_CARDIO_TO_REPORTING] [T4] (NOLOCK) ON \r\n\t\tT4.CARDIO_ID = T2.CARDIO_ID AND\r\nT4.FILTER_MASK = T2.FILTER_MASK AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T4].[DAT_VON_HIST] AND [T4].[DAT_BIS_HIST]",
+  "table_hash": "DWH.F_CARDIO_HISTORY",
+  "isCreated": true,
+  "isFact": true,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.1",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.CARDIO_HISTORY",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.3",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "sequenceNumber": 3,
+      "table_hash": "DWH.DIM_CARDIO_CONTROL",
+      "tableAlias": "T3",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T3.SATZ_ID = CASE \r\nWHEN YEAR([T2].[DATA_DATE]) >= 2026 AND [T2].[FILTER_MASK] IN (2, 32) THEN 12\r\nWHEN YEAR([T2].[DATA_DATE]) >= 2026 AND [T2].[FILTER_MASK] IN (4, 64) THEN 13\r\nWHEN [T2].[FILTER_MASK] IN (1,2,4,8,16,32,64,128) THEN CONVERT(int, LOG([T2].[FILTER_MASK], 2)) + 1\r\nELSE 0 END",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.4",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.V_CARDIO_TO_REPORTING",
+      "tableAlias": "T4",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T4.CARDIO_ID = T2.CARDIO_ID AND\r\nT4.FILTER_MASK = T2.FILTER_MASK",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.FK_START_DATE.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "FK_START_DATE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "START_DATE",
+      "statement": "@Date2ID([T2].[START_DATE])",
+      "isAggregate": false,
+      "description": "@Date2ID([T2].[START_DATE])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.ID",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "ID",
+      "statement": "ISNULL(T1.SATZ_ID, 0) * 10000 + 10*[SNAPSHOTS].[SnapshotID] + \r\nCASE [T2].[FILTER_MASK] WHEN 16 THEN 1 WHEN 32 THEN 2 WHEN 64 THEN 4 WHEN 128 THEN 8 ELSE ISNULL([T2].[FILTER_MASK], 0) END",
+      "isAggregate": false,
+      "description": "ISNULL(T1.SATZ_ID, 0) * 1000 + 10*[SNAPSHOTS].[SnapshotID] + \r\nISNULL(T2.FILTER_MASK, 0)",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.cardio_control.3",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "cardio_control",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.cardio_id.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "cardio_id",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CARDIO_ID",
+      "isAggregate": false,
+      "description": "MAX([T1].[CARDIO_ID])",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.cardio_key",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "cardio_key",
+      "statement": "ISNULL(CONVERT(bigint, T2.CARDIO_ID) * 1000 + [SNAPSHOTS].[SnapshotID], 0)",
+      "isAggregate": false,
+      "description": "ISNULL(T2.CARDIO_ID, 0) * 1000 + [SNAPSHOTS].[SnapshotID]",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.control_type.3",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "control_type",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "risk_based_approach",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.date_from.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "date_from",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DATA_DATE",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "MAX([T1].[DATA_DATE])",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.finished.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "finished",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FINISH_DATE",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "MAX([T1].[LAST_FRZ_DATE])",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.is_actual",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "is_actual",
+      "statement": "CASE WHEN T4.SATZ_ID IS NOT NULL THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.SATZ_ID IS NOT NULL THEN 1 ELSE 0 END",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.organization.1",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "organization",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.organization_during_control.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "organization_during_control",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGANIZATION_DURING_CONTROL",
+      "isAggregate": false,
+      "description": "MAX([T1].[ORGANIZATION_DURING_CONTROL])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.progress.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "progress",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "PROGRESS",
+      "isAggregate": false,
+      "description": "ISNULL(T2.PROGRESS, 100)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.started.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "started",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "START_DATE",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(date, [T2].[START_DATE])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.status.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "status",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "STATUS",
+      "statement": "CASE @this WHEN 1 THEN 'Finished' WHEN 2 THEN 'Not finished' ELSE 'Not available' END",
+      "isAggregate": false,
+      "description": "CASE [T2].[STATUS] WHEN 1 THEN 'Finished' WHEN 2 THEN 'In progress' ELSE 'Not available' END",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.status_priority.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "status_priority",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "STATUS",
+      "isAggregate": false,
+      "description": "ISNULL(T2.STATUS, 1)",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.total_roles.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "total_roles",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "TOTAL_ROLES",
+      "isAggregate": false,
+      "description": "MAX([T1].[TOTAL_ROLES])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.url.2",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "columnName": "url",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CARDIO_ID",
+      "statement": "CASE WHEN DB_NAME() IN ('DB_IDM_Reporting_D_SQL', 'IDM_Reporting_DB_Learning') \r\nTHEN 'https://oneidm.bosch.com/recertification/train/check/'\r\nELSE 'https://oneidm.bosch.com/recertification/prod/check/' END + CONVERT(varchar(12), [T2].[CARDIO_ID])",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), NULL)",
+      "sequenceNumber": 19
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.2.1",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.CARDIO_HISTORY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_CARDIO_HISTORY_WH_ORGANIZATION"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.F_CARDIO_HISTORY.IDM.IDMWAREHOUSE.F_CARDIO_HISTORY",
+      "hashkeyParent": "DWH.F_CARDIO_HISTORY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "F_CARDIO_HISTORY",
+      "star_TransformationID_hash": "IDMWAREHOUSE.F_CARDIO_HISTORY",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

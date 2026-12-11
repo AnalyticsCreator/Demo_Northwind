@@ -1,0 +1,23 @@
+{
+  "hashkey": "REPORTS.User_Master_Data_CMS",
+  "hashkeyParent": "REPORTS",
+  "transTypeID": 3,
+  "schema_Name": "REPORTS",
+  "transformation_Name": "User_Master_Data_CMS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [REPORTS].[User_Master_Data_CMS] AS\r\nSELECT\r\n\tT1.[A_COMPANY],\r\n\tT1.[A_COUNTRY_CODE],\r\n\tT1.[A_LOCATION],\r\n\tT1.[A_LOCATION_CODE],\r\n\tT1.[ACCOUNT_EXPIRES],\r\n\tT1.[ACCOUNT_ID],\r\n\tT1.[account_id_manager],\r\n\tT1.[account_id_manager_deputy],\r\n\tT1.[ACCOUNTDISABLE],\r\n\tT1.[ACCOUNTID],\r\n\tT1.[ASSISTANT],\r\n\tT1.[ASSISTANT_PHONE],\r\n\tT1.[BEN_ID],\r\n\tT1.[BEN_SID],\r\n\tT1.[C_IS_PERSON],\r\n\tT1.[C_ORGUNITNAME_VALIDITY],\r\n\tT1.[CC_VALID],\r\n\tT1.[CONT_DIVISION],\r\n\tT1.[CostCenter],\r\n\tT1.[CREATE_DATE],\r\n\tT1.[CREATED],\r\n\tT1.[DELETED],\r\n\tT1.[DEPARTMENT],\r\n\tT1.[Description],\r\n\tT1.[DISPLAY_NAME],\r\n\tT1.[DOMAIN],\r\n\tT1.[EMAIL],\r\n\tT1.[EMPLOYEE_TYPE],\r\n\tT1.[EXFUNKTION],\r\n\tT1.[FIRST_NAME],\r\n\tT1.[fullname_manager],\r\n\tT1.[fullname_manager_deputy],\r\n\tT1.[GID],\r\n\tT1.[InternetAccess],\r\n\tT1.[Is Corason],\r\n\tT1.[Is Extras],\r\n\tT1.[Is Extrason],\r\n\tT1.[ISMAILBOXENABLED],\r\n\tT1.[LAST_NAME],\r\n\tT1.[LastLogonDate],\r\n\tT1.[LASTMODIFIED],\r\n\tT1.[Level1],\r\n\tT1.[Level2],\r\n\tT1.[Level3],\r\n\tT1.[Level4],\r\n\tT1.[Level5],\r\n\tT1.[Level6],\r\n\tT1.[Level7],\r\n\tT1.[LOGINSCRIPT],\r\n\tT1.[Mobile_Phone_num],\r\n\tT1.[MSXRECIPIENTTYPDET],\r\n\tT1.[O_COUNTRY_CODE],\r\n\tT1.[O_LOCATION],\r\n\tT1.[O_LOCATION_CODE],\r\n\tT1.[ORGID],\r\n\tT1.[ORGUNITNAME],\r\n\tT1.[OWNERPID],\r\n\tT1.[PARENT_ID],\r\n\tT1.[PasswordLastSet],\r\n\tT1.[PasswordNeverExpires],\r\n\tT1.[Person_Status],\r\n\tT1.[PERSON_STATUS_ID],\r\n\tT1.[PERSONALCATEGORY],\r\n\tT1.[PID],\r\n\tT1.[R_P_DELETED],\r\n\tT1.[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\tT1.[ResponsiblePerson],\r\n\tT1.[SAPPNR],\r\n\tT1.[Source],\r\n\tT1.[TARGET_SYSTEM_ID],\r\n\tT1.[TITLE],\r\n\tT1.[USER_CATEGORY_NAME],\r\n\tT1.[USER_ID],\r\n\tT1.[USER_USAGE]\r\nFROM\r\n\t[DWH].[User_Master_Data_CMS_T] T1",
+  "table_hash": "REPORTS.User_Master_Data_CMS",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.User_Master_Data_CMS_V",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

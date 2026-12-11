@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.HIST_KPI",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "HIST_KPI",
+  "noBreakOnError": true,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

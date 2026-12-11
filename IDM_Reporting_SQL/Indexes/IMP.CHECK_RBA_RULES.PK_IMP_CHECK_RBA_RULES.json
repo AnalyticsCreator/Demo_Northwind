@@ -1,0 +1,21 @@
+{
+  "hashkey": "IMP.CHECK_RBA_RULES.PK_IMP_CHECK_RBA_RULES",
+  "table_hash": "IMP.CHECK_RBA_RULES",
+  "index_Name": "PK_IMP_CHECK_RBA_RULES",
+  "isClustered": true,
+  "isUnique": false,
+  "isPK": true,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "CHECK_RBA_RULES.PK_IMP_CHECK_RBA_RULES.1",
+      "hashkeyParent": "IMP.CHECK_RBA_RULES.PK_IMP_CHECK_RBA_RULES",
+      "column_Name": "ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

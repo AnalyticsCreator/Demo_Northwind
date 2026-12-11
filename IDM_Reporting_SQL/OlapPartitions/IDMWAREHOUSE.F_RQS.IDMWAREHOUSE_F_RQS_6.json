@@ -1,0 +1,7 @@
+{
+  "hashkey": "IDMWAREHOUSE.F_RQS.IDMWAREHOUSE_F_RQS_6",
+  "table_hash": "IDMWAREHOUSE.F_RQS",
+  "name": "IDMWAREHOUSE_F_RQS_6",
+  "sql": "DECLARE\r\n\t@From bigint, \r\n\t@To bigint\r\nEXEC CFG.GET_OLAP_PARTITION_PARAMETER 'IDMWAREHOUSE', 'F_RQS', 6, @From OUT, @To OUT\r\nSELECT * FROM [IDMWAREHOUSE].[F_RQS] WHERE [FK_RQS] > @From AND [FK_RQS] <= @To OPTION(USE HINT('ENABLE_PARALLEL_PLAN_PREFERENCE'))",
+  "use_existing": 0
+}

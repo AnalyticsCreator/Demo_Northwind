@@ -1,0 +1,188 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+  "hashkeyParent": "RBW_CARDIO_EXTERNAL",
+  "sourceTypeID": 1,
+  "source_Schema": "RBW_CARDIO_EXTERNAL",
+  "source_Name": "WH_TARGET_SYSTEM_2",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": true,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.ACC_WORKFLOW_TYPE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "ACC_WORKFLOW_TYPE",
+      "typeID": 225,
+      "character_Maximum_Length": 255,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.CREATED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "CREATED",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.DELETED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "DELETED",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.DESC_EN",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "DESC_EN",
+      "typeID": 225,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": false,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.DESC_LOCAL",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "DESC_LOCAL",
+      "typeID": 225,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": false,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.DISPLAY_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "DISPLAY_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": false,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.IDM_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "IDM_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": false,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.IDM_INTEGRATION_TYPE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "IDM_INTEGRATION_TYPE",
+      "typeID": 225,
+      "character_Maximum_Length": 50,
+      "is_Nullable": false,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.IS_IDM",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "IS_IDM",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": false,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.MODIFIED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "MODIFIED",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.NEEDS_APPROVAL",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "NEEDS_APPROVAL",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.NEEDS_NDA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "NEEDS_NDA",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.QSYSTEM",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "QSYSTEM",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.RESPONSIBLE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "RESPONSIBLE",
+      "typeID": 225,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": false,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.TARGET_SYSTEM_TYPE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "TARGET_SYSTEM_TYPE",
+      "typeID": 225,
+      "character_Maximum_Length": 31,
+      "is_Nullable": false,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.TECH_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "TECH_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": false,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.WTS_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "WTS_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2.WTS_LEGACY_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_2",
+      "column_Name": "WTS_LEGACY_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": false,
+      "orderNr": 17,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

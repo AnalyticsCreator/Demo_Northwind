@@ -1,0 +1,151 @@
+{
+  "hashkey": "TRN.CADRIO_LAST_DATE",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "CADRIO_LAST_DATE",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [TRN].[CADRIO_LAST_DATE] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[ORG_ID] = ISNULL([T1].[ORGID], 0),\r\n\t[date_mgr] = MAX(CASE WHEN T2.FILTER_MASK IN (1, 16) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_mor] = MAX(CASE WHEN T2.FILTER_MASK IN (2, 32) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_mgr_mover] = MAX(CASE WHEN T2.FILTER_MASK IN (4, 64) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_mor_mover] = MAX(CASE WHEN T2.FILTER_MASK IN (8, 128) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_rba_mgr] = MAX(CASE WHEN T2.FILTER_MASK IN (1, 16) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_rba_mor] = MAX(CASE WHEN T2.FILTER_MASK IN (2, 32) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_rba_mgr_mover] = MAX(CASE WHEN T2.FILTER_MASK IN (4, 64) THEN T2.DATA_DATE ELSE '20200101' END),\r\n\t[date_rba_mor_mover] = MAX(CASE WHEN T2.FILTER_MASK IN (8, 128) THEN T2.DATA_DATE ELSE '20200101' END)\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_ORGANIZATION] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[CARDIO_HISTORY] [T2] (NOLOCK) ON \r\n\t\t[T2].[ORG_ID] = T1.[ORGID] AND \r\n\t\tT2.FINISH_DATE >= T2.START_DATE AND\r\nT2.PROGRESS = 100 AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\nGROUP BY\r\n\t\t[SNAPSHOTS].[SnapshotID],\r\n\tISNULL([T1].[ORGID], 0)",
+  "persistTable_Name": "CADRIO_LAST_DATE_T",
+  "persistPackage_Name": "PERS_TRN_CADRIO_LAST_DATE",
+  "table_hash": "TRN.CADRIO_LAST_DATE",
+  "persistTable_hash": "TRN.CADRIO_LAST_DATE_T",
+  "persistPackage_hash": "PERS_TRN_CADRIO_LAST_DATE",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.1",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.2",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.CARDIO_HISTORY",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "filter_Statement": "T2.FINISH_DATE >= T2.START_DATE AND\r\nT2.PROGRESS = 100",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.ORG_ID.1",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "ORG_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_mgr",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_mgr",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (1, 16) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') = 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (1, 4, 16, 64) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_mgr_mover",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_mgr_mover",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (4, 64) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') = 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (4, 64) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_mor",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_mor",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (2, 32) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') = 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (2, 8, 32, 128) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_mor_mover",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_mor_mover",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (8, 128) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') = 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (8, 128) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_rba_mgr",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_rba_mgr",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (1, 16) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') <> 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (1, 4, 16, 64) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_rba_mgr_mover",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_rba_mgr_mover",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (4, 64) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') <> 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (4, 64) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_rba_mor",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_rba_mor",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (2, 32) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') <> 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (2, 8, 32, 128) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.date_rba_mor_mover",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "columnName": "date_rba_mor_mover",
+      "statement": "MAX(CASE WHEN T2.FILTER_MASK IN (8, 128) THEN T2.DATA_DATE ELSE '20200101' END)",
+      "isAggregate": true,
+      "description": "MAX(CASE WHEN ISNULL(T2.RISK_BASED_APPROACH, '') <> 'BBM' THEN NULL WHEN T1.FILTER_MASK IN (8, 128) THEN ISNULL(T1.DATA_FROM, T1.STARTED) ELSE '20200101' END)",
+      "sequenceNumber": 11
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "TRN.CADRIO_LAST_DATE.2.1",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.CARDIO_HISTORY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_CARDIO_HISTORY_WH_ORGANIZATION"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

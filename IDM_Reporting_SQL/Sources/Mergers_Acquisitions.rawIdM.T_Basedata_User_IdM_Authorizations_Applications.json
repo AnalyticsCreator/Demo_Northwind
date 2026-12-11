@@ -1,0 +1,75 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+  "hashkeyParent": "Mergers_Acquisitions",
+  "sourceTypeID": 1,
+  "source_Schema": "rawIdM",
+  "source_Name": "T_Basedata_User_IdM_Authorizations_Applications",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.App Description",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+      "column_Name": "App Description",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.Application",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+      "column_Name": "Application",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.Application Owner",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+      "column_Name": "Application Owner",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.ApplicationID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+      "column_Name": "ApplicationID",
+      "typeID": 120,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.Application_Category",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+      "column_Name": "Application_Category",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.ID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+      "column_Name": "ID",
+      "typeID": 115,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

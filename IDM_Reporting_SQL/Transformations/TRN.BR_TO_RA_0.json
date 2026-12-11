@@ -1,0 +1,23 @@
+{
+  "hashkey": "TRN.BR_TO_RA_0",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "BR_TO_RA_0",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[BR_TO_RA_0] AS\r\nSELECT 0 AS FK_RA",
+  "table_hash": "TRN.BR_TO_RA_0",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

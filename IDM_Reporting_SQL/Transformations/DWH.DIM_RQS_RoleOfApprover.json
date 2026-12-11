@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_RQS_RoleOfApprover",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RQS_RoleOfApprover",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RQS_RoleOfApprover] AS\r\nSELECT 0 AS SATZ_ID, 'NOT AVAILABLE' AS role_of_approver_original, '(not available)' As role_of_approver \r\nUNION ALL SELECT 1, 'RESPONSIBLE', 'Responsible' \r\nUNION ALL SELECT 2, 'RESPONSIBLE_DEPUTY', 'Deputy' \r\nUNION ALL SELECT 3, 'DELEGATE', 'Delegate' \r\nUNION ALL SELECT 4, 'DELEGATE_DEPUTY', 'Delegate Deputy' \r\nUNION ALL SELECT 5, 'ESCALATE_DEPUTY', 'Escalate Deputy'\r\nUNION ALL SELECT 6, 'NULL', '(not available)'\r\nUNION ALL SELECT 7, 'Deputy\t', 'Deputy'\r\nUNION ALL SELECT 8, 'Origin', 'Responsible'\r\n",
+  "table_hash": "DWH.DIM_RQS_RoleOfApprover",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_RQS_RoleOfApprover.IDM.IDMWAREHOUSE.DIM_RQS_RoleOfApprover",
+      "hashkeyParent": "DWH.DIM_RQS_RoleOfApprover",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_RQS_RoleOfApprover",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_RQS_RoleOfApprover",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

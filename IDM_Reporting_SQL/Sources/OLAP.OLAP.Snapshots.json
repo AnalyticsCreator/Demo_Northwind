@@ -1,0 +1,51 @@
+{
+  "hashkey": "OLAP.OLAP.Snapshots",
+  "hashkeyParent": "OLAP",
+  "sourceTypeID": 4,
+  "source_Schema": "OLAP",
+  "source_Name": "Snapshots",
+  "query": "EVALUATE\r\n(\r\n\tSELECTCOLUMNS\r\n\t(Snapshot, \r\n\t\"SnapshotID\", 'Snapshot'[id], \r\n\t\"Date\", 'Snapshot'[date],\r\n\t\"Snapshot_Name\", 'Snapshot'[snapshot],\r\n\t\"Description\", 'Snapshot'[description]\r\n\t)\r\n)\r\n\r\n\r\n",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OLAP.OLAP.Snapshots.[Date]",
+      "hashkeyParent": "OLAP.OLAP.Snapshots",
+      "column_Name": "[Date]",
+      "typeID": 621,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.Snapshots.[Description]",
+      "hashkeyParent": "OLAP.OLAP.Snapshots",
+      "column_Name": "[Description]",
+      "typeID": 614,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.Snapshots.[SnapshotID]",
+      "hashkeyParent": "OLAP.OLAP.Snapshots",
+      "column_Name": "[SnapshotID]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 0,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.Snapshots.[Snapshot_Name]",
+      "hashkeyParent": "OLAP.OLAP.Snapshots",
+      "column_Name": "[Snapshot_Name]",
+      "typeID": 614,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

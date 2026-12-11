@@ -1,0 +1,49 @@
+{
+  "hashkey": "DWH.MA_Finish",
+  "hashkeyParent": "DWH",
+  "tableTypeID": 3,
+  "schema_Name": "DWH",
+  "table_Name": "MA_Finish",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "DWH.MA_Finish.Date",
+      "hashkeyParent": "DWH.MA_Finish",
+      "column_Name": "Date",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "DWH.MA_Finish.Status",
+      "hashkeyParent": "DWH.MA_Finish",
+      "column_Name": "Status",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

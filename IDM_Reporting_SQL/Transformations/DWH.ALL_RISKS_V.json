@@ -1,0 +1,72 @@
+{
+  "hashkey": "DWH.ALL_RISKS_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "ALL_RISKS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[ALL_RISKS_V] AS\r\nSELECT ID = 0, RISKS = '', NORISKS = 'ADA, CAA, CCA, CUA, SEA'\r\nUNION ALL SELECT 1, 'SEA', 'ADA, CAA, CCA, CUA'\r\nUNION ALL SELECT 2, 'CUA', 'ADA, CAA, CCA, SEA'\r\nUNION ALL SELECT 3, 'CUA, SEA', 'ADA, CAA, CCA'\r\nUNION ALL SELECT 4, 'CCA', 'ADA, CAA, CUA, SEA'\r\nUNION ALL SELECT 5, 'CCA, SEA', 'ADA, CAA, CUA'\r\nUNION ALL SELECT 6, 'CCA, CUA', 'ADA, CAA, SEA'\r\nUNION ALL SELECT 7, 'CCA, CUA, SEA', 'ADA, CAA'\r\nUNION ALL SELECT 8, 'CAA', 'ADA, CCA, CUA, SEA'\r\nUNION ALL SELECT 9, 'CAA, SEA', 'ADA, CCA, CUA'\r\nUNION ALL SELECT 10, 'CAA, CUA', 'ADA, CCA, SEA'\r\nUNION ALL SELECT 11, 'CAA, CUA, SEA', 'ADA, CCA'\r\nUNION ALL SELECT 12, 'CAA, CCA', 'ADA, CUA, SEA'\r\nUNION ALL SELECT 13, 'CAA, CCA, SEA', 'ADA, CUA'\r\nUNION ALL SELECT 14, 'CAA, CCA, CUA', 'ADA, SEA'\r\nUNION ALL SELECT 15, 'CAA, CCA, CUA, SEA', 'ADA'\r\nUNION ALL SELECT 16, 'ADA', 'CAA, CCA, CUA, SEA'\r\nUNION ALL SELECT 17, 'ADA, SEA', 'CAA, CCA, CUA'\r\nUNION ALL SELECT 18, 'ADA, CUA', 'CAA, CCA, SEA'\r\nUNION ALL SELECT 19, 'ADA, CUA, SEA', 'CAA, CCA'\r\nUNION ALL SELECT 20, 'ADA, CCA', 'CAA, CUA, SEA'\r\nUNION ALL SELECT 21, 'ADA, CCA, SEA', 'CAA, CUA'\r\nUNION ALL SELECT 22, 'ADA, CCA, CUA', 'CAA, SEA'\r\nUNION ALL SELECT 23, 'ADA, CCA, CUA, SEA', 'CAA'\r\nUNION ALL SELECT 24, 'ADA, CAA', 'CCA, CUA, SEA'\r\nUNION ALL SELECT 25, 'ADA, CAA, SEA', 'CCA, CUA'\r\nUNION ALL SELECT 26, 'ADA, CAA, CUA', 'CCA, SEA'\r\nUNION ALL SELECT 27, 'ADA, CAA, CUA, SEA', 'CCA'\r\nUNION ALL SELECT 28, 'ADA, CAA, CCA', 'CUA, SEA'\r\nUNION ALL SELECT 29, 'ADA, CAA, CCA, SEA', 'CUA'\r\nUNION ALL SELECT 30, 'ADA, CAA, CCA, CUA', 'SEA'\r\nUNION ALL SELECT 31, 'ADA, CAA, CCA, CUA, SEA', ''",
+  "table_hash": "DWH.ALL_RISKS_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.ALL_RISKS_V.IDM.IDMWAREHOUSE.ALL_RISKS_V",
+      "hashkeyParent": "DWH.ALL_RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "ALL_RISKS_V",
+      "star_TransformationID_hash": "IDMWAREHOUSE.ALL_RISKS_V",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.ALL_RISKS_V.IDM.IDMWAREHOUSE.Risk Types BR",
+      "hashkeyParent": "DWH.ALL_RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Types BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Types BR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.ALL_RISKS_V.IDM.IDMWAREHOUSE.Risk Types BR assigned",
+      "hashkeyParent": "DWH.ALL_RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Types BR assigned",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Types BR assigned",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.ALL_RISKS_V.IDM.IDMWAREHOUSE.Risk Types IDM",
+      "hashkeyParent": "DWH.ALL_RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Types IDM",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Types IDM",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.ALL_RISKS_V.IDM.IDMWAREHOUSE.Risk Types Owner ResOw",
+      "hashkeyParent": "DWH.ALL_RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Types Owner ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Types Owner ResOw",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.ALL_RISKS_V.IDM.IDMWAREHOUSE.Risk Types Resource ResOw",
+      "hashkeyParent": "DWH.ALL_RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Types Resource ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Types Resource ResOw",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

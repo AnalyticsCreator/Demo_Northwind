@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_INTEGRATION_DEPTH",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_INTEGRATION_DEPTH] AS\r\nSELECT\r\n\tT1.[ID],\r\n\tT1.[Name]\r\nFROM\r\n\t[DWH].[DIM_INTEGRATION_DEPTH] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_INTEGRATION_DEPTH",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

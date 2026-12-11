@@ -1,0 +1,7 @@
+{
+  "hashkey": "Check_SnapshotHash",
+  "macroName": "Check_SnapshotHash",
+  "languageID": 2,
+  "statement": "SnapshotHash <= CASE WHEN EXISTS (SELECT 1 FROM IDMWAREHOUSE.Snapshot WHERE SATZ_ID > 1) THEN 1000000 ELSE 1999 END",
+  "use_existing": 0
+}

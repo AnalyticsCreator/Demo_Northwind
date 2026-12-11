@@ -1,0 +1,47 @@
+{
+  "hashkey": "IMP.BRM_EXPORT_LOG",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 1,
+  "schema_Name": "IMP",
+  "table_Name": "BRM_EXPORT_LOG",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.BRM_EXPORT_LOG.Date",
+      "hashkeyParent": "IMP.BRM_EXPORT_LOG",
+      "column_Name": "Date",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IMP.BRM_EXPORT_LOG.Status",
+      "hashkeyParent": "IMP.BRM_EXPORT_LOG",
+      "column_Name": "Status",
+      "typeID": 120,
+      "character_Maximum_Length": 20,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

@@ -1,0 +1,9 @@
+{
+  "hashkey": "CMS",
+  "connectorName": "CMS",
+  "connectionString": "Provider=OraOLEDB.Oracle;Data Source=(DESCRIPTION=(ADDRESS_LIST=(ADDRESS=(PROTOCOL=TCP)(HOST=rb0orarac34.de.bosch.com)(PORT=38000)))(CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=ITCW_rb0orarac34.de.bosch.com)));User Id=CMS_IDMREP_R;Password=\"#CMS#\"",
+  "connectorTypeID": 2,
+  "quotedIdentifier": "\"",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

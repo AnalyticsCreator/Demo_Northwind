@@ -1,0 +1,202 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+  "hashkeyParent": "EXPORT_CARDIO",
+  "table_hash": "CARDIO.WH_USER",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"RBW_CARDIO_EXTERNAL\".\"WH_USER_2\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.BCD_GUID.BCD_GUID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "BCD_GUID",
+      "table_column_name": "BCD_GUID"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.COMPANY.COMPANY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "COMPANY",
+      "table_column_name": "COMPANY"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.COSTCENTER.COSTCENTER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "COSTCENTER",
+      "table_column_name": "COSTCENTER"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.COUNTRY.COUNTRY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "COUNTRY",
+      "table_column_name": "COUNTRY"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.CREATED.CREATED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.DELETED.DELETED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "DELETED",
+      "table_column_name": "DELETED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.FIRSTNAME.FIRSTNAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "FIRSTNAME",
+      "table_column_name": "FIRSTNAME"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.FULLNAME.FULLNAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "FULLNAME",
+      "table_column_name": "FULLNAME"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.IS_ACTIVE.IS_ACTIVE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "IS_ACTIVE",
+      "table_column_name": "IS_ACTIVE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.IS_DISABLED.IS_DISABLED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "IS_DISABLED",
+      "table_column_name": "IS_DISABLED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.IS_PORTAL_HIDDEN.IS_PORTAL_HIDDEN",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "IS_PORTAL_HIDDEN",
+      "table_column_name": "IS_PORTAL_HIDDEN"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.IS_SIM_MNG.IS_SIM_MNG",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "IS_SIM_MNG",
+      "table_column_name": "IS_SIM_MNG"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.LASTNAME.LASTNAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "LASTNAME",
+      "table_column_name": "LASTNAME"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.LAST_ORG_CHANGE.LAST_ORG_CHANGE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "LAST_ORG_CHANGE",
+      "table_column_name": "LAST_ORG_CHANGE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.LOCALE.LOCALE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "LOCALE",
+      "table_column_name": "LOCALE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.LOCATION.LOCATION",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "LOCATION",
+      "table_column_name": "LOCATION"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.LOCKED.LOCKED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "LOCKED",
+      "table_column_name": "LOCKED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.MAIL.MAIL",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "MAIL",
+      "table_column_name": "MAIL"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.MODIFIED.MODIFIED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "MODIFIED",
+      "table_column_name": "MODIFIED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.ORIG_LOCATION.ORIG_LOCATION",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "ORIG_LOCATION",
+      "table_column_name": "ORIG_LOCATION"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.OTHER_PHONE.OTHER_PHONE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "OTHER_PHONE",
+      "table_column_name": "OTHER_PHONE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.PERSON_CATEGORY_DESCRIPTION.DESCRIPTION",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "PERSON_CATEGORY_DESCRIPTION",
+      "table_column_name": "DESCRIPTION"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.PERS_CATEGORY.PERS_CATEGORY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "PERS_CATEGORY",
+      "table_column_name": "PERS_CATEGORY"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.PERS_NO.PERS_NO",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "PERS_NO",
+      "table_column_name": "PERS_NO"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.PHONE.PHONE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "PHONE",
+      "table_column_name": "PHONE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.POSTALCODE.POSTALCODE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "POSTALCODE",
+      "table_column_name": "POSTALCODE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.STATE.STATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "STATE",
+      "table_column_name": "STATE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.STREET.STREET",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "STREET",
+      "table_column_name": "STREET"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.TITLE.TITLE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "TITLE",
+      "table_column_name": "TITLE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.WO_ID.WO_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "WO_ID",
+      "table_column_name": "WO_ID"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO.WU_ID.WU_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_USER_2.EXPORT_CARDIO",
+      "source_column_name": "WU_ID",
+      "table_column_name": "WU_ID"
+    }
+  ]
+}

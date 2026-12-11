@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.Redundant_Assignments_Filtered",
+  "hashkeyParent": "PERS_Redundant_Assignments",
+  "package_hash": "PERS_Redundant_Assignments",
+  "transformation_hash": "DWH.Redundant_Assignments_Filtered",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

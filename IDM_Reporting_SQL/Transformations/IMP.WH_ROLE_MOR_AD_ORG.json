@@ -1,0 +1,80 @@
+{
+  "hashkey": "IMP.WH_ROLE_MOR_AD_ORG",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "WH_ROLE_MOR_AD_ORG",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[WH_ROLE_MOR_AD_ORG] AS\r\nSELECT\r\n\t[ID] = [T1].[ID],\r\n\t[MASTER_OF_ROLE_ID] = [T2].[ID],\r\n\t[MASTER_OF_ROLE_ORGID] = [T1].[MASTER_OF_ROLE_ORGID]\r\nFROM\r\n\t[IMP].[WH_ROLE_MOR_AD] [T1] (NOLOCK)\r\n\tINNER JOIN [IMP_ONEIDM].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\tTRY_CONVERT(int, REPLACE([T2].[ORGID], 'M', '-')) = T1.MASTER_OF_ROLE_ORGID\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP.WH_ROLE_MOR_AD_ORG",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD_ORG.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD_ORG",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.WH_ROLE_MOR_AD",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD_ORG.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD_ORG",
+      "sequenceNumber": 2,
+      "table_hash": "IMP_ONEIDM.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "TRY_CONVERT(int, REPLACE([T2].[ORGID], 'M', '-')) = T1.MASTER_OF_ROLE_ORGID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD_ORG.ID.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD_ORG",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD_ORG.MASTER_OF_ROLE_ID.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD_ORG",
+      "columnName": "MASTER_OF_ROLE_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_AD_ORG.MASTER_OF_ROLE_ORGID.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_AD_ORG",
+      "columnName": "MASTER_OF_ROLE_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MASTER_OF_ROLE_ORGID",
+      "isAggregate": false,
+      "description": "MAX([T1].[MoROrgID])",
+      "sequenceNumber": 3
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

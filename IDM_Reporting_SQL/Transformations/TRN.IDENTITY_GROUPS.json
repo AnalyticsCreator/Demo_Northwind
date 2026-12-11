@@ -1,0 +1,23 @@
+{
+  "hashkey": "TRN.IDENTITY_GROUPS",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "IDENTITY_GROUPS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[IDENTITY_GROUPS] AS\r\nSELECT [identity_group] = 'Person Internal', [identity_type_in_idm] = 'PersCat_01_GID', [identity_type] = 'Internal identity'\nUNION ALL SELECT 'Person Internal', 'PersCat_02_GID', 'Open-source identity (OSU)'\nUNION ALL SELECT 'Person Internal', 'PersCat_04_GID', 'Internal identity with fixed-term contract'\nUNION ALL SELECT 'Person Internal', 'PersCat_19_GID', 'Basic identity'\nUNION ALL SELECT 'Person Internal-Unvalidated', 'PersCat_01', 'Internal identity unvalidated identity'\nUNION ALL SELECT 'Person Internal-Unvalidated', 'PersCat_02', 'Open-source identity (OSU) unvalidated identity'\nUNION ALL SELECT 'Person Internal-Unvalidated', 'PersCat_04', 'Internal identity with fixed-term contract unvalidated identity'\nUNION ALL SELECT 'Person Internal-Unvalidated', 'PersCat_19', 'Basic identity unvalidated identity'\nUNION ALL SELECT 'Person External', 'PersCat_03', 'External identity'\nUNION ALL SELECT 'Person External', 'PersCat_21', 'External collaboration identity'\nUNION ALL SELECT 'Person External', 'PersCat_15', 'RB subsidiary employee'\nUNION ALL SELECT 'Person External', 'PersCat_16', 'RB business partner'\nUNION ALL SELECT 'Person Joint venture', 'PersCat_17', 'Joint venture identity'\nUNION ALL SELECT 'Person Inherited', 'PersCat_10', 'Admin identity'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_05', 'System identity (for kiosk)'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_06', 'System identity (with BCD account)'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_07', 'Equipment'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_08', 'Room'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_09', 'Communication identity'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_11', 'Shared account'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_12', 'Test identity'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_13', 'Training identity'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_14', 'System identity (without BCD account)'\nUNION ALL SELECT 'Non-Person Internal', 'PersCat_18', 'Bot'\nUNION ALL SELECT 'Person External', 'PersCat_20', 'Additional external identity'\nUNION ALL SELECT 'Person External', 'PersCat_35', 'B2B identity'\nUNION ALL SELECT 'Person External', 'PersCat_45', 'SupplyOn'\nUNION ALL SELECT '(unavailable - missing user master data)', '(unavailable - missing user master data)', '(unavailable - missing user master data)'",
+  "table_hash": "TRN.IDENTITY_GROUPS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

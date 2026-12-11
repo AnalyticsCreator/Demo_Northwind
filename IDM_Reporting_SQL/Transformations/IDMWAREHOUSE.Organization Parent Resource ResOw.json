@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Organization Parent Resource ResOw",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Organization Parent Resource ResOw",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Organization Parent Resource ResOw] AS\r\nSELECT\r\n\tT1.[DAT_BIS_HIST],\r\n\tT1.[department],\r\n\tT1.[id],\r\n\tT1.[is_app_owner],\r\n\tT1.[level],\r\n\tT1.[parent_id]\r\nFROM\r\n\t[DWH].[DIM_ORGANIZATION_TOP_T] T1\r\nWHERE\r\n\tDAT_BIS_HIST >= (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT)",
+  "table_hash": "IDMWAREHOUSE.Organization Parent Resource ResOw",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_ORGANIZATION_TOP",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

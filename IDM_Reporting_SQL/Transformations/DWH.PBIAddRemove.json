@@ -1,0 +1,65 @@
+{
+  "hashkey": "DWH.PBIAddRemove",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBIAddRemove",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBIAddRemove] AS\r\nSELECT\r\n\t[Sort] = [T1].[Sort],\r\n\t[Value] = [T1].[Value]\r\nFROM\r\n\t[PBI].[PBIAddRemove] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBIAddRemove",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBIAddRemove.1",
+      "hashkeyParent": "DWH.PBIAddRemove",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBIAddRemove",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBIAddRemove.Sort.1",
+      "hashkeyParent": "DWH.PBIAddRemove",
+      "columnName": "Sort",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Sort",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.PBIAddRemove.Value.1",
+      "hashkeyParent": "DWH.PBIAddRemove",
+      "columnName": "Value",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Value",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBIAddRemove.ANALYTICS.ANALYTICS.PBIAddRemove",
+      "hashkeyParent": "DWH.PBIAddRemove",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBIAddRemove",
+      "star_TransformationID_hash": "ANALYTICS.PBIAddRemove",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

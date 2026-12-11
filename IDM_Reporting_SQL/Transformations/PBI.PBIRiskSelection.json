@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIRiskSelection",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIRiskSelection",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIRiskSelection] AS\r\nSELECT [ADA] ='ADA', [CAA] = 'CAA', [CCA] = 'CCA', [CUA] = 'CUA', [SEA] = 'SEA'",
+  "table_hash": "PBI.PBIRiskSelection",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

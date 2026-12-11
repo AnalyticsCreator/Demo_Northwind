@@ -1,0 +1,18 @@
+{
+  "hashkey": "Unused",
+  "name": "Unused",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Unused.DWH.DIM_Calendar_V",
+      "hashkeyParent": "Unused",
+      "object_hash": "Object;4;DWH.DIM_Calendar_V",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

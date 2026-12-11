@@ -1,0 +1,10 @@
+{
+  "hashkey": "PERS_MV_ROA_TO_ORG.GET_RA_SAMPLES",
+  "package_hash": "PERS_MV_ROA_TO_ORG",
+  "childPackage_hash": "GET_RA_SAMPLES",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": true,
+  "use_existing": 0
+}

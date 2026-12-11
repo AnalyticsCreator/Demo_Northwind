@@ -1,0 +1,8 @@
+{
+  "hashkey": "GetSnapshotHash",
+  "macroName": "GetSnapshotHash",
+  "languageID": 2,
+  "statement": "(SELECT MIN(SNAPSHOTS.SnapshotID)*1000 + MAX(SNAPSHOTS.SnapshotID) FROM CFG.SNAPSHOTS WHERE Date BETWEEN :1 AND :2)",
+  "table_hash": "DWH.SnapshotHash",
+  "use_existing": 0
+}

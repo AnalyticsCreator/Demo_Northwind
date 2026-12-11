@@ -1,0 +1,172 @@
+{
+  "hashkey": "DWH.DIM_BR_Catalog",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_BR_Catalog",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_BR_Catalog] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[Catalog admin] = [T1].[OWNER_ACCOUNT_ID],\r\n\t[Location of BR] = [T1].[OWNER_LOCATION],\r\n\t[enabled] = CASE [T1].[IsEnabledForCertification] WHEN 1 THEN 'Y' ELSE 'N' END,\r\n\t[id] = [T1].[ID],\r\n\t[Catalog name] = [T1].[Name],\r\n\t[SATZ_ID] = ISNULL([T1].[SATZ_ID], 0),\r\n\t[Catalog owner] = [T1].[OWNER_DEPARTMENT]\r\nFROM\r\n\t[FLT].[BRM_BusinessRoleCatalog] [T1] (NOLOCK)\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[Catalog admin] = NULL,\r\n\t[Location of BR] = NULL,\r\n\t[enabled] = NULL,\r\n\t[id] = NULL,\r\n\t[Catalog name] = NULL,\r\n\t[SATZ_ID] = 0,\r\n\t[Catalog owner] = NULL",
+  "table_hash": "DWH.DIM_BR_Catalog",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.BRM_BusinessRoleCatalog",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.Catalog admin.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "Catalog admin",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.Catalog name.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "Catalog name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.Catalog owner.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "Catalog owner",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "C_LAC_UFC: End of validity period",
+      "sequenceNumber": 1,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "C_LAC_UFC: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.Location of BR.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "Location of BR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_LOCATION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T1].[SATZ_ID], 0)",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.enabled.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "enabled",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsEnabledForCertification",
+      "statement": "CASE @this WHEN 1 THEN 'Y' ELSE 'N' END",
+      "isAggregate": false,
+      "description": "CASE [T1].[IsEnabledForCertification] WHEN 1 THEN 'Y' ELSE 'N' END",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.id.1",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "columnName": "id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 7,
+      "pK_Ordinal_Position": 1
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.IDM.IDMWAREHOUSE.Business Role Catalog Assignment",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Business Role Catalog Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Business Role Catalog Assignment",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.IDM.IDMWAREHOUSE.Business Role Catalog Candidate",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Business Role Catalog Candidate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Business Role Catalog Candidate",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.IDM.IDMWAREHOUSE.Business Role Catalog RA",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Business Role Catalog RA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Business Role Catalog RA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BR_Catalog.IDM.IDMWAREHOUSE.DIM_BR_Catalog",
+      "hashkeyParent": "DWH.DIM_BR_Catalog",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_BR_Catalog",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_BR_Catalog",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

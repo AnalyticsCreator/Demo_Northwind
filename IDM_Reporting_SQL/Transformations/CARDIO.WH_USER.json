@@ -1,0 +1,23 @@
+{
+  "hashkey": "CARDIO.WH_USER",
+  "hashkeyParent": "CARDIO",
+  "transTypeID": 3,
+  "schema_Name": "CARDIO",
+  "transformation_Name": "WH_USER",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [CARDIO].[WH_USER] AS\r\nSELECT\r\n\tT1.[WU_ID],\r\n\tT1.[CREATED],\r\n\tT1.[DELETED],\r\n\tT1.[MODIFIED],\r\n\tT1.[ACCOUNT_ID],\r\n\tT1.[IS_ACTIVE],\r\n\tT1.[ORIG_LOCATION],\r\n\tT1.[COMPANY],\r\n\tT1.[COSTCENTER],\r\n\tT1.[COUNTRY],\r\n\tT1.[FIRSTNAME],\r\n\tT1.[FULLNAME],\r\n\tT1.[LASTNAME],\r\n\tT1.[LOCATION],\r\n\tT1.[MAIL],\r\n\tT1.[OTHER_PHONE],\r\n\tT1.[PERS_CATEGORY],\r\n\tT1.[POSTALCODE],\r\n\tT1.[TITLE],\r\n\tT1.[STATE],\r\n\tT1.[STREET],\r\n\tT1.[PHONE],\r\n\tT1.[WO_ID],\r\n\tT1.[LAST_ORG_CHANGE],\r\n\tT1.[PERS_NO],\r\n\tT1.[LOCKED],\r\n\tT1.[LOCALE],\r\n\tT1.[IS_SIM_MNG],\r\n\tT1.[IS_PORTAL_HIDDEN],\r\n\tT1.[IS_DISABLED],\r\n\tT1.[BCD_GUID],\r\n\tT1.[DESCRIPTION]\r\nFROM\r\n\t[DWH].[WH_USER_CARDIO] T1",
+  "table_hash": "CARDIO.WH_USER",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.WH_USER_CARDIO",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

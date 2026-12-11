@@ -1,0 +1,543 @@
+{
+  "hashkey": "DWH.DIM_RQS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RQS",
+  "createDummyEntry": true,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RQS] AS\r\nSELECT\r\n\t[Applicant] = RTRIM(LTRIM(ISNULL([T1].[Applicant], ''))),\r\n\t[ApprovalComment] = RTRIM(LTRIM(ISNULL([T1].[ApprovalComment], ''))),\r\n\t[ApprovalDecision] = RTRIM(LTRIM(ISNULL([T1].[ApprovalDecision], ''))),\r\n\t[ApprovalReason] = RTRIM(LTRIM(ISNULL([T1].[ApprovalReason], ''))),\r\n\t[Approver] = RTRIM(LTRIM(ISNULL([T1].[Approver], ''))),\r\n\t[Beneficary] = RTRIM(LTRIM(ISNULL([T1].[Beneficary], ''))),\r\n\t[CombinedrequestID] = RTRIM(LTRIM(ISNULL([T1].[CombinedrequestID], ''))),\r\n\t[CustomizationVersion] = RTRIM(LTRIM(ISNULL([T1].[CustomizationVersion], ''))),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[DecisionDate] = CONVERT(date, [T1].[DecisionDate]),\r\n\t[LastModified] = CONVERT(date, [T1].[LastModified]),\r\n\t[ReasonForAplication] = RTRIM(LTRIM(ISNULL([T1].[ReasonForAplication], ''))),\r\n\t[RequestEnd] = CONVERT(date, [T1].[RequestEnd]),\r\n\t[RequestStart] = CONVERT(date, [T1].[RequestStart]),\r\n\t[RequestState] = RTRIM(LTRIM(ISNULL([T1].[RequestState], ''))),\r\n\t[RiskEvaluationID] = RTRIM(LTRIM(ISNULL([T1].[RiskEvaluationID], ''))),\r\n\t[Rolename] = RTRIM(LTRIM(ISNULL([T1].[Rolename], ''))),\r\n\t[RoleOfApprover] = RTRIM(LTRIM(ISNULL([T1].[RoleOfApprover], ''))),\r\n\t[SATZ_ID] = ISNULL([T1].[SATZ_ID], 0),\r\n\t[SinglerequestID] = RTRIM(LTRIM(ISNULL([T1].[SinglerequestID], ''))),\r\n\t[System] = ISNULL([T1].[System], '(unknown application)'),\r\n\t[Type] = RTRIM(LTRIM(ISNULL([T1].[Type], ''))),\r\n\t[WORKFLOWACTORTYPE] = RTRIM(LTRIM(ISNULL([T1].[WORKFLOWACTORTYPE], ''))),\r\n\t[WorkflowStepID] = RTRIM(LTRIM(ISNULL([T1].[WorkflowStepID], ''))),\r\n\t[Workflowtype] = RTRIM(LTRIM(ISNULL([T1].[Workflowtype], ''))),\r\n\t[Bulk_ID_GUID] = CASE WHEN [T1].[BulkID] IS NOT NULL THEN TRY_CONVERT(UNIQUEIDENTIFIER, [T1].[BulkID]) ELSE NULL END,\r\n\t[Bulk_ID_User] = CASE WHEN [T1].[BulkID] LIKE 'BULKID%' THEN \r\nREVERSE(PARSENAME(REVERSE(REPLACE([T1].[BulkID] , '_' , '.')), 2))\r\nELSE NULL END,\r\n\t[Bulk_ID_Date] = CASE WHEN [T1].[BulkID] LIKE 'BULKID%' THEN \r\nTRY_CONVERT(date, LEFT(REVERSE(PARSENAME(REVERSE(REPLACE([T1].[BulkID] , '_' , '.')), 3)), 8), 112)\r\nELSE NULL END,\r\n\t[Bulk_ID_SMT] = CASE WHEN [T1].[BulkID] LIKE 'INC%' AND PATINDEX('%[^a-z0-9]%', [T1].[BulkID]) > 0 THEN \r\nLEFT([T1].[BulkID], PATINDEX('%[^a-z0-9]%', [T1].[BulkID]) - 1)\r\nWHEN [T1].[BulkID] LIKE 'INC%' THEN [T1].[BulkID] ELSE NULL END,\r\n\t[Bulk_ID_RBEI_App] = CASE WHEN [T1].[BulkID] LIKE 'RBEI-BULK-%' AND CHARINDEX('-', [T1].[BulkID], 11) > 12 THEN \r\nSUBSTRING([T1].[BulkID], 11, CHARINDEX('-', [T1].[BulkID], 11) - 11) ELSE NULL END,\r\n\t[Bulk_ID_RBEI_Date] = CASE WHEN [T1].[BulkID] LIKE 'RBEI-BULK-%' THEN \r\nTRY_CONVERT(date, SUBSTRING([T1].[BulkID], CHARINDEX('-', [T1].[BulkID], 11) + 1, 10), 23) ELSE NULL END,\r\n\t[CurrentActor] = CASE WHEN T2.SATZ_ID IS NOT NULL THEN [T2].[CurrentActor] ELSE NULL END,\r\n\t[BulkID] = [T1].[BulkID],\r\n\t[is_oneidm] = ISNULL([T1].[is_oneidm], 0),\r\n\t[TargetSystemAccountID] = RTRIM(LTRIM(ISNULL([T1].[TargetSystemAccountID], ''))),\r\n\t[is_current_actor_exist] = CASE WHEN \r\nT2.SATZ_ID IS NOT NULL AND \r\nT2.SATZ_ID <> T1.SATZ_ID THEN 1\r\nELSE 0 END,\r\n\t[ValidFrom] = [T1].[ValidFrom],\r\n\t[ValidUntil] = [T1].[ValidUntil],\r\n\t[DecisionType] = RTRIM(LTRIM(ISNULL([T1].[DecisionType], ''))),\r\n\t[BulkApproval] = CASE [T1].[BulkApproval] \r\nWHEN 0 THEN 'normal' \r\nWHEN 1 THEN 'admin' \r\nWHEN 2 THEN 'simplified' \r\nELSE 'unknown' END\r\nFROM\r\n\t[FLT].[WH_RQS] [T1] (NOLOCK)\r\n\tLEFT JOIN [TRN].[RQS_CurrentActor] [T2] (NOLOCK) ON \r\n\t\tT2.SATZ_ID= T1.SATZ_ID\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\tT1.RequestStart >= CONVERT(date, DATEADD(yy, -2, GETDATE())) AND\r\n[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[Applicant] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ApprovalComment] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ApprovalDecision] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ApprovalReason] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Approver] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Beneficary] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[CombinedrequestID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[CustomizationVersion] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[DecisionDate] = CONVERT(date, NULL),\r\n\t[LastModified] = CONVERT(date, NULL),\r\n\t[ReasonForAplication] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[RequestEnd] = CONVERT(date, NULL),\r\n\t[RequestStart] = CONVERT(date, NULL),\r\n\t[RequestState] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[RiskEvaluationID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Rolename] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[RoleOfApprover] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[SATZ_ID] = 0,\r\n\t[SinglerequestID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[System] = NULL,\r\n\t[Type] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[WORKFLOWACTORTYPE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[WorkflowStepID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Workflowtype] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[Bulk_ID_GUID] = NULL,\r\n\t[Bulk_ID_User] = NULL,\r\n\t[Bulk_ID_Date] = NULL,\r\n\t[Bulk_ID_SMT] = NULL,\r\n\t[Bulk_ID_RBEI_App] = NULL,\r\n\t[Bulk_ID_RBEI_Date] = NULL,\r\n\t[CurrentActor] = NULL,\r\n\t[BulkID] = NULL,\r\n\t[is_oneidm] = ISNULL(NULL, 0),\r\n\t[TargetSystemAccountID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[is_current_actor_exist] = NULL,\r\n\t[ValidFrom] = NULL,\r\n\t[ValidUntil] = NULL,\r\n\t[DecisionType] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[BulkApproval] = NULL",
+  "table_hash": "DWH.DIM_RQS",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.RequestStart >= CONVERT(date, DATEADD(yy, -2, GETDATE())) AND\r\n[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_RQS.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_RQS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.2",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "sequenceNumber": 2,
+      "table_hash": "TRN.RQS_CurrentActor",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.SATZ_ID= T1.SATZ_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_RQS.Applicant.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Applicant",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Applicant",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.ApprovalComment.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "ApprovalComment",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalComment",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.ApprovalDecision.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "ApprovalDecision",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalDecision",
+      "isAggregate": false,
+      "description": "CAST([T2].[ApprovalDecision] AS NVARCHAR (255))",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.ApprovalReason.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "ApprovalReason",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalReason",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Approver.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Approver",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Approver",
+      "isAggregate": false,
+      "description": "CAST([T2].[Approver] AS NVARCHAR (500))",
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 3
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Beneficary.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Beneficary",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Beneficary",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.BulkApproval.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "BulkApproval",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkApproval",
+      "statement": "CASE @this \r\nWHEN 0 THEN 'normal' \r\nWHEN 1 THEN 'admin' \r\nWHEN 2 THEN 'simplified' \r\nELSE 'unknown' END",
+      "isAggregate": false,
+      "description": "CASE [T1].[BulkApproval] \r\nWHEN 0 THEN 'normal' \r\nWHEN 1 THEN 'admin' \r\nWHEN 2 THEN 'simplified' \r\nELSE 'unknown' END",
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.BulkID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "BulkID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "@this",
+      "isAggregate": false,
+      "description": "[T1].[BulkID]",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Bulk_ID_Date.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Bulk_ID_Date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "CASE WHEN [T1].[BulkID] LIKE 'BULKID%' THEN \r\nTRY_CONVERT(date, LEFT(REVERSE(PARSENAME(REVERSE(REPLACE([T1].[BulkID] , '_' , '.')), 3)), 8), 112)\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BulkID] LIKE 'BULKID%' THEN \r\nTRY_CONVERT(date, LEFT(REVERSE(PARSENAME(REVERSE(REPLACE([T1].[BulkID] , '_' , '.')), 3)), 8), 112)\r\nELSE NULL END",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Bulk_ID_GUID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Bulk_ID_GUID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "CASE WHEN [T1].[BulkID] IS NOT NULL THEN TRY_CONVERT(UNIQUEIDENTIFIER, [T1].[BulkID]) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BulkID] IS NOT NULL THEN TRY_CONVERT(UNIQUEIDENTIFIER, [T1].[BulkID]) ELSE NULL END",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Bulk_ID_RBEI_App.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Bulk_ID_RBEI_App",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "CASE WHEN [T1].[BulkID] LIKE 'RBEI-BULK-%' AND CHARINDEX('-', [T1].[BulkID], 11) > 12 THEN \r\nSUBSTRING([T1].[BulkID], 11, CHARINDEX('-', [T1].[BulkID], 11) - 11) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BulkID] LIKE 'RBEI-BULK-%' THEN \r\nSUBSTRING([T1].[BulkID], 11, CHARINDEX('-', [T1].[BulkID], 11) - 11) ELSE NULL END",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Bulk_ID_RBEI_Date.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Bulk_ID_RBEI_Date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "CASE WHEN [T1].[BulkID] LIKE 'RBEI-BULK-%' THEN \r\nTRY_CONVERT(date, SUBSTRING([T1].[BulkID], CHARINDEX('-', [T1].[BulkID], 11) + 1, 10), 23) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BulkID] LIKE 'RBEI-BULK-%' THEN \r\nTRY_CONVERT(date, SUBSTRING([T1].[BulkID], CHARINDEX('-', [T1].[BulkID], 11) + 1, 10), 23) ELSE NULL END",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Bulk_ID_SMT.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Bulk_ID_SMT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "CASE WHEN [T1].[BulkID] LIKE 'INC%' AND PATINDEX('%[^a-z0-9]%', [T1].[BulkID]) > 0 THEN \r\nLEFT([T1].[BulkID], PATINDEX('%[^a-z0-9]%', [T1].[BulkID]) - 1)\r\nWHEN [T1].[BulkID] LIKE 'INC%' THEN [T1].[BulkID] ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BulkID] LIKE 'INC%' AND PATINDEX('%[^a-z0-9]%', [T1].[BulkID]) > 0 THEN \r\nLEFT([T1].[BulkID], PATINDEX('%[^a-z0-9]%', [T1].[BulkID]) - 1)\r\nWHEN [T1].[BulkID] LIKE 'INC%' THEN [T1].[BulkID] ELSE NULL END",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Bulk_ID_User.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Bulk_ID_User",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "statement": "CASE WHEN [T1].[BulkID] LIKE 'BULKID%' THEN \r\nREVERSE(PARSENAME(REVERSE(REPLACE([T1].[BulkID] , '_' , '.')), 2))\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BulkID] LIKE 'BULKID%' THEN \r\nREVERSE(PARSENAME(REVERSE(REPLACE([T1].[BulkID] , '_' , '.')), 2))\r\nELSE NULL END",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.CombinedrequestID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "CombinedrequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CombinedrequestID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.CurrentActor.2",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "CurrentActor",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CurrentActor",
+      "statement": "CASE WHEN T2.SATZ_ID IS NOT NULL THEN @this ELSE NULL END",
+      "isAggregate": false,
+      "description": "[T2].[CurrentActor]",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.CustomizationVersion.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "CustomizationVersion",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CustomizationVersion",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_MappingOneIDM: End of validity period",
+      "sequenceNumber": 10,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_MappingOneIDM: Start of validity period",
+      "sequenceNumber": 11,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.DecisionDate.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "DecisionDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DecisionDate",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.DecisionType.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "DecisionType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DecisionType",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(16), NULL)",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.LastModified.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "LastModified",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastModified",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.ReasonForAplication.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "ReasonForAplication",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ReasonForAplication",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.RequestEnd.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "RequestEnd",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestEnd",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.RequestStart.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "RequestStart",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestStart",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.RequestState.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "RequestState",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestState",
+      "isAggregate": false,
+      "description": "CAST([T2].[RequestState] AS NVARCHAR (255))",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.RiskEvaluationID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "RiskEvaluationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RiskEvaluationID",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.RoleOfApprover.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "RoleOfApprover",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleOfApprover",
+      "isAggregate": false,
+      "description": "CAST([T2].[RoleOfApprover] AS NVARCHAR (255))",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Rolename.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Rolename",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Rolename",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T1].[SATZ_ID], 0)",
+      "sequenceNumber": 21,
+      "friendlyName": "WH_RQS"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.SinglerequestID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "SinglerequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SinglerequestID",
+      "isAggregate": false,
+      "description": "CAST(NULLIF([T2].[SingleRequestID],'0') AS NVARCHAR (38))",
+      "sequenceNumber": 22,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.System.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "System",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "System",
+      "statement": "ISNULL(@this, '(unknown application)')",
+      "isAggregate": false,
+      "description": "ISNULL([T1].[System], '(unknown application)')",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.TargetSystemAccountID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "TargetSystemAccountID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TargetSystemAccountID",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Type.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Type",
+      "isAggregate": false,
+      "description": "CAST([T2].[Type] AS NVARCHAR (255))",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.ValidFrom.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "ValidFrom",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidFrom",
+      "isAggregate": false,
+      "description": "CONVERT(date, NULL)",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.ValidUntil.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "ValidUntil",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidUntil",
+      "isAggregate": false,
+      "description": "CONVERT(date, NULL)",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.WORKFLOWACTORTYPE.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "WORKFLOWACTORTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWACTORTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.WorkflowStepID.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "WorkflowStepID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WorkflowStepID",
+      "isAggregate": false,
+      "description": "CAST([T2].[WorkflowStepID] AS NVARCHAR (38))",
+      "sequenceNumber": 26,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Workflowtype.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "Workflowtype",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Workflowtype",
+      "isAggregate": false,
+      "description": "CAST([T2].[WorkflowType] AS NVARCHAR (255))",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.is_current_actor_exist",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "is_current_actor_exist",
+      "statement": "CASE WHEN \r\nT2.SATZ_ID IS NOT NULL AND \r\nT2.SATZ_ID <> T1.SATZ_ID THEN 1\r\nELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN \r\nT2.SATZ_ID IS NOT NULL AND \r\nT2.SATZ_ID <> T1.SATZ_ID THEN 1\r\nELSE 0 END",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.is_oneidm.1",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 37
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_RQS.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.BitToTinyint",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "BitToTinyint"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.NumberNULLToZero",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.Trim",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_RQS.XmlToString",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_RQS.IDM.IDMWAREHOUSE.DIM_RQS",
+      "hashkeyParent": "DWH.DIM_RQS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_RQS",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_RQS",
+      "isFact": false,
+      "filter_Statement": ""
+    }
+  ],
+  "iTransformationSnapshots": []
+}

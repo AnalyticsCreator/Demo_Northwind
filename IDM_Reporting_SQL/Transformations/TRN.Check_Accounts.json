@@ -1,0 +1,23 @@
+{
+  "hashkey": "TRN.Check_Accounts",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "Check_Accounts",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[Check_Accounts] AS\r\nSELECT \r\n\t[Application], [Actual Date], [Day-01], [Day-02], [Month-01], [Month-02], [Month-03], [Month-06], [Month-09]\r\nFROM\r\n(\r\n\tSELECT\r\n\t\tSnapshot_Name = CASE S.SnapshotID \r\n\t\tWHEN 1 THEN 'Actual Date'\r\n\t\tWHEN 2 THEN 'Day-01'\r\n\t\tWHEN 3 THEN 'Day-02'\r\n\t\tWHEN 101 THEN 'Month-01'\r\n\t\tWHEN 102 THEN 'Month-02'\r\n\t\tWHEN 103 THEN 'Month-03'\r\n\t\tWHEN 106 THEN 'Month-06'\r\n\t\tWHEN 109 THEN 'Month-09'\r\n\t\tEND,\r\n\t\t[Application] = T.TECHNICALNAME,\r\n\t\t[Accounts] = COUNT(*)\r\n\tFROM\r\n\t\tCFG.SNAPSHOTS S\r\n\t\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] T ON\r\n\t\t\tS.Date BETWEEN T.DAT_VON_HIST AND T.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] A ON\r\n\t\t\tA.TARGET_SYSTEM_ID = T.ID AND\r\n\t\t\tS.Date BETWEEN A.DAT_VON_HIST AND A.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tS.SnapshotID IN (1, 2, 3, 101, 102, 103, 106, 109)\r\n\tGROUP BY\r\n\t\tS.SnapshotID,\r\n\t\tT.TECHNICALNAME\r\n) T\r\nPIVOT\r\n(\r\n\tSUM([Accounts])\r\n\tFOR Snapshot_Name IN ([Actual Date], [Day-01], [Day-02], [Month-01], [Month-02], [Month-03], [Month-06], [Month-09])\r\n) P\r\n\r\n",
+  "table_hash": "TRN.Check_Accounts",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

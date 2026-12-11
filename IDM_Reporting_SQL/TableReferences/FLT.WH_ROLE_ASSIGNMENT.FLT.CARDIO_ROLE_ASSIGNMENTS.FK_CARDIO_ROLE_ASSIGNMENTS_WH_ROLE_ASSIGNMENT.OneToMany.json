@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ROLE_ASSIGNMENT.FLT.CARDIO_ROLE_ASSIGNMENTS.FK_CARDIO_ROLE_ASSIGNMENTS_WH_ROLE_ASSIGNMENT.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_ROLE_ASSIGNMENT",
+  "table2_hash": "FLT.CARDIO_ROLE_ASSIGNMENTS",
+  "description": "FK_CARDIO_ROLE_ASSIGNMENTS_WH_ROLE_ASSIGNMENT",
+  "parentDescription": "FK_CARDIO_ROLE_ASSIGNMENTS_WH_ROLE_ASSIGNMENT",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE_ASSIGNMENT.FLT.CARDIO_ROLE_ASSIGNMENTS.FK_CARDIO_ROLE_ASSIGNMENTS_WH_ROLE_ASSIGNMENT.ID.CCRA_WROA_FK",
+      "hashkeyParent": "FLT.WH_ROLE_ASSIGNMENT.FLT.CARDIO_ROLE_ASSIGNMENTS.FK_CARDIO_ROLE_ASSIGNMENTS_WH_ROLE_ASSIGNMENT.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "CCRA_WROA_FK"
+    }
+  ]
+}

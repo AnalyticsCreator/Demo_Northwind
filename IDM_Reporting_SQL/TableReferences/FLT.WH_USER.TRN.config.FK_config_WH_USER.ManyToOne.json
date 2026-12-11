@@ -1,0 +1,26 @@
+{
+  "hashkey": "FLT.WH_USER.TRN.config.FK_config_WH_USER.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_USER",
+  "table2_hash": "TRN.config",
+  "description": "FK_config_WH_USER",
+  "parentDescription": "FK_config_WH_USER",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_USER.TRN.config.FK_config_WH_USER..KEY_NAME",
+      "hashkeyParent": "FLT.WH_USER.TRN.config.FK_config_WH_USER.ManyToOne",
+      "column_Name2": "KEY_NAME",
+      "statement1": "'UAD_MOR_EXCLUDE_PERSONALCATEGORY'"
+    },
+    {
+      "hashkey": "FLT.WH_USER.TRN.config.FK_config_WH_USER.PERSONALCATEGORY.CONFIG_VALUE",
+      "hashkeyParent": "FLT.WH_USER.TRN.config.FK_config_WH_USER.ManyToOne",
+      "column_Name1": "PERSONALCATEGORY",
+      "column_Name2": "CONFIG_VALUE"
+    }
+  ]
+}

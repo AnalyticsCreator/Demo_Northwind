@@ -1,0 +1,7 @@
+{
+  "hashkey": "IS_RISKY",
+  "macroName": "IS_RISKY",
+  "languageID": 2,
+  "statement": "CASE WHEN \t\r\n\t:1 = 1 OR\r\n\t:2 = 1 OR\r\n\t:3 = 1 OR\r\n\t:4 = 1 OR\r\n\t:5 = 1 OR\r\n\t:6 = 1 OR \r\n\t:7 = 1 OR \r\n\t:8 = 1 OR \r\n\t:9 = 1 OR \r\n\t:10 = 1 \r\nTHEN @2BIT(1) ELSE @2BIT(0) END",
+  "use_existing": 0
+}

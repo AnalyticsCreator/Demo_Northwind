@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.Check_Data",
+  "hashkeyParent": "PERS_DWH_REPORTS",
+  "package_hash": "PERS_DWH_REPORTS",
+  "transformation_hash": "TRN.Check_Data",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

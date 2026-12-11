@@ -1,0 +1,49 @@
+{
+  "hashkey": "IMP.ALL_RISK_COMBINATIONS_V",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 3,
+  "schema_Name": "IMP",
+  "table_Name": "ALL_RISK_COMBINATIONS_V",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.ALL_RISK_COMBINATIONS_V.ALL_RISKS",
+      "hashkeyParent": "IMP.ALL_RISK_COMBINATIONS_V",
+      "column_Name": "ALL_RISKS",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IMP.ALL_RISK_COMBINATIONS_V.HASHCODE",
+      "hashkeyParent": "IMP.ALL_RISK_COMBINATIONS_V",
+      "column_Name": "HASHCODE",
+      "typeID": 133,
+      "character_Maximum_Length": 16,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

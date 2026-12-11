@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ROLE_TO_AD.FLT.WH_ROLE.FK_WH_ROLE_TO_AD_WH_ROLE_AD.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_ROLE_TO_AD",
+  "table2_hash": "FLT.WH_ROLE",
+  "description": "FK_WH_ROLE_TO_AD_WH_ROLE_AD",
+  "parentDescription": "FK_WH_ROLE_TO_AD_WH_ROLE_AD",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.FLT.WH_ROLE.FK_WH_ROLE_TO_AD_WH_ROLE_AD.ROLE_ID_AD.ID",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD.FLT.WH_ROLE.FK_WH_ROLE_TO_AD_WH_ROLE_AD.ManyToOne",
+      "column_Name1": "ROLE_ID_AD",
+      "column_Name2": "ID"
+    }
+  ]
+}

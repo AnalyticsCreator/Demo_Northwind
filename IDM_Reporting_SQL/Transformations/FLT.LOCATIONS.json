@@ -1,0 +1,128 @@
+{
+  "hashkey": "FLT.LOCATIONS",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "LOCATIONS",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[LOCATIONS] AS\r\nSELECT\r\n\t[Country (DE)] = [T1].[Country (DE)],\r\n\t[Country (EN)] = [T1].[Country (EN)],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ISO-Code] = [T1].[ISO-Code],\r\n\t[Location (DE)] = [T1].[Location (DE)],\r\n\t[Location (EN)] = [T1].[Location (EN)],\r\n\t[Location code] = [T1].[Location code],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[LOCATIONS] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.LOCATIONS",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.LOCATIONS.1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "sequenceNumber": 1,
+      "table_hash": "STG.LOCATIONS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.LOCATIONS.Country (DE).1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "Country (DE)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Country (DE)",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.Country (EN).1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "Country (EN)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Country (EN)",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "LOCATIONS: End of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "LOCATIONS: Start of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.ISO-Code.1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "ISO-Code",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISO-Code",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ISO_Code])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.Location (DE).1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "Location (DE)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Location (DE)",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.Location (EN).1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "Location (EN)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Location (EN)",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.Location code.1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "Location code",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Location code",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[LocationCode])",
+      "sequenceNumber": 8,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.LOCATIONS.SATZ_ID.1",
+      "hashkeyParent": "FLT.LOCATIONS",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "LOCATIONS: Surrogate key",
+      "sequenceNumber": 9,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

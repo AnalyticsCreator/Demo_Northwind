@@ -1,0 +1,35 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_LOCATION",
+  "hashkeyParent": "IMP_OneIDM_X2",
+  "table_hash": "IMP_ONEIDM.WH_LOCATION",
+  "source_hash": "OneIDM.dbo.v_WH_LOCATION",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION.ISO_Code.ISO_Code",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION",
+      "source_column_name": "ISO_Code",
+      "table_column_name": "ISO_Code"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION.LocationCode.LocationCode",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION",
+      "source_column_name": "LocationCode",
+      "table_column_name": "LocationCode"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION.LocationDE.LocationDE",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION",
+      "source_column_name": "LocationDE",
+      "table_column_name": "LocationDE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION.LocationEN.LocationEN",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION",
+      "source_column_name": "LocationEN",
+      "table_column_name": "LocationEN"
+    }
+  ]
+}

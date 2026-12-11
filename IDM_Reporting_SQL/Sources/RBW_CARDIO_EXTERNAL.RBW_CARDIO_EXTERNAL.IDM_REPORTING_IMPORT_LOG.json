@@ -1,0 +1,41 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG",
+  "hashkeyParent": "RBW_CARDIO_EXTERNAL",
+  "sourceTypeID": 1,
+  "source_Schema": "RBW_CARDIO_EXTERNAL",
+  "source_Name": "IDM_REPORTING_IMPORT_LOG",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG.ACTION",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG",
+      "column_Name": "ACTION",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG.INFORMATION",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG",
+      "column_Name": "INFORMATION",
+      "typeID": 203,
+      "character_Maximum_Length": -1,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG.INS_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG",
+      "column_Name": "INS_DATE",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

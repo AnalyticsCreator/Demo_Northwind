@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_PORTALUSER_V",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_PORTALUSER_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_PORTALUSER_V] AS\r\nSELECT\r\n\tT1.[ACCOUNT_PORTALID],\r\n\tT1.[AccountID],\r\n\tT1.[email],\r\n\tT1.[FK_PORTAL],\r\n\tT1.[PORTALUSERID]\r\nFROM\r\n\t[DWH].[DIM_PORTALUSER_V] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_PORTALUSER_V",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_PORTALUSER_V",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

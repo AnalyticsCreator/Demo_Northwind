@@ -1,0 +1,7 @@
+{
+  "hashkey": "NormalizeAccountID",
+  "macroName": "NormalizeAccountID",
+  "languageID": 2,
+  "statement": "CASE \r\n\tWHEN CHARINDEX('CN=', :1) > 0 AND CHARINDEX(',', :1, CHARINDEX('CN=', :1)) > 0 THEN\t\t\t\r\n\t\tSUBSTRING(:1, CHARINDEX('CN=', :1) + 3, CHARINDEX(',', :1, CHARINDEX('CN=', :1)) - CHARINDEX('CN=', :1) - 3)\r\n\tWHEN CHARINDEX('CN=', :1) > 0 AND CHARINDEX('\\', :1) > 0 THEN \r\n\t\tRIGHT(:1, LEN(:1) - CHARINDEX('\\', :1)) \r\n\tWHEN CHARINDEX('\\', :1) > 0 AND CHARINDEX('\\', :1) <> CHARINDEX('\\;', :1) AND LEN(:1) > CHARINDEX('\\', :1) THEN RIGHT(:1, LEN(:1) - CHARINDEX('\\', :1)) \r\n\tWHEN CHARINDEX('\\', :1) > 0 AND CHARINDEX('\\', :1) <> CHARINDEX('\\;', :1) AND LEN(:1) = CHARINDEX('\\', :1) THEN LEFT(:1, LEN(:1) - 1) \r\n\tWHEN CHARINDEX('/', :1) > 0 THEN RIGHT(:1, LEN(:1) - CHARINDEX('/', :1)) \r\n\tELSE :1 \r\nEND",
+  "use_existing": 0
+}

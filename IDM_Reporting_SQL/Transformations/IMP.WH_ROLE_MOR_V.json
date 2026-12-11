@@ -1,0 +1,179 @@
+{
+  "hashkey": "IMP.WH_ROLE_MOR_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 7,
+  "schema_Name": "IMP",
+  "transformation_Name": "WH_ROLE_MOR_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[WH_ROLE_MOR_V] AS\r\nSELECT\r\n\t[ID] = CONVERT(nvarchar(55), [ID]),\r\n\t[MASTER_OF_ROLE_ID] = CONVERT(nvarchar(38), [MASTER_OF_ROLE_ID]),\r\n\t[is_in_idm_catalog] = CAST(1 AS bit),\r\n\t[MASTER_OF_ROLE_ORGID] = [MASTER_OF_ROLE_ORGID]\r\nFROM\r\n\t[IMP_ONEIDM].[WH_ROLE_MOR]\r\nUNION ALL SELECT\r\n\t[ID],\r\n\t[MASTER_OF_ROLE_ID],\r\n\tCAST(0 AS bit),\r\n\t[MASTER_OF_ROLE_ORGID]\r\nFROM\r\n\t[IMP].[WH_ROLE_MOR_NOT_IN_IDM]\r\nUNION ALL SELECT\r\n\t[ID],\r\n\t[MASTER_OF_ROLE_ID],\r\n\tCAST(0 AS bit),\r\n\t[MASTER_OF_ROLE_ORGID]\r\nFROM\r\n\t[IMP].[WH_ROLE_MOR_AD_ORG]",
+  "table_hash": "IMP.WH_ROLE_MOR_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "sequenceNumber": 1,
+      "table_hash": "IMP_ONEIDM.WH_ROLE_MOR",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "sequenceNumber": 2,
+      "table_hash": "IMP.WH_ROLE_MOR_NOT_IN_IDM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.3",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "sequenceNumber": 3,
+      "table_hash": "IMP.WH_ROLE_MOR_AD_ORG",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.ID.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "CONVERT(nvarchar(55), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.ID.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.ID.3",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.MASTER_OF_ROLE_ID.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "MASTER_OF_ROLE_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MASTER_OF_ROLE_ID",
+      "statement": "CONVERT(nvarchar(38), @this)",
+      "isAggregate": false,
+      "description": "ISNULL([T1].[MASTER_OF_ROLE_ID], 0)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.MASTER_OF_ROLE_ID.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "MASTER_OF_ROLE_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "MASTER_OF_ROLE_ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.MASTER_OF_ROLE_ID.3",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "MASTER_OF_ROLE_ID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "MASTER_OF_ROLE_ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.MASTER_OF_ROLE_ORGID.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "MASTER_OF_ROLE_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MASTER_OF_ROLE_ORGID",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[ORGID], 0)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.MASTER_OF_ROLE_ORGID.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "MASTER_OF_ROLE_ORGID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "MASTER_OF_ROLE_ORGID",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.MASTER_OF_ROLE_ORGID.3",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "MASTER_OF_ROLE_ORGID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "MASTER_OF_ROLE_ORGID",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.is_in_idm_catalog.1",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 1,
+      "statement": "CAST(1 AS bit)",
+      "isAggregate": false,
+      "description": "ISNULL(CAST(1 AS bit), 0)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.is_in_idm_catalog.2",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 2,
+      "statement": "CAST(0 AS bit)",
+      "isAggregate": false,
+      "description": "CAST(0 AS bit)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_MOR_V.is_in_idm_catalog.3",
+      "hashkeyParent": "IMP.WH_ROLE_MOR_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 3,
+      "statement": "CAST(0 AS bit)",
+      "isAggregate": false,
+      "description": "CAST(0 AS bit)",
+      "sequenceNumber": 3
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

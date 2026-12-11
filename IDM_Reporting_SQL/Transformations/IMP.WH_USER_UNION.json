@@ -1,0 +1,701 @@
+{
+  "hashkey": "IMP.WH_USER_UNION",
+  "hashkeyParent": "IMP",
+  "transTypeID": 7,
+  "schema_Name": "IMP",
+  "transformation_Name": "WH_USER_UNION",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[WH_USER_UNION] AS\r\nSELECT\r\n\t[ACCOUNTID] = [ACCOUNTID],\r\n\t[COMPANY] = [COMPANY],\r\n\t[COSTCENTER] = [COSTCENTER],\r\n\t[COUNTRY] = [COUNTRY],\r\n\t[CREATED] = [CREATED],\r\n\t[DELETEDSINCE] = [DELETEDSINCE],\r\n\t[DESCRIPTION] = [DESCRIPTION],\r\n\t[DISABLED] = [DISABLED],\r\n\t[FIRSTNAME] = [FIRSTNAME],\r\n\t[FULLNAME] = [FULLNAME],\r\n\t[GID] = [GID],\r\n\t[ID] = [ID],\r\n\t[LAST_ORG_CHANGE] = [LAST_ORG_CHANGE],\r\n\t[LASTMODIFIED] = [LASTMODIFIED],\r\n\t[LASTNAME] = [LASTNAME],\r\n\t[LOCATION] = [LOCATION],\r\n\t[MAIL] = [MAIL],\r\n\t[MOBILE] = [MOBILE],\r\n\t[ORGANIZATION_ID] = [ORGANIZATION_ID],\r\n\t[ORGANIZATION_ID_OLD] = [ORGANIZATION_ID_OLD],\r\n\t[OTHERTELEPHONE] = [OTHERTELEPHONE],\r\n\t[PERSONALCATEGORY] = [PERSONALCATEGORY],\r\n\t[POSTALCODE] = [POSTALCODE],\r\n\t[RBWTITLE] = [RBWTITLE],\r\n\t[STATE] = [STATE],\r\n\t[STREETADDRESS] = [STREETADDRESS],\r\n\t[TELEPHONE] = [TELEPHONE],\r\n\t[is_user_in_idm] = 1,\r\n\t[ResponsiblePerson] = [ResponsiblePerson],\r\n\t[PersonMasterIdentity] = [PersonMasterIdentity],\r\n\t[EXTERNALCOMPANY] = [EXTERNALCOMPANY],\r\n\t[MAILTOCONTACT] = [MAILTOCONTACT],\r\n\t[ValidTo] = [ValidTo],\r\n\t[PartnerTenantID] = [PartnerTenantID],\r\n\t[Building] = [Building]\r\nFROM\r\n\t[IMP].[WH_USER_P]\r\nUNION ALL SELECT\r\n\t[ACCOUNTID],\r\n\t[COMPANY],\r\n\t[COSTCENTER],\r\n\t[COUNTRY],\r\n\t[CREATED],\r\n\t[DELETEDSINCE],\r\n\t[PERSONALCATEGORY],\r\n\t[DISABLED],\r\n\t[FIRSTNAME],\r\n\t[FULLNAME],\r\n\t[GID],\r\n\t[ID],\r\n\t[LAST_ORG_CHANGE],\r\n\t[LASTMODIFIED],\r\n\t[LASTNAME],\r\n\t[LOCATION],\r\n\t[MAIL],\r\n\t[MOBILE],\r\n\t[ORGANIZATION_ID],\r\n\t[ORGANIZATION_ID_OLD],\r\n\t[OTHERTELEPHONE],\r\n\t[PERSONALCATEGORY],\r\n\t[POSTALCODE],\r\n\t[RBWTITLE],\r\n\t[STATE],\r\n\t[STREETADDRESS],\r\n\t[TELEPHONE],\r\n\t0,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\t'99991231',\r\n\tNULL,\r\n\tNULL\r\nFROM\r\n\t[IMP].[MISSING_USER_V]",
+  "table_hash": "IMP.WH_USER_UNION",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.WH_USER_UNION.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.WH_USER_P",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "sequenceNumber": 2,
+      "table_hash": "IMP.MISSING_USER_V",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.WH_USER_UNION.ACCOUNTID.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ACCOUNTID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ACCOUNTID.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ACCOUNTID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ACCOUNTID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.Building.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "Building",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Building",
+      "isAggregate": false,
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.Building.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "Building",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.COMPANY.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "COMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COMPANY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[COMPANY])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.COMPANY.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "COMPANY",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "COMPANY",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.COSTCENTER.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "COSTCENTER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COSTCENTER",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[COSTCENTER])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.COSTCENTER.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "COSTCENTER",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "COSTCENTER",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.COUNTRY.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "COUNTRY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNTRY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[COUNTRY])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.COUNTRY.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "COUNTRY",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "COUNTRY",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.CREATED.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.CREATED.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.DELETEDSINCE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.DELETEDSINCE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.DESCRIPTION.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "DESCRIPTION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION",
+      "isAggregate": false,
+      "description": "ISNULL(T1.[PERSONALCATEGORY], T2.[CATEGORY])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.DESCRIPTION.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "DESCRIPTION",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "PERSONALCATEGORY",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.DISABLED.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "DISABLED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISABLED",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.DISABLED.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "DISABLED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DISABLED",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.EXTERNALCOMPANY.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "EXTERNALCOMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EXTERNALCOMPANY",
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.EXTERNALCOMPANY.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "EXTERNALCOMPANY",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.FIRSTNAME.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "FIRSTNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FIRSTNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[FIRSTNAME])",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.FIRSTNAME.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "FIRSTNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FIRSTNAME",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.FULLNAME.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "FULLNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FULLNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(400), [T1].[FULLNAME])",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.FULLNAME.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "FULLNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FULLNAME",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.GID.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "GID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GID",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.GID.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "GID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "GID",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ID.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ID.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LASTMODIFIED.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LASTMODIFIED.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LASTNAME.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LASTNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[LASTNAME])",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LASTNAME.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LASTNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LASTNAME",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LAST_ORG_CHANGE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LAST_ORG_CHANGE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LOCATION.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOCATION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[LOCATION])",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.LOCATION.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "LOCATION",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LOCATION",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.MAIL.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "MAIL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAIL",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(300), [T1].[MAIL])",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.MAIL.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "MAIL",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "MAIL",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.MAILTOCONTACT.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "MAILTOCONTACT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAILTOCONTACT",
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.MAILTOCONTACT.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "MAILTOCONTACT",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.MOBILE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "MOBILE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOBILE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[MOBILE])",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.MOBILE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "MOBILE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "MOBILE",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ORGANIZATION_ID.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ORGANIZATION_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ID",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ORGANIZATION_ID.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ORGANIZATION_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGANIZATION_ID",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ORGANIZATION_ID_OLD.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ORGANIZATION_ID_OLD",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ID_OLD",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ORGANIZATION_ID_OLD.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ORGANIZATION_ID_OLD",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGANIZATION_ID_OLD",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.OTHERTELEPHONE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "OTHERTELEPHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OTHERTELEPHONE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[OTHERTELEPHONE])",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.OTHERTELEPHONE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "OTHERTELEPHONE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "OTHERTELEPHONE",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.PERSONALCATEGORY.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "PERSONALCATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERSONALCATEGORY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[PERSONALCATEGORY])",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.PERSONALCATEGORY.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "PERSONALCATEGORY",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "PERSONALCATEGORY",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.POSTALCODE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "POSTALCODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "POSTALCODE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[POSTALCODE])",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.POSTALCODE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "POSTALCODE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "POSTALCODE",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.PartnerTenantID.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "PartnerTenantID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PartnerTenantID",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.PartnerTenantID.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "PartnerTenantID",
+      "transTable_SequenceNumber": 2,
+      "statement": "",
+      "isAggregate": false,
+      "description": "NULL",
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.PersonMasterIdentity.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "PersonMasterIdentity",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PersonMasterIdentity",
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.PersonMasterIdentity.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "PersonMasterIdentity",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.RBWTITLE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "RBWTITLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RBWTITLE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(64), [T1].[RBWTITLE])",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.RBWTITLE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "RBWTITLE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "RBWTITLE",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ResponsiblePerson.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ResponsiblePerson",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ResponsiblePerson",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ResponsiblePerson.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ResponsiblePerson",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.STATE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "STATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STATE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[STATE])",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.STATE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "STATE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "STATE",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.STREETADDRESS.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "STREETADDRESS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STREETADDRESS",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(1024), [T1].[STREETADDRESS])",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.STREETADDRESS.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "STREETADDRESS",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "STREETADDRESS",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.TELEPHONE.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "TELEPHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TELEPHONE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[TELEPHONE])",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.TELEPHONE.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "TELEPHONE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "TELEPHONE",
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ValidTo.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ValidTo",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidTo",
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.ValidTo.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "ValidTo",
+      "transTable_SequenceNumber": 2,
+      "statement": "'99991231'",
+      "isAggregate": false,
+      "description": "'99991231'",
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.is_user_in_idm.1",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "is_user_in_idm",
+      "transTable_SequenceNumber": 1,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "IMP.WH_USER_UNION.is_user_in_idm.2",
+      "hashkeyParent": "IMP.WH_USER_UNION",
+      "columnName": "is_user_in_idm",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 37
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

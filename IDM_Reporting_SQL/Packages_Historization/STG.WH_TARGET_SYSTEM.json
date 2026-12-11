@@ -1,0 +1,276 @@
+{
+  "hashkey": "STG.WH_TARGET_SYSTEM",
+  "hashkeyParent": "HIST_WHDB1",
+  "table_hash": "STG.WH_TARGET_SYSTEM",
+  "insertOnly": false,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": true,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_WH_TARGET_SYSTEM] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_WH_TARGET_SYSTEM', \r\n\t\t@TableName = '[STG].[WH_TARGET_SYSTEM]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tCREATE TABLE #PERS\r\n\t(\r\n\t\t[ACCOUNTWORKFLOWTYPE] nvarchar(255) COLLATE DATABASE_DEFAULT,\r\n\t\t[APP_OWNERS] varchar(8000) COLLATE DATABASE_DEFAULT,\r\n\t\t[ASC] int,\r\n\t\t[AutoAccountCreation] int,\r\n\t\t[BOA_LINK] bit,\r\n\t\t[CONNECTEDTOIDM] int,\r\n\t\t[CREATED] datetime,\r\n\t\t[CriticalityClassification] nvarchar(64) COLLATE DATABASE_DEFAULT,\r\n\t\t[CSC] int,\r\n\t\t[CUSTOMERPORTAL] int,\r\n\t\t[DELETEDSINCE] datetime,\r\n\t\t[DESCRIPTION_SHORT_EN] nvarchar(4000) COLLATE DATABASE_DEFAULT,\r\n\t\t[DESCRIPTION_SHORT_LOCAL] nvarchar(4000) COLLATE DATABASE_DEFAULT,\r\n\t\t[DISPLAYNAME] nvarchar(200) COLLATE DATABASE_DEFAULT,\r\n\t\t[ID] varchar(38) COLLATE DATABASE_DEFAULT,\r\n\t\t[IDMID] nvarchar(200) COLLATE DATABASE_DEFAULT,\r\n\t\t[IntegrationFinished] bit,\r\n\t\t[is_oneidm] int,\r\n\t\t[IS_SAP] bit,\r\n\t\t[ISA315Classification] varchar(8) COLLATE DATABASE_DEFAULT,\r\n\t\t[ISC] int,\r\n\t\t[IsDeleted] int,\r\n\t\t[IsSyncDisabled] int,\r\n\t\t[LAST_RISK_RUN] datetime,\r\n\t\t[LASTMODIFIED] datetime,\r\n\t\t[LastSuccesfullySyncDate] datetime,\r\n\t\t[LeanIX_ID] nvarchar(64) COLLATE DATABASE_DEFAULT,\r\n\t\t[NEEDSAPPROVAL] int,\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT] int,\r\n\t\t[PROVIDER] nvarchar(30) COLLATE DATABASE_DEFAULT,\r\n\t\t[QSYSTEM] int,\r\n\t\t[RBAIS_VERSION] nvarchar(20) COLLATE DATABASE_DEFAULT,\r\n\t\t[TARGET_SYSTEM_TYPE] nvarchar(31) COLLATE DATABASE_DEFAULT,\r\n\t\t[TECHNICALNAME] nvarchar(765) COLLATE DATABASE_DEFAULT,\r\n\t\t[USING_RBAIS] bit,\r\n\t\t[USING_ROLE_CAT] bit\r\n\t)\r\n\tCREATE CLUSTERED COLUMNSTORE INDEX CSI_PERS ON #PERS\r\n\r\n\r\n\tINSERT INTO #PERS\r\n\t(\r\n\t\t[ACCOUNTWORKFLOWTYPE],\r\n\t\t[APP_OWNERS],\r\n\t\t[ASC],\r\n\t\t[AutoAccountCreation],\r\n\t\t[BOA_LINK],\r\n\t\t[CONNECTEDTOIDM],\r\n\t\t[CREATED],\r\n\t\t[CriticalityClassification],\r\n\t\t[CSC],\r\n\t\t[CUSTOMERPORTAL],\r\n\t\t[DELETEDSINCE],\r\n\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t[DISPLAYNAME],\r\n\t\t[ID],\r\n\t\t[IDMID],\r\n\t\t[IntegrationFinished],\r\n\t\t[is_oneidm],\r\n\t\t[IS_SAP],\r\n\t\t[ISA315Classification],\r\n\t\t[ISC],\r\n\t\t[IsDeleted],\r\n\t\t[IsSyncDisabled],\r\n\t\t[LAST_RISK_RUN],\r\n\t\t[LASTMODIFIED],\r\n\t\t[LastSuccesfullySyncDate],\r\n\t\t[LeanIX_ID],\r\n\t\t[NEEDSAPPROVAL],\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t[PROVIDER],\r\n\t\t[QSYSTEM],\r\n\t\t[RBAIS_VERSION],\r\n\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t[TECHNICALNAME],\r\n\t\t[USING_RBAIS],\r\n\t\t[USING_ROLE_CAT]\r\n\t)\r\n\tSELECT \r\n\t\t[ACCOUNTWORKFLOWTYPE],\r\n\t\t[APP_OWNERS],\r\n\t\t[ASC],\r\n\t\t[AutoAccountCreation],\r\n\t\t[BOA_LINK],\r\n\t\t[CONNECTEDTOIDM],\r\n\t\t[CREATED],\r\n\t\t[CriticalityClassification],\r\n\t\t[CSC],\r\n\t\t[CUSTOMERPORTAL],\r\n\t\t[DELETEDSINCE],\r\n\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t[DISPLAYNAME],\r\n\t\t[ID],\r\n\t\t[IDMID],\r\n\t\t[IntegrationFinished],\r\n\t\t[is_oneidm],\r\n\t\t[IS_SAP],\r\n\t\t[ISA315Classification],\r\n\t\t[ISC],\r\n\t\t[IsDeleted],\r\n\t\t[IsSyncDisabled],\r\n\t\t[LAST_RISK_RUN],\r\n\t\t[LASTMODIFIED],\r\n\t\t[LastSuccesfullySyncDate],\r\n\t\t[LeanIX_ID],\r\n\t\t[NEEDSAPPROVAL],\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t[PROVIDER],\r\n\t\t[QSYSTEM],\r\n\t\t[RBAIS_VERSION],\r\n\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t[TECHNICALNAME],\r\n\t\t[USING_RBAIS],\r\n\t\t[USING_ROLE_CAT]\r\n\tFROM\r\n\t\t[IMP].[WH_TARGET_SYSTEM_T] I\r\n\tIF (SELECT COUNT(*) FROM #PERS) = 0\r\n\tBEGIN\r\n\t\tIF (SELECT COUNT(*) FROM [STG].[WH_TARGET_SYSTEM] WHERE [DAT_BIS_HIST] = '99991231') > 0\r\n\t\tBEGIN\r\n\t\t\tRAISERROR('Table [IMP].[WH_TARGET_SYSTEM_T] is empty and cannot be historized', 16, 1)\r\n\t\t\tRETURN\r\n\t\tEND\r\n\tEND\r\n\r\n\tIF EXISTS(SELECT TOP 1 1 FROM #PERS GROUP BY [ID] HAVING COUNT(*) > 1)\r\n\tBEGIN\r\n\t\tRAISERROR('Table [IMP].[WH_TARGET_SYSTEM_T] contains duplicated data and cannot be historized', 16, 1)\r\n\t\tRETURN\r\n\tEND\r\n\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[WH_TARGET_SYSTEM] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[WH_TARGET_SYSTEM](\r\n\t\t\t[ACCOUNTWORKFLOWTYPE],\r\n\t\t\t[APP_OWNERS],\r\n\t\t\t[ASC],\r\n\t\t\t[AutoAccountCreation],\r\n\t\t\t[BOA_LINK],\r\n\t\t\t[CONNECTEDTOIDM],\r\n\t\t\t[CREATED],\r\n\t\t\t[CriticalityClassification],\r\n\t\t\t[CSC],\r\n\t\t\t[CUSTOMERPORTAL],\r\n\t\t\t[DELETEDSINCE],\r\n\t\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t\t[DISPLAYNAME],\r\n\t\t\t[ID],\r\n\t\t\t[IDMID],\r\n\t\t\t[IntegrationFinished],\r\n\t\t\t[is_oneidm],\r\n\t\t\t[IS_SAP],\r\n\t\t\t[ISA315Classification],\r\n\t\t\t[ISC],\r\n\t\t\t[IsDeleted],\r\n\t\t\t[IsSyncDisabled],\r\n\t\t\t[LAST_RISK_RUN],\r\n\t\t\t[LASTMODIFIED],\r\n\t\t\t[LastSuccesfullySyncDate],\r\n\t\t\t[LeanIX_ID],\r\n\t\t\t[NEEDSAPPROVAL],\r\n\t\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t\t[PROVIDER],\r\n\t\t\t[QSYSTEM],\r\n\t\t\t[RBAIS_VERSION],\r\n\t\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t\t[TECHNICALNAME],\r\n\t\t\t[USING_RBAIS],\r\n\t\t\t[USING_ROLE_CAT],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[ACCOUNTWORKFLOWTYPE],\r\n\t\t\tI.[APP_OWNERS],\r\n\t\t\tI.[ASC],\r\n\t\t\tI.[AutoAccountCreation],\r\n\t\t\tI.[BOA_LINK],\r\n\t\t\tI.[CONNECTEDTOIDM],\r\n\t\t\tI.[CREATED],\r\n\t\t\tI.[CriticalityClassification],\r\n\t\t\tI.[CSC],\r\n\t\t\tI.[CUSTOMERPORTAL],\r\n\t\t\tI.[DELETEDSINCE],\r\n\t\t\tI.[DESCRIPTION_SHORT_EN],\r\n\t\t\tI.[DESCRIPTION_SHORT_LOCAL],\r\n\t\t\tI.[DISPLAYNAME],\r\n\t\t\tI.[ID],\r\n\t\t\tI.[IDMID],\r\n\t\t\tI.[IntegrationFinished],\r\n\t\t\tI.[is_oneidm],\r\n\t\t\tI.[IS_SAP],\r\n\t\t\tI.[ISA315Classification],\r\n\t\t\tI.[ISC],\r\n\t\t\tI.[IsDeleted],\r\n\t\t\tI.[IsSyncDisabled],\r\n\t\t\tI.[LAST_RISK_RUN],\r\n\t\t\tI.[LASTMODIFIED],\r\n\t\t\tI.[LastSuccesfullySyncDate],\r\n\t\t\tI.[LeanIX_ID],\r\n\t\t\tI.[NEEDSAPPROVAL],\r\n\t\t\tI.[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t\tI.[PROVIDER],\r\n\t\t\tI.[QSYSTEM],\r\n\t\t\tI.[RBAIS_VERSION],\r\n\t\t\tI.[TARGET_SYSTEM_TYPE],\r\n\t\t\tI.[TECHNICALNAME],\r\n\t\t\tI.[USING_RBAIS],\r\n\t\t\tI.[USING_ROLE_CAT], \r\n\t\t\t@StartDate, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t#PERS I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tCREATE TABLE #T \r\n\t(\r\n\t\t[ACCOUNTWORKFLOWTYPE] nvarchar(255),\r\n\t\t[APP_OWNERS] varchar(8000),\r\n\t\t[ASC] int,\r\n\t\t[AutoAccountCreation] int,\r\n\t\t[BOA_LINK] bit,\r\n\t\t[CONNECTEDTOIDM] int,\r\n\t\t[CREATED] datetime,\r\n\t\t[CriticalityClassification] nvarchar(64),\r\n\t\t[CSC] int,\r\n\t\t[CUSTOMERPORTAL] int,\r\n\t\t[DELETEDSINCE] datetime,\r\n\t\t[DESCRIPTION_SHORT_EN] nvarchar(4000),\r\n\t\t[DESCRIPTION_SHORT_LOCAL] nvarchar(4000),\r\n\t\t[DISPLAYNAME] nvarchar(200),\r\n\t\t[ID] varchar(38),\r\n\t\t[IDMID] nvarchar(200),\r\n\t\t[IntegrationFinished] bit,\r\n\t\t[is_oneidm] int,\r\n\t\t[IS_SAP] bit,\r\n\t\t[ISA315Classification] varchar(8),\r\n\t\t[ISC] int,\r\n\t\t[IsDeleted] int,\r\n\t\t[IsSyncDisabled] int,\r\n\t\t[LAST_RISK_RUN] datetime,\r\n\t\t[LASTMODIFIED] datetime,\r\n\t\t[LastSuccesfullySyncDate] datetime,\r\n\t\t[LeanIX_ID] nvarchar(64),\r\n\t\t[NEEDSAPPROVAL] int,\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT] int,\r\n\t\t[PROVIDER] nvarchar(30),\r\n\t\t[QSYSTEM] int,\r\n\t\t[RBAIS_VERSION] nvarchar(20),\r\n\t\t[TARGET_SYSTEM_TYPE] nvarchar(31),\r\n\t\t[TECHNICALNAME] nvarchar(765),\r\n\t\t[USING_RBAIS] bit,\r\n\t\t[USING_ROLE_CAT] bit,\r\n\t\t[SATZ_ID] bigint, \r\n\t\t[DAT_VON_HIST] datetime,\r\n\t\tHIST_SCD_TYPE int,\r\n\t\t[DAT_BIS_HIST_PREV] datetime\r\n\t)\r\n\r\n\tCREATE CLUSTERED COLUMNSTORE INDEX CSI_T ON #T\r\n\r\n\tINSERT INTO #T([ACCOUNTWORKFLOWTYPE],\r\n\t\t[APP_OWNERS],\r\n\t\t[ASC],\r\n\t\t[AutoAccountCreation],\r\n\t\t[BOA_LINK],\r\n\t\t[CONNECTEDTOIDM],\r\n\t\t[CREATED],\r\n\t\t[CriticalityClassification],\r\n\t\t[CSC],\r\n\t\t[CUSTOMERPORTAL],\r\n\t\t[DELETEDSINCE],\r\n\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t[DISPLAYNAME],\r\n\t\t[ID],\r\n\t\t[IDMID],\r\n\t\t[IntegrationFinished],\r\n\t\t[is_oneidm],\r\n\t\t[IS_SAP],\r\n\t\t[ISA315Classification],\r\n\t\t[ISC],\r\n\t\t[IsDeleted],\r\n\t\t[IsSyncDisabled],\r\n\t\t[LAST_RISK_RUN],\r\n\t\t[LASTMODIFIED],\r\n\t\t[LastSuccesfullySyncDate],\r\n\t\t[LeanIX_ID],\r\n\t\t[NEEDSAPPROVAL],\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t[PROVIDER],\r\n\t\t[QSYSTEM],\r\n\t\t[RBAIS_VERSION],\r\n\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t[TECHNICALNAME],\r\n\t\t[USING_RBAIS],\r\n\t\t[USING_ROLE_CAT], \r\n\t\t[SATZ_ID], \r\n\t\t[DAT_VON_HIST], \r\n\t\tHIST_SCD_TYPE, \r\n\t\t[DAT_BIS_HIST_PREV])\r\n\tSELECT\r\n\t\tI.[ACCOUNTWORKFLOWTYPE],\r\n\t\tI.[APP_OWNERS],\r\n\t\tI.[ASC],\r\n\t\tI.[AutoAccountCreation],\r\n\t\tI.[BOA_LINK],\r\n\t\tI.[CONNECTEDTOIDM],\r\n\t\tI.[CREATED],\r\n\t\tI.[CriticalityClassification],\r\n\t\tI.[CSC],\r\n\t\tI.[CUSTOMERPORTAL],\r\n\t\tI.[DELETEDSINCE],\r\n\t\tI.[DESCRIPTION_SHORT_EN],\r\n\t\tI.[DESCRIPTION_SHORT_LOCAL],\r\n\t\tI.[DISPLAYNAME],\r\n\t\tI.[ID],\r\n\t\tI.[IDMID],\r\n\t\tI.[IntegrationFinished],\r\n\t\tI.[is_oneidm],\r\n\t\tI.[IS_SAP],\r\n\t\tI.[ISA315Classification],\r\n\t\tI.[ISC],\r\n\t\tI.[IsDeleted],\r\n\t\tI.[IsSyncDisabled],\r\n\t\tI.[LAST_RISK_RUN],\r\n\t\tI.[LASTMODIFIED],\r\n\t\tI.[LastSuccesfullySyncDate],\r\n\t\tI.[LeanIX_ID],\r\n\t\tI.[NEEDSAPPROVAL],\r\n\t\tI.[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\tI.[PROVIDER],\r\n\t\tI.[QSYSTEM],\r\n\t\tI.[RBAIS_VERSION],\r\n\t\tI.[TARGET_SYSTEM_TYPE],\r\n\t\tI.[TECHNICALNAME],\r\n\t\tI.[USING_RBAIS],\r\n\t\tI.[USING_ROLE_CAT], \r\n\t\tS.[SATZ_ID],\r\n\t\tS.[DAT_VON_HIST],\r\n\t\tCASE WHEN \r\n\t\t\t(S.[ACCOUNTWORKFLOWTYPE] <> I.[ACCOUNTWORKFLOWTYPE]) OR (S.[ACCOUNTWORKFLOWTYPE] IS NOT NULL AND I.[ACCOUNTWORKFLOWTYPE] IS NULL) OR (S.[ACCOUNTWORKFLOWTYPE] IS NULL AND I.[ACCOUNTWORKFLOWTYPE] IS NOT NULL) OR\r\n\t\t\t(S.[APP_OWNERS] <> I.[APP_OWNERS]) OR (S.[APP_OWNERS] IS NOT NULL AND I.[APP_OWNERS] IS NULL) OR (S.[APP_OWNERS] IS NULL AND I.[APP_OWNERS] IS NOT NULL) OR\r\n\t\t\t(S.[ASC] <> I.[ASC]) OR (S.[ASC] IS NOT NULL AND I.[ASC] IS NULL) OR (S.[ASC] IS NULL AND I.[ASC] IS NOT NULL) OR\r\n\t\t\t(S.[AutoAccountCreation] <> I.[AutoAccountCreation]) OR (S.[AutoAccountCreation] IS NOT NULL AND I.[AutoAccountCreation] IS NULL) OR (S.[AutoAccountCreation] IS NULL AND I.[AutoAccountCreation] IS NOT NULL) OR\r\n\t\t\t(S.[BOA_LINK] <> I.[BOA_LINK]) OR (S.[BOA_LINK] IS NOT NULL AND I.[BOA_LINK] IS NULL) OR (S.[BOA_LINK] IS NULL AND I.[BOA_LINK] IS NOT NULL) OR\r\n\t\t\t(S.[CONNECTEDTOIDM] <> I.[CONNECTEDTOIDM]) OR (S.[CONNECTEDTOIDM] IS NOT NULL AND I.[CONNECTEDTOIDM] IS NULL) OR (S.[CONNECTEDTOIDM] IS NULL AND I.[CONNECTEDTOIDM] IS NOT NULL) OR\r\n\t\t\t(S.[CriticalityClassification] <> I.[CriticalityClassification]) OR (S.[CriticalityClassification] IS NOT NULL AND I.[CriticalityClassification] IS NULL) OR (S.[CriticalityClassification] IS NULL AND I.[CriticalityClassification] IS NOT NULL) OR\r\n\t\t\t(S.[CSC] <> I.[CSC]) OR (S.[CSC] IS NOT NULL AND I.[CSC] IS NULL) OR (S.[CSC] IS NULL AND I.[CSC] IS NOT NULL) OR\r\n\t\t\t(S.[CUSTOMERPORTAL] <> I.[CUSTOMERPORTAL]) OR (S.[CUSTOMERPORTAL] IS NOT NULL AND I.[CUSTOMERPORTAL] IS NULL) OR (S.[CUSTOMERPORTAL] IS NULL AND I.[CUSTOMERPORTAL] IS NOT NULL) OR\r\n\t\t\t(S.[DELETEDSINCE] <> I.[DELETEDSINCE]) OR (S.[DELETEDSINCE] IS NOT NULL AND I.[DELETEDSINCE] IS NULL) OR (S.[DELETEDSINCE] IS NULL AND I.[DELETEDSINCE] IS NOT NULL) OR\r\n\t\t\t(S.[DESCRIPTION_SHORT_EN] <> I.[DESCRIPTION_SHORT_EN]) OR (S.[DESCRIPTION_SHORT_EN] IS NOT NULL AND I.[DESCRIPTION_SHORT_EN] IS NULL) OR (S.[DESCRIPTION_SHORT_EN] IS NULL AND I.[DESCRIPTION_SHORT_EN] IS NOT NULL) OR\r\n\t\t\t(S.[DESCRIPTION_SHORT_LOCAL] <> I.[DESCRIPTION_SHORT_LOCAL]) OR (S.[DESCRIPTION_SHORT_LOCAL] IS NOT NULL AND I.[DESCRIPTION_SHORT_LOCAL] IS NULL) OR (S.[DESCRIPTION_SHORT_LOCAL] IS NULL AND I.[DESCRIPTION_SHORT_LOCAL] IS NOT NULL) OR\r\n\t\t\t(S.[DISPLAYNAME] <> I.[DISPLAYNAME]) OR (S.[DISPLAYNAME] IS NOT NULL AND I.[DISPLAYNAME] IS NULL) OR (S.[DISPLAYNAME] IS NULL AND I.[DISPLAYNAME] IS NOT NULL) OR\r\n\t\t\t(S.[ID] <> I.[ID]) OR (S.[ID] IS NOT NULL AND I.[ID] IS NULL) OR (S.[ID] IS NULL AND I.[ID] IS NOT NULL) OR\r\n\t\t\t(S.[IDMID] <> I.[IDMID]) OR (S.[IDMID] IS NOT NULL AND I.[IDMID] IS NULL) OR (S.[IDMID] IS NULL AND I.[IDMID] IS NOT NULL) OR\r\n\t\t\t(S.[IntegrationFinished] <> I.[IntegrationFinished]) OR (S.[IntegrationFinished] IS NOT NULL AND I.[IntegrationFinished] IS NULL) OR (S.[IntegrationFinished] IS NULL AND I.[IntegrationFinished] IS NOT NULL) OR\r\n\t\t\t(S.[is_oneidm] <> I.[is_oneidm]) OR\r\n\t\t\t(S.[IS_SAP] <> I.[IS_SAP]) OR (S.[IS_SAP] IS NOT NULL AND I.[IS_SAP] IS NULL) OR (S.[IS_SAP] IS NULL AND I.[IS_SAP] IS NOT NULL) OR\r\n\t\t\t(S.[ISA315Classification] <> I.[ISA315Classification]) OR (S.[ISA315Classification] IS NOT NULL AND I.[ISA315Classification] IS NULL) OR (S.[ISA315Classification] IS NULL AND I.[ISA315Classification] IS NOT NULL) OR\r\n\t\t\t(S.[ISC] <> I.[ISC]) OR (S.[ISC] IS NOT NULL AND I.[ISC] IS NULL) OR (S.[ISC] IS NULL AND I.[ISC] IS NOT NULL) OR\r\n\t\t\t(S.[IsDeleted] <> I.[IsDeleted]) OR (S.[IsDeleted] IS NOT NULL AND I.[IsDeleted] IS NULL) OR (S.[IsDeleted] IS NULL AND I.[IsDeleted] IS NOT NULL) OR\r\n\t\t\t(S.[IsSyncDisabled] <> I.[IsSyncDisabled]) OR (S.[IsSyncDisabled] IS NOT NULL AND I.[IsSyncDisabled] IS NULL) OR (S.[IsSyncDisabled] IS NULL AND I.[IsSyncDisabled] IS NOT NULL) OR\r\n\t\t\t(S.[LeanIX_ID] <> I.[LeanIX_ID]) OR (S.[LeanIX_ID] IS NOT NULL AND I.[LeanIX_ID] IS NULL) OR (S.[LeanIX_ID] IS NULL AND I.[LeanIX_ID] IS NOT NULL) OR\r\n\t\t\t(S.[NEEDSAPPROVAL] <> I.[NEEDSAPPROVAL]) OR (S.[NEEDSAPPROVAL] IS NOT NULL AND I.[NEEDSAPPROVAL] IS NULL) OR (S.[NEEDSAPPROVAL] IS NULL AND I.[NEEDSAPPROVAL] IS NOT NULL) OR\r\n\t\t\t(S.[NEEDSNONDISCLOSUREAGREEMENT] <> I.[NEEDSNONDISCLOSUREAGREEMENT]) OR (S.[NEEDSNONDISCLOSUREAGREEMENT] IS NOT NULL AND I.[NEEDSNONDISCLOSUREAGREEMENT] IS NULL) OR (S.[NEEDSNONDISCLOSUREAGREEMENT] IS NULL AND I.[NEEDSNONDISCLOSUREAGREEMENT] IS NOT NULL) OR\r\n\t\t\t(S.[PROVIDER] <> I.[PROVIDER]) OR (S.[PROVIDER] IS NOT NULL AND I.[PROVIDER] IS NULL) OR (S.[PROVIDER] IS NULL AND I.[PROVIDER] IS NOT NULL) OR\r\n\t\t\t(S.[QSYSTEM] <> I.[QSYSTEM]) OR (S.[QSYSTEM] IS NOT NULL AND I.[QSYSTEM] IS NULL) OR (S.[QSYSTEM] IS NULL AND I.[QSYSTEM] IS NOT NULL) OR\r\n\t\t\t(S.[RBAIS_VERSION] <> I.[RBAIS_VERSION]) OR (S.[RBAIS_VERSION] IS NOT NULL AND I.[RBAIS_VERSION] IS NULL) OR (S.[RBAIS_VERSION] IS NULL AND I.[RBAIS_VERSION] IS NOT NULL) OR\r\n\t\t\t(S.[TARGET_SYSTEM_TYPE] <> I.[TARGET_SYSTEM_TYPE]) OR (S.[TARGET_SYSTEM_TYPE] IS NOT NULL AND I.[TARGET_SYSTEM_TYPE] IS NULL) OR (S.[TARGET_SYSTEM_TYPE] IS NULL AND I.[TARGET_SYSTEM_TYPE] IS NOT NULL) OR\r\n\t\t\t(S.[TECHNICALNAME] <> I.[TECHNICALNAME]) OR (S.[TECHNICALNAME] IS NOT NULL AND I.[TECHNICALNAME] IS NULL) OR (S.[TECHNICALNAME] IS NULL AND I.[TECHNICALNAME] IS NOT NULL) OR\r\n\t\t\t(S.[USING_RBAIS] <> I.[USING_RBAIS]) OR (S.[USING_RBAIS] IS NOT NULL AND I.[USING_RBAIS] IS NULL) OR (S.[USING_RBAIS] IS NULL AND I.[USING_RBAIS] IS NOT NULL) OR\r\n\t\t\t(S.[USING_ROLE_CAT] <> I.[USING_ROLE_CAT]) OR (S.[USING_ROLE_CAT] IS NOT NULL AND I.[USING_ROLE_CAT] IS NULL) OR (S.[USING_ROLE_CAT] IS NULL AND I.[USING_ROLE_CAT] IS NOT NULL) THEN 2 \r\n\t\tWHEN\r\n\t\t\t(S.[CREATED] <> I.[CREATED]) OR (S.[CREATED] IS NOT NULL AND I.[CREATED] IS NULL) OR (S.[CREATED] IS NULL AND I.[CREATED] IS NOT NULL) OR\r\n\t\t\t(S.[LAST_RISK_RUN] <> I.[LAST_RISK_RUN]) OR (S.[LAST_RISK_RUN] IS NOT NULL AND I.[LAST_RISK_RUN] IS NULL) OR (S.[LAST_RISK_RUN] IS NULL AND I.[LAST_RISK_RUN] IS NOT NULL) OR\r\n\t\t\t(S.[LASTMODIFIED] <> I.[LASTMODIFIED]) OR (S.[LASTMODIFIED] IS NOT NULL AND I.[LASTMODIFIED] IS NULL) OR (S.[LASTMODIFIED] IS NULL AND I.[LASTMODIFIED] IS NOT NULL) OR\r\n\t\t\t(S.[LastSuccesfullySyncDate] <> I.[LastSuccesfullySyncDate]) OR (S.[LastSuccesfullySyncDate] IS NOT NULL AND I.[LastSuccesfullySyncDate] IS NULL) OR (S.[LastSuccesfullySyncDate] IS NULL AND I.[LastSuccesfullySyncDate] IS NOT NULL) THEN 1\r\n\t\tELSE 0 END HIST_SCD_TYPE,\r\n\t\tNULL\r\n\tFROM\r\n\t(\r\n\t\tSELECT\r\n\t\t\t[ACCOUNTWORKFLOWTYPE],\r\n\t\t\t[APP_OWNERS],\r\n\t\t\t[ASC],\r\n\t\t\t[AutoAccountCreation],\r\n\t\t\t[BOA_LINK],\r\n\t\t\t[CONNECTEDTOIDM],\r\n\t\t\t[CREATED],\r\n\t\t\t[CriticalityClassification],\r\n\t\t\t[CSC],\r\n\t\t\t[CUSTOMERPORTAL],\r\n\t\t\t[DELETEDSINCE],\r\n\t\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t\t[DISPLAYNAME],\r\n\t\t\t[ID],\r\n\t\t\t[IDMID],\r\n\t\t\t[IntegrationFinished],\r\n\t\t\t[is_oneidm],\r\n\t\t\t[IS_SAP],\r\n\t\t\t[ISA315Classification],\r\n\t\t\t[ISC],\r\n\t\t\t[IsDeleted],\r\n\t\t\t[IsSyncDisabled],\r\n\t\t\t[LAST_RISK_RUN],\r\n\t\t\t[LASTMODIFIED],\r\n\t\t\t[LastSuccesfullySyncDate],\r\n\t\t\t[LeanIX_ID],\r\n\t\t\t[NEEDSAPPROVAL],\r\n\t\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t\t[PROVIDER],\r\n\t\t\t[QSYSTEM],\r\n\t\t\t[RBAIS_VERSION],\r\n\t\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t\t[TECHNICALNAME],\r\n\t\t\t[USING_RBAIS],\r\n\t\t\t[USING_ROLE_CAT]\r\n\t\tFROM\r\n\t\t\t#PERS I\r\n\t\tEXCEPT SELECT \r\n\t\t\t[ACCOUNTWORKFLOWTYPE],\r\n\t\t\t[APP_OWNERS],\r\n\t\t\t[ASC],\r\n\t\t\t[AutoAccountCreation],\r\n\t\t\t[BOA_LINK],\r\n\t\t\t[CONNECTEDTOIDM],\r\n\t\t\t[CREATED],\r\n\t\t\t[CriticalityClassification],\r\n\t\t\t[CSC],\r\n\t\t\t[CUSTOMERPORTAL],\r\n\t\t\t[DELETEDSINCE],\r\n\t\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t\t[DISPLAYNAME],\r\n\t\t\t[ID],\r\n\t\t\t[IDMID],\r\n\t\t\t[IntegrationFinished],\r\n\t\t\t[is_oneidm],\r\n\t\t\t[IS_SAP],\r\n\t\t\t[ISA315Classification],\r\n\t\t\t[ISC],\r\n\t\t\t[IsDeleted],\r\n\t\t\t[IsSyncDisabled],\r\n\t\t\t[LAST_RISK_RUN],\r\n\t\t\t[LASTMODIFIED],\r\n\t\t\t[LastSuccesfullySyncDate],\r\n\t\t\t[LeanIX_ID],\r\n\t\t\t[NEEDSAPPROVAL],\r\n\t\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t\t[PROVIDER],\r\n\t\t\t[QSYSTEM],\r\n\t\t\t[RBAIS_VERSION],\r\n\t\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t\t[TECHNICALNAME],\r\n\t\t\t[USING_RBAIS],\r\n\t\t\t[USING_ROLE_CAT]\r\n\t\tFROM\r\n\t\t\t[STG].[WH_TARGET_SYSTEM] S (NOLOCK)\r\n\t\tWHERE \r\n\t\t\t[DAT_BIS_HIST] = '99991231'\r\n\t) I\r\n\tLEFT JOIN [STG].[WH_TARGET_SYSTEM] S (NOLOCK) ON\r\n\t\tS.[DAT_BIS_HIST] = '99991231' AND\r\n\t\t((S.[ID] = I.[ID]) OR (S.[ID] IS NULL AND I.[ID] IS NULL))\r\n\tOPTION (HASH JOIN)\r\n\r\n\tUPDATE H\r\n\tSET [DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN [STG].[WH_TARGET_SYSTEM] H ON\r\n\t\t\tH.[SATZ_ID] = T.[SATZ_ID]\r\n\tWHERE\r\n\t\tT.[SATZ_ID] IS NOT NULL AND\r\n\t\tT.HIST_SCD_TYPE = 2 AND\r\n\t\tT.[DAT_VON_HIST] < @StartDate\r\n\r\n\tSET @Updated = @Updated + @@ROWCOUNT\r\n\r\n\tUPDATE H\r\n\tSET \r\n\t\t[CREATED] = T.[CREATED],\r\n\t\t[LAST_RISK_RUN] = T.[LAST_RISK_RUN],\r\n\t\t[LASTMODIFIED] = T.[LASTMODIFIED],\r\n\t\t[LastSuccesfullySyncDate] = T.[LastSuccesfullySyncDate]\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN [STG].[WH_TARGET_SYSTEM] H ON\r\n\t\t\tH.[SATZ_ID] = T.[SATZ_ID]\r\n\tWHERE\r\n\t\tT.[SATZ_ID] IS NOT NULL AND\r\n\t\tT.HIST_SCD_TYPE = 1 AND\r\n\t\tT.[DAT_VON_HIST] < @StartDate\r\n\r\n\tSET @Updated = @Updated + @@ROWCOUNT\r\n\r\n\tINSERT INTO [STG].[WH_TARGET_SYSTEM]([ACCOUNTWORKFLOWTYPE],\r\n\t\t[APP_OWNERS],\r\n\t\t[ASC],\r\n\t\t[AutoAccountCreation],\r\n\t\t[BOA_LINK],\r\n\t\t[CONNECTEDTOIDM],\r\n\t\t[CREATED],\r\n\t\t[CriticalityClassification],\r\n\t\t[CSC],\r\n\t\t[CUSTOMERPORTAL],\r\n\t\t[DELETEDSINCE],\r\n\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t[DISPLAYNAME],\r\n\t\t[ID],\r\n\t\t[IDMID],\r\n\t\t[IntegrationFinished],\r\n\t\t[is_oneidm],\r\n\t\t[IS_SAP],\r\n\t\t[ISA315Classification],\r\n\t\t[ISC],\r\n\t\t[IsDeleted],\r\n\t\t[IsSyncDisabled],\r\n\t\t[LAST_RISK_RUN],\r\n\t\t[LASTMODIFIED],\r\n\t\t[LastSuccesfullySyncDate],\r\n\t\t[LeanIX_ID],\r\n\t\t[NEEDSAPPROVAL],\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t[PROVIDER],\r\n\t\t[QSYSTEM],\r\n\t\t[RBAIS_VERSION],\r\n\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t[TECHNICALNAME],\r\n\t\t[USING_RBAIS],\r\n\t\t[USING_ROLE_CAT], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[ACCOUNTWORKFLOWTYPE],\r\n\t\t[APP_OWNERS],\r\n\t\t[ASC],\r\n\t\t[AutoAccountCreation],\r\n\t\t[BOA_LINK],\r\n\t\t[CONNECTEDTOIDM],\r\n\t\t[CREATED],\r\n\t\t[CriticalityClassification],\r\n\t\t[CSC],\r\n\t\t[CUSTOMERPORTAL],\r\n\t\t[DELETEDSINCE],\r\n\t\t[DESCRIPTION_SHORT_EN],\r\n\t\t[DESCRIPTION_SHORT_LOCAL],\r\n\t\t[DISPLAYNAME],\r\n\t\t[ID],\r\n\t\t[IDMID],\r\n\t\t[IntegrationFinished],\r\n\t\t[is_oneidm],\r\n\t\t[IS_SAP],\r\n\t\t[ISA315Classification],\r\n\t\t[ISC],\r\n\t\t[IsDeleted],\r\n\t\t[IsSyncDisabled],\r\n\t\t[LAST_RISK_RUN],\r\n\t\t[LASTMODIFIED],\r\n\t\t[LastSuccesfullySyncDate],\r\n\t\t[LeanIX_ID],\r\n\t\t[NEEDSAPPROVAL],\r\n\t\t[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t\t[PROVIDER],\r\n\t\t[QSYSTEM],\r\n\t\t[RBAIS_VERSION],\r\n\t\t[TARGET_SYSTEM_TYPE],\r\n\t\t[TECHNICALNAME],\r\n\t\t[USING_RBAIS],\r\n\t\t[USING_ROLE_CAT], @StartDate, '99991231'\r\n\tFROM \r\n\t\t#T T\r\n\tWHERE\r\n\t\t([SATZ_ID] IS NULL OR HIST_SCD_TYPE = 2)\r\n\r\n\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\tUPDATE S\r\n\tSET \r\n\t\t[DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t[STG].[WH_TARGET_SYSTEM] S\r\n\tWHERE\r\n\t\t[DAT_BIS_HIST] = '99991231' AND\r\n\t\t[DAT_VON_HIST] < @StartDate AND\r\n\t\tNOT EXISTS \r\n\t\t(\r\n\t\tSELECT 1 FROM\r\n\t\t\t#PERS I (NOLOCK)\r\n\t\tWHERE\r\n\t\t\t((S.[ID] = I.[ID]) OR (S.[ID] IS NULL AND I.[ID] IS NULL))\r\n\t\t)\r\n\r\n\tSET @Deleted = @Deleted + @@ROWCOUNT\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[WH_TARGET_SYSTEM]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_WH_TARGET_SYSTEM', \r\n\t\t@TableName = '[STG].[WH_TARGET_SYSTEM]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "defaultBufferSize": 10485760,
+  "persistSource": true,
+  "exceptionIfEmptySource": 1,
+  "useHashJoin": 1,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.ACCOUNTWORKFLOWTYPE",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "ACCOUNTWORKFLOWTYPE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.APP_OWNERS",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "APP_OWNERS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.ASC",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "ASC",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.AutoAccountCreation",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "AutoAccountCreation",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.BOA_LINK",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "BOA_LINK",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.CONNECTEDTOIDM",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "CONNECTEDTOIDM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.CREATED",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "CREATED",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.CSC",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "CSC",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.CUSTOMERPORTAL",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "CUSTOMERPORTAL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.CriticalityClassification",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "CriticalityClassification",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.DELETEDSINCE",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "DELETEDSINCE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.DESCRIPTION_SHORT_EN",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "DESCRIPTION_SHORT_EN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.DESCRIPTION_SHORT_LOCAL",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "DESCRIPTION_SHORT_LOCAL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.DISPLAYNAME",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "DISPLAYNAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.ID",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "ID",
+      "scD_Type": 2,
+      "emptyValue": "0",
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.IDMID",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "IDMID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.ISA315Classification",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "ISA315Classification",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.ISC",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "ISC",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.IS_SAP",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "IS_SAP",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.IntegrationFinished",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "IntegrationFinished",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.IsDeleted",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "IsDeleted",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.IsSyncDisabled",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "IsSyncDisabled",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.LASTMODIFIED",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "LASTMODIFIED",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.LAST_RISK_RUN",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "LAST_RISK_RUN",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.LastSuccesfullySyncDate",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "LastSuccesfullySyncDate",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.LeanIX_ID",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "LeanIX_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.NEEDSAPPROVAL",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "NEEDSAPPROVAL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.NEEDSNONDISCLOSUREAGREEMENT",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "NEEDSNONDISCLOSUREAGREEMENT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.PROVIDER",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "PROVIDER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.QSYSTEM",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "QSYSTEM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.RBAIS_VERSION",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "RBAIS_VERSION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.TARGET_SYSTEM_TYPE",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "TARGET_SYSTEM_TYPE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.TECHNICALNAME",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "TECHNICALNAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.USING_RBAIS",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "USING_RBAIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.USING_ROLE_CAT",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "USING_ROLE_CAT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_TARGET_SYSTEM.is_oneidm",
+      "hashkeyParent": "STG.WH_TARGET_SYSTEM",
+      "table_column_name": "is_oneidm",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

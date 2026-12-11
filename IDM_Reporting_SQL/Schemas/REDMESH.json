@@ -1,0 +1,8 @@
+{
+  "hashkey": "REDMESH",
+  "schema_Name": "REDMESH",
+  "layer_Name": "Datamart layer",
+  "schemaTypeID": 5,
+  "description": "Export schema for RedMesh",
+  "use_existing": 0
+}

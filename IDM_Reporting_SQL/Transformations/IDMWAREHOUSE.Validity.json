@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Validity",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Validity",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Validity] AS\r\nSELECT\r\n\tT1.[Boolean],\r\n\tT1.[DC_Approval],\r\n\tT1.[DCA_AppOwner],\r\n\tT1.[DCA_Manager],\r\n\tT1.[DCA_MoR],\r\n\tT1.[Extend_Approval],\r\n\tT1.[flag_idm_upload],\r\n\tT1.[ID],\r\n\tT1.[Language],\r\n\tT1.[Mover_Manager],\r\n\tT1.[Mover_MoR],\r\n\tT1.[RBA_Manager],\r\n\tT1.[RBA_MoR],\r\n\tT1.[RBA_Mover],\r\n\tT1.[RBA_Sample],\r\n\tT1.[Risky],\r\n\tT1.[Valid_data_of_today],\r\n\tT1.[ValidDate],\r\n\tT1.[Validity],\r\n\tT1.[YesNo]\r\nFROM\r\n\t[DWH].[DIM_BOOLEAN_KEYS] T1",
+  "table_hash": "IDMWAREHOUSE.Validity",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_BOOLEAN_KEYS",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

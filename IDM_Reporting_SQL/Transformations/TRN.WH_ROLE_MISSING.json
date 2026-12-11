@@ -1,0 +1,150 @@
+{
+  "hashkey": "TRN.WH_ROLE_MISSING",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "WH_ROLE_MISSING",
+  "createDummyEntry": false,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [TRN].[WH_ROLE_MISSING] AS\r\nSELECT\r\n\t[SATZ_ID] = -T1.SATZ_ID,\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[ID] = [T1].[ID],\r\n\t[ROLE_NAME] = [T1].[ROLE_NAME],\r\n\t[ROLE_REALNAME] = [T1].[ROLE_REALNAME],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[FK_TARGET_SYSTEM] = [T3].[SATZ_ID]\r\nFROM\r\n\t[FLT].[WH_GROUP] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ROLE] [T2] (NOLOCK) ON \r\n\t\tT2.TARGET_SYSTEM_ID = T1.TARGET_SYSTEM_ID AND \r\nT2.TECHNICALNAME = T1.ROLE_NAME AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] [T3] (NOLOCK) ON \r\n\t\tT3.ID = T1.TARGET_SYSTEM_ID AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T3].[DAT_VON_HIST] AND [T3].[DAT_BIS_HIST]\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\nT2.SATZ_ID IS NULL AND\r\n\t1 = 1",
+  "table_hash": "TRN.WH_ROLE_MISSING",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT() AND\r\nT2.SATZ_ID IS NULL",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_GROUP",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.2",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T2",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.TARGET_SYSTEM_ID = T1.TARGET_SYSTEM_ID AND \r\nT2.TECHNICALNAME = T1.ROLE_NAME",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.3",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T3",
+      "joinHistTypeID": 5,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "T3.ID = T1.TARGET_SYSTEM_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.DAT_BIS_HIST.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "WH_GROUP: End of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.DAT_VON_HIST.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "WH_GROUP: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.FK_TARGET_SYSTEM.3",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM: Surrogate key",
+      "sequenceNumber": 8,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.ID.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.ROLE_NAME.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "ROLE_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.ROLE_REALNAME.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "ROLE_REALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_REALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.SATZ_ID",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "SATZ_ID",
+      "statement": "-T1.SATZ_ID",
+      "isAggregate": false,
+      "description": "-T1.SATZ_ID",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_MISSING.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "TRN.WH_ROLE_MISSING",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "description": "@BCD([T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 7
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

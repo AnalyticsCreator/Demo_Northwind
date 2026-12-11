@@ -1,0 +1,248 @@
+{
+  "hashkey": "DWH.F_KPI_USER_ORG_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "F_KPI_USER_ORG_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [DWH].[F_KPI_USER_ORG_V] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[NUM_ACCOUNTS] = [T1].[NUM_ACCOUNTS],\r\n\t[NUM_USERS] = [T1].[NUM_USERS],\r\n\t[NUM_USERS_NOT_IDM] = [T1].[NUM_USERS_NOT_IDM],\r\n\t[NUM_ROLE_ASS] = [T1].[NUM_ROLE_ASS],\r\n\t[NUM_ADA_DIS] = [T1].[NUM_ADA_DIS],\r\n\t[NUM_CAA_DIS] = [T1].[NUM_CAA_DIS],\r\n\t[NUM_CCA_DIS] = [T1].[NUM_CCA_DIS],\r\n\t[NUM_CUA_DIS] = [T1].[NUM_CUA_DIS],\r\n\t[NUM_SEA_DIS] = [T1].[NUM_SEA_DIS],\r\n\t[FK_USER_ORG] = [T2].[SATZ_ID],\r\n\t[FK_ORG_HIER] = ISNULL([T3].[SATZ_ID], 0),\r\n\t[ISCCA_Rated] = ISNULL([T1].[ISCCA_Rated], 0),\r\n\t[NUM_USERS_WITH_RISKS] = ISNULL([T1].[NUM_USERS_WITH_RISKS], 0),\r\n\t[is_actual] = CASE WHEN SNAPSHOTS.SnapshotID  = 1 THEN 1 ELSE 0 END\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tLEFT JOIN [FLT].[KPI_USER_ORG] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\t[T2].[ORGID] = T1.[ORGANIZATION_ORGID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[ORGANIZATION_HIERARCHY] [T3] (NOLOCK) ON \r\n\t\t[T3].[ID] = T2.[ID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T3].[DAT_VON_HIST] AND [T3].[DAT_BIS_HIST]",
+  "table_hash": "DWH.F_KPI_USER_ORG_V",
+  "isCreated": true,
+  "isFact": true,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.KPI_USER_ORG",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.2",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.3",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T3",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.FK_ORG_HIER.3",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "FK_ORG_HIER",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T3].[SATZ_ID], 0)",
+      "sequenceNumber": 12,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.FK_USER_ORG.2",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "FK_USER_ORG",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "T1.MASTER_OF_ROLE_ID",
+      "sequenceNumber": 11,
+      "friendlyName": "WH_ORGANIZATION"
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.ISCCA_Rated.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "ISCCA_Rated",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA_Rated",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T1].[ISCCA_Rated], 0)",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_ACCOUNTS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_ACCOUNTS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ACCOUNTS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT COUNT(DISTINCT A.ACCOUNT_ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\t(RA.VALID_TO IS NULL OR RA.VALID_TO >= GETDATE())\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL\r\n\tWHERE\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\tRL.MASTER_OF_ROLE_ID = T1.MASTER_OF_ROLE_ID\r\n)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_ADA_DIS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_ADA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ADA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_ADA_DIS)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_CAA_DIS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_CAA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CAA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_CAA_DIS)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_CCA_DIS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_CCA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CCA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_CCA_DIS)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_CUA_DIS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_CUA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CUA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_CUA_DIS)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_ROLE_ASS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_ROLE_ASS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ROLE_ASS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT \r\n\t\tCOUNT(*) \r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL\r\n\tWHERE\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\tRL.MASTER_OF_ROLE_ID = T1.MASTER_OF_ROLE_ID\r\n)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_SEA_DIS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_SEA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_SEA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_SEA_DIS)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_USERS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_USERS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT COUNT(DISTINCT U.ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\t(RA.VALID_TO IS NULL OR RA.VALID_TO >= GETDATE())\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\tA.US_TYP = 'A' \r\n\t\tINNER JOIN IMP.WH_USER U ON\r\n\t\t\tU.ID = A.USER_ID AND\r\n\t\t\tU.DELETEDSINCE IS NULL\r\n\tWHERE\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\tRL.MASTER_OF_ROLE_ID = T1.MASTER_OF_ROLE_ID\r\n)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_USERS_NOT_IDM.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_USERS_NOT_IDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS_NOT_IDM",
+      "statement": "",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT\r\n\t\tCOUNT(DISTINCT A.ID)\t\t\t\r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\t(RA.VALID_TO IS NULL OR RA.VALID_TO >= GETDATE())\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\tA.US_TYP = 'A' \r\n\t\tLEFT JOIN IMP.WH_USER U ON \r\n\t\t\t\tU.ID = A.USER_ID\r\n\tWHERE\r\n\t\tRL.MASTER_OF_ROLE_ID = T1.MASTER_OF_ROLE_ID AND\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\t(U.DELETEDSINCE IS NOT NULL OR U.ID IS NULL)\r\n)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.NUM_USERS_WITH_RISKS.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "NUM_USERS_WITH_RISKS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS_WITH_RISKS",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T1].[NUM_USERS_WITH_RISKS], 0)",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.is_actual",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "columnName": "is_actual",
+      "statement": "CASE WHEN SNAPSHOTS.SnapshotID  = 1 THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN SNAPSHOTS.SnapshotID  = 1 THEN @BIT(1) ELSE @BIT(0) END",
+      "sequenceNumber": 15
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.2.1",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.KPI_USER_ORG",
+      "tableRef_Description": "FK_KPI_USER_ORG_WH_ORGANIZATION"
+    },
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.3.2",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "transTable1_SequenceNumber": 3,
+      "transTable2_SequenceNumber": 2,
+      "tableRef_Table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.F_KPI_USER_ORG_V.IDM.IDMWAREHOUSE.F_KPI_USER_ORG",
+      "hashkeyParent": "DWH.F_KPI_USER_ORG_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "F_KPI_USER_ORG",
+      "star_TransformationID_hash": "IDMWAREHOUSE.F_KPI_USER_ORG",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

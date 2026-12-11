@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_RQS_ApprovalDecision",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RQS_ApprovalDecision",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RQS_ApprovalDecision] AS\r\nSELECT 0 AS SATZ_ID, 'NOT AVAILABLE' AS approval_decision_original,'(not available)' AS approval_decision,'(not available)' AS is_approved, 0 AS is_approved_flag\r\nUNION ALL SELECT 1, 'APPROVED', 'Approved', 'Approved', 1\r\nUNION ALL SELECT 2, 'IMPLICITLY_APPROVED', 'Implicitly approved', 'Approved', 1\r\nUNION ALL SELECT 3, 'IMPLICITLY_REJECTED', 'Implicitly Rejected', 'Not approved', 0\r\nUNION ALL SELECT 4, 'OUT_APPROVED', '(to be defined)', 'Approved', 1\r\nUNION ALL SELECT 5, 'REJECTED', 'Rejected', 'Not approved', 0\r\nUNION ALL SELECT 6, 'SYSTEM_REJECTED', 'Application rejected', '(to be defined)', -1\r\nUNION ALL SELECT 7, 'Abort', 'Application rejected', '(to be defined)', -1\r\nUNION ALL SELECT 8, 'AddHistoryEntry', '(not available)', '(to be defined)',-1\r\nUNION ALL SELECT 9, 'Answer', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 10, 'Assign', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 11, 'Cancel', 'Application rejected', '(to be defined)', -1\r\nUNION ALL SELECT 12, 'ChangeBoard', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 13, 'Dismiss', 'Rejected', 'Not approved', 0\r\nUNION ALL SELECT 14, 'Grant', 'Approved', 'Approved', 1\r\nUNION ALL SELECT 15, 'Query', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 16, 'RecallQuery', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 17, 'ResetReservation', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 18, 'Direct', '(not available)', '(to be defined)', -1\r\nUNION ALL SELECT 19, 'Deny', 'Rejected', '(to be defined)', 0\r\nUNION ALL SELECT 20, 'RevokeDelegation', '(to be defined)', '(to be defined)', -1\r\nUNION ALL SELECT 21, 'Reset', '(to be defined)', '(to be defined)', -1\r\nUNION ALL SELECT 22, 'AddInsteadOf', '(to be defined)', '(to be defined)', -1\r\nUNION ALL SELECT 23, 'Waiting', '(to be defined)', '(to be defined)', -1\r\n",
+  "table_hash": "DWH.DIM_RQS_ApprovalDecision",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_RQS_ApprovalDecision.IDM.IDMWAREHOUSE.DIM_RQS_ApprovalDecision",
+      "hashkeyParent": "DWH.DIM_RQS_ApprovalDecision",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_RQS_ApprovalDecision",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_RQS_ApprovalDecision",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

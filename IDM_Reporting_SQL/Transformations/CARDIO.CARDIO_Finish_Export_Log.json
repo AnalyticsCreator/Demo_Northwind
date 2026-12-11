@@ -1,0 +1,23 @@
+{
+  "hashkey": "CARDIO.CARDIO_Finish_Export_Log",
+  "hashkeyParent": "CARDIO",
+  "transTypeID": 2,
+  "schema_Name": "CARDIO",
+  "transformation_Name": "CARDIO_Finish_Export_Log",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [CARDIO].[CARDIO_Finish_Export_Log] AS\r\nSELECT INS_DATE = GETDATE() , ACTION = 'Finish'",
+  "table_hash": "CARDIO.CARDIO_Finish_Export_Log",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

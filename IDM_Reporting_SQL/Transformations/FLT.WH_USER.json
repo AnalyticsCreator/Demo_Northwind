@@ -1,0 +1,414 @@
+{
+  "hashkey": "FLT.WH_USER",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_USER",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_USER] AS\r\nSELECT\r\n\t[ACCOUNTID] = [T1].[ACCOUNTID],\r\n\t[COMPANY] = [T1].[COMPANY],\r\n\t[COSTCENTER] = [T1].[COSTCENTER],\r\n\t[COUNTRY] = [T1].[COUNTRY],\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETEDSINCE] = [T1].[DELETEDSINCE],\r\n\t[DESCRIPTION] = [T1].[DESCRIPTION],\r\n\t[DISABLED] = [T1].[DISABLED],\r\n\t[FIRSTNAME] = [T1].[FIRSTNAME],\r\n\t[FULLNAME] = [T1].[FULLNAME],\r\n\t[GID] = [T1].[GID],\r\n\t[ID] = [T1].[ID],\r\n\t[is_user_in_idm] = [T1].[is_user_in_idm],\r\n\t[LAST_ORG_CHANGE] = [T1].[LAST_ORG_CHANGE],\r\n\t[LASTMODIFIED] = [T1].[LASTMODIFIED],\r\n\t[LASTNAME] = [T1].[LASTNAME],\r\n\t[LOCATION] = [T1].[LOCATION],\r\n\t[MAIL] = CASE WHEN T1.PERSONALCATEGORY = 'PersCat_10' THEN '' ELSE [T1].[MAIL] END,\r\n\t[MOBILE] = [T1].[MOBILE],\r\n\t[ORGANIZATION_ID] = [T1].[ORGANIZATION_ID],\r\n\t[ORGANIZATION_ID_OLD] = [T1].[ORGANIZATION_ID_OLD],\r\n\t[OTHERTELEPHONE] = [T1].[OTHERTELEPHONE],\r\n\t[PERSONALCATEGORY] = [T1].[PERSONALCATEGORY],\r\n\t[PersonMasterIdentity] = [T1].[PersonMasterIdentity],\r\n\t[POSTALCODE] = [T1].[POSTALCODE],\r\n\t[RBWTITLE] = [T1].[RBWTITLE],\r\n\t[ResponsiblePerson] = [T1].[ResponsiblePerson],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[STATE] = [T1].[STATE],\r\n\t[STREETADDRESS] = [T1].[STREETADDRESS],\r\n\t[TELEPHONE] = [T1].[TELEPHONE],\r\n\t[EXTERNALCOMPANY] = [T1].[EXTERNALCOMPANY],\r\n\t[MAILTOCONTACT] = [T1].[MAILTOCONTACT],\r\n\t[ValidTo] = [T1].[ValidTo],\r\n\t[PartnerTenantID] = [T1].[PartnerTenantID],\r\n\t[Building] = [T1].[Building]\r\nFROM\r\n\t[STG].[WH_USER] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.WH_USER",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_USER.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_USER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_USER.ACCOUNTID.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "ACCOUNTID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_USER.Building.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "Building",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Building",
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "FLT.WH_USER.COMPANY.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "COMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COMPANY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[COMPANY])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.WH_USER.COSTCENTER.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "COSTCENTER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COSTCENTER",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[COSTCENTER])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.WH_USER.COUNTRY.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "COUNTRY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNTRY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[COUNTRY])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_USER.CREATED.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.WH_USER.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_USER: End of validity period",
+      "sequenceNumber": 6,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_USER.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_USER: Start of validity period",
+      "sequenceNumber": 7,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_USER.DELETEDSINCE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_USER.DESCRIPTION.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "DESCRIPTION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION",
+      "isAggregate": false,
+      "description": "ISNULL(T1.[PERSONALCATEGORY], T2.[CATEGORY])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_USER.DISABLED.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "DISABLED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISABLED",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[DISABLED] ELSE -1 END",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.WH_USER.EXTERNALCOMPANY.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "EXTERNALCOMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EXTERNALCOMPANY",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "FLT.WH_USER.FIRSTNAME.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "FIRSTNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FIRSTNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[FIRSTNAME])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.WH_USER.FULLNAME.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "FULLNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FULLNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(400), [T1].[FULLNAME])",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.WH_USER.GID.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "GID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GID",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[GID] ELSE '(anonymized)' END",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.WH_USER.ID.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.WH_USER.LASTMODIFIED.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.WH_USER.LASTNAME.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "LASTNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[LASTNAME])",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.WH_USER.LAST_ORG_CHANGE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[LAST_ORG_CHANGE] ELSE NULL END",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.WH_USER.LOCATION.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOCATION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[LOCATION])",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.WH_USER.MAIL.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "MAIL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAIL",
+      "statement": "CASE WHEN T1.PERSONALCATEGORY = 'PersCat_10' THEN '' ELSE @this END",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(300), [T1].[MAIL])",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.WH_USER.MAILTOCONTACT.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "MAILTOCONTACT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAILTOCONTACT",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "FLT.WH_USER.MOBILE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "MOBILE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOBILE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[MOBILE])",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.WH_USER.ORGANIZATION_ID.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "ORGANIZATION_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ID",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.WH_USER.ORGANIZATION_ID_OLD.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "ORGANIZATION_ID_OLD",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ID_OLD",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[ORGANIZATION_ID_OLD] ELSE -1 END",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "FLT.WH_USER.OTHERTELEPHONE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "OTHERTELEPHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OTHERTELEPHONE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[OTHERTELEPHONE])",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "FLT.WH_USER.PERSONALCATEGORY.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "PERSONALCATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERSONALCATEGORY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[PERSONALCATEGORY])",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "FLT.WH_USER.POSTALCODE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "POSTALCODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "POSTALCODE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[POSTALCODE])",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "FLT.WH_USER.PartnerTenantID.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "PartnerTenantID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PartnerTenantID",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "FLT.WH_USER.PersonMasterIdentity.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "PersonMasterIdentity",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PersonMasterIdentity",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "FLT.WH_USER.RBWTITLE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "RBWTITLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RBWTITLE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(64), [T1].[RBWTITLE])",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "FLT.WH_USER.ResponsiblePerson.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "ResponsiblePerson",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ResponsiblePerson",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "FLT.WH_USER.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_USER: Surrogate key",
+      "sequenceNumber": 30,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_USER.STATE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "STATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STATE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[STATE])",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "FLT.WH_USER.STREETADDRESS.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "STREETADDRESS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STREETADDRESS",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(1024), [T1].[STREETADDRESS])",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "FLT.WH_USER.TELEPHONE.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "TELEPHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TELEPHONE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[TELEPHONE])",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "FLT.WH_USER.ValidTo.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "ValidTo",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidTo",
+      "isAggregate": false,
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "FLT.WH_USER.is_user_in_idm.1",
+      "hashkeyParent": "FLT.WH_USER",
+      "columnName": "is_user_in_idm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_user_in_idm",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 15
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

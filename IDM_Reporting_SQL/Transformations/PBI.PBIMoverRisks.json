@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIMoverRisks",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIMoverRisks",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIMoverRisks] AS\r\nSELECT *\r\nFROM\r\n(\t\t\t   \r\n\tSELECT \r\n\t\t[AccountID],\r\n\t\t[FK_ORGANIZAITON_TO] = [Moved To],\r\n\t\t[RASatzID],\r\n\t\t[System],\r\n\t\t[FK_ROLE] = [Role Name],\r\n\t\t[FK_SNAPSHOT] = S.SATZ_ID,\r\n\t\t[MoveType],\r\n\t\t[ISADA] = CAST([ISADA] AS smallint),\r\n\t\t[ISCAA] = CAST([ISCAA] AS smallint),\r\n\t\t[ISCCA] = CAST([ISCCA] AS smallint),\r\n\t\t[ISCUA] = CAST([ISCUA] AS smallint),\r\n\t\t[ISSEA] = CAST([ISSEA] AS smallint)\r\n\tFROM \r\n\t\t(\r\n\t\t\tSELECT \r\n\t\t\t\tO.AccountID,\r\n\t\t\t\t[Moved To] = O2.SATZ_ID,\r\n\t\t\t\tCONVERT(varchar(7), [MovedIntoOrg], 126) as [Month Moved],\r\n\t\t\t\t[RASatzID],\r\n\t\t\t\t[MoveType],\r\n\t\t\t\t[System] = CASE WHEN TS.DISPLAYNAME IS NULL AND TS2.DISPLAYNAME IS NULL THEN TS3.[TECHNICALNAME]\r\n\t\t\t\tELSE CASE WHEN TS.DISPLAYNAME IS NULL THEN TS2.DISPLAYNAME ELSE TS.DISPLAYNAME END END,\r\n\t\t\t\t[Role Name] = R.[SATZ_ID],\r\n\t\t\t\t[ISADA] = CASE WHEN R.ISADA = 'FALSE' THEN null ELSE R.ISADA END,\r\n\t\t\t\t[ISCAA] = CASE WHEN R.ISCAA = 'FALSE' THEN null ELSE R.ISCAA END,\r\n\t\t\t\t[ISCCA] = CASE WHEN R.ISCCA = 'FALSE' THEN null ELSE R.ISCCA END,\r\n\t\t\t\t[ISCUA] = CASE WHEN R.ISCUA = 'FALSE' THEN null ELSE R.ISCUA END,\r\n\t\t\t\t[ISSEA] = CASE WHEN R.ISSEA = 'FALSE' THEN null ELSE R.ISSEA END\r\n\t\t\tFROM \r\n\t\t\t\t[PBI].[OrgMoves] O\r\n\t\t\t\tINNER JOIN [STG].[WH_ROLE_ASSIGNMENT] RA ON \r\n\t\t\t\t\tRA.SATZ_ID = O.[RASatzID]\r\n\t\t\t\tLEFT JOIN [STG].[WH_ROLE] R (NOLOCK) ON \r\n\t\t\t\t\tR.[ID] = RA.[ROLE_ID] AND \r\n\t\t\t\t\tR.DELETEDSINCE IS NULL AND  \r\n\t\t\t\t\tCAST(RA.DAT_VON_HIST AS date) BETWEEN CAST(R.DAT_VON_HIST AS date) AND CAST(R.DAT_BIS_HIST AS date)\r\n\t\t\t\tLEFT JOIN [STG].[WH_TARGET_SYSTEM] TS ON \r\n\t\t\t\t\tTS.[ID] = R.[TARGET_SYSTEM_ID] AND \r\n\t\t\t\t\tCAST(R.[DAT_BIS_HIST] AS date) BETWEEN CAST(TS.DAT_VON_HIST AS date) AND CAST(TS.DAT_BIS_HIST AS date)\r\n\t\t\t\tLEFT JOIN [STG].[WH_ORGANIZATION] O2 ON \r\n\t\t\t\t\tO2.[ORGID] = O.[MovedFrom] AND \r\n\t\t\t\t\tCAST(O.[MovedIntoOrg] AS date) BETWEEN CAST(O2.DAT_VON_HIST AS date) AND CAST(O2.DAT_BIS_HIST AS date)\r\n\t\t\t\tLEFT JOIN [STG].[WH_ORGANIZATION] O3 ON \r\n\t\t\t\t\tO3.[ORGID] = O.[MovedTo] AND \r\n\t\t\t\t\tCAST(O.[MovedIntoOrg] AS date) BETWEEN CAST(O3.DAT_VON_HIST AS date) AND CAST(O3.DAT_BIS_HIST AS date)\r\n\t\t\t\tLEFT JOIN [STG].[WH_TARGET_SYSTEM] TS2 ON \r\n\t\t\t\t\tRA.[TARGET_SYSTEM_ID] = TS2.[ID] AND \r\n\t\t\t\t\tCAST(RA.[DAT_BIS_HIST] AS date) BETWEEN CAST(TS2.DAT_VON_HIST AS date) AND CAST(TS2.DAT_BIS_HIST AS date) \r\n\t\t\t\tLEFT JOIN [STG].[WH_USER] U ON \r\n\t\t\t\t\tU.[ACCOUNTID] = O.[AccountID] AND \r\n\t\t\t\t\tU.DAT_VON_HIST = O.[MovedIntoOrg]\r\n\t\t\t\tLEFT JOIN \r\n\t\t\t\t(\r\n\t\t\t\t\tSELECT \r\n\t\t\t\t\t\t[ID], \r\n\t\t\t\t\t\t[TECHNICALNAME] =MIN([TECHNICALNAME])\r\n\t\t\t\t\tFROM \r\n\t\t\t\t\t\t[STG].[WH_TARGET_SYSTEM]\r\n\t\t\t\t\tGROUP BY [ID]\r\n\t\t\t\t) AS TS3 ON \r\n\t\t\t\t\tTS3.ID = RA.TARGET_SYSTEM_ID  \r\n                                \r\n\t\t\tWHERE \r\n\t\t\t\t[MovedIntoOrg] >= '20220101' AND \r\n\t\t\t\tU.[DESCRIPTION] IN ('Internal identity','External identity') AND \r\n\t\t\t\t(\r\n\t\t\t\t\tR.ISADA IS NOT NULL OR \r\n\t\t\t\t\tR.ISCAA IS NOT NULL\tOR \r\n\t\t\t\t\tR.ISCCA IS NOT NULL\tOR \r\n\t\t\t\t\tR.ISCUA IS NOT NULL\tOR \r\n\t\t\t\t\tR.ISSEA IS NOT NULL\r\n\t\t\t\t)\r\n\t\t\t) AS x\r\n\t\tLEFT JOIN [PBI].[PBICalendar] S ON \r\n\t\t\tS.[Name] =  [Month Moved]\r\n\r\n\t\tGROUP BY \r\n\t\t\t[AccountID],\r\n\t\t\t[Moved To],\r\n\t\t\t[RASatzID],\r\n\t\t\t[System],\r\n\t\t\t[Role Name],\r\n\t\t\tS.SATZ_ID,\r\n\t\t\t[MoveType],\r\n\t\t\tCAST([ISADA] AS smallint),\r\n\t\t\tCAST([ISCAA] AS smallint),\r\n\t\t\tCAST([ISCCA] AS smallint),\r\n\t\t\tCAST([ISCUA] AS smallint),\r\n\t\t\tCAST([ISSEA] AS smallint)\r\n) AS SourceTable\r\nUNPIVOT\r\n(Risks FOR RiskType IN ([ISADA], [ISCAA], [ISCCA], [ISCUA], [ISSEA])) AS unpvt",
+  "table_hash": "PBI.PBIMoverRisks",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

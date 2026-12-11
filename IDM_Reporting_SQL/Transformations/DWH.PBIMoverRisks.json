@@ -1,0 +1,131 @@
+{
+  "hashkey": "DWH.PBIMoverRisks",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBIMoverRisks",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBIMoverRisks] AS\r\nSELECT\r\n\t[Risks] = [T1].[Risks],\r\n\t[AccountID] = [T1].[AccountID],\r\n\t[FK_ORGANIZAITON_TO] = [T1].[FK_ORGANIZAITON_TO],\r\n\t[FK_ROLE] = [T1].[FK_ROLE],\r\n\t[FK_SNAPSHOT] = [T1].[FK_SNAPSHOT],\r\n\t[MoveType] = [T1].[MoveType],\r\n\t[RASatzID] = [T1].[RASatzID],\r\n\t[RiskType] = [T1].[RiskType],\r\n\t[System] = [T1].[System]\r\nFROM\r\n\t[PBI].[PBIMoverRisks] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBIMoverRisks",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBIMoverRisks.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBIMoverRisks",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBIMoverRisks.AccountID.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "AccountID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AccountID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.FK_ORGANIZAITON_TO.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "FK_ORGANIZAITON_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANIZAITON_TO",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.FK_ROLE.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.FK_SNAPSHOT.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 10,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.MoveType.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "MoveType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MoveType",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.RASatzID.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "RASatzID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RASatzID",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.RiskType.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "RiskType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RiskType",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.Risks.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "Risks",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Risks",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.PBIMoverRisks.System.1",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "columnName": "System",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "System",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBIMoverRisks.ANALYTICS.ANALYTICS.PBIMoverRisks",
+      "hashkeyParent": "DWH.PBIMoverRisks",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBIMoverRisks",
+      "star_TransformationID_hash": "ANALYTICS.PBIMoverRisks",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

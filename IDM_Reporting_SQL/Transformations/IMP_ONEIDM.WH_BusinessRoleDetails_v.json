@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails_v",
+  "hashkeyParent": "IMP_ONEIDM",
+  "transTypeID": 2,
+  "schema_Name": "IMP_ONEIDM",
+  "transformation_Name": "WH_BusinessRoleDetails_v",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP_ONEIDM].[WH_BusinessRoleDetails_v] AS\r\nSELECT \r\n\tt1.[BusinessRoleName], \r\n\tt1.[OwnerDepartment], \r\n\tt1.[OwnerORGID], \r\n\tt1.[DESCRIPTION_LONG_EN], \r\n\tt1.[DESCRIPTION_LONG_LOCAL], \r\n\tt1.[DESCRIPTION_SHORT_EN], \r\n\tt1.[DESCRIPTION_SHORT_LOCAL], \r\n\tt1.[ISADA], \r\n\tt1.[ISCAA], \r\n\tt1.[ISCCA], \r\n\tt1.[ISCUA], \r\n\tt1.[ISSEA], \r\n\tt1.[Orderable], \r\n\tt1.[WorkflowType],\r\n\tt1.[IsDynamicBR],\r\n\tt2.Divisions,\r\n\tt3.UsedInDepartments,\r\n\tt3.UsedInORGIDs,\r\n\tt4.Locations,\r\n\tt5.Countries\r\nFROM \r\n\t(\r\n\t\tSELECT \r\n\t\t\t[BusinessRoleName] = [T1].[BusinessRoleName],\r\n\t\t\t[OwnerDepartment] = MAX([T1].[BusinessRoleOwner]),\r\n\t\t\t[OwnerORGID] = MAX([T2].[ORGID]),\r\n\t\t\t[DESCRIPTION_LONG_EN] = MAX([T1].[DESCRIPTION_LONG_EN]),\r\n\t\t\t[DESCRIPTION_LONG_LOCAL] = MAX([T1].[DESCRIPTION_LONG_LOCAL]),\r\n\t\t\t[DESCRIPTION_SHORT_EN] = MAX([T1].[DESCRIPTION_SHORT_EN]),\r\n\t\t\t[DESCRIPTION_SHORT_LOCAL] = MAX([T1].[DESCRIPTION_SHORT_LOCAL]),\r\n\t\t\t[ISADA] = MAX(CONVERT(int, [T1].[ISADA])),\r\n\t\t\t[ISCAA] = MAX(CONVERT(int, [T1].[ISCAA])),\r\n\t\t\t[ISCCA] = MAX(CONVERT(int, [T1].[ISCCA])),\r\n\t\t\t[ISCUA] = MAX(CONVERT(int, [T1].[ISCUA])),\r\n\t\t\t[ISSEA] = MAX(CONVERT(int, [T1].[ISSEA])),\r\n\t\t\t[Orderable] = MAX(CONVERT(int, [T1].[Orderable])),\r\n\t\t\t[WorkflowType] = MAX([T1].[WorkflowType]),\r\n\t\t\t[IsDynamicBR] = MAX([T1].[IsDynamicBR])\r\n\t\tFROM\r\n\t\t\t[IMP_ONEIDM].[WH_BusinessRoleDetails] T1\r\n\t\t\tINNER JOIN [IMP].[WH_ORGANIZATION_V] T2 ON\r\n\t\t\t\tT2.DEPARTMENT = [T1].[BusinessRoleOwner]\r\n\t\tGROUP BY\r\n\t\t\t[T1].[BusinessRoleName]\r\n\t) t1\r\n\tCROSS APPLY \r\n\t(\r\n\t\tSELECT \r\n\t\t\tDivisions = STRING_AGG(CCC_Division, ';') WITHIN GROUP (ORDER BY CCC_Division) \r\n\t\tFROM\r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\tDISTINCT CCC_Division\r\n\t\t\t\tFROM \r\n\t\t\t\t\t[IMP_ONEIDM].[WH_BusinessRoleDetails] d\r\n\t\t\t\tWHERE d.BusinessRoleName = t1.BusinessRoleName\r\n\t\t\t) d\r\n\t) t2\r\n\tCROSS APPLY \r\n\t(\r\n\t\tSELECT \r\n\t\t\tUsedInDepartments = STRING_AGG(DepartmentName, ';'),\r\n\t\t\tUsedInORGIDs = STRING_AGG(ORGID, ';') WITHIN GROUP (ORDER BY ORGID)\r\n\t\tFROM\r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\tDISTINCT b.DepartmentName, o.ORGID \r\n\t\t\t\tFROM \r\n\t\t\t\t\t[IMP_ONEIDM].[WH_BusinessRoleDetails] b\r\n\t\t\t\t\tINNER JOIN [IMP].[WH_ORGANIZATION_V] o ON\r\n\t\t\t\t\t\to.DEPARTMENT = b.DepartmentName\r\n\t\t\t\tWHERE \r\n\t\t\t\t\tb.BusinessRoleName = t1.BusinessRoleName\r\n\t\t\t) d\r\n\t) t3\r\n\tCROSS APPLY\r\n\t(\r\n\t\tSELECT \r\n\t\t\tLocations = STRING_AGG(Ident_locality, ';') WITHIN GROUP (ORDER BY Ident_locality) \r\n\t\tFROM\r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\tDISTINCT Ident_locality \r\n\t\t\t\tFROM \r\n\t\t\t\t\t[IMP_ONEIDM].[WH_BusinessRoleDetails] \r\n\t\t\t\tWHERE BusinessRoleName = t1.BusinessRoleName\r\n\t\t\t) d\r\n\t) t4\r\n\tCROSS APPLY\r\n\t(\r\n\t\tSELECT \r\n\t\t\tCountries = STRING_AGG(Iso3166_2, ';') WITHIN GROUP (ORDER BY Iso3166_2) \r\n\t\tFROM\r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\tDISTINCT Iso3166_2 \r\n\t\t\t\tFROM \r\n\t\t\t\t\t[IMP_ONEIDM].[WH_BusinessRoleDetails] \r\n\t\t\t\tWHERE BusinessRoleName = t1.BusinessRoleName\r\n\t\t\t) d\r\n\t) t5",
+  "table_hash": "IMP_ONEIDM.WH_BusinessRoleDetails_v",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

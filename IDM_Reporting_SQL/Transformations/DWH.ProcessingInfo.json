@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.ProcessingInfo",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "ProcessingInfo",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[ProcessingInfo] AS\r\nSELECT  \r\n\t[Processing date] = GETDATE(),\r\n\t[Source database] = DB_NAME(),\r\n\t[Processing account] = SYSTEM_USER,\r\n\t[Import date] = (SELECT MAX(StartTime) FROM LOG.PACKAGE_RUN_LOG WHERE TableName = '[IMP_ONEIDM].[WH_ROLE_ASSIGNMENT]')",
+  "table_hash": "DWH.ProcessingInfo",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.ProcessingInfo.IDM.IDMWAREHOUSE.ProcessingInfo",
+      "hashkeyParent": "DWH.ProcessingInfo",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "ProcessingInfo",
+      "star_TransformationID_hash": "IDMWAREHOUSE.ProcessingInfo",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

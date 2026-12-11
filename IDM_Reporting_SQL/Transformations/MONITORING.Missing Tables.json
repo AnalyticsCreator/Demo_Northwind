@@ -1,0 +1,23 @@
+{
+  "hashkey": "MONITORING.Missing Tables",
+  "hashkeyParent": "MONITORING",
+  "transTypeID": 3,
+  "schema_Name": "MONITORING",
+  "transformation_Name": "Missing Tables",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [MONITORING].[Missing Tables] AS\r\nSELECT\r\n\tT1.[LoadDate],\r\n\tT1.[TableName]\r\nFROM\r\n\t[DWH].[Missing Tables] T1",
+  "table_hash": "MONITORING.Missing Tables",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.Missing Tables",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

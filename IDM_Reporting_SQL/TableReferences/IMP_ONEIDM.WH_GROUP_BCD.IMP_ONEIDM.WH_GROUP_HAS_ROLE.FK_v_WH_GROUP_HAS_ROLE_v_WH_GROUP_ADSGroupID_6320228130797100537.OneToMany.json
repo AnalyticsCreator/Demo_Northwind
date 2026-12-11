@@ -1,0 +1,21 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_GROUP_BCD.IMP_ONEIDM.WH_GROUP_HAS_ROLE.FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID_6320228130797100537.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "IMP_ONEIDM.WH_GROUP_BCD",
+  "table2_hash": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+  "description": "FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID_6320228130797100537",
+  "parentDescription": "FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID",
+  "autoCreated": true,
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_BCD.IMP_ONEIDM.WH_GROUP_HAS_ROLE.FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID_6320228130797100537.ID.ADSGroup_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_BCD.IMP_ONEIDM.WH_GROUP_HAS_ROLE.FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID_6320228130797100537.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "ADSGroup_ID"
+    }
+  ]
+}

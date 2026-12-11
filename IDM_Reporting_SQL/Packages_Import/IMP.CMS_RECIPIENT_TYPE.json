@@ -1,0 +1,53 @@
+{
+  "hashkey": "IMP.CMS_RECIPIENT_TYPE",
+  "hashkeyParent": "IMP_CMS",
+  "table_hash": "IMP.CMS_RECIPIENT_TYPE",
+  "source_hash": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.ASSISTANT.ASSISTANT",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "ASSISTANT",
+      "table_column_name": "ASSISTANT"
+    },
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.ASSISTANT_PHONE.ASSISTANT_PHONE",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "ASSISTANT_PHONE",
+      "table_column_name": "ASSISTANT_PHONE"
+    },
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.BEN_ID.BEN_ID",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "BEN_ID",
+      "table_column_name": "BEN_ID"
+    },
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.BEN_SID.BEN_SID",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "BEN_SID",
+      "table_column_name": "BEN_SID"
+    },
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.DOMAIN.DOMAIN",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "DOMAIN",
+      "table_column_name": "DOMAIN"
+    },
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.MSXRECIPIENTTYPDET.MSXRECIPIENTTYPDET",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "MSXRECIPIENTTYPDET",
+      "table_column_name": "MSXRECIPIENTTYPDET"
+    },
+    {
+      "hashkey": "IMP.CMS_RECIPIENT_TYPE.PID.PID",
+      "hashkeyParent": "IMP.CMS_RECIPIENT_TYPE",
+      "source_column_name": "PID",
+      "table_column_name": "PID"
+    }
+  ]
+}

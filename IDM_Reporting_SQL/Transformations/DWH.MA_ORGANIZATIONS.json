@@ -1,0 +1,154 @@
+{
+  "hashkey": "DWH.MA_ORGANIZATIONS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_ORGANIZATIONS",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_ORGANIZATIONS] AS\r\nSELECT\r\n\t[Root] = CONVERT(nvarchar(100), [T2].[Level2]),\r\n\t[Top] = CONVERT(nvarchar(100), [T2].[Level3]),\r\n\t[Organization] = CONVERT(nvarchar(100), [T1].[DEPARTMENT]),\r\n\t[OrgType] = CONVERT(nvarchar(10), [T1].[TYPE]),\r\n\t[GE] = [T1].[GBKRZ],\r\n\t[Location] = [T1].[STKRZ],\r\n\t[OrgID] = [T1].[ORGID],\r\n\t[OrgPath] = CASE T2.Level\r\nWHEN 2 THEN '|' + T2.Level2 + '|'\r\nWHEN 3 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|'\r\nWHEN 4 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|'\r\nWHEN 5 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|'\r\nWHEN 6 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|'\r\nWHEN 7 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|'\r\nWHEN 8 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|'\r\nWHEN 9 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|'\r\nWHEN 10 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|'\r\nWHEN 11 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|'\r\nWHEN 12 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|'\r\nWHEN 13 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|'\r\nWHEN 14 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|'\r\nWHEN 15 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|'\r\nWHEN 16 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|' + T2.Level16 + '|'\r\nWHEN 17 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|' + T2.Level16 + '|' + T2.Level17 + '|'\r\nWHEN 18 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|' + T2.Level16 + '|' + T2.Level17 + '|' + T2.Level18 + '|'\r\nELSE NULL END\r\nFROM\r\n\t[FLT].[WH_ORGANIZATION] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[ORGANIZATION_HIERARCHY] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ID] AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\t1 = 1",
+  "table_hash": "DWH.MA_ORGANIZATIONS",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.2",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.GE.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "GE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GBKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.Location.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "Location",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.OrgID.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "OrgID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.OrgPath",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "OrgPath",
+      "statement": "CASE T2.Level\r\nWHEN 2 THEN '|' + T2.Level2 + '|'\r\nWHEN 3 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|'\r\nWHEN 4 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|'\r\nWHEN 5 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|'\r\nWHEN 6 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|'\r\nWHEN 7 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|'\r\nWHEN 8 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|'\r\nWHEN 9 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|'\r\nWHEN 10 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|'\r\nWHEN 11 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|'\r\nWHEN 12 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|'\r\nWHEN 13 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|'\r\nWHEN 14 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|'\r\nWHEN 15 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|'\r\nWHEN 16 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|' + T2.Level16 + '|'\r\nWHEN 17 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|' + T2.Level16 + '|' + T2.Level17 + '|'\r\nWHEN 18 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|' + T2.Level16 + '|' + T2.Level17 + '|' + T2.Level18 + '|'\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE T2.Level\r\nWHEN 2 THEN '|' + T2.Level2 + '|'\r\nWHEN 3 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|'\r\nWHEN 4 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|'\r\nWHEN 5 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|'\r\nWHEN 6 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|'\r\nWHEN 7 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|'\r\nWHEN 8 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|'\r\nWHEN 9 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|'\r\nWHEN 10 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|'\r\nWHEN 11 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|'\r\nWHEN 12 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|'\r\nWHEN 13 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|'\r\nWHEN 14 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|'\r\nWHEN 15 THEN '|' + T2.Level2 + '|' + T2.Level3 + '|' + T2.Level4 + '|' + T2.Level5 + '|' + T2.Level6 + '|' + T2.Level7 + '|' + T2.Level8 + '|' + T2.Level9 + '|' + T2.Level10 + '|' + T2.Level11 + '|' + T2.Level12 + '|' + T2.Level13 + '|' + T2.Level14 + '|' + T2.Level15 + '|'\r\nELSE NULL END",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.OrgType.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "OrgType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TYPE",
+      "statement": "CONVERT(nvarchar(10), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), [T1].[TYPE])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.Organization.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "Organization",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPARTMENT",
+      "statement": "CONVERT(nvarchar(100), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.Root.2",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "Root",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Level2",
+      "statement": "CONVERT(nvarchar(100), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T2].[Level2])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.Top.2",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "columnName": "Top",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Level3",
+      "statement": "CONVERT(nvarchar(100), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T2].[Level3])",
+      "sequenceNumber": 2
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.2.1",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_ORGANIZATIONS.M_A.M_A.Organizations",
+      "hashkeyParent": "DWH.MA_ORGANIZATIONS",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "Organizations",
+      "star_TransformationID_hash": "M_A.Organizations",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

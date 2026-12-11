@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIMoveDates",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIMoveDates",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIMoveDates] AS\r\nSELECT \r\n\tU.[ACCOUNTID],\r\n\tU.[ORGID],\r\n\tU.[DAT_VON_HIST]\r\nFROM \r\n\t[CFG].[SNAPSHOTS] S\r\n\tLEFT JOIN \r\n\t(\r\n\t\tSELECT \r\n\t\t\tS.SnapshotID,\r\n\t\t\tU.[ACCOUNTID],\r\n\t\t\tO.[ORGID],\r\n\t\t\t[Old Org] = LAG(O.[ORGID]) OVER(PARTITION BY U.[ACCOUNTID] ORDER BY U.[DAT_BIS_HIST] ASC), \r\n\t\t\tU.[DAT_VON_HIST],\r\n\t\t\tU.[DAT_BIS_HIST]\r\n\t\tFROM \r\n\t\t\t[CFG].[SNAPSHOTS] S\r\n\t\tINNER JOIN [STG].[WH_USER] U ON\r\n\t\t\tS.Date BETWEEN U.[DAT_VON_HIST] AND U.[DAT_BIS_HIST] \r\n\t\tINNER JOIN [STG].[WH_ORGANIZATION] O ON\r\n\t\t\tO.[ID] = U.[ORGANIZATION_ID] AND \r\n\t\t\tS.Date BETWEEN O.[DAT_VON_HIST] AND O.[DAT_BIS_HIST] \r\n\t\tWHERE \r\n\t\t\tU.[PERSONALCATEGORY] IN \r\n\t\t\t(\r\n\t\t\t\t'PersCat_01_GID',\r\n\t\t\t\t'PersCat_02_GID',\r\n\t\t\t\t'PersCat_04_GID',\r\n\t\t\t\t'PersCat_19_GID'\r\n\t\t\t)\r\n\t) AS U ON\r\n\t\tS.Date BETWEEN U.[DAT_VON_HIST] AND U.[DAT_BIS_HIST]\r\nWHERE \r\n\t(\r\n\t\t(U.ORGID <> U.[Old Org]) OR  \r\n\t\t(U.[Old Org] IS NULL) \r\n\t)",
+  "table_hash": "PBI.PBIMoveDates",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

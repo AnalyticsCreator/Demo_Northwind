@@ -1,0 +1,91 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_GROUP_AD",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 2,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_GROUP_AD",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.CanonicalName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "CanonicalName",
+      "typeID": 120,
+      "character_Maximum_Length": 1000,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.DisplayName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "DisplayName",
+      "typeID": 120,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.DistinguishedName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "DistinguishedName",
+      "typeID": 120,
+      "character_Maximum_Length": 1000,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": false,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.RBSourceSystem",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "RBSourceSystem",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.SAMAccountName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "SAMAccountName",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.TECHNICALNAME",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "TECHNICALNAME",
+      "typeID": 120,
+      "character_Maximum_Length": 110,
+      "is_Nullable": false,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP_AD.isSecurity",
+      "hashkeyParent": "OneIDM.dbo.v_WH_GROUP_AD",
+      "column_Name": "isSecurity",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

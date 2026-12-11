@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION.FLT.WH_USER.FK_WH_ORGANIZATION_WH_USER_3697503938758649698.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.WH_ORGANIZATION",
+  "table2_hash": "FLT.WH_USER",
+  "description": "FK_WH_ORGANIZATION_WH_USER_3697503938758649698",
+  "parentDescription": "FK_WH_ORGANIZATION_WH_USER_3697503938758649698",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.FLT.WH_USER.FK_WH_ORGANIZATION_WH_USER_3697503938758649698.ID.ORGANIZATION_ID",
+      "hashkeyParent": "FLT.WH_ORGANIZATION.FLT.WH_USER.FK_WH_ORGANIZATION_WH_USER_3697503938758649698.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "ORGANIZATION_ID"
+    }
+  ]
+}

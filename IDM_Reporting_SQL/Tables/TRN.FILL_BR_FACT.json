@@ -1,0 +1,17 @@
+{
+  "hashkey": "TRN.FILL_BR_FACT",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 16,
+  "description": "Automatically created transformation table",
+  "schema_Name": "TRN",
+  "table_Name": "FILL_BR_FACT",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [],
+  "iMeasures": []
+}

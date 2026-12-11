@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_RQS_CombinedrequestStatus",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_RQS_CombinedrequestStatus] AS\r\nSELECT\r\n\tT1.[CombinedRequest_status],\r\n\tT1.[SATZ_ID]\r\nFROM\r\n\t[DWH].[DIM_RQS_CombinedRequestStatus] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_RQS_CombinedRequestStatus",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

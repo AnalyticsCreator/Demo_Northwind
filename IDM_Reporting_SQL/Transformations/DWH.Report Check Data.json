@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.Report Check Data",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Report Check Data",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Report Check Data] AS\r\nSELECT *, \r\n\t([Actual Date]- [Day-01]) 'ActualDate_Minus_Day1', \r\n\t([Actual Date]- [Month-01]) 'ActualDate_Minus_Month1', \r\n\tCONCAT_WS('_', Application,Indicator) AppIndicator,\r\n\tCASE [is_oneidm]\r\n\t\tWHEN 0 THEN 'Legacy'\r\n\t\tWHEN 1 THEN 'OneIdM'\r\n\t\tELSE Null\r\n\tEND AS Responsible\r\nFROM \r\n\tDWH.Check_Data",
+  "table_hash": "DWH.Report Check Data",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Report Check Data.MONITORING.MONITORING.Report Check Data",
+      "hashkeyParent": "DWH.Report Check Data",
+      "star_hash": "MONITORING",
+      "star_Transformation_Name": "Report Check Data",
+      "star_TransformationID_hash": "MONITORING.Report Check Data",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

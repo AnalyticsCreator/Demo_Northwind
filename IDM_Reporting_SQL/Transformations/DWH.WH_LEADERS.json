@@ -1,0 +1,126 @@
+{
+  "hashkey": "DWH.WH_LEADERS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "WH_LEADERS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[WH_LEADERS] AS\r\nSELECT\r\n\t[WL_ID] = [T1].[SATZ_ID],\r\n\t[WH_L_WU_FK] = [T1].[ACCOUNTID],\r\n\t[WH_L_WO_FK] = [T1].[ORGID],\r\n\t[IS_DEPUTY] = CASE [T1].[IS_MANAGER] WHEN 1 THEN 'N' ELSE 'Y' END,\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DELETED] = [T1].[DELETED],\r\n\t[IS_LEVELS_ABOVE] = [T1].[IS_LEVELS_ABOVE]\r\nFROM\r\n\t[DWH].[ORG_MGR_AND_DEPUTY_T] [T1] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_USER] [T2] (NOLOCK) ON \r\n\t\tT2.ACCOUNTID = T1.ACCOUNTID AND\r\nT2.is_user_in_idm = 1 AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.WH_LEADERS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.WH_LEADERS.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.ORG_MGR_AND_DEPUTY_T",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.2",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T2",
+      "joinHistTypeID": 2,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "T2.ACCOUNTID = T1.ACCOUNTID AND\r\nT2.is_user_in_idm = 1",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.WH_LEADERS.CREATED.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.DELETED.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "DELETED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETED",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.IS_DEPUTY.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "IS_DEPUTY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_MANAGER",
+      "statement": "CASE @this WHEN 1 THEN 'N' ELSE 'Y' END",
+      "isAggregate": false,
+      "description": "CASE [T1].[IS_MANAGER] WHEN 1 THEN 'N' ELSE 'Y' END",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.IS_LEVELS_ABOVE.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "IS_LEVELS_ABOVE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_LEVELS_ABOVE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.WH_L_WO_FK.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "WH_L_WO_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.WH_L_WU_FK.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "WH_L_WU_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.WH_LEADERS.WL_ID.1",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "columnName": "WL_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.WH_LEADERS.CARDIO.CARDIO.WH_LEADERS",
+      "hashkeyParent": "DWH.WH_LEADERS",
+      "star_hash": "CARDIO",
+      "star_Transformation_Name": "WH_LEADERS",
+      "star_TransformationID_hash": "CARDIO.WH_LEADERS",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

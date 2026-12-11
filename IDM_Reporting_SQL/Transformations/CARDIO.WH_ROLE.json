@@ -1,0 +1,23 @@
+{
+  "hashkey": "CARDIO.WH_ROLE",
+  "hashkeyParent": "CARDIO",
+  "transTypeID": 3,
+  "schema_Name": "CARDIO",
+  "transformation_Name": "WH_ROLE",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [CARDIO].[WH_ROLE] AS\r\nSELECT\r\n\tT1.[CREATED],\r\n\tT1.[DELETED],\r\n\tT1.[DESC_LONG_EN],\r\n\tT1.[DESC_LONG_LOCAL],\r\n\tT1.[DESC_SHORT_EN],\r\n\tT1.[DESC_SHORT_LOCAL],\r\n\tT1.[IS_ADA],\r\n\tT1.[IS_CAA],\r\n\tT1.[IS_CCA],\r\n\tT1.[IS_CUA],\r\n\tT1.[IS_SEA],\r\n\tT1.[MODIFIED],\r\n\tT1.[TECH_NAME],\r\n\tT1.[WORKFLOW_TYPE],\r\n\tT1.[WRO_ID],\r\n\tT1.[WRO_WO_FK],\r\n\tT1.[WRO_WTS_FK]\r\nFROM\r\n\t[DWH].[WH_ROLE_CARDIO] T1",
+  "table_hash": "CARDIO.WH_ROLE",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.WH_ROLE_CARDIO",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

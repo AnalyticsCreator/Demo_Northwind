@@ -1,0 +1,82 @@
+{
+  "hashkey": "STG.WH_ROLE_RISK",
+  "hashkeyParent": "HIST_WHDB_ROLE_RISK",
+  "table_hash": "STG.WH_ROLE_RISK",
+  "insertOnly": false,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": true,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_WH_ROLE_RISK] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_WH_ROLE_RISK', \r\n\t\t@TableName = '[STG].[WH_ROLE_RISK]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tCREATE TABLE #PERS\r\n\t(\r\n\t\t[CREATED] datetime,\r\n\t\t[DELETEDSINCE] datetime,\r\n\t\t[ID] nvarchar(38) COLLATE DATABASE_DEFAULT,\r\n\t\t[is_oneidm] int,\r\n\t\t[LASTMODIFIED] datetime,\r\n\t\t[RISK_ID] nvarchar(38) COLLATE DATABASE_DEFAULT,\r\n\t\t[ROLE_ASSIGNMENT_ID] nvarchar(38) COLLATE DATABASE_DEFAULT,\r\n\t\t[TARGET_SYSTEM_ID] nvarchar(38) COLLATE DATABASE_DEFAULT\r\n\t)\r\n\tCREATE CLUSTERED COLUMNSTORE INDEX CSI_PERS ON #PERS\r\n\r\n\r\n\tINSERT INTO #PERS\r\n\t(\r\n\t\t[CREATED],\r\n\t\t[DELETEDSINCE],\r\n\t\t[ID],\r\n\t\t[is_oneidm],\r\n\t\t[LASTMODIFIED],\r\n\t\t[RISK_ID],\r\n\t\t[ROLE_ASSIGNMENT_ID],\r\n\t\t[TARGET_SYSTEM_ID]\r\n\t)\r\n\tSELECT \r\n\t\t[CREATED],\r\n\t\t[DELETEDSINCE],\r\n\t\t[ID],\r\n\t\t[is_oneidm],\r\n\t\t[LASTMODIFIED],\r\n\t\t[RISK_ID],\r\n\t\t[ROLE_ASSIGNMENT_ID],\r\n\t\t[TARGET_SYSTEM_ID]\r\n\tFROM\r\n\t\t[IMP].[WH_ROLE_RISK_U] I\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[WH_ROLE_RISK] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[WH_ROLE_RISK](\r\n\t\t\t[CREATED],\r\n\t\t\t[DELETEDSINCE],\r\n\t\t\t[ID],\r\n\t\t\t[is_oneidm],\r\n\t\t\t[LASTMODIFIED],\r\n\t\t\t[RISK_ID],\r\n\t\t\t[ROLE_ASSIGNMENT_ID],\r\n\t\t\t[TARGET_SYSTEM_ID],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[CREATED],\r\n\t\t\tI.[DELETEDSINCE],\r\n\t\t\tI.[ID],\r\n\t\t\tI.[is_oneidm],\r\n\t\t\tI.[LASTMODIFIED],\r\n\t\t\tI.[RISK_ID],\r\n\t\t\tI.[ROLE_ASSIGNMENT_ID],\r\n\t\t\tI.[TARGET_SYSTEM_ID], \r\n\t\t\tCREATED, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t#PERS I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tINSERT INTO [STG].[WH_ROLE_RISK](\r\n\t\t[CREATED],\r\n\t\t[DELETEDSINCE],\r\n\t\t[ID],\r\n\t\t[is_oneidm],\r\n\t\t[LASTMODIFIED],\r\n\t\t[RISK_ID],\r\n\t\t[ROLE_ASSIGNMENT_ID],\r\n\t\t[TARGET_SYSTEM_ID], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[CREATED],\r\n\t\t[DELETEDSINCE],\r\n\t\t[ID],\r\n\t\t[is_oneidm],\r\n\t\t[LASTMODIFIED],\r\n\t\t[RISK_ID],\r\n\t\t[ROLE_ASSIGNMENT_ID],\r\n\t\t[TARGET_SYSTEM_ID], @StartDate, '99991231'\r\n\tFROM \r\n\t\t#PERS I\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[WH_ROLE_RISK]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_WH_ROLE_RISK', \r\n\t\t@TableName = '[STG].[WH_ROLE_RISK]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "validFrom_Statement": "LASTMODIFIED",
+  "validFrom_Statement_Initial": "CREATED",
+  "defaultBufferSize": 10485760,
+  "persistSource": true,
+  "exceptionIfEmptySource": 1,
+  "useHashJoin": 1,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.WH_ROLE_RISK.CREATED",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "CREATED",
+      "scD_Type": 0,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.DELETEDSINCE",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "DELETEDSINCE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.ID",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "ID",
+      "scD_Type": 2,
+      "emptyValue": "0",
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.LASTMODIFIED",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "LASTMODIFIED",
+      "scD_Type": 0,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.RISK_ID",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "RISK_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.ROLE_ASSIGNMENT_ID",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "ROLE_ASSIGNMENT_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.TARGET_SYSTEM_ID",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "TARGET_SYSTEM_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.WH_ROLE_RISK.is_oneidm",
+      "hashkeyParent": "STG.WH_ROLE_RISK",
+      "table_column_name": "is_oneidm",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

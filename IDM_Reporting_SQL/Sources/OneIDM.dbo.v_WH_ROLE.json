@@ -1,0 +1,253 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_ROLE",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 4,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_ROLE",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": true,
+  "query": "SELECT \r\n\t[ID],\r\n\t[CREATED],\r\n\t[DESCRIPTION_LONG_EN] = CASE \r\n\t\tWHEN [DESCRIPTION_LONG_EN] = [DESCRIPTION_SHORT_EN] THEN CHAR(245) \r\n\t\tELSE [DESCRIPTION_LONG_EN] END,\r\n\t[DESCRIPTION_LONG_LOCAL] = CASE \r\n\t\tWHEN [DESCRIPTION_LONG_LOCAL] = [DESCRIPTION_SHORT_EN] THEN CHAR(247) \r\n\t\tWHEN [DESCRIPTION_LONG_LOCAL] = [DESCRIPTION_LONG_EN] THEN CHAR(248) \r\n\t\tWHEN [DESCRIPTION_LONG_LOCAL] = [DESCRIPTION_SHORT_LOCAL] THEN CHAR(249) \r\n\t\tELSE [DESCRIPTION_LONG_LOCAL] END,\r\n\t[DESCRIPTION_SHORT_EN],\r\n\t[DESCRIPTION_SHORT_LOCAL] = CASE \r\n\t\tWHEN [DESCRIPTION_SHORT_LOCAL] = [DESCRIPTION_SHORT_EN] THEN CHAR(246) \r\n\t\tELSE [DESCRIPTION_SHORT_LOCAL] END,\r\n\t[ISADA],\r\n\t[ISCAA],\r\n\t[ISCCA],\r\n\t[ISCUA],\r\n\t[ISSEA],\r\n\t[TECHNICALNAME] = CONVERT(nvarchar(765), [TECHNICALNAME]),\r\n\t[WORKFLOWTYPE],\r\n\t[MASTER_OF_ROLE_ID] = CONVERT(nvarchar(38), [MASTER_OF_ROLE_ID]),\r\n\t[TARGET_SYSTEM_ID],\r\n\t[XDateUpdated],\r\n\t[SYSTEMREPORTABLE],\r\n\t[ISORDERABLE],\r\n\t[ACCESS],\r\n\t[SERVICEOBJECTID],\r\n\t[TSRA_ACCOUNT_ID],\r\n\t[KEYWORDS],\r\n\t[ASC],\r\n\t[CSC],\r\n\t[ISC]\r\nFROM\r\n\t[dbo].[v_WH_ROLE]",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ACCESS",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ACCESS",
+      "typeID": 120,
+      "character_Maximum_Length": 32,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ASC",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ASC",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.CREATED",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "CREATED",
+      "typeID": 106,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.CSC",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "CSC",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.DESCRIPTION_LONG_EN",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "DESCRIPTION_LONG_EN",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.DESCRIPTION_LONG_LOCAL",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "DESCRIPTION_LONG_LOCAL",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.DESCRIPTION_SHORT_EN",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "DESCRIPTION_SHORT_EN",
+      "typeID": 120,
+      "character_Maximum_Length": 2100,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.DESCRIPTION_SHORT_LOCAL",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "DESCRIPTION_SHORT_LOCAL",
+      "typeID": 120,
+      "character_Maximum_Length": 2100,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ID",
+      "typeID": 134,
+      "character_Maximum_Length": 55,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 0,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISADA",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISADA",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISC",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISC",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISCAA",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISCAA",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISCCA",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISCCA",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISCUA",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISCUA",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISORDERABLE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISORDERABLE",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.ISSEA",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "ISSEA",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.KEYWORDS",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "KEYWORDS",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.MASTER_OF_ROLE_ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "MASTER_OF_ROLE_ID",
+      "typeID": 120,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.SERVICEOBJECTID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "SERVICEOBJECTID",
+      "typeID": 120,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.SYSTEMREPORTABLE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "SYSTEMREPORTABLE",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.TARGET_SYSTEM_ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "TARGET_SYSTEM_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.TECHNICALNAME",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "TECHNICALNAME",
+      "typeID": 120,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.TSRA_ACCOUNT_ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "TSRA_ACCOUNT_ID",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.WORKFLOWTYPE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "WORKFLOWTYPE",
+      "typeID": 115,
+      "is_Nullable": false,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE.XDateUpdated",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE",
+      "column_Name": "XDateUpdated",
+      "typeID": 106,
+      "is_Nullable": false,
+      "orderNr": 15,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

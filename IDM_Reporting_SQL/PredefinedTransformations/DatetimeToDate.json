@@ -1,0 +1,7 @@
+{
+  "hashkey": "DatetimeToDate",
+  "name": "DatetimeToDate",
+  "checkStatement": "srctype IN ('datetime')",
+  "transStatement": "'CONVERT(date, ' + Column_Name + ')'",
+  "use_existing": 0
+}

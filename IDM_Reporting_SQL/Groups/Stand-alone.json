@@ -1,0 +1,138 @@
+{
+  "hashkey": "Stand-alone",
+  "name": "Stand-alone",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.F_ACCOUNT",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ACCOUNT",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.F_ORGANIZATION",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ORGANIZATION",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.F_ROLE",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ROLE",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.F_TARGET_SYSTEM_ONE",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_TARGET_SYSTEM_ONE",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.F_USER",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_USER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Organization Application Owner",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Application Owner",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Organization Parent MoR Role",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR Role",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Organization Parent User Acc",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User Acc",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Organization Parent User Org",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User Org",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Organization Parent User Usr",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User Usr",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Stand-alone.IDMWAREHOUSE.Snapshot2Hash",
+      "hashkeyParent": "Stand-alone",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Hash",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

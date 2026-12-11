@@ -1,0 +1,14 @@
+{
+  "hashkey": "IMP.WH_ROLE_U",
+  "hashkeyParent": "PERS_IMP_ROLE",
+  "package_hash": "PERS_IMP_ROLE",
+  "transformation_hash": "IMP.WH_ROLE_U",
+  "updateSnapshots": false,
+  "postSQL": ";WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY LASTMODIFIED) AS RN\r\n\tFROM IMP.WH_ROLE_T\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

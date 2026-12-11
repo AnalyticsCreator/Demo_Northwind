@@ -1,0 +1,52 @@
+{
+  "hashkey": "IDMWAREHOUSE.CertificationState_BR",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "CertificationState_BR",
+  "friendlyName": "CertificationState_BR",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.CertificationState_BR.SATZ_ID",
+      "hashkeyParent": "IDMWAREHOUSE.CertificationState_BR",
+      "column_Name": "SATZ_ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.CertificationState_BR.State",
+      "hashkeyParent": "IDMWAREHOUSE.CertificationState_BR",
+      "column_Name": "State",
+      "typeID": 134,
+      "character_Maximum_Length": 11,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false,
+      "sortColumn_ColumnName": "SATZ_ID"
+    }
+  ],
+  "iMeasures": []
+}

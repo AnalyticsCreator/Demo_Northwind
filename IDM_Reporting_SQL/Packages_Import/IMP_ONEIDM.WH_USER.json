@@ -1,0 +1,222 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_USER",
+  "hashkeyParent": "IMP_OneIDM_X2",
+  "table_hash": "IMP_ONEIDM.WH_USER",
+  "source_hash": "OneIDM.dbo.v_WH_USER",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "/* remove duplicates */\r\nWITH toDelete AS\r\n(\r\n\tSELECT ACCOUNTID, ROW_NUMBER() OVER (PARTITION BY ACCOUNTID ORDER BY xDateUpdated DESC) AS RN\r\n\tFROM IMP_ONEIDM.WH_USER \r\n)\r\nDELETE FROM toDelete WHERE RN > 1\r\nGO\r\n\r\nUPDATE I\r\nSET \r\n\tLASTORGCHANGE = S.LAST_ORG_CHANGE\r\nFROM\r\n\tIMP_ONEIDM.WH_USER I\r\n\tINNER JOIN STG.WH_USER S ON\r\n\t\tS.ID = I.ID AND\r\n\t\tS.DAT_BIS_HIST = '99991231' AND\r\n\t\tS.LAST_ORG_CHANGE IS NOT NULL\r\nWHERE\r\n\tI.LASTORGCHANGE IS NULL\r\n\r\nUPDATE I\r\nSET \r\n\tLASTDEPARTMENT = S.ORGANIZATION_ID_OLD\r\nFROM\r\n\tIMP_ONEIDM.WH_USER I\r\n\tINNER JOIN STG.WH_USER S ON\r\n\t\tS.ID = I.ID AND\r\n\t\tS.DAT_BIS_HIST = '99991231' AND\r\n\t\tS.ORGANIZATION_ID_OLD IS NOT NULL\r\nWHERE\r\n\tI.LASTDEPARTMENT IS NULL",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.ACCOUNTID.ACCOUNTID",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "ACCOUNTID",
+      "table_column_name": "ACCOUNTID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.Building.Building",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "Building",
+      "table_column_name": "Building"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.COMPANY.COMPANY",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "COMPANY",
+      "table_column_name": "COMPANY"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.COSTCENTER.COSTCENTER",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "COSTCENTER",
+      "table_column_name": "COSTCENTER"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.COUNTRY.COUNTRY",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "COUNTRY",
+      "table_column_name": "COUNTRY"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.DEPARTMENT.DEPARTMENT",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "DEPARTMENT",
+      "table_column_name": "DEPARTMENT"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.DESCRIPTION.DESCRIPTION",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "DESCRIPTION",
+      "table_column_name": "DESCRIPTION"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.DISABLED.DISABLED",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "DISABLED",
+      "table_column_name": "DISABLED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.EXTERNALCOMPANY.EXTERNALCOMPANY",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "EXTERNALCOMPANY",
+      "table_column_name": "EXTERNALCOMPANY"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.FIRSTNAME.FIRSTNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "FIRSTNAME",
+      "table_column_name": "FIRSTNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.FULLNAME.FULLNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "FULLNAME",
+      "table_column_name": "FULLNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.GID.GID",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "GID",
+      "table_column_name": "GID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.ISMASTERACCOUNT.ISMASTERACCOUNT",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "ISMASTERACCOUNT",
+      "table_column_name": "ISMASTERACCOUNT"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.LASTDEPARTMENT.LASTDEPARTMENT",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "LASTDEPARTMENT",
+      "table_column_name": "LASTDEPARTMENT"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.LASTNAME.LASTNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "LASTNAME",
+      "table_column_name": "LASTNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.LASTORGCHANGE.LASTORGCHANGE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "LASTORGCHANGE",
+      "table_column_name": "LASTORGCHANGE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.LOCATION.LOCATION",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "LOCATION",
+      "table_column_name": "LOCATION"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.MAIL.MAIL",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "MAIL",
+      "table_column_name": "MAIL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.MAILTOCONTACT.MAILTOCONTACT",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "MAILTOCONTACT",
+      "table_column_name": "MAILTOCONTACT"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.MOBILE.MOBILE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "MOBILE",
+      "table_column_name": "MOBILE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.ORGANIZATION_ID.ORGANIZATION_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "ORGANIZATION_ID",
+      "table_column_name": "ORGANIZATION_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.OTHERTELEPHONE.OTHERTELEPHONE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "OTHERTELEPHONE",
+      "table_column_name": "OTHERTELEPHONE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.PERSONALCATEGORY.PERSONALCATEGORY",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "PERSONALCATEGORY",
+      "table_column_name": "PERSONALCATEGORY"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.POSTALCODE.POSTALCODE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "POSTALCODE",
+      "table_column_name": "POSTALCODE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.PartnerTenantID.PartnerTenantID",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "PartnerTenantID",
+      "table_column_name": "PartnerTenantID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.PersonMasterIdentity.PersonMasterIdentity",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "PersonMasterIdentity",
+      "table_column_name": "PersonMasterIdentity"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.RBWTITLE.RBWTITLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "RBWTITLE",
+      "table_column_name": "RBWTITLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.ResponsiblePerson.ResponsiblePerson",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "ResponsiblePerson",
+      "table_column_name": "ResponsiblePerson"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.STATE.STATE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "STATE",
+      "table_column_name": "STATE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.STREETADDRESS.STREETADDRESS",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "STREETADDRESS",
+      "table_column_name": "STREETADDRESS"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.TELEPHONE.TELEPHONE",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "TELEPHONE",
+      "table_column_name": "TELEPHONE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.ValidTo.ValidTo",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "ValidTo",
+      "table_column_name": "ValidTo"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_USER.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_USER",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.SET_RBA_RULES",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "SET_RBA_RULES",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

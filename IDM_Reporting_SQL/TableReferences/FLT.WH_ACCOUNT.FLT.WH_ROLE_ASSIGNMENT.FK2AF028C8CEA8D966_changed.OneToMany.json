@@ -1,0 +1,26 @@
+{
+  "hashkey": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK2AF028C8CEA8D966_changed.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.WH_ACCOUNT",
+  "table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+  "description": "FK2AF028C8CEA8D966_changed",
+  "parentDescription": "FK2AF028C8CEA8D966_changed",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK2AF028C8CEA8D966_changed.ID.ACCOUNT_ID",
+      "hashkeyParent": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK2AF028C8CEA8D966_changed.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK2AF028C8CEA8D966_changed.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK2AF028C8CEA8D966_changed.OneToMany",
+      "column_Name1": "TARGET_SYSTEM_ID",
+      "column_Name2": "TARGET_SYSTEM_ID"
+    }
+  ]
+}

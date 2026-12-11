@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_KPI_ORG_BR_V",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_KPI_ORG_BR_V",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

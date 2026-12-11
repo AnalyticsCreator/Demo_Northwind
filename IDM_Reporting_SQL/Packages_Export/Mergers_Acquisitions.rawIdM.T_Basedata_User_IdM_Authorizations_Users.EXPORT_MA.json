@@ -1,0 +1,64 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+  "hashkeyParent": "EXPORT_MA",
+  "table_hash": "M_A.Users",
+  "source_hash": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"rawIdM\".\"T_Basedata_User_IdM_Authorizations_Users\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Cost Center.Cost Center",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Cost Center",
+      "table_column_name": "Cost Center"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Full Name.Full Name",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Full Name",
+      "table_column_name": "Full Name"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.GUID_Users.GUID_Users",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "GUID_Users",
+      "table_column_name": "GUID_Users"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Identity Type.Identity Type",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Identity Type",
+      "table_column_name": "Identity Type"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Is User in IdM.Is User in IdM",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Is User in IdM",
+      "table_column_name": "Is User in IdM"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Last Org Change.Last Org Change",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Last Org Change",
+      "table_column_name": "Last Org Change"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Location.Location",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Location",
+      "table_column_name": "Location"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.Org.Org",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "Org",
+      "table_column_name": "Org"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA.UserID.UserID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Users.EXPORT_MA",
+      "source_column_name": "UserID",
+      "table_column_name": "UserID"
+    }
+  ]
+}

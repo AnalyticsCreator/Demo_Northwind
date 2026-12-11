@@ -1,0 +1,204 @@
+{
+  "hashkey": "FLT.BRM_BusinessRole",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "BRM_BusinessRole",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[BRM_BusinessRole] AS\r\nSELECT\r\n\t[CatalogId] = [T1].[CatalogId],\r\n\t[Countries] = [T1].[Countries],\r\n\t[CreatedUTC] = [T1].[CreatedUTC],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[Description] = [T1].[Description],\r\n\t[Divisions] = [T1].[Divisions],\r\n\t[HasCertification] = [T1].[HasCertification],\r\n\t[ID] = [T1].[ID],\r\n\t[Locations] = [T1].[Locations],\r\n\t[Name] = [T1].[Name],\r\n\t[OWNER_ORG_ID] = [T1].[OWNER_ORG_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[UseHierarchy] = [T1].[UseHierarchy],\r\n\t[UseInOrganizationIds] = [T1].[UseInOrganizationIds],\r\n\t[Source] = [T1].[Source],\r\n\t[IsDynamicBR] = [T1].[IsDynamicBR]\r\nFROM\r\n\t[STG].[BRM_BusinessRole] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.BRM_BusinessRole",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.BRM_BusinessRole.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "sequenceNumber": 1,
+      "table_hash": "STG.BRM_BusinessRole",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.BRM_BusinessRole.CatalogId.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "CatalogId",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CatalogId",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[CatalogId])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.Countries.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "Countries",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Countries",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.CreatedUTC.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "CreatedUTC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CreatedUTC",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CreatedUTC])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "BRM_BusinessRole: End of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "BRM_BusinessRole: Start of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.Description.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "Description",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Description",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T1].[Description])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.Divisions.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "Divisions",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Divisions",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.HasCertification.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "HasCertification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HasCertification",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 9,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.IsDynamicBR.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "IsDynamicBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsDynamicBR",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.Locations.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "Locations",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Locations",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.Name.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.OWNER_ORG_ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "OWNER_ORG_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNER_ORG_ID",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.SATZ_ID.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "BRM_BusinessRole: Surrogate key",
+      "sequenceNumber": 13,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.Source.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "Source",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Source",
+      "isAggregate": false,
+      "description": "'AccessHub'",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.UseHierarchy.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "UseHierarchy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseHierarchy",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.BRM_BusinessRole.UseInOrganizationIds.1",
+      "hashkeyParent": "FLT.BRM_BusinessRole",
+      "columnName": "UseInOrganizationIds",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseInOrganizationIds",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_CARDIO_CONTROL",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_CARDIO_CONTROL] AS\r\nSELECT\r\n\tT1.[Name],\r\n\tT1.[risk_based_approach],\r\n\tT1.[SATZ_ID]\r\nFROM\r\n\t[DWH].[DIM_CARDIO_CONTROL] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_CARDIO_CONTROL",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

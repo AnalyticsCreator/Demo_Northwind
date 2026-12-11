@@ -1,0 +1,22 @@
+{
+  "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Export_Status.EXPORT_REDUNDANT_ASSIGNMENTS_FINISH",
+  "hashkeyParent": "EXPORT_REDUNDANT_ASSIGNMENTS_FINISH",
+  "table_hash": "M_A.MA_Finish",
+  "source_hash": "FileshareCleansing.Automation.tmptbl_CleanUp_Export_Status",
+  "doTruncate": false,
+  "truncateStatement": "TRUNCATE TABLE \"Automation\".\"tmptbl_CleanUp_Export_Status\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Export_Status.EXPORT_REDUNDANT_ASSIGNMENTS_FINISH.Date.Date",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Export_Status.EXPORT_REDUNDANT_ASSIGNMENTS_FINISH",
+      "source_column_name": "Date",
+      "table_column_name": "Date"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Export_Status.EXPORT_REDUNDANT_ASSIGNMENTS_FINISH.Status.Status",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Export_Status.EXPORT_REDUNDANT_ASSIGNMENTS_FINISH",
+      "source_column_name": "Status",
+      "table_column_name": "Status"
+    }
+  ]
+}

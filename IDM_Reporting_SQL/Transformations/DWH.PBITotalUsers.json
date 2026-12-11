@@ -1,0 +1,77 @@
+{
+  "hashkey": "DWH.PBITotalUsers",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBITotalUsers",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBITotalUsers] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [T1].[FK_SNAPSHOT],\r\n\t[FK_USER] = [T1].[SATZ_ID],\r\n\t[Users] = [T1].[Users]\r\nFROM\r\n\t[PBI].[PBITotalUsers] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBITotalUsers",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBITotalUsers.1",
+      "hashkeyParent": "DWH.PBITotalUsers",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBITotalUsers",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBITotalUsers.FK_SNAPSHOT.1",
+      "hashkeyParent": "DWH.PBITotalUsers",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 1,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.PBITotalUsers.FK_USER.1",
+      "hashkeyParent": "DWH.PBITotalUsers",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.PBITotalUsers.Users.1",
+      "hashkeyParent": "DWH.PBITotalUsers",
+      "columnName": "Users",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Users",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBITotalUsers.ANALYTICS.ANALYTICS.PBITotalUsers",
+      "hashkeyParent": "DWH.PBITotalUsers",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBITotalUsers",
+      "star_TransformationID_hash": "ANALYTICS.PBITotalUsers",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

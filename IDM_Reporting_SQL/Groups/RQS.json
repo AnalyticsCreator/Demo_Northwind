@@ -1,0 +1,48 @@
+{
+  "hashkey": "RQS",
+  "name": "RQS",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "RQS.IDMWAREHOUSE.F_RQS",
+      "hashkeyParent": "RQS",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_RQS",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "RQS.IDMWAREHOUSE.Organization Parent Applicant",
+      "hashkeyParent": "RQS",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Applicant",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "RQS.IDMWAREHOUSE.Organization Parent Approver",
+      "hashkeyParent": "RQS",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Approver",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "RQS.IDMWAREHOUSE.Organization Parent Beneficiary",
+      "hashkeyParent": "RQS",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Beneficiary",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

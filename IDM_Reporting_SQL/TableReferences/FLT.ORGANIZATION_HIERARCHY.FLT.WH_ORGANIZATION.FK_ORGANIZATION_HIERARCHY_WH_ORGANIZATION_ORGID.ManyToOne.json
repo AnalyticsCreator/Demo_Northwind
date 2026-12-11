@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.ORGANIZATION_HIERARCHY.FLT.WH_ORGANIZATION.FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION_ORGID.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+  "table2_hash": "FLT.WH_ORGANIZATION",
+  "description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION_ORGID",
+  "parentDescription": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION_ORGID",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.FLT.WH_ORGANIZATION.FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION_ORGID.ORGID.ORGID",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY.FLT.WH_ORGANIZATION.FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION_ORGID.ManyToOne",
+      "column_Name1": "ORGID",
+      "column_Name2": "ORGID"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_TRN_TARGET_SYSTEM",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_TRN_TARGET_SYSTEM",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

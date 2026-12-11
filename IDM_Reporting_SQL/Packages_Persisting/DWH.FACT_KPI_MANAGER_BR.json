@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.FACT_KPI_MANAGER_BR",
+  "hashkeyParent": "PERS_FACT_KPI_MANAGER_BR",
+  "package_hash": "PERS_FACT_KPI_MANAGER_BR",
+  "transformation_hash": "DWH.FACT_KPI_MANAGER_BR",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

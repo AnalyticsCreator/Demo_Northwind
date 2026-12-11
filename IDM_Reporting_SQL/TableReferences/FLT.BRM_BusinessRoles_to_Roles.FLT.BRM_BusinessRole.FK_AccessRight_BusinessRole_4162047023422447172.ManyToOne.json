@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.BRM_BusinessRoles_to_Roles.FLT.BRM_BusinessRole.FK_AccessRight_BusinessRole_4162047023422447172.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.BRM_BusinessRoles_to_Roles",
+  "table2_hash": "FLT.BRM_BusinessRole",
+  "description": "FK_AccessRight_BusinessRole_4162047023422447172",
+  "parentDescription": "FK_AccessRight_BusinessRole_4162047023422447172",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.BRM_BusinessRoles_to_Roles.FLT.BRM_BusinessRole.FK_AccessRight_BusinessRole_4162047023422447172.BusinessRoleId.ID",
+      "hashkeyParent": "FLT.BRM_BusinessRoles_to_Roles.FLT.BRM_BusinessRole.FK_AccessRight_BusinessRole_4162047023422447172.ManyToOne",
+      "column_Name1": "BusinessRoleId",
+      "column_Name2": "ID"
+    }
+  ]
+}

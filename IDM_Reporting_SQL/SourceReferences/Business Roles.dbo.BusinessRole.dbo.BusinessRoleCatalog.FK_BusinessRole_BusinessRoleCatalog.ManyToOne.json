@@ -1,0 +1,20 @@
+{
+  "hashkey": "Business Roles.dbo.BusinessRole.dbo.BusinessRoleCatalog.FK_BusinessRole_BusinessRoleCatalog.ManyToOne",
+  "hashkeyParent": "Business Roles",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 1,
+  "source_Schema1": "dbo",
+  "source_Name1": "BusinessRole",
+  "source_Schema2": "dbo",
+  "source_Name2": "BusinessRoleCatalog",
+  "description": "FK_BusinessRole_BusinessRoleCatalog",
+  "inheritance": 0,
+  "iSourceReferenceColumns": [
+    {
+      "hashkey": "Business Roles.dbo.BusinessRole.dbo.BusinessRoleCatalog.FK_BusinessRole_BusinessRoleCatalog.CatalogId.Id",
+      "column_Name1": "CatalogId",
+      "column_Name2": "Id"
+    }
+  ],
+  "use_existing": 0
+}

@@ -1,0 +1,60 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_BusinessRoleContents",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 2,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_BusinessRoleContents",
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_BusinessRoleContents.AccessRightName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_BusinessRoleContents",
+      "column_Name": "AccessRightName",
+      "typeID": 120,
+      "character_Maximum_Length": 400,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_BusinessRoleContents.ApplicationName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_BusinessRoleContents",
+      "column_Name": "ApplicationName",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_BusinessRoleContents.ApprovalOption",
+      "hashkeyParent": "OneIDM.dbo.v_WH_BusinessRoleContents",
+      "column_Name": "ApprovalOption",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_BusinessRoleContents.BusinessRoleIsCertified",
+      "hashkeyParent": "OneIDM.dbo.v_WH_BusinessRoleContents",
+      "column_Name": "BusinessRoleIsCertified",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_BusinessRoleContents.BusinessRoleName",
+      "hashkeyParent": "OneIDM.dbo.v_WH_BusinessRoleContents",
+      "column_Name": "BusinessRoleName",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

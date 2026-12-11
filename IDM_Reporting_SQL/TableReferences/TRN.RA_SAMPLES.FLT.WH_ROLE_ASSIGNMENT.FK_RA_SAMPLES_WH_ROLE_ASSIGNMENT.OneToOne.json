@@ -1,0 +1,20 @@
+{
+  "hashkey": "TRN.RA_SAMPLES.FLT.WH_ROLE_ASSIGNMENT.FK_RA_SAMPLES_WH_ROLE_ASSIGNMENT.OneToOne",
+  "cardinalityTypeID": 2,
+  "joinTypeID": 2,
+  "table1_hash": "TRN.RA_SAMPLES",
+  "table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+  "description": "FK_RA_SAMPLES_WH_ROLE_ASSIGNMENT",
+  "parentDescription": "FK_RA_SAMPLES_WH_ROLE_ASSIGNMENT",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "TRN.RA_SAMPLES.FLT.WH_ROLE_ASSIGNMENT.FK_RA_SAMPLES_WH_ROLE_ASSIGNMENT.RA_ID.ID",
+      "hashkeyParent": "TRN.RA_SAMPLES.FLT.WH_ROLE_ASSIGNMENT.FK_RA_SAMPLES_WH_ROLE_ASSIGNMENT.OneToOne",
+      "column_Name1": "RA_ID",
+      "column_Name2": "ID"
+    }
+  ]
+}

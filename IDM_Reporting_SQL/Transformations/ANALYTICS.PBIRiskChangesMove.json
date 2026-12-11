@@ -1,0 +1,23 @@
+{
+  "hashkey": "ANALYTICS.PBIRiskChangesMove",
+  "hashkeyParent": "ANALYTICS",
+  "transTypeID": 3,
+  "schema_Name": "ANALYTICS",
+  "transformation_Name": "PBIRiskChangesMove",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [ANALYTICS].[PBIRiskChangesMove] AS\r\nSELECT\r\n\tT1.[ID],\r\n\tT1.[IDNum],\r\n\tT1.[ISADA],\r\n\tT1.[ISCAA],\r\n\tT1.[ISCCA],\r\n\tT1.[ISCUA],\r\n\tT1.[ISSEA],\r\n\tT1.[ROW_Num]\r\nFROM\r\n\t[DWH].[PBIRiskChangesMove] T1",
+  "table_hash": "ANALYTICS.PBIRiskChangesMove",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.PBIRiskChangesMove",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

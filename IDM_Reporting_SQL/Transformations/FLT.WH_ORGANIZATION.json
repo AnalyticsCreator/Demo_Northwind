@@ -1,0 +1,198 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_ORGANIZATION",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_ORGANIZATION] AS\r\nSELECT\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETEDSINCE] = [T1].[DELETEDSINCE],\r\n\t[DEPARTMENT] = [T1].[DEPARTMENT],\r\n\t[GBKRZ] = [T1].[GBKRZ],\r\n\t[ID] = [T1].[ID],\r\n\t[ImportSource] = [T1].[ImportSource],\r\n\t[LASTMODIFIED] = [T1].[LASTMODIFIED],\r\n\t[ORGID] = [T1].[ORGID],\r\n\t[PARENT_ID] = [T1].[PARENT_ID],\r\n\t[REALTYPE] = [T1].[REALTYPE],\r\n\t[RISK_BASED_APPROACH] = [T1].[RISK_BASED_APPROACH],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[STKRZ] = [T1].[STKRZ],\r\n\t[TYPE] = [T1].[TYPE]\r\nFROM\r\n\t[STG].[WH_ORGANIZATION] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.WH_ORGANIZATION",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.CREATED.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_ORGANIZATION: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_ORGANIZATION: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.DELETEDSINCE.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.DEPARTMENT.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "DEPARTMENT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.GBKRZ.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "GBKRZ",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GBKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.ID.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.ImportSource.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "ImportSource",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ImportSource",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.LASTMODIFIED.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.ORGID.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 10,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.PARENT_ID.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "PARENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PARENT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.REALTYPE.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "REALTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REALTYPE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), @this)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.RISK_BASED_APPROACH.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "RISK_BASED_APPROACH",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RISK_BASED_APPROACH",
+      "isAggregate": false,
+      "description": "CASE WHEN [T2].[isAIMBBMScope] = 1 THEN 'BBM' ELSE NULL END",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ORGANIZATION: Surrogate key",
+      "sequenceNumber": 14,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.STKRZ.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "STKRZ",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.TYPE.1",
+      "hashkeyParent": "FLT.WH_ORGANIZATION",
+      "columnName": "TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TYPE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), [T1].[TYPE])",
+      "sequenceNumber": 16
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

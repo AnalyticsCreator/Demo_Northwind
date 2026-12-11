@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.BRM_BusinessRoleCatalog.FLT.BRM_BusinessRole.FK_BusinessRole_BusinessRoleCatalog_6982905665435116719.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.BRM_BusinessRoleCatalog",
+  "table2_hash": "FLT.BRM_BusinessRole",
+  "description": "FK_BusinessRole_BusinessRoleCatalog_6982905665435116719",
+  "parentDescription": "FK_BusinessRole_BusinessRoleCatalog_6982905665435116719",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.BRM_BusinessRoleCatalog.FLT.BRM_BusinessRole.FK_BusinessRole_BusinessRoleCatalog_6982905665435116719.ID.CatalogId",
+      "hashkeyParent": "FLT.BRM_BusinessRoleCatalog.FLT.BRM_BusinessRole.FK_BusinessRole_BusinessRoleCatalog_6982905665435116719.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "CatalogId"
+    }
+  ]
+}

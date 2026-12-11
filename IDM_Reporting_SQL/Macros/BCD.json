@@ -1,0 +1,7 @@
+{
+  "hashkey": "BCD",
+  "macroName": "BCD",
+  "languageID": 2,
+  "statement": "CASE WHEN :1 IN (\r\n'ccaafc74-b66e-497e-baab-25f13014d4d1',\r\n'a9e79757-3f45-4c0f-9d0d-c3125ad31dc5',\r\n'78218570-462b-438d-b016-7dd47544a2f9',\r\n'6858b08c-99ad-4db8-b816-a69e9856877e',\r\n'6ab259b8-3eb7-4e42-922b-0a7961aa21e4')\r\nTHEN '9fbd8960-abad-4ca3-b575-4393fddcfdfa' ELSE :1 END",
+  "use_existing": 0
+}

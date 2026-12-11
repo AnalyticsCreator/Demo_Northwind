@@ -1,0 +1,23 @@
+{
+  "hashkey": "REPORTS.OrganizationalRolesStatistics",
+  "hashkeyParent": "REPORTS",
+  "transTypeID": 3,
+  "schema_Name": "REPORTS",
+  "transformation_Name": "OrganizationalRolesStatistics",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [REPORTS].[OrganizationalRolesStatistics] AS\r\nSELECT\r\n\tT1.[cnt],\r\n\tT1.[Country/Region Org],\r\n\tT1.[GE],\r\n\tT1.[Location],\r\n\tT1.[Org ID],\r\n\tT1.[Org Path],\r\n\tT1.[Org Role],\r\n\tT1.[Organization],\r\n\tT1.[OrgType],\r\n\tT1.[Root],\r\n\tT1.[Source],\r\n\tT1.[Status],\r\n\tT1.[Top]\r\nFROM\r\n\t[DWH].[OrganizationalRolesStatistics_T] T1\r\nWHERE\r\n\tDB_NAME() = 'DB_OneIDM_Reporting_SQL' OR Source = 'OneIDM'",
+  "table_hash": "REPORTS.OrganizationalRolesStatistics",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.OrganizationalRolesStatistics",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

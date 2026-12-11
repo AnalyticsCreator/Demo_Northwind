@@ -1,0 +1,82 @@
+{
+  "hashkey": "IDMWAREHOUSE.Snapshot2Hash",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "description": "internal table",
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "Snapshot2Hash",
+  "friendlyName": "Snapshot2Hash",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Hash.FK_SNAPSHOT",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Hash",
+      "column_Name": "FK_SNAPSHOT",
+      "description": "Snapshot ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "friendlyName": "Snapshot",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false,
+      "olapRefColumn_TableHash": "IDMWAREHOUSE.Snapshot",
+      "olapRefColumn_ColumnName": "SATZ_ID"
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Hash.SnapshotHash",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Hash",
+      "column_Name": "SnapshotHash",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": true,
+      "friendlyName": "SnapshotHash",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": true,
+      "olapRefColumn_TableHash": "IDMWAREHOUSE.SnapshotHash",
+      "olapRefColumn_ColumnName": "SnapshotHash"
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Hash...count_rows (Snapshot2Hash)",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Hash",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Hash...count_rows (Snapshot2Hash) delta",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Hash",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

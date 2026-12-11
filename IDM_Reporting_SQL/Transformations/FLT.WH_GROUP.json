@@ -1,0 +1,128 @@
+{
+  "hashkey": "FLT.WH_GROUP",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_GROUP",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_GROUP] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ID] = [T1].[ID],\r\n\t[ROLE_NAME] = [T1].[ROLE_NAME],\r\n\t[ROLE_REALNAME] = [T1].[ROLE_REALNAME],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[XDateUpdated] = [T1].[XDateUpdated],\r\n\t[XMarkedForDeletion] = [T1].[XMarkedForDeletion]\r\nFROM\r\n\t[STG_ONEIDM].[WH_GROUP] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n\t1 = 1",
+  "table_hash": "FLT.WH_GROUP",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4')",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_GROUP.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "sequenceNumber": 1,
+      "table_hash": "STG_ONEIDM.WH_GROUP",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_GROUP.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_GROUP: End of validity period",
+      "sequenceNumber": 1,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_GROUP: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.ID.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 3,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.ROLE_NAME.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "ROLE_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.ROLE_REALNAME.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "ROLE_REALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_REALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_GROUP: Surrogate key",
+      "sequenceNumber": 6,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "description": "@BCD([T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.XDateUpdated.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "XDateUpdated",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "XDateUpdated",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_GROUP.XMarkedForDeletion.1",
+      "hashkeyParent": "FLT.WH_GROUP",
+      "columnName": "XMarkedForDeletion",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "XMarkedForDeletion",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

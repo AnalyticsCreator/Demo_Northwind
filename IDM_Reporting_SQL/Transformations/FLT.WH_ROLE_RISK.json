@@ -1,0 +1,153 @@
+{
+  "hashkey": "FLT.WH_ROLE_RISK",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_ROLE_RISK",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_ROLE_RISK] AS\r\nSELECT\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETEDSINCE] = [T1].[DELETEDSINCE],\r\n\t[ID] = [T1].[ID],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[LASTMODIFIED] = [T1].[LASTMODIFIED],\r\n\t[RISK_ID] = [T1].[RISK_ID],\r\n\t[ROLE_ASSIGNMENT_ID] = [T1].[ROLE_ASSIGNMENT_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID]\r\nFROM\r\n\t[STG].[WH_ROLE_RISK] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n\t1 = 1",
+  "table_hash": "FLT.WH_ROLE_RISK",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4')",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_ROLE_RISK",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.CREATED.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "description": "MIN([T1].[CREATED])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_ROLE_RISK: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_ROLE_RISK: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.DELETEDSINCE.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "MIN([T1].[DELETEDSINCE])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "MIN([T1].[ID])",
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.LASTMODIFIED.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "MAX([T1].[LASTMODIFIED])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.RISK_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "RISK_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RISK_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[RISK_ID])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.ROLE_ASSIGNMENT_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "ROLE_ASSIGNMENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ASSIGNMENT_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[ROLE_ASSIGNMENT_ID])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ROLE_RISK: Surrogate key",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_RISK.is_oneidm.1",
+      "hashkeyParent": "FLT.WH_ROLE_RISK",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 6
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

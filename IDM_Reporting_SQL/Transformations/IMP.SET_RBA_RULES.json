@@ -1,0 +1,52 @@
+{
+  "hashkey": "IMP.SET_RBA_RULES",
+  "hashkeyParent": "IMP",
+  "transTypeID": 5,
+  "schema_Name": "IMP",
+  "transformation_Name": "SET_RBA_RULES",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "EXEC IMP.SET_RBA_RULES",
+  "persistPackage_Name": "SET_RBA_RULES",
+  "table_hash": "IMP.SET_RBA_RULES",
+  "persistPackage_hash": "SET_RBA_RULES",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTypeID": 1,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.SET_RBA_RULES.1",
+      "hashkeyParent": "IMP.SET_RBA_RULES",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.CHECK_RBA_RULES",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.SET_RBA_RULES.2",
+      "hashkeyParent": "IMP.SET_RBA_RULES",
+      "sequenceNumber": 2,
+      "table_hash": "TRN.ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB1",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": true,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

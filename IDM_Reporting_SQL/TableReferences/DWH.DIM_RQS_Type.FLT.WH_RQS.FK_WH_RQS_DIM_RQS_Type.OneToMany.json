@@ -1,0 +1,20 @@
+{
+  "hashkey": "DWH.DIM_RQS_Type.FLT.WH_RQS.FK_WH_RQS_DIM_RQS_Type.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "DWH.DIM_RQS_Type",
+  "table2_hash": "FLT.WH_RQS",
+  "description": "FK_WH_RQS_DIM_RQS_Type",
+  "parentDescription": "FK_WH_RQS_DIM_RQS_Type",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "DWH.DIM_RQS_Type.FLT.WH_RQS.FK_WH_RQS_DIM_RQS_Type.workflow_action_original.Type",
+      "hashkeyParent": "DWH.DIM_RQS_Type.FLT.WH_RQS.FK_WH_RQS_DIM_RQS_Type.OneToMany",
+      "column_Name1": "workflow_action_original",
+      "column_Name2": "Type"
+    }
+  ]
+}

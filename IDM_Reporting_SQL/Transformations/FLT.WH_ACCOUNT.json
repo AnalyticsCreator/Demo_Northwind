@@ -1,0 +1,259 @@
+{
+  "hashkey": "FLT.WH_ACCOUNT",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_ACCOUNT",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_ACCOUNT] AS\r\nSELECT\r\n\t[ACCOUNT_ID] = [T1].[ACCOUNT_ID],\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETEDSINCE] = [T1].[DELETEDSINCE],\r\n\t[ID] = [T1].[ID],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[LASTMODIFIED] = [T1].[LASTMODIFIED],\r\n\t[Licence] = [T1].[Licence],\r\n\t[LINKEDTOIDM] = [T1].[LINKEDTOIDM],\r\n\t[NAME] = [T1].[NAME],\r\n\t[PasswordLastSet] = [T1].[PasswordLastSet],\r\n\t[PasswordNeverExpires] = [T1].[PasswordNeverExpires],\r\n\t[REALACCOUNT_ID] = [T1].[REALACCOUNT_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[US_TYP] = [T1].[US_TYP],\r\n\t[USER_ID] = [T1].[USER_ID],\r\n\t[VALID_FROM] = [T1].[VALID_FROM],\r\n\t[VALID_TO] = [T1].[VALID_TO],\r\n\t[LastLogonDate] = [T1].[LastLogonDate],\r\n\t[AccountDisabled] = [T1].[AccountDisabled]\r\nFROM\r\n\t[STG].[WH_ACCOUNT] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n(NOT EXISTS\r\n\t\t(\r\n\t\tSELECT 1 \r\n\t\tFROM \r\n\t\t\tSTG.WH_TARGET_SYSTEM T2\r\n\t\tWHERE \r\n\t\t\tT2.ID = T1.TARGET_SYSTEM_ID \r\n\t\t\tAND T2.[CUSTOMERPORTAL] = 1\r\n\t\t\tAND T1.DAT_BIS_HIST BETWEEN T2.DAT_VON_HIST AND T2.DAT_BIS_HIST\r\n\t\t\tAND T1.REALACCOUNT_ID NOT LIKE 'user=%'\r\n\t\t)\r\n\t) AND\r\n\t1 = 1",
+  "table_hash": "FLT.WH_ACCOUNT",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n(NOT EXISTS\r\n\t\t(\r\n\t\tSELECT 1 \r\n\t\tFROM \r\n\t\t\tSTG.WH_TARGET_SYSTEM T2\r\n\t\tWHERE \r\n\t\t\tT2.ID = T1.TARGET_SYSTEM_ID \r\n\t\t\tAND T2.[CUSTOMERPORTAL] = 1\r\n\t\t\tAND T1.DAT_BIS_HIST BETWEEN T2.DAT_VON_HIST AND T2.DAT_BIS_HIST\r\n\t\t\tAND T1.REALACCOUNT_ID NOT LIKE 'user=%'\r\n\t\t)\r\n\t)",
+  "description": "Zuordnung von accounts zu target systems",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_ACCOUNT.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_ACCOUNT",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_ACCOUNT.ACCOUNT_ID.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "description": "@NormalizeAccountID([T1].[ACCOUNT_ID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.AccountDisabled.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "AccountDisabled",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AccountDisabled",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.CREATED.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CREATED])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_ACCOUNT: End of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_ACCOUNT: Start of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.DELETEDSINCE.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CAST(NULL AS datetime)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.ID.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[ID])",
+      "sequenceNumber": 6,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.LASTMODIFIED.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.LINKEDTOIDM.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "LINKEDTOIDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LINKEDTOIDM",
+      "isAggregate": false,
+      "description": "CAST(NULLIF(1, 0) AS INT)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.LastLogonDate.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "LastLogonDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastLogonDate",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.Licence.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "Licence",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Licence",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(67), NULL)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.NAME.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NAME",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.PasswordLastSet.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "PasswordLastSet",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PasswordLastSet",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.PasswordNeverExpires.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "PasswordNeverExpires",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PasswordNeverExpires",
+      "isAggregate": false,
+      "description": "CONVERT(bit, NULL)",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.REALACCOUNT_ID.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "REALACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REALACCOUNT_ID",
+      "isAggregate": false,
+      "description": "CONVERT(NVARCHAR(300),[T1].[REALACCOUNT_ID])",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ACCOUNT: Surrogate key",
+      "sequenceNumber": 15,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.USER_ID.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "USER_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_ID",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.US_TYP.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "US_TYP",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "US_TYP",
+      "isAggregate": false,
+      "description": "CAST([T1].[US_TYP] AS NVARCHAR (1))",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.VALID_FROM.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "VALID_FROM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_FROM",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.VALID_TO.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "VALID_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VALID_TO",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.WH_ACCOUNT.is_oneidm.1",
+      "hashkeyParent": "FLT.WH_ACCOUNT",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 7
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

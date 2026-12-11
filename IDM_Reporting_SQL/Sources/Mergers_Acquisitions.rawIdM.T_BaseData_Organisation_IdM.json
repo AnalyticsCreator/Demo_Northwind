@@ -1,0 +1,105 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+  "hashkeyParent": "Mergers_Acquisitions",
+  "sourceTypeID": 1,
+  "source_Schema": "rawIdM",
+  "source_Name": "T_BaseData_Organisation_IdM",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.GE",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "GE",
+      "typeID": 120,
+      "character_Maximum_Length": 24,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.ID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "ID",
+      "typeID": 115,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.Location",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "Location",
+      "typeID": 120,
+      "character_Maximum_Length": 10,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.OrgID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "OrgID",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.OrgPath",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "OrgPath",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.OrgType",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "OrgType",
+      "typeID": 120,
+      "character_Maximum_Length": 10,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.Organization",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "Organization",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.Root",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "Root",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.Top",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+      "column_Name": "Top",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

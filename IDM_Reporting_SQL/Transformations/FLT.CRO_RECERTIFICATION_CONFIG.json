@@ -1,0 +1,189 @@
+{
+  "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "CRO_RECERTIFICATION_CONFIG",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[CRO_RECERTIFICATION_CONFIG] AS\r\nSELECT\r\n\t[CONFIG_TYPE] = [T1].[CONFIG_TYPE],\r\n\t[CONFIG_YEAR] = [T1].[CONFIG_YEAR],\r\n\t[CRC_ID] = [T1].[CRC_ID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[END_DATE] = [T1].[END_DATE],\r\n\t[INS_DATE] = [T1].[INS_DATE],\r\n\t[INS_USER] = [T1].[INS_USER],\r\n\t[IS_ACTIVE] = [T1].[IS_ACTIVE],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[SEND_EMAIL] = [T1].[SEND_EMAIL],\r\n\t[SEND_EMAIL_COPY] = [T1].[SEND_EMAIL_COPY],\r\n\t[START_DATE] = [T1].[START_DATE],\r\n\t[UPD_DATE] = [T1].[UPD_DATE],\r\n\t[UPD_USER] = [T1].[UPD_USER],\r\n\t[WO_ID] = [T1].[WO_ID]\r\nFROM\r\n\t[STG].[CRO_RECERTIFICATION_CONFIG] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.CRO_RECERTIFICATION_CONFIG",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "sequenceNumber": 1,
+      "table_hash": "STG.CRO_RECERTIFICATION_CONFIG",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.CONFIG_TYPE.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "CONFIG_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONFIG_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.CONFIG_YEAR.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "CONFIG_YEAR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONFIG_YEAR",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.CRC_ID.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "CRC_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CRC_ID",
+      "isAggregate": false,
+      "sequenceNumber": 3,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "CRO_RECERTIFICATION_CONFIG: End of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "CRO_RECERTIFICATION_CONFIG: Start of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.END_DATE.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "END_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "END_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.INS_DATE.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "INS_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "INS_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.INS_USER.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "INS_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "INS_USER",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.IS_ACTIVE.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "IS_ACTIVE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_ACTIVE",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.SATZ_ID.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "CRO_RECERTIFICATION_CONFIG: Surrogate key",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.SEND_EMAIL.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "SEND_EMAIL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SEND_EMAIL",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.SEND_EMAIL_COPY.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "SEND_EMAIL_COPY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SEND_EMAIL_COPY",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.START_DATE.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "START_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "START_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.UPD_DATE.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "UPD_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UPD_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.UPD_USER.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "UPD_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UPD_USER",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.CRO_RECERTIFICATION_CONFIG.WO_ID.1",
+      "hashkeyParent": "FLT.CRO_RECERTIFICATION_CONFIG",
+      "columnName": "WO_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WO_ID",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,49 @@
+{
+  "hashkey": "TRN.RA_SAMPLES",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 11,
+  "description": "Automatically created transformation table",
+  "schema_Name": "TRN",
+  "table_Name": "RA_SAMPLES",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "TRN.RA_SAMPLES.GBKRZ",
+      "hashkeyParent": "TRN.RA_SAMPLES",
+      "column_Name": "GBKRZ",
+      "typeID": 120,
+      "character_Maximum_Length": 24,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "TRN.RA_SAMPLES.RA_ID",
+      "hashkeyParent": "TRN.RA_SAMPLES",
+      "column_Name": "RA_ID",
+      "typeID": 120,
+      "character_Maximum_Length": 38,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

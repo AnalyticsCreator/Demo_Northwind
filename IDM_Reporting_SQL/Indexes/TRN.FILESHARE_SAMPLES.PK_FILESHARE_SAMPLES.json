@@ -1,0 +1,21 @@
+{
+  "hashkey": "TRN.FILESHARE_SAMPLES.PK_FILESHARE_SAMPLES",
+  "table_hash": "TRN.FILESHARE_SAMPLES",
+  "index_Name": "PK_FILESHARE_SAMPLES",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": true,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "FILESHARE_SAMPLES.PK_FILESHARE_SAMPLES.1",
+      "hashkeyParent": "TRN.FILESHARE_SAMPLES.PK_FILESHARE_SAMPLES",
+      "column_Name": "WROA_ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

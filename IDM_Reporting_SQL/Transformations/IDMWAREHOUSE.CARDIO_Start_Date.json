@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.CARDIO_Start_Date",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "CARDIO_Start_Date",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[CARDIO_Start_Date] AS\r\nSELECT\r\n\tT1.[CurrentDate],\r\n\tT1.[CurrentMonth],\r\n\tT1.[CurrentYear],\r\n\tT1.[Date],\r\n\tT1.[Day],\r\n\tT1.[ISO_Week],\r\n\tT1.[LongDate],\r\n\tT1.[Month],\r\n\tT1.[PrevMonth],\r\n\tT1.[Quarter],\r\n\tT1.[SATZ_ID],\r\n\tT1.[ShortDate],\r\n\tT1.[VeryShortDate],\r\n\tT1.[Week],\r\n\tT1.[Weekday],\r\n\tT1.[Year]\r\nFROM\r\n\t[DWH].[DIM_Calendar_V] T1",
+  "table_hash": "IDMWAREHOUSE.CARDIO_Start_Date",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_Calendar_V",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

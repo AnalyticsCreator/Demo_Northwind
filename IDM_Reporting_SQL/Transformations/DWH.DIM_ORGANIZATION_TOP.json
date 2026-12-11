@@ -1,0 +1,352 @@
+{
+  "hashkey": "DWH.DIM_ORGANIZATION_TOP",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ORGANIZATION_TOP",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ORGANIZATION_TOP] AS\r\nSELECT \r\n\t[id],\r\n\t[department],\r\n\t[parent_id],\r\n\t[level],\r\n\t[is_app_owner] = CASE WHEN O.ORGID IS NULL THEN 0 ELSE 1 END,\r\n\tDAT_BIS_HIST = CONVERT(date, T.[DAT_BIS_HIST])\r\nFROM\r\n\t(\r\n\tSELECT DISTINCT \r\n\t\t[id] = C.SATZ_ID,\r\n\t\t[department] = C.DEPARTMENT,\r\n\t\t[parent_id] = C.SATZ_ID,\r\n\t\t[level] = H.level,\r\n\t\t[ORGID] = C.ORGID,\r\n\t\t[DAT_BIS_HIST] = C.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 1 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level1 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 2 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level2 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 3 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level3 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 4 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level4 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 5 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level5 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 6 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level6 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 7 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level7 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 8 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level8 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 9 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level9 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 10 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level10 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 11 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level11 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 12 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level12 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 13 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level13 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 14 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level14 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 15 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level15 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 16 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level16 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\tUNION SELECT DISTINCT\r\n\t\tC.SATZ_ID,\r\n\t\tP.DEPARTMENT,\r\n\t\tP.SATZ_ID,\r\n\t\tH1.level,\r\n\t\tC.ORGID,\r\n\t\tC.DAT_BIS_HIST\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] C\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\t\tH.ID = C.ID AND\r\n\t\t\tH.Level > 17 AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H.DAT_VON_HIST AND H.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] P ON\r\n\t\t\tP.DEPARTMENT = H.Level17 AND\r\n\t\t\tP.DELETEDSINCE IS NULL AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN P.DAT_VON_HIST AND P.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] H1 ON\r\n\t\t\tH1.ID = P.ID AND\r\n\t\t\tC.DAT_BIS_HIST BETWEEN H1.DAT_VON_HIST AND H1.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tC.DELETEDSINCE IS NULL\r\n\t) T\r\n\tLEFT JOIN\r\n\t(\r\n\t\tSELECT \r\n\t\t\tORGID = APPLICATION_OWNER_ORGID, \r\n\t\t\tDAT_VON_HIST = MIN(DAT_VON_HIST), \r\n\t\t\tDAT_BIS_HIST = MAX(DAT_BIS_HIST)\r\n\t\tFROM\t\t\r\n\t\t\t[FLT].[WH_TARGET_SYSTEM_APP_OWNER]\r\n\t\tGROUP BY\r\n\t\t\tAPPLICATION_OWNER_ORGID\r\n\t) O ON\r\n\t\tO.ORGID = T.ORGID AND\r\n\t\tT.DAT_BIS_HIST BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST",
+  "persistTable_Name": "DIM_ORGANIZATION_TOP_T",
+  "persistPackage_Name": "PERS_DWH_ORG",
+  "table_hash": "DWH.DIM_ORGANIZATION_TOP",
+  "persistTable_hash": "DWH.DIM_ORGANIZATION_TOP_T",
+  "persistPackage_hash": "PERS_DWH_ORG",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.ANALYTICS.ANALYTICS.PBI Organisation Parent From",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI Organisation Parent From",
+      "star_TransformationID_hash": "ANALYTICS.PBI Organisation Parent From",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.ANALYTICS.ANALYTICS.PBI Organisation Parent MoR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI Organisation Parent MoR",
+      "star_TransformationID_hash": "ANALYTICS.PBI Organisation Parent MoR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.ANALYTICS.ANALYTICS.PBI Organisation Parent To",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI Organisation Parent To",
+      "star_TransformationID_hash": "ANALYTICS.PBI Organisation Parent To",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organisation Parent BR Catalog Admin",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Parent BR Catalog Admin",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Parent BR Catalog Admin",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organisation Parent BR Catalog Owner",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Parent BR Catalog Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Parent BR Catalog Owner",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Applicant",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Applicant",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Applicant",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Application Owner",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Application Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Application Owner",
+      "isFact": false,
+      "filter_Statement": "is_app_owner=1 AND @Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Approver",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Approver",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Approver",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Beneficiary",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Beneficiary",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Beneficiary",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent CARDIO",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent CARDIO",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent CARDIO",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent CARDIO check",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent CARDIO check",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent CARDIO check",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Manager KPI",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Manager KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Manager KPI",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoBR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoBR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoBR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR AD",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR AD",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR AD",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR BR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR BR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR Fileshare",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR Fileshare",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR Fileshare",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR ITSPManagedGroups",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR KPI",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR KPI",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR MPEC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR MPEC",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR RC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR RC",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR Risk",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR Risk",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR Risk",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent MoR Role",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent MoR Role",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent MoR Role",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Owner ResOw",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Owner ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Owner ResOw",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent Resource ResOw",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent Resource ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent Resource ResOw",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User AD",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User AD",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User AD",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User Acc",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User Acc",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User Acc",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User BOA",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User BOA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User BOA",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User BR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User BR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User BR Assignment",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User BR Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User BR Assignment",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User BR Candidate",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User BR Candidate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User BR Candidate",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User MPEC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User MPEC",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User Org",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User Org",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User Org",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User Risk",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User Risk",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User Risk",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_TOP.IDM.IDMWAREHOUSE.Organization Parent User Usr",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_TOP",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Parent User Usr",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Parent User Usr",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

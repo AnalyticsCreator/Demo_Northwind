@@ -1,0 +1,68 @@
+{
+  "hashkey": "Application KPI",
+  "name": "Application KPI",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Application KPI.IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "Application KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Application KPI.IDMWAREHOUSE.F_TARGET_SYSTEM_V",
+      "hashkeyParent": "Application KPI",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_TARGET_SYSTEM_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Application KPI.IDMWAREHOUSE.Organization Parent Application Owner",
+      "hashkeyParent": "Application KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Application Owner",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Application KPI.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "Application KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Application KPI.IDMWAREHOUSE.Snapshot2Hash",
+      "hashkeyParent": "Application KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Hash",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Application KPI.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "Application KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

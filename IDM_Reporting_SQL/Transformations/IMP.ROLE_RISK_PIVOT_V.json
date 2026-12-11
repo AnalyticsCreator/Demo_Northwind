@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.ROLE_RISK_PIVOT_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "ROLE_RISK_PIVOT_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[ROLE_RISK_PIVOT_V] AS\r\nSELECT \r\n\tROLE_ASSIGNMENT_ID, \r\n\tIS_CCA_AIS = ISNULL(TRY_CONVERT(bit, CCA), 0), \r\n\tIS_SEA_AIS = ISNULL(TRY_CONVERT(bit, SEA), 0), \r\n\tIS_CUA_AIS = ISNULL(TRY_CONVERT(bit, CUA), 0), \r\n\tIS_ADA_AIS = ISNULL(TRY_CONVERT(bit, ADA), 0), \r\n\tIS_CAA_AIS = ISNULL(TRY_CONVERT(bit, CAA), 0) \r\nFROM\r\n(\r\n\tSELECT \r\n\t\trr.ROLE_ASSIGNMENT_ID,\r\n\t\tr.TYPE,\r\n\t\tnum = 1\r\n\tFROM \r\n\t\tIMP.WH_ROLE_RISK_U (NOLOCK)  rr\r\n\t\tINNER JOIN  IMP_ONEIDM.WH_RISK_BCD (NOLOCK) r ON \r\n\t\t\trr.RISK_ID = r.ID AND \r\n\t\t\tr.DELETEDSINCE IS NULL\r\n\tWHERE \r\n\t\trr.DELETEDSINCE IS NULL\r\n\tGROUP BY \r\n\t\trr.ROLE_ASSIGNMENT_ID, \r\n\t\tr.TYPE\r\n) AS T\r\nPIVOT\r\n(\r\n\tMAX(num)\r\n\tFOR TYPE IN ([CCA], [SEA], [CUA], [ADA], [CAA])\r\n) AS pt",
+  "table_hash": "IMP.ROLE_RISK_PIVOT_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

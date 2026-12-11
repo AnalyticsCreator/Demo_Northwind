@@ -1,0 +1,33 @@
+{
+  "hashkey": "DWH.Relevance Reasons",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Relevance Reasons",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Relevance Reasons] AS\r\nWITH \r\nS1 (N) AS (SELECT 1 UNION ALL SELECT 2),\r\nS2 (N) AS (SELECT 1 FROM S1, S1 B),\r\nS3 (N) AS (SELECT 1 FROM S2, S2 B),\r\nS4 (N) AS (SELECT 1 FROM S3, S3 B),\r\nNums (N) AS (SELECT ROW_NUMBER() OVER (ORDER BY (SELECT 1)) FROM S4)\r\nSELECT S.N Flag, T.reason\r\nFROM \r\n\tNums S\r\n\tINNER JOIN\r\n\t(\r\n\t\tSELECT 1 ID, 'Manager Recertification' reason\r\n\t\tUNION ALL SELECT 2, 'Access Right Owner Recertification'\r\n\t\tUNION ALL SELECT 4, 'Manager Mover Recertification'\r\n\t\tUNION ALL SELECT 8, 'Access Right Owner Mover Recertification'\r\n\t\tUNION ALL SELECT 16, 'Mover Control'\r\n\t\tUNION ALL SELECT 32, 'Yearly Recertification'\r\n\t\tUNION ALL SELECT 64, 'IT Owner Service ??? Risky Access Right Assignments'\r\n\t) T ON\r\n\t\tS.N & T.ID = T.ID\r\nWHERE\r\n\tS.N <= 128",
+  "table_hash": "DWH.Relevance Reasons",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "specialType": 2,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Relevance Reasons.IDM.IDMWAREHOUSE.Relevance Reasons",
+      "hashkeyParent": "DWH.Relevance Reasons",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevance Reasons",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevance Reasons",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

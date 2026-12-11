@@ -1,0 +1,82 @@
+{
+  "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ORGANIZATION_BOA_PIVOT",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ORGANIZATION_BOA_PIVOT] AS\r\nSELECT\r\n\tSATZ_ID,\r\n\tDAT_VON_HIST = CONVERT(date, DAT_VON_HIST),\r\n\tDAT_BIS_HIST = CONVERT(date, DAT_BIS_HIST),\r\n\t[Source],\r\n\t[account_id_amr] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [AMR]) > 0 THEN LEFT([AMR], CHARINDEX('|', [AMR]) - 1) ELSE NULL END),\r\n\t[account_id_amr_deputy] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [AMR_DEPUTY]) > 0 THEN LEFT([AMR_DEPUTY], CHARINDEX('|', [AMR_DEPUTY]) - 1) ELSE NULL END),\r\n\t[account_id_application_configurator] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [APPLICATION_CONFIGURATOR]) > 0 THEN LEFT([APPLICATION_CONFIGURATOR], CHARINDEX('|', [APPLICATION_CONFIGURATOR]) - 1) ELSE NULL END),\r\n\t[account_id_assistant] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [ASSISTANT]) > 0 THEN LEFT([ASSISTANT], CHARINDEX('|', [ASSISTANT]) - 1) ELSE NULL END),\r\n\t[account_id_contact_for_aim] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [CONTACT_FOR_AIM]) > 0 THEN LEFT([CONTACT_FOR_AIM], CHARINDEX('|', [CONTACT_FOR_AIM]) - 1) ELSE NULL END),\r\n\t[account_id_dsp] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [DSP]) > 0 THEN LEFT([DSP], CHARINDEX('|', [DSP]) - 1) ELSE NULL END),\r\n\t[account_id_it_partner] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [IT_PARTNER]) > 0 THEN LEFT([IT_PARTNER], CHARINDEX('|', [IT_PARTNER]) - 1) ELSE NULL END),\r\n\t[account_id_manager] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [MANAGER]) > 0 THEN LEFT([MANAGER], CHARINDEX('|', [MANAGER]) - 1) ELSE NULL END),\r\n\t[account_id_manager_deputy] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [MANAGER_DEPUTY]) > 0 THEN LEFT([MANAGER_DEPUTY], CHARINDEX('|', [MANAGER_DEPUTY]) - 1) ELSE NULL END),\r\n\t[account_id_organization_configurator] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [ORGANIZATION_CONFIGURATOR]) > 0 THEN LEFT([ORGANIZATION_CONFIGURATOR], CHARINDEX('|', [ORGANIZATION_CONFIGURATOR]) - 1) ELSE NULL END),\r\n\t[account_id_sap_key_user] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [SAP_KEY_USER]) > 0 THEN LEFT([SAP_KEY_USER], CHARINDEX('|', [SAP_KEY_USER]) - 1) ELSE NULL END),\r\n\t[account_id_user_administrator] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [USER_ADMINISTRATOR]) > 0 THEN LEFT([USER_ADMINISTRATOR], CHARINDEX('|', [USER_ADMINISTRATOR]) - 1) ELSE NULL END),\r\n\t[fullname_amr] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [AMR]) > 0 THEN RIGHT([AMR], LEN([AMR]) - CHARINDEX('|', [AMR])) ELSE NULL END),\r\n\t[fullname_amr_deputy] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [AMR_DEPUTY]) > 0 THEN RIGHT([AMR_DEPUTY], LEN([AMR_DEPUTY]) - CHARINDEX('|', [AMR_DEPUTY])) ELSE NULL END),\r\n\t[fullname_application_configurator] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [APPLICATION_CONFIGURATOR]) > 0 THEN RIGHT([APPLICATION_CONFIGURATOR], LEN([APPLICATION_CONFIGURATOR]) - CHARINDEX('|', [APPLICATION_CONFIGURATOR])) ELSE NULL END),\r\n\t[fullname_assistant] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [ASSISTANT]) > 0 THEN RIGHT([ASSISTANT], LEN([ASSISTANT]) - CHARINDEX('|', [ASSISTANT])) ELSE NULL END),\r\n\t[fullname_contact_for_aim] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [CONTACT_FOR_AIM]) > 0 THEN RIGHT([CONTACT_FOR_AIM], LEN([CONTACT_FOR_AIM]) - CHARINDEX('|', [CONTACT_FOR_AIM])) ELSE NULL END),\r\n\t[fullname_dsp] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [DSP]) > 0 THEN RIGHT([DSP], LEN([DSP]) - CHARINDEX('|', [DSP])) ELSE NULL END),\r\n\t[fullname_it_partner] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [IT_PARTNER]) > 0 THEN RIGHT([IT_PARTNER], LEN([IT_PARTNER]) - CHARINDEX('|', [IT_PARTNER])) ELSE NULL END),\r\n\t[fullname_manager] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [MANAGER]) > 0 THEN RIGHT([MANAGER], LEN([MANAGER]) - CHARINDEX('|', [MANAGER])) ELSE NULL END),\r\n\t[fullname_manager_deputy] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [MANAGER_DEPUTY]) > 0 THEN RIGHT([MANAGER_DEPUTY], LEN([MANAGER_DEPUTY]) - CHARINDEX('|', [MANAGER_DEPUTY])) ELSE NULL END),\r\n\t[fullname_organization_configurator] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [ORGANIZATION_CONFIGURATOR]) > 0 THEN RIGHT([ORGANIZATION_CONFIGURATOR], LEN([ORGANIZATION_CONFIGURATOR]) - CHARINDEX('|', [ORGANIZATION_CONFIGURATOR])) ELSE NULL END),\r\n\t[fullname_sap_key_user] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [SAP_KEY_USER]) > 0 THEN RIGHT([SAP_KEY_USER], LEN([SAP_KEY_USER]) - CHARINDEX('|', [SAP_KEY_USER])) ELSE NULL END),\r\n\t[fullname_user_administrator] = CONVERT(nvarchar(4000), CASE WHEN CHARINDEX('|', [USER_ADMINISTRATOR]) > 0 THEN RIGHT([USER_ADMINISTRATOR], LEN([USER_ADMINISTRATOR]) - CHARINDEX('|', [USER_ADMINISTRATOR])) ELSE NULL END)\r\nFROM\r\n(\r\n\tSELECT \r\n\t\tT1.SATZ_ID,\r\n\t\tT1.DAT_VON_HIST,\r\n\t\tT1.DAT_BIS_HIST,\r\n\t\tT3.BOA_ROLE,\r\n\t\tTAG = STRING_AGG(CONVERT(nvarchar(max), T6.ACCOUNT_ID), ';') WITHIN GROUP (ORDER BY T6.ACCOUNT_ID) + '|' + \r\n\t\tSTRING_AGG(CONVERT(nvarchar(max), T7.FULLNAME), ';') WITHIN GROUP (ORDER BY T6.ACCOUNT_ID),\r\n\t\t[Source] = 'OneIDM'\r\n\tFROM\r\n\t\t[FLT].[WH_ORGANIZATION] T1 (NOLOCK)\r\n\t\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] T2 (NOLOCK) ON\r\n\t\t\tT2.TECHNICALNAME = 'OneIDM' AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN T2.DAT_VON_HIST AND T2.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ROLE] T3 (NOLOCK) ON \r\n\t\t\tT3.TARGET_SYSTEM_ID = T2.ID AND\r\n\t\t\tT3.[BOA_ORGID] = T1.[ORGID] AND\r\n\t\t\tT3.[BOA_ROLE] IS NOT NULL AND \r\n\t\t\tT1.DAT_BIS_HIST BETWEEN T3.DAT_VON_HIST AND T3.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] T4 (NOLOCK) ON \r\n\t\t\tT4.[ROLE_ID] = T3.[ID] AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN T4.DAT_VON_HIST AND T4.DAT_BIS_HIST\r\n\t\tLEFT JOIN [FLT].[WH_ACCOUNT] T6 (NOLOCK) ON \r\n\t\t\tT6.[ID] = T4.[ACCOUNT_ID] AND \r\n\t\t\tT1.DAT_BIS_HIST BETWEEN T6.DAT_VON_HIST AND T6.DAT_BIS_HIST\r\n\t\tLEFT JOIN [FLT].[WH_USER] T7 (NOLOCK) ON \r\n\t\t\tT7.[ACCOUNTID] = T6.[ACCOUNT_ID] AND \r\n\t\t\tT7.is_user_in_idm = 1 AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN T7.DAT_VON_HIST AND T7.DAT_BIS_HIST\r\n\tWHERE\r\n\t\tT1.DELETEDSINCE IS NULL AND\r\n\t\tT1.DAT_BIS_HIST >= DATEADD(yy, -1, GETDATE())\r\n\tGROUP BY\r\n\t\tT1.SATZ_ID,\r\n\t\tT1.DAT_VON_HIST,\r\n\t\tT1.DAT_BIS_HIST, \r\n\t\tT3.BOA_ROLE,\r\n\t\tT3.TARGET_SYSTEM_ID\r\n\tUNION ALL SELECT \r\n\t\tT1.SATZ_ID,\r\n\t\tT1.DAT_VON_HIST,\r\n\t\tT1.DAT_BIS_HIST,\r\n\t\tNULL, NULL, 'OneIDM'\r\n\tFROM\r\n\t\t[FLT].[WH_ORGANIZATION] T1 (NOLOCK)\r\n\tWHERE\r\n\t\tT1.DELETEDSINCE IS NULL AND\r\n\t\tT1.DAT_BIS_HIST >= DATEADD(yy, -1, GETDATE()) AND\r\n\t\tNOT EXISTS\r\n\t\t(\r\n\t\t\tSELECT 1 \r\n\t\t\tFROM\r\n\t\t\t\t[FLT].[WH_TARGET_SYSTEM] TS (NOLOCK)\r\n\t\t\t\tINNER JOIN [FLT].[WH_ROLE] T3 (NOLOCK) ON\r\n\t\t\t\t\tT3.TARGET_SYSTEM_ID = TS.ID AND\r\n\t\t\t\t\tT3.[BOA_ORGID] = T1.[ORGID] AND\r\n\t\t\t\t\tT3.[BOA_ROLE] IS NOT NULL AND \r\n\t\t\t\t\tT1.DAT_BIS_HIST BETWEEN T3.DAT_VON_HIST AND T3.DAT_BIS_HIST\r\n\t\t\t\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] T4 (NOLOCK) ON \r\n\t\t\t\t\tT4.[ROLE_ID] = T3.[ID] AND\r\n\t\t\t\t\tT1.DAT_BIS_HIST BETWEEN T4.DAT_VON_HIST AND T4.DAT_BIS_HIST\r\n\t\t\tWHERE\r\n\t\t\t\tTS.TECHNICALNAME = 'OneIDM' AND\r\n\t\t\t\tT1.DAT_BIS_HIST BETWEEN TS.DAT_VON_HIST AND TS.DAT_BIS_HIST\r\n\t\t)\r\n\tGROUP BY\r\n\t\tT1.SATZ_ID,\r\n\t\tT1.DAT_VON_HIST,\r\n\t\tT1.DAT_BIS_HIST\r\n) T\r\nPIVOT  \r\n(  \r\n\tMAX(TAG)\r\n\tFOR BOA_ROLE IN \r\n\t(\r\n\t\t[APPLICATION_CONFIGURATOR],\r\n\t\t[ASSISTANT],\r\n\t\t[CONTACT_FOR_AIM],\r\n\t\t[DSP],\r\n\t\t[IT_PARTNER],\r\n\t\t[MANAGER],\r\n\t\t[MANAGER_DEPUTY],\r\n\t\t[ORGANIZATION_CONFIGURATOR],\r\n\t\t[SAP_KEY_USER],\r\n\t\t[USER_ADMINISTRATOR],\r\n\t\t[AMR],\r\n\t\t[AMR_DEPUTY]\r\n\t)\r\n) P\r\nUNION ALL SELECT \r\n0, '19000101', '99991231', 'OneIDM', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL",
+  "persistTable_Name": "DIM_ORGANIZATION_BOA_PIVOT_T",
+  "persistPackage_Name": "PERS_DWH_ORG_BOA_PIVOT",
+  "table_hash": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+  "persistTable_hash": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T",
+  "persistPackage_hash": "PERS_DWH_ORG_BOA_PIVOT",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT.IDM.IDMWAREHOUSE.BOA Role Assignment CARDIO",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "BOA Role Assignment CARDIO",
+      "star_TransformationID_hash": "IDMWAREHOUSE.BOA Role Assignment CARDIO",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST) AND Source = 'OneIDM'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT.IDM.IDMWAREHOUSE.BOA Role Assignments GE",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "BOA Role Assignments GE",
+      "star_TransformationID_hash": "IDMWAREHOUSE.BOA Role Assignments GE",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST) AND Source = 'OneIDM'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT.IDM.IDMWAREHOUSE.BOA Role Assignments Plant",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "BOA Role Assignments Plant",
+      "star_TransformationID_hash": "IDMWAREHOUSE.BOA Role Assignments Plant",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST) AND Source = 'OneIDM'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT.IDM.IDMWAREHOUSE.BOA Role Parent Assignment CARDIO",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "BOA Role Parent Assignment CARDIO",
+      "star_TransformationID_hash": "IDMWAREHOUSE.BOA Role Parent Assignment CARDIO",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST) AND Source = 'OneIDM'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT.IDM.IDMWAREHOUSE.DIM_ORGANIZATION_BOA_PIVOT",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ORGANIZATION_BOA_PIVOT",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ORGANIZATION_BOA_PIVOT",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST) AND Source = 'OneIDM'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT.IDM.IDMWAREHOUSE.DIM_PARENT_ORGANIZATION_BOA_PIVOT",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_PARENT_ORGANIZATION_BOA_PIVOT",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_PARENT_ORGANIZATION_BOA_PIVOT",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST) AND Source = 'OneIDM'"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

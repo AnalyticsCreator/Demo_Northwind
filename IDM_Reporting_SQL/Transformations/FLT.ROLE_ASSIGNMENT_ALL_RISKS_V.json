@@ -1,0 +1,92 @@
+{
+  "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "ROLE_ASSIGNMENT_ALL_RISKS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[ROLE_ASSIGNMENT_ALL_RISKS_V] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[HASHCODE] = [T1].[HASHCODE],\r\n\t[ID] = [T1].[ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[ROLE_ASSIGNMENT_ALL_RISKS_V] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V.1",
+      "hashkeyParent": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "sequenceNumber": 1,
+      "table_hash": "STG.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "ROLE_ASSIGNMENT_ALL_RISKS_V: End of validity period",
+      "sequenceNumber": 1,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "ROLE_ASSIGNMENT_ALL_RISKS_V: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V.HASHCODE.1",
+      "hashkeyParent": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "columnName": "HASHCODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HASHCODE",
+      "isAggregate": false,
+      "description": "CONVERT(varbinary(16), HASHBYTES('MD5', STRING_AGG(T2.NAME, ',') WITHIN GROUP ( ORDER BY T2.NAME )))",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V.ID.1",
+      "hashkeyParent": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[ROLE_ASSIGNMENT_ID])",
+      "sequenceNumber": 4,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V.SATZ_ID.1",
+      "hashkeyParent": "FLT.ROLE_ASSIGNMENT_ALL_RISKS_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "ROLE_ASSIGNMENT_ALL_RISKS_V: Surrogate key",
+      "sequenceNumber": 5,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

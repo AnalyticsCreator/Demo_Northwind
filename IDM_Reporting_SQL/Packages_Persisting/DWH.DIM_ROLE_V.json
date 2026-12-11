@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.DIM_ROLE_V",
+  "hashkeyParent": "PERS_DWH_ROLE",
+  "package_hash": "PERS_DWH_ROLE",
+  "transformation_hash": "DWH.DIM_ROLE_V",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_CARDIO_CONTROL",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_CARDIO_CONTROL",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_CARDIO_CONTROL] AS\r\nSELECT 0 SATZ_ID, 'Not available' Name, 'Not available' risk_based_approach\r\nUNION ALL SELECT 1, 'Manager Recertification', 'Standard Approach'\r\nUNION ALL SELECT 2, 'Access Right Owner Recertification', 'Standard Approach'\r\nUNION ALL SELECT 3, 'Manager Mover Recertification', 'Standard Approach'\r\nUNION ALL SELECT 4, 'Access Right Owner Mover Recertification', 'Standard Approach'\r\nUNION ALL SELECT 5, 'Manager Recertification', 'Risk Based Approach'\r\nUNION ALL SELECT 6, 'Access Right Owner Recertification', 'Risk Based Approach'\r\nUNION ALL SELECT 7, 'Manager Mover Recertification', 'Risk Based Approach'\r\nUNION ALL SELECT 8, 'Access Right Owner Mover Recertification', 'Risk Based Approach'\r\nUNION ALL SELECT 12, 'Yearly Recertification', 'Standard Approach'\r\nUNION ALL SELECT 13, 'Mover Control', 'Standard Approach'\r\n",
+  "table_hash": "DWH.DIM_CARDIO_CONTROL",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_CARDIO_CONTROL.IDM.IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "hashkeyParent": "DWH.DIM_CARDIO_CONTROL",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_CARDIO_CONTROL",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

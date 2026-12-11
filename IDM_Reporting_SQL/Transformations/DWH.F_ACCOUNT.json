@@ -1,0 +1,220 @@
+{
+  "hashkey": "DWH.F_ACCOUNT",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "F_ACCOUNT",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[F_ACCOUNT] AS\r\nSELECT\r\n\t[FK_ACCOUNT] = [T1].[SATZ_ID],\r\n\t[SnapshotHash] = (SELECT MIN(SNAPSHOTS.SnapshotID)*1000 + MAX(SNAPSHOTS.SnapshotID) FROM CFG.SNAPSHOTS WHERE Date BETWEEN T1.DAT_VON_HIST AND T1.DAT_BIS_HIST),\r\n\t[account_id] = T1.ID,\r\n\t[FK_TARGET_SYSTEM] = ISNULL([T2].[SATZ_ID], 0),\r\n\t[FK_USER] = ISNULL([T3].[SATZ_ID], 0),\r\n\t[FK_ORGANIZATION] = ISNULL([T4].[SATZ_ID], 0),\r\n\t[application_id] = T2.ID,\r\n\t[user_id] = T3.ACCOUNTID,\r\n\t[orgaization_id] = T4.ORGID,\r\n\t[is_actual] = CASE WHEN T1.DAT_BIS_HIST = '99991231' THEN 1 ELSE 0 END\r\nFROM\r\n\t[FLT].[WH_ACCOUNT] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_TARGET_SYSTEM] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[TARGET_SYSTEM_ID] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[WH_USER] [T3] (NOLOCK) ON \r\n\t\t[T3].[ACCOUNTID] = T1.[ACCOUNT_ID] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T3].[DAT_VON_HIST] AND [T3].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T4] (NOLOCK) ON \r\n\t\t[T4].[ID] = T3.[ORGANIZATION_ID] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T4].[DAT_VON_HIST] AND [T4].[DAT_BIS_HIST]\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\nEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE SNAPSHOTS.Date BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t1 = 1",
+  "table_hash": "DWH.F_ACCOUNT",
+  "isCreated": true,
+  "isFact": true,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT() AND\r\nEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE SNAPSHOTS.Date BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST])",
+  "description": "Zuordnung von accounts zu target systems",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.F_ACCOUNT.1",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ACCOUNT",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.2",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.3",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T3",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.4",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T4",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.F_ACCOUNT.FK_ACCOUNT.1",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "FK_ACCOUNT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "WH_ACCOUNT: Surrogate key",
+      "sequenceNumber": 1,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.FK_ORGANIZATION.4",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "FK_ORGANIZATION",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[SATZ_ID], 0)",
+      "sequenceNumber": 6,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.FK_TARGET_SYSTEM.2",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[SATZ_ID], 0)",
+      "sequenceNumber": 4,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.FK_USER.3",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T3].[SATZ_ID], 0)",
+      "sequenceNumber": 5,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.SnapshotHash",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "SnapshotHash",
+      "statement": "@GetSnapshotHash(T1.DAT_VON_HIST, T1.DAT_BIS_HIST)",
+      "isAggregate": false,
+      "description": "@GetSnapshotHash(T1.DAT_VON_HIST, T1.DAT_BIS_HIST)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.account_id",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "account_id",
+      "statement": "T1.ID",
+      "isAggregate": false,
+      "description": "T1.ID",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.application_id",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "application_id",
+      "statement": "T2.ID",
+      "isAggregate": false,
+      "description": "T2.ID",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.is_actual",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "is_actual",
+      "statement": "CASE WHEN T1.DAT_BIS_HIST = '99991231' THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.DAT_BIS_HIST = '99991231' THEN @BIT(1) ELSE @BIT(0) END",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.orgaization_id",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "orgaization_id",
+      "statement": "T4.ORGID",
+      "isAggregate": false,
+      "description": "T4.ID",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.user_id",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "columnName": "user_id",
+      "statement": "T3.ACCOUNTID",
+      "isAggregate": false,
+      "description": "T3.ID",
+      "sequenceNumber": 8
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.F_ACCOUNT.2.1",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableRef_Table2_hash": "FLT.WH_ACCOUNT",
+      "tableRef_Description": "FK_WH_TARGET_SYSTEM_WH_ACCOUNT_5178186379022857960"
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.3.1",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "transTable1_SequenceNumber": 3,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_USER",
+      "tableRef_Table2_hash": "FLT.WH_ACCOUNT",
+      "tableRef_Description": "FK_WH_USER_WH_ACCOUNT_1830494836727135874"
+    },
+    {
+      "hashkey": "DWH.F_ACCOUNT.4.3",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "transTable1_SequenceNumber": 4,
+      "transTable2_SequenceNumber": 3,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_USER",
+      "tableRef_Description": "FK_WH_ORGANIZATION_WH_USER_3697503938758649698"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.F_ACCOUNT.IDM.IDMWAREHOUSE.F_ACCOUNT",
+      "hashkeyParent": "DWH.F_ACCOUNT",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "F_ACCOUNT",
+      "star_TransformationID_hash": "IDMWAREHOUSE.F_ACCOUNT",
+      "isFact": true,
+      "filter_Statement": "@Check_SnapshotHash()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

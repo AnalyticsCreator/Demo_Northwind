@@ -1,0 +1,31 @@
+{
+  "hashkey": "DWH.DIM_INTEGRATION_DEPTH",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_INTEGRATION_DEPTH",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_INTEGRATION_DEPTH] AS\r\nSELECT ID = 1, Name  = 'Fully Managed' \r\nUNION ALL SELECT 2, 'Manual Provisioning'\r\nUNION ALL SELECT 3, 'Reporting Only'\r\nUNION ALL SELECT 4, 'Unavailable'\r\n",
+  "table_hash": "DWH.DIM_INTEGRATION_DEPTH",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_INTEGRATION_DEPTH.IDM.IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+      "hashkeyParent": "DWH.DIM_INTEGRATION_DEPTH",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_INTEGRATION_DEPTH",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,184 @@
+{
+  "hashkey": "IMP.BRM_BusinessRoles_to_Roles",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "BRM_BusinessRoles_to_Roles",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[BRM_BusinessRoles_to_Roles] AS\r\nSELECT\r\n\t[ApprovedByUserId] = [T1].[ApprovedByUserId],\r\n\t[ApprovedDateUTC] = TRY_CONVERT(datetime, [T1].[ApprovedDateUTC]),\r\n\t[AvailableApproverUserIds] = [T1].[AvailableApproverUserIds],\r\n\t[BusinessRoleId] = CONVERT(varchar(38), [T1].[BusinessRoleId]),\r\n\t[CertificationDecision] = CONVERT(nvarchar(30), [T1].[CertificationDecision]),\r\n\t[IsCertificationStarted] = [T1].[IsCertificationStarted],\r\n\t[ROLE_ID] = [T3].[ID],\r\n\t[CertificationApprovedByUserId] = [T1].[CertificationApprovedByUserId],\r\n\t[CertificationApprovedDateUTC] = TRY_CONVERT(datetime, [T1].[CertificationApprovedDateUTC]),\r\n\t[CertificationAvailableApproverUserIds] = [T1].[CertificationAvailableApproverUserIds],\r\n\t[CertificationCertificationDecision] = [T1].[CertificationCertificationDecision]\r\nFROM\r\n\t[IMP].[BRM_AccessRight] [T1] (NOLOCK)\r\n\tINNER JOIN [IMP_ONEIDM].[WH_TARGET_SYSTEM] [T2] (NOLOCK) ON \r\n\t\t[T2].[IDMID] = T1.[IdmApplicationId]\r\n\tINNER JOIN [IMP_ONEIDM].[WH_ROLE] [T3] (NOLOCK) ON \r\n\t\tT3.TARGET_SYSTEM_ID = T2.ID AND\r\nT3.TECHNICALNAME = T1.IdmAccessRightID\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP.BRM_BusinessRoles_to_Roles",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.BRM_AccessRight",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.2",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "sequenceNumber": 2,
+      "table_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.3",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "sequenceNumber": 3,
+      "table_hash": "IMP_ONEIDM.WH_ROLE",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "T3.TARGET_SYSTEM_ID = T2.ID AND\r\nT3.TECHNICALNAME = T1.IdmAccessRightID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.ApprovedByUserId.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "ApprovedByUserId",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovedByUserId",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.ApprovedDateUTC.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "ApprovedDateUTC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovedDateUTC",
+      "statement": "TRY_CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[ApprovedDateUTC])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.AvailableApproverUserIds.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "AvailableApproverUserIds",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AvailableApproverUserIds",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.BusinessRoleId.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "BusinessRoleId",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BusinessRoleId",
+      "statement": "CONVERT(varchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[BusinessRoleId])",
+      "sequenceNumber": 4,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.CertificationApprovedByUserId.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "CertificationApprovedByUserId",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CertificationApprovedByUserId",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.CertificationApprovedDateUTC.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "CertificationApprovedDateUTC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CertificationApprovedDateUTC",
+      "statement": "TRY_CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CertificationApprovedDateUTC])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.CertificationAvailableApproverUserIds.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "CertificationAvailableApproverUserIds",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CertificationAvailableApproverUserIds",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.CertificationCertificationDecision.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "CertificationCertificationDecision",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CertificationCertificationDecision",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.CertificationDecision.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "CertificationDecision",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CertificationDecision",
+      "statement": "CONVERT(nvarchar(30), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), [T1].[CertificationDecision])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.IsCertificationStarted.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "IsCertificationStarted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsCertificationStarted",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.ROLE_ID.3",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "columnName": "ROLE_ID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 9,
+      "pK_Ordinal_Position": 2
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoles_to_Roles.2.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoles_to_Roles",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "tableRef_Table2_hash": "IMP.BRM_AccessRight",
+      "tableRef_Description": "FK_BRM_AccessRight_WH_TARGET_SYSTEM"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

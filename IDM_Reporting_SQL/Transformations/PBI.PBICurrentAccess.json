@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBICurrentAccess",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBICurrentAccess",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBICurrentAccess] AS\r\nSELECT\r\n\tO.[SATZ_ID],\r\n\t[System] = TS.DISPLAYNAME,\r\n\t[Role Name] = R.[TECHNICALNAME],\r\n\t[Roles] = COUNT(ROLE_NAME),\r\n\t[Users] = COUNT(DISTINCT U.ACCOUNTID)\r\nFROM \r\n\t[STG].[WH_ROLE_ASSIGNMENT] RA\r\n\tLEFT JOIN [STG].[WH_ROLE] R (NOLOCK) ON \r\n\t\tR.[ID] = RA.[ROLE_ID] AND \r\n\t\tR.DELETEDSINCE IS NULL AND  \r\n\t\tR.DAT_BIS_HIST = '9999-12-31'\r\n\tLEFT JOIN [STG].[WH_TARGET_SYSTEM] TS ON \r\n\t\tTS.[ID] = RA.[TARGET_SYSTEM_ID] AND \r\n\t\tTS.DAT_BIS_HIST = '9999-12-31'\r\n\tINNER JOIN [STG].[WH_ACCOUNT] A  ON \r\n\t\tA.[TARGET_SYSTEM_ID] = RA.[TARGET_SYSTEM_ID] AND \r\n\t\tA.[ID] = RA.[ACCOUNT_ID]  AND A.DELETEDSINCE IS NULL AND \r\n\t\tA.[DAT_BIS_HIST] = '9999-12-31'\r\n\tINNER JOIN [STG].[WH_USER] U ON \r\n\t\tU.[ACCOUNTID] = A.[ACCOUNT_ID] AND \r\n\t\tU.DELETEDSINCE IS NULL AND \r\n\t\tU.[DAT_BIS_HIST] = '9999-12-31'\r\n\tLEFT JOIN [STG].[WH_ORGANIZATION] O ON \r\n\t\tO.[ID] = U.[ORGANIZATION_ID] AND \r\n\t\tU.[DAT_BIS_HIST] = '9999-12-31'\r\nWHERE\r\n\tRA.DAT_BIS_HIST = '9999-12-31' AND \r\n\tU.[DESCRIPTION] IN ('Internal identity','External identity') \r\nGROUP BY \r\n\tO.[SATZ_ID],\r\n\tTS.DISPLAYNAME,\r\n\tR.[TECHNICALNAME]",
+  "table_hash": "PBI.PBICurrentAccess",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

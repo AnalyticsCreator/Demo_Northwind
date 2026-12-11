@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.DIM_BR_TO_RA",
+  "hashkeyParent": "PERS_DIM_BR_TO_RA",
+  "package_hash": "PERS_DIM_BR_TO_RA",
+  "transformation_hash": "DWH.DIM_BR_TO_RA",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

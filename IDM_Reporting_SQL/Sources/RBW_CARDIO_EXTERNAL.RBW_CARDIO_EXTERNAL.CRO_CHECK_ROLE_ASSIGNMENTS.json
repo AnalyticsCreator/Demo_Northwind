@@ -1,0 +1,434 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+  "hashkeyParent": "RBW_CARDIO_EXTERNAL",
+  "sourceTypeID": 1,
+  "source_Schema": "RBW_CARDIO_EXTERNAL",
+  "source_Name": "CRO_CHECK_ROLE_ASSIGNMENTS",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.ACCOUNT_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "ACCOUNT_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 1000,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.ACCOUNT_VALID_TO",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "ACCOUNT_VALID_TO",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_CC_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_CC_FK",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_CO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_CO_FK",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_ID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_PREV_CO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_PREV_CO_FK",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_RO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_RO_FK",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_U_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_U_FK",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_WO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_WO_FK",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_WROA_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_WROA_FK",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_WTS_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CCRA_WTS_FK",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CHK_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CHK_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CHK_IS_REJECTED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CHK_IS_REJECTED",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.CHK_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "CHK_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 20,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.DEPT",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "DEPT",
+      "typeID": 225,
+      "character_Maximum_Length": 500,
+      "is_Nullable": true,
+      "orderNr": 39,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.FRZ_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "FRZ_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.FRZ_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "FRZ_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 20,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IDM_REQ_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IDM_REQ_ID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 35,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.INS_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "INS_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.INS_OS_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "INS_OS_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 43,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.INS_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "INS_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 20,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_ADA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_ADA",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_CAA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_CAA",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_CCA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_CCA",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_CUA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_CUA",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_GROUP",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_GROUP",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 38,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_MOR",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_MOR",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_PREV_REJECTED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_PREV_REJECTED",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.IS_SEA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "IS_SEA",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.LAST_ASSIGNED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "LAST_ASSIGNED",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 42,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.LAST_ORG_CHANGE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "LAST_ORG_CHANGE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 34,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.MAIL_SENT_ON",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "MAIL_SENT_ON",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 32,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.PERS_CATEGORY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "PERS_CATEGORY",
+      "typeID": 225,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 33,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_DEPT",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "ROLE_DEPT",
+      "typeID": 225,
+      "character_Maximum_Length": 500,
+      "is_Nullable": true,
+      "orderNr": 36,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "ROLE_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 500,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_VALID_TO",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "ROLE_VALID_TO",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_WO",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "ROLE_WO",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 37,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.SYSTEM_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "SYSTEM_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 1000,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.SYSTEM_NAME_SHORT",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "SYSTEM_NAME_SHORT",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 41,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.UPD_DATE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "UPD_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.UPD_OS_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "UPD_OS_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 44,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.UPD_USER",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "UPD_USER",
+      "typeID": 225,
+      "character_Maximum_Length": 20,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.USER_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "USER_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS.VERSION",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "column_Name": "VERSION",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 40,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

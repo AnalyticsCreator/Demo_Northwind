@@ -1,0 +1,7 @@
+{
+  "hashkey": "SUMBIT",
+  "macroName": "SUMBIT",
+  "languageID": 2,
+  "statement": "SUM(:1 + 0)",
+  "use_existing": 0
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBITotalUsers",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBITotalUsers",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBITotalUsers] AS\r\nSELECT \r\n\tO.SATZ_ID,\r\n\t[FK_SNAPSHOT] = S.SATZ_ID,\r\n\t[Users] = COUNT(DISTINCT U.ACCOUNTID)\r\nFROM \r\n\t[STG].[WH_USER] U\r\n\tLEFT JOIN [STG].[WH_ORGANIZATION] O ON \r\n\t\tO.[ID] = U.[ORGANIZATION_ID] AND \r\n\t\tU.[DAT_VON_HIST] BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n\tINNER JOIN \r\n\t\t[PBI].[PBICalendar] S ON \r\n\t\t\tS.[Date] BETWEEN U.DAT_VON_HIST AND U.DAT_BIS_HIST AND\r\n\t\t\tS.[SATZ_ID] <> 1\r\nWHERE \r\n\tU.[DESCRIPTION] IN \r\n\t(\r\n\t\t'Internal identity',\r\n\t\t'Internal identity with fixed-term contract'\r\n\t) \r\nGROUP BY \r\n\tO.SATZ_ID,\r\n\tS.SATZ_ID ",
+  "table_hash": "PBI.PBITotalUsers",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

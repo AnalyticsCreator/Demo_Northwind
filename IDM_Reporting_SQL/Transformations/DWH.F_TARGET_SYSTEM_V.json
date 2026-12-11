@@ -1,0 +1,445 @@
+{
+  "hashkey": "DWH.F_TARGET_SYSTEM_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "F_TARGET_SYSTEM_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [DWH].[F_TARGET_SYSTEM_V] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[FK_TARGET_SYSTEM] = [T1].[SATZ_ID],\r\n\t[CONNECTEDTOIDM] = ISNULL([T1].[CONNECTEDTOIDM], 0),\r\n\t[AccountCount] = ISNULL([T2].[AccountCount], 0),\r\n\t[AccLastMod] = CONVERT(date, [T2].[AccLastMod]),\r\n\t[RiskDefCount] = ISNULL([T2].[RiskDefCount], 0),\r\n\t[RiskLastMod] = CONVERT(date, [T2].[RiskLastMod]),\r\n\t[NoAppOwner] = ISNULL([T2].[NoAppOwner], \r\nCASE WHEN EXISTS \r\n(\r\n\tSELECT 1 \r\n\tFROM \r\n\t\t[FLT].[WH_TARGET_SYSTEM_APP_OWNER] O \r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] G ON\r\n\t\t\tG.ORGID = O.APPLICATION_OWNER_ORGID AND\r\n\t\t\tSNAPSHOTS.Date BETWEEN G.DAT_VON_HIST AND G.DAT_BIS_HIST\r\n\tWHERE \r\n\t\tO.TARGETSYSTEM_ID = T1.ID AND \r\n\t\tSNAPSHOTS.Date BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n) THEN 0 ELSE 1 END),\r\n\t[Unknown] = CASE WHEN T1.CONNECTEDTOIDM IN (0, 1, 2) THEN 0 ELSE 1 END,\r\n\t[LastMod_UpToDate] = CASE WHEN DATEDIFF(dd,  COALESCE([T1].[LastSuccesfullySyncDate], T2.AccLastMod, '19000101'), GETDATE()) > 30 THEN 0 ELSE 1 END,\r\n\t[NUM_USERS] = ISNULL([T2].[NUM_USERS], 0),\r\n\t[NUM_ROLE_ASS] = ISNULL([T2].[COUNT_RA], 0),\r\n\t[NUM_ADA] = ISNULL([T2].[NUM_ADA], 0),\r\n\t[NUM_CAA] = ISNULL([T2].[NUM_CAA], 0),\r\n\t[NUM_CCA] = ISNULL([T2].[NUM_CCA], 0),\r\n\t[NUM_CUA] = ISNULL([T2].[NUM_CUA], 0),\r\n\t[NUM_SEA] = ISNULL([T2].[NUM_SEA], 0),\r\n\t[NUM_RISK] = ISNULL([T2].[NUM_USERS_WITH_RISK], 0),\r\n\t[NUM_USER_WO_RISK] = ISNULL([T2].[NUM_USER_WO_RISK], 0),\r\n\t[NUM_NO_ADA] = ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_ADA, 0),\r\n\t[NUM_NO_CAA] = ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_CAA, 0),\r\n\t[NUM_NO_CCA] = ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_CCA, 0),\r\n\t[NUM_NO_CUA] = ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_CUA, 0),\r\n\t[NUM_NO_SEA] = ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_SEA, 0),\r\n\t[IS_ADA] = CASE T2.NUM_ADA WHEN 0 THEN 0 ELSE 1 END,\r\n\t[IS_CAA] = CASE T2.NUM_CAA WHEN 0 THEN 0 ELSE 1 END,\r\n\t[IS_CCA] = CASE T2.NUM_CCA WHEN 0 THEN 0 ELSE 1 END,\r\n\t[IS_CUA] = CASE T2.NUM_CUA WHEN 0 THEN 0 ELSE 1 END,\r\n\t[IS_SEA] = CASE T2.NUM_SEA WHEN 0 THEN 0 ELSE 1 END,\r\n\t[risks_id] = CASE T2.NUM_ADA WHEN 0 THEN 0 ELSE 1 END * 16 + \r\nCASE T2.NUM_CAA WHEN 0 THEN 0 ELSE 1 END * 8 + \r\nCASE T2.NUM_CCA WHEN 0 THEN 0 ELSE 1 END * 4 + \r\nCASE T2.NUM_CUA WHEN 0 THEN 0 ELSE 1 END * 2 + \r\nCASE T2.NUM_SEA WHEN 0 THEN 0 ELSE 1 END,\r\n\t[NUM_USERS_NOT_IDM] = ISNULL([T2].[NUM_USERS_NOT_IN_IDM], 0),\r\n\t[Integration_depth] = CASE\r\n\tWHEN T1.CONNECTEDTOIDM = 1 THEN 1 --Fully Managed\r\n\tWHEN T1.is_oneidm = 0 AND T1.CONNECTEDTOIDM = 0 AND T1.TARGET_SYSTEM_TYPE <> 'waveset' THEN 3 --Reporting only\r\n\tWHEN T1.is_oneidm = 1 AND T1.CONNECTEDTOIDM = 0 THEN 3 --Reporting only\r\n\tWHEN T1.is_oneidm = 1 AND T1.CONNECTEDTOIDM = 3 THEN 4 --Unavailable\r\n\tELSE 2 --Manual Provisioniong\r\nEND,\r\n\t[IS_IN_RC] = ISNULL([T2].[IS_IN_RC], 0),\r\n\t[ISCCA_Rated] = ISNULL([T2].[ISCCA_Rated], 0),\r\n\t[NUM_ROLES_IN_RC] = ISNULL([T2].[NUM_ROLES_IN_RC], 0),\r\n\t[NUM_ROLES_NOT_IN_RC] = ISNULL([T2].[NUM_ROLES_NOT_IN_RC], 0),\r\n\t[is_actual] = CASE WHEN SNAPSHOTS.SnapshotID = 1 THEN 1 ELSE 0 END,\r\n\t[is_idm_managed] = CASE \r\nWHEN CASE\r\n\tWHEN T1.CONNECTEDTOIDM = 1 THEN 1 --Fully Managed\r\n\tWHEN T1.is_oneidm = 0 AND T1.CONNECTEDTOIDM = 0 AND T1.TARGET_SYSTEM_TYPE <> 'waveset' THEN 3 --Reporting only\r\n\tWHEN T1.is_oneidm = 1 AND T1.CONNECTEDTOIDM = 0 THEN 3 --Reporting only\r\n\tWHEN T1.is_oneidm = 1 AND T1.CONNECTEDTOIDM = 3 THEN 4 --Unavailable\r\n\tELSE 2 --Manual Provisioniong\r\nEND <= 2\r\nTHEN 1 ELSE 0 END\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_TARGET_SYSTEM] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[KPI_TARGET_SYSTEM] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]",
+  "table_hash": "DWH.F_TARGET_SYSTEM_V",
+  "isCreated": true,
+  "isFact": true,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.1",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.KPI_TARGET_SYSTEM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.AccLastMod.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "AccLastMod",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "AccLastMod",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "MAX(T1.LASTMODIFIED)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.AccountCount.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "AccountCount",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "AccountCount",
+      "statement": "",
+      "isAggregate": false,
+      "description": "ISNULL(T3.AccountCount, 0)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.CONNECTEDTOIDM.1",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "CONNECTEDTOIDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONNECTEDTOIDM",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.FK_TARGET_SYSTEM.1",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM: Surrogate key",
+      "sequenceNumber": 1,
+      "friendlyName": "WH_TARGET_SYSTEM"
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.ISCCA_Rated.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "ISCCA_Rated",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ISCCA_Rated",
+      "isAggregate": false,
+      "description": "SUM([T1].[ISCCA_Rated])",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IS_ADA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "IS_ADA",
+      "statement": "CASE T2.NUM_ADA WHEN 0 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE T5.NUM_ADA_DIS WHEN 0 THEN 0 ELSE 1 END",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IS_CAA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "IS_CAA",
+      "statement": "CASE T2.NUM_CAA WHEN 0 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE T5.NUM_CAA_DIS WHEN 0 THEN 0 ELSE 1 END",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IS_CCA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "IS_CCA",
+      "statement": "CASE T2.NUM_CCA WHEN 0 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE T5.NUM_CCA_DIS WHEN 0 THEN 0 ELSE 1 END",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IS_CUA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "IS_CUA",
+      "statement": "CASE T2.NUM_CUA WHEN 0 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE T5.NUM_CUA_DIS WHEN 0 THEN 0 ELSE 1 END",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IS_IN_RC.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "IS_IN_RC",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_IN_RC",
+      "isAggregate": false,
+      "description": "CASE WHEN EXISTS \r\n(\r\n\tSELECT 1 FROM IMP.WH_ROLE WHERE DELETEDSINCE IS NULL AND TARGET_SYSTEM_ID = T1.ID\r\n) THEN 1 ELSE 0 END",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IS_SEA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "IS_SEA",
+      "statement": "CASE T2.NUM_SEA WHEN 0 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE T5.NUM_SEA_DIS WHEN 0 THEN 0 ELSE 1 END",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.Integration_depth",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "Integration_depth",
+      "statement": "@INTEGRATION_DEPTH(T1.CONNECTEDTOIDM, T1.is_oneidm)",
+      "isAggregate": false,
+      "description": "CASE \r\n\tWHEN T1.CONNECTEDTOIDM = 1 THEN 1 \r\n\tWHEN T1.CONNECTEDTOIDM = 0 AND T1.TARGET_SYSTEM_TYPE <> 'XLSheet' THEN 2\r\n\tELSE 3\r\nEND",
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.LastMod_UpToDate.1",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "LastMod_UpToDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastSuccesfullySyncDate",
+      "statement": "CASE WHEN DATEDIFF(dd,  COALESCE(@this, T2.AccLastMod, '19000101'), GETDATE()) > 30 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.[AccLastMod] > DATEADD(month, -1, GETDATE()) THEN 1 ELSE 0 END",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_ADA.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_ADA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_ADA",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN T6.TYPE = 'ADA' THEN T2.USER_ID ELSE NULL END)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_CAA.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_CAA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_CAA",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN T6.TYPE = 'CAA' THEN T2.USER_ID ELSE NULL END)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_CCA.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_CCA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_CCA",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN T6.TYPE = 'CCA' THEN T2.USER_ID ELSE NULL END)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_CUA.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_CUA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_CUA",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN T6.TYPE = 'CUA' THEN T2.USER_ID ELSE NULL END)",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_NO_ADA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_NO_ADA",
+      "statement": "ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_ADA, 0)",
+      "isAggregate": false,
+      "description": "T5.NUM_USER - T5.NUM_ADA_DIS",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_NO_CAA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_NO_CAA",
+      "statement": "ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_CAA, 0)",
+      "isAggregate": false,
+      "description": "T5.NUM_USER - T5.NUM_CAA_DIS",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_NO_CCA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_NO_CCA",
+      "statement": "ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_CCA, 0)",
+      "isAggregate": false,
+      "description": "T5.NUM_USER - T5.NUM_CCA_DIS",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_NO_CUA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_NO_CUA",
+      "statement": "ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_CUA, 0)",
+      "isAggregate": false,
+      "description": "T5.NUM_USER - T5.NUM_CUA_DIS",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_NO_SEA",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_NO_SEA",
+      "statement": "ISNULL(T2.NUM_USERS, 0) - ISNULL(T2.NUM_SEA, 0)",
+      "isAggregate": false,
+      "description": "T5.NUM_USER - T5.NUM_SEA_DIS",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_RISK.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_RISK",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_USERS_WITH_RISK",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_RISK_DIS)",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_ROLES_IN_RC.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_ROLES_IN_RC",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_ROLES_IN_RC",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT \r\n\t\tCOUNT(DISTINCT ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE WHERE DELETEDSINCE IS NULL AND TARGET_SYSTEM_ID = T1.ID\r\n)",
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_ROLES_NOT_IN_RC.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_ROLES_NOT_IN_RC",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_ROLES_NOT_IN_RC",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT COUNT(DISTINCT ROLE_ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE_ASSIGNMENT RA \r\n\tWHERE \r\n\t\tRA.DELETEDSINCE IS NULL AND \r\n\t\tRA.TARGET_SYSTEM_ID = T1.ID AND \r\n\t\tNOT EXISTS(\r\n\t\t\tSELECT 1 \r\n\t\t\tFROM \r\n\t\t\t\tIMP.WH_ROLE R \r\n\t\t\tWHERE \r\n\t\t\t\tR.DELETEDSINCE IS NULL AND \r\n\t\t\t\tR.ID = RA.ROLE_ID)\r\n)\r\n\t",
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_ROLE_ASS.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_ROLE_ASS",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "COUNT_RA",
+      "statement": "",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[COUNT_RA], 0)",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_SEA.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_SEA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_SEA",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN T6.TYPE = 'SEA' THEN T2.USER_ID ELSE NULL END)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_USERS.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_USERS",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_USERS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT T1.USER_ID)",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_USERS_NOT_IDM.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_USERS_NOT_IDM",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_USERS_NOT_IN_IDM",
+      "statement": "",
+      "isAggregate": false,
+      "description": "COUNT(*)",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NUM_USER_WO_RISK.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NUM_USER_WO_RISK",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NUM_USER_WO_RISK",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_USER_WO_RISK)",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NoAppOwner.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "NoAppOwner",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "NoAppOwner",
+      "statement": "ISNULL([T2].[NoAppOwner], \r\nCASE WHEN EXISTS \r\n(\r\n\tSELECT 1 \r\n\tFROM \r\n\t\t[FLT].[WH_TARGET_SYSTEM_APP_OWNER] O \r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] G ON\r\n\t\t\tG.ORGID = O.APPLICATION_OWNER_ORGID AND\r\n\t\t\tSNAPSHOTS.Date BETWEEN G.DAT_VON_HIST AND G.DAT_BIS_HIST\r\n\tWHERE \r\n\t\tO.TARGETSYSTEM_ID = T1.ID AND \r\n\t\tSNAPSHOTS.Date BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n) THEN 0 ELSE 1 END)",
+      "isAggregate": false,
+      "description": "CASE WHEN T5.DEPARTMENT IS NULL THEN 1 ELSE 0 END",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.RiskDefCount.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "RiskDefCount",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "RiskDefCount",
+      "statement": "",
+      "isAggregate": false,
+      "description": "ISNULL(T4.RiskDefCount, 0)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.RiskLastMod.2",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "RiskLastMod",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "RiskLastMod",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "MAX(T1.LASTMODIFIED)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.Unknown.1",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "Unknown",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONNECTEDTOIDM",
+      "statement": "CASE WHEN T1.CONNECTEDTOIDM IN (0, 1, 2) THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.CONNECTEDTOIDM IN (0, 1) THEN 0 ELSE 1 END",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.is_actual",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "is_actual",
+      "statement": "CASE WHEN SNAPSHOTS.SnapshotID = 1 THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN SNAPSHOTS.SnapshotID = 1 THEN @BIT(1) ELSE @BIT(0) END",
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.is_idm_managed",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "is_idm_managed",
+      "statement": "CASE \r\nWHEN @INTEGRATION_DEPTH(T1.CONNECTEDTOIDM, T1.is_oneidm) <= 2\r\nTHEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE \r\nWHEN @INTEGRATION_DEPTH(T1.CONNECTEDTOIDM, T1.is_oneidm) <= 2\r\nTHEN 1 ELSE 0 END",
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.risks_id",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "columnName": "risks_id",
+      "statement": "CASE T2.NUM_ADA WHEN 0 THEN 0 ELSE 1 END * 16 + \r\nCASE T2.NUM_CAA WHEN 0 THEN 0 ELSE 1 END * 8 + \r\nCASE T2.NUM_CCA WHEN 0 THEN 0 ELSE 1 END * 4 + \r\nCASE T2.NUM_CUA WHEN 0 THEN 0 ELSE 1 END * 2 + \r\nCASE T2.NUM_SEA WHEN 0 THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "CASE T5.NUM_ADA_DIS WHEN 0 THEN 0 ELSE 1 END * 16 + \r\nCASE T5.NUM_CAA_DIS WHEN 0 THEN 0 ELSE 1 END * 8 + \r\nCASE T5.NUM_CCA_DIS WHEN 0 THEN 0 ELSE 1 END * 4 + \r\nCASE T5.NUM_CUA_DIS WHEN 0 THEN 0 ELSE 1 END * 2 + \r\nCASE T5.NUM_SEA_DIS WHEN 0 THEN 0 ELSE 1 END",
+      "sequenceNumber": 35
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.2.1",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.KPI_TARGET_SYSTEM",
+      "tableRef_Table2_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableRef_Description": "RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID"
+    }
+  ],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.NumberNULLToZero",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.F_TARGET_SYSTEM_V.IDM.IDMWAREHOUSE.F_TARGET_SYSTEM_V",
+      "hashkeyParent": "DWH.F_TARGET_SYSTEM_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "F_TARGET_SYSTEM_V",
+      "star_TransformationID_hash": "IDMWAREHOUSE.F_TARGET_SYSTEM_V",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,59 @@
+{
+  "hashkey": "IMP.GroupManagedBy",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "GroupManagedBy",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[GroupManagedBy] AS\r\nSELECT\r\n\t[GroupManagedBy] = MAX([T1].[GroupManagedBy]) ,\r\n\t[Group_ID] = [T1].[ADSGroup_ID]\r\nFROM\r\n\t[IMP_ONEIDM].[WH_GROUP_HAS_ROLE] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.GroupManagedBy IS NOT NULL AND\r\n\t1 = 1\r\nGROUP BY\r\n\t [T1].[ADSGroup_ID]",
+  "table_hash": "IMP.GroupManagedBy",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.GroupManagedBy IS NOT NULL",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.GroupManagedBy.1",
+      "hashkeyParent": "IMP.GroupManagedBy",
+      "sequenceNumber": 1,
+      "table_hash": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.GroupManagedBy.GroupManagedBy.1",
+      "hashkeyParent": "IMP.GroupManagedBy",
+      "columnName": "GroupManagedBy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GroupManagedBy",
+      "statement": "MAX(@this) ",
+      "isAggregate": true,
+      "description": "MAX([T1].[GroupManagedBy]) ",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.GroupManagedBy.Group_ID.1",
+      "hashkeyParent": "IMP.GroupManagedBy",
+      "columnName": "Group_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ADSGroup_ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

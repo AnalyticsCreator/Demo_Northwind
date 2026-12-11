@@ -1,0 +1,20 @@
+{
+  "hashkey": "TRN.BR_USER.FLT.WH_USER.FK_BR_USER_WH_USER.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "TRN.BR_USER",
+  "table2_hash": "FLT.WH_USER",
+  "description": "FK_BR_USER_WH_USER",
+  "parentDescription": "FK_BR_USER_WH_USER",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "TRN.BR_USER.FLT.WH_USER.FK_BR_USER_WH_USER.FK_USER.SATZ_ID",
+      "hashkeyParent": "TRN.BR_USER.FLT.WH_USER.FK_BR_USER_WH_USER.ManyToOne",
+      "column_Name1": "FK_USER",
+      "column_Name2": "SATZ_ID"
+    }
+  ]
+}

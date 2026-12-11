@@ -1,0 +1,50 @@
+{
+  "hashkey": "IMP.GroupManagedBy",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 3,
+  "schema_Name": "IMP",
+  "table_Name": "GroupManagedBy",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.GroupManagedBy.GroupManagedBy",
+      "hashkeyParent": "IMP.GroupManagedBy",
+      "column_Name": "GroupManagedBy",
+      "description": "MAX([T1].[GroupManagedBy]) ",
+      "typeID": 120,
+      "character_Maximum_Length": 128,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IMP.GroupManagedBy.Group_ID",
+      "hashkeyParent": "IMP.GroupManagedBy",
+      "column_Name": "Group_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

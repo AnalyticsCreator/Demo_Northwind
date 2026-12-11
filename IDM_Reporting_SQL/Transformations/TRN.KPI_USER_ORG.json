@@ -1,0 +1,164 @@
+{
+  "hashkey": "TRN.KPI_USER_ORG",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "KPI_USER_ORG",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[KPI_USER_ORG] AS\r\nSELECT\r\n\t[ORGANIZATION_ORGID] = [T1].[ORGANIZATION_ORGID],\r\n\t[NUM_ADA_DIS] = [T1].[NUM_ADA_DIS],\r\n\t[NUM_CAA_DIS] = [T1].[NUM_CAA_DIS],\r\n\t[NUM_CCA_DIS] = [T1].[NUM_CCA_DIS],\r\n\t[NUM_CUA_DIS] = [T1].[NUM_CUA_DIS],\r\n\t[NUM_SEA_DIS] = [T1].[NUM_SEA_DIS],\r\n\t[NUM_ACCOUNTS] = (\r\n\tSELECT COUNT(DISTINCT A.ID) \r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DELETEDSINCE IS NULL AND\r\n\t\t\tU.DISABLED = 0 AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] (NOLOCK) A ON\r\n\t\t\tA.ACCOUNT_ID = U.ACCOUNTID AND \r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n),\r\n\t[NUM_USERS] = (\r\n\tSELECT COUNT(*) \r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DELETEDSINCE IS NULL AND\r\n\t\t\tU.DISABLED = 0 AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n),\r\n\t[NUM_USERS_NOT_IDM] = (\r\n\tSELECT\r\n\t\tCOUNT(DISTINCT A.ID)\t\t\t\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DELETEDSINCE IS NOT NULL AND\r\n\t\t\tU.DISABLED = 0 AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] (NOLOCK) A ON\r\n\t\t\tA.ACCOUNT_ID = U.ACCOUNTID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\t(A.US_TYP = 'A' OR A.US_TYP IS NULL) AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] (NOLOCK) RA ON\r\n\t\t\tRA.ACCOUNT_ID = A.ID AND\r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\tNOT (ISNULL(RA.VALID_FROM, '19000101') > GETDATE() OR (ISNULL(RA.VALID_TO, '99991231') < GETDATE())) AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n),\r\n\t[NUM_ROLE_ASS] = (\r\n\tSELECT \r\n\t\tCOUNT(*) \r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] (NOLOCK) A ON\r\n\t\t\tA.ACCOUNT_ID = U.ACCOUNTID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\t(A.US_TYP = 'A' OR A.US_TYP IS NULL) AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] (NOLOCK) RA ON\r\n\t\t\tRA.ACCOUNT_ID = A.ID AND\r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\tNOT (ISNULL(RA.VALID_FROM, '19000101') > GETDATE() OR (ISNULL(RA.VALID_TO, '99991231') < GETDATE())) AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n),\r\n\t[ISCCA_Rated] = [T1].[ISCCA_Rated],\r\n\t[NUM_USERS_WITH_RISKS] = [T1].[NUM_USERS_WITH_RISKS]\r\nFROM\r\n\t[TRN].[KPI_USER_ORG_V] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.ORGANIZATION_ORGID IS NOT NULL AND\r\n\t1 = 1",
+  "table_hash": "TRN.KPI_USER_ORG",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.ORGANIZATION_ORGID IS NOT NULL",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.KPI_USER_ORG.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.KPI_USER_ORG_V",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.KPI_USER_ORG.ISCCA_Rated.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "ISCCA_Rated",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA_Rated",
+      "statement": "",
+      "isAggregate": false,
+      "description": "MAX([T1].[ISCCA_Rated])",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_ACCOUNTS",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_ACCOUNTS",
+      "statement": "(\r\n\tSELECT COUNT(DISTINCT A.ID) \r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DELETEDSINCE IS NULL AND\r\n\t\t\tU.DISABLED = 0 AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] (NOLOCK) A ON\r\n\t\t\tA.ACCOUNT_ID = U.ACCOUNTID AND \r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n)",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT COUNT(DISTINCT A.ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\t(RA.VALID_TO IS NULL OR RA.VALID_TO >= GETDATE())\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL\r\n\tWHERE\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\tRL.MASTER_OF_ROLE_ID = T1.MASTER_OF_ROLE_ID\r\n)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_ADA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_ADA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ADA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM([T1].[NUM_ADA_DIS])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_CAA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_CAA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CAA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM([T1].[NUM_CAA_DIS])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_CCA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_CCA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CCA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM([T1].[NUM_CCA_DIS])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_CUA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_CUA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CUA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM([T1].[NUM_CUA_DIS])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_ROLE_ASS",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_ROLE_ASS",
+      "statement": "(\r\n\tSELECT \r\n\t\tCOUNT(*) \r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] (NOLOCK) A ON\r\n\t\t\tA.ACCOUNT_ID = U.ACCOUNTID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\t(A.US_TYP = 'A' OR A.US_TYP IS NULL) AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] (NOLOCK) RA ON\r\n\t\t\tRA.ACCOUNT_ID = A.ID AND\r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\tNOT (ISNULL(RA.VALID_FROM, '19000101') > GETDATE() OR (ISNULL(RA.VALID_TO, '99991231') < GETDATE())) AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n)",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT \r\n\t\tCOUNT(*) \r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL\r\n\tWHERE\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\tRL.MASTER_OF_ROLE_ORGID = T1.MASTER_OF_ROLE_ID\r\n)",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_SEA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_SEA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_SEA_DIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM([T1].[NUM_SEA_DIS])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_USERS",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_USERS",
+      "statement": "(\r\n\tSELECT COUNT(*) \r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DELETEDSINCE IS NULL AND\r\n\t\t\tU.DISABLED = 0 AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n)",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT COUNT(DISTINCT A.USER_ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\t(RA.VALID_TO IS NULL OR RA.VALID_TO >= GETDATE())\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\tA.US_TYP = 'A' \r\n\t\tINNER JOIN IMP.WH_USER U ON\r\n\t\t\tU.ID = A.USER_ID AND\r\n\t\t\tU.DELETEDSINCE IS NULL\r\n\tWHERE\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\tRL.MASTER_OF_ROLE_ID = T1.MASTER_OF_ROLE_ID\r\n)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_USERS_NOT_IDM",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_USERS_NOT_IDM",
+      "statement": "(\r\n\tSELECT\r\n\t\tCOUNT(DISTINCT A.ID)\t\t\t\r\n\tFROM \r\n\t\t[FLT].[WH_ORGANIZATION] (NOLOCK) O\r\n\t\tINNER JOIN [FLT].[WH_USER] (NOLOCK) U ON\r\n\t\t\tU.ORGANIZATION_ID = O.ID AND\r\n\t\t\tU.DELETEDSINCE IS NOT NULL AND\r\n\t\t\tU.DISABLED = 0 AND\r\n\t\t\tU.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ACCOUNT] (NOLOCK) A ON\r\n\t\t\tA.ACCOUNT_ID = U.ACCOUNTID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\t(A.US_TYP = 'A' OR A.US_TYP IS NULL) AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] (NOLOCK) RA ON\r\n\t\t\tRA.ACCOUNT_ID = A.ID AND\r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\tNOT (ISNULL(RA.VALID_FROM, '19000101') > GETDATE() OR (ISNULL(RA.VALID_TO, '99991231') < GETDATE())) AND\r\n\t\t\tRA.DAT_BIS_HIST = '99991231'\r\n\tWHERE\r\n\t\tO.ORGID = T1.ORGANIZATION_ORGID AND\r\n\t\tO.DELETEDSINCE IS NULL AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\n)",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT\r\n\t\tCOUNT(DISTINCT A.ID)\t\t\t\r\n\tFROM \r\n\t\tIMP.WH_ROLE RL\r\n\t\tINNER JOIN IMP.WH_ROLE_ASSIGNMENT RA ON\r\n\t\t\tRA.ROLE_ID = RL.ID AND \r\n\t\t\tRA.DELETEDSINCE IS NULL AND\r\n\t\t\t(RA.VALID_TO IS NULL OR RA.VALID_TO >= GETDATE())\r\n\t\tINNER JOIN IMP.WH_ACCOUNT A ON\r\n\t\t\tA.ID = RA.ACCOUNT_ID AND \r\n\t\t\tA.TARGET_SYSTEM_ID = RA.TARGET_SYSTEM_ID AND\r\n\t\t\tA.DELETEDSINCE IS NULL AND\r\n\t\t\tA.US_TYP = 'A' \r\n\t\tLEFT JOIN IMP.WH_USER U ON \r\n\t\t\tU.ID = A.USER_ID\r\n\tWHERE\r\n\t\tRL.MASTER_OF_ROLE_ORGID = T1.MASTER_OF_ROLE_ID AND\r\n\t\tRL.DELETEDSINCE IS NULL AND\r\n\t\t(U.DELETEDSINCE IS NOT NULL OR U.ID IS NULL)\r\n)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.NUM_USERS_WITH_RISKS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "NUM_USERS_WITH_RISKS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS_WITH_RISKS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "SUM([T1].[NUM_USERS_WITH_RISKS])",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG.ORGANIZATION_ORGID.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG",
+      "columnName": "ORGANIZATION_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ORGID",
+      "isAggregate": false,
+      "description": "ISNULL(T4.MASTER_OF_ROLE_ID, 0)",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

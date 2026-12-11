@@ -1,0 +1,36 @@
+{
+  "hashkey": "DWH.C_ISP User Master Data by Organization ID",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "C_ISP User Master Data by Organization ID",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[C_ISP User Master Data by Organization ID] AS\r\nSELECT\r\n\t[Operational Unit] = TRIM(O.GBKRZ),\r\n\t[Organization] = TRIM(O.DEPARTMENT),\r\n\t[User ID] = TRIM(U.ACCOUNTID),\r\n\t[First Name] = TRIM(U.FirstName),\r\n\t[Last Name] = TRIM(U.LastName),\r\n\t[Full Name] = TRIM(U.FULLNAME),\r\n\t[HR Global ID] = U.GID,\r\n\t[Last Organizational Change] = U.LAST_ORG_CHANGE,\r\n\t[Cost Center] = TRIM(U.COSTCENTER),\r\n\t[Location (of User)] = TRIM(U.LOCATION),\r\n\t[Identity Type] = TRIM(U.DESCRIPTION),\r\n\t[Country/Region] = TRIM(U.COUNTRY),\r\n\t[Company] = TRIM(U.COMPANY),\r\n\t[Mail Address] = TRIM(U.MAIL),\r\n\t[Telephone] = TRIM(U.TELEPHONE),\r\n\t[Organization ID] = O.ORGID,\r\n\t[Country/Region Org] = TRIM(LO.[ISO-Code]),\r\n\t[Location (of Organization)] = TRIM(LO.[Location code]),\r\n---\r\n\t[Root] = REPLACE(H.Level2 , ' (itself)', ''),\r\n\t[Top] = CASE \r\n\t\tWHEN REPLACE(H.Level3 , ' (itself)', '') = REPLACE(H.Level2 , ' (itself)', '') \r\n\t\tTHEN 'TOP' \r\n\t\tELSE REPLACE(H.Level3, ' (itself)', '') END,\r\n\t[Org Path] = CASE H.Level\r\nWHEN 2 THEN '|' + H.Level2 + '|'\r\nWHEN 3 THEN '|' + H.Level2 + '|' + H.Level3 + '|'\r\nWHEN 4 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|'\r\nWHEN 5 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|'\r\nWHEN 6 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|'\r\nWHEN 7 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|'\r\nWHEN 8 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|'\r\nWHEN 9 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|'\r\nWHEN 10 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|'\r\nWHEN 11 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|'\r\nWHEN 12 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|'\r\nWHEN 13 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|'\r\nWHEN 14 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|'\r\nWHEN 15 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|'\r\nWHEN 18 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|' + H.Level16 + '|'\r\nWHEN 19 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|' + H.Level16 + '|' + H.Level17 + '|'\r\nWHEN 10 THEN '|' + H.Level2 + '|' + H.Level3 + '|' + H.Level4 + '|' + H.Level5 + '|' + H.Level6 + '|' + H.Level7 + '|' + H.Level8 + '|' + H.Level9 + '|' + H.Level10 + '|' + H.Level11 + '|' + H.Level12 + '|' + H.Level13 + '|' + H.Level14 + '|' + H.Level15 + '|' + H.Level16 + '|' + H.Level17 + '|' + H.Level18 + '|'\r\nELSE NULL END,\r\n\t[Domain] = A.DOMAIN,\r\n\t[Account expires] = CONVERT(date, A.ACCOUNT_EXPIRES)\r\nFROM\r\n\t[FLT].[WH_USER] U\r\n\tINNER HASH JOIN [FLT].[WH_ORGANIZATION] O ON\t\t\r\n\t\tO.ID = U.ORGANIZATION_ID AND\r\n\t\tO.DAT_BIS_HIST = '99991231' AND\r\n\t\tO.DELETEDSINCE IS NULL\r\n\tINNER HASH JOIN [FLT].[ORGANIZATION_HIERARCHY] H ON\r\n\t\tH.ID = O.ID AND\r\n\t\tH.Level1 = 'RBW' AND\r\n\t\tH.Level > 1 AND\r\n\t\tH.DAT_BIS_HIST = '99991231'\r\n\tLEFT HASH JOIN [FLT].[LOCATIONS] LO ON\r\n\t\tLO.[Location code] = O.STKRZ AND\r\n\t\tLO.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN [FLT].[CMS_ACCOUNT] A ON\r\n\t\tA.USER_ID = U.ACCOUNTID AND\r\n\t\tA.DAT_BIS_HIST = '99991231' AND\r\n\t\tA.DELETED = 0\r\nWHERE\r\n\tU.DAT_BIS_HIST = '99991231' AND\r\n\tU.DELETEDSINCE IS NULL AND\r\n\tU.DISABLED = 0",
+  "persistTable_Name": "C_ISP User Master Data by Organization ID_T",
+  "persistPackage_Name": "PERS_DWH_REPORTS",
+  "table_hash": "DWH.C_ISP User Master Data by Organization ID",
+  "persistTable_hash": "DWH.C_ISP User Master Data by Organization ID_T",
+  "persistPackage_hash": "PERS_DWH_REPORTS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.C_ISP User Master Data by Organization ID.REPORTS.REPORTS.C_ISP User Master Data by Organization ID",
+      "hashkeyParent": "DWH.C_ISP User Master Data by Organization ID",
+      "star_hash": "REPORTS",
+      "star_Transformation_Name": "C_ISP User Master Data by Organization ID",
+      "star_TransformationID_hash": "REPORTS.C_ISP User Master Data by Organization ID",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

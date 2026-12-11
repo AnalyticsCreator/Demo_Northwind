@@ -1,0 +1,89 @@
+{
+  "hashkey": "DWH.F_ORGANIZATION",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "F_ORGANIZATION",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[F_ORGANIZATION] AS\r\nSELECT\r\n\t[FK_ORGANIZATION] = [T1].[SATZ_ID],\r\n\t[SnapshotHash] = (SELECT MIN(SNAPSHOTS.SnapshotID)*1000 + MAX(SNAPSHOTS.SnapshotID) FROM CFG.SNAPSHOTS WHERE Date BETWEEN T1.DAT_VON_HIST AND T1.DAT_BIS_HIST),\r\n\t[organization_id] = T1.ID,\r\n\t[is_actual] = CASE WHEN T1.DAT_BIS_HIST = '99991231' THEN 1 ELSE 0 END\r\nFROM\r\n\t[FLT].[WH_ORGANIZATION] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.F_ORGANIZATION",
+  "isCreated": true,
+  "isFact": true,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.F_ORGANIZATION.1",
+      "hashkeyParent": "DWH.F_ORGANIZATION",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.F_ORGANIZATION.FK_ORGANIZATION.1",
+      "hashkeyParent": "DWH.F_ORGANIZATION",
+      "columnName": "FK_ORGANIZATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "WH_ORGANIZATION: Surrogate key",
+      "sequenceNumber": 1,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_ORGANIZATION.SnapshotHash",
+      "hashkeyParent": "DWH.F_ORGANIZATION",
+      "columnName": "SnapshotHash",
+      "statement": "@GetSnapshotHash(T1.DAT_VON_HIST, T1.DAT_BIS_HIST)",
+      "isAggregate": false,
+      "description": "@GetSnapshotHash(T1.DAT_VON_HIST, T1.DAT_BIS_HIST)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.F_ORGANIZATION.is_actual",
+      "hashkeyParent": "DWH.F_ORGANIZATION",
+      "columnName": "is_actual",
+      "statement": "CASE WHEN T1.DAT_BIS_HIST = '99991231' THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.DAT_BIS_HIST = '99991231' THEN @BIT(1) ELSE @BIT(0) END",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.F_ORGANIZATION.organization_id",
+      "hashkeyParent": "DWH.F_ORGANIZATION",
+      "columnName": "organization_id",
+      "statement": "T1.ID",
+      "isAggregate": false,
+      "description": "T1.ID",
+      "sequenceNumber": 3
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.F_ORGANIZATION.IDM.IDMWAREHOUSE.F_ORGANIZATION",
+      "hashkeyParent": "DWH.F_ORGANIZATION",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "F_ORGANIZATION",
+      "star_TransformationID_hash": "IDMWAREHOUSE.F_ORGANIZATION",
+      "isFact": true,
+      "filter_Statement": "@Check_SnapshotHash()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,10 @@
+{
+  "hashkey": "HIST_CARDIO.PERS_DWH_LAST_ORG_CHANGE",
+  "package_hash": "HIST_CARDIO",
+  "childPackage_hash": "PERS_DWH_LAST_ORG_CHANGE",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": true,
+  "use_existing": 0
+}

@@ -1,0 +1,7 @@
+{
+  "hashkey": "IS_VALID_RA",
+  "macroName": "IS_VALID_RA",
+  "languageID": 2,
+  "statement": "NOT (ISNULL(:1.VALID_FROM, '19000101') > GETDATE() OR (ISNULL(:1.VALID_TO, '99991231') < GETDATE()))",
+  "use_existing": 0
+}

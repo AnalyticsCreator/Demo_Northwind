@@ -1,0 +1,162 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE",
+  "hashkeyParent": "IMP_OneIDM_X1",
+  "table_hash": "IMP_ONEIDM.WH_ROLE",
+  "source_hash": "OneIDM.dbo.v_WH_ROLE",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "DECLARE @StartDateStr varchar(30) = CONVERT(varchar(30), GETDATE(), 121)\r\n\t\r\nEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t@PackageName = 'IMP_OneIDM_X1', \r\n\t@TableName = '[IMP_ONEIDM].[WH_ROLE_PostScript]', \r\n\t@StartTimeStr = @StartDateStr, \r\n\t@Inserted = NULL, \r\n\t@Updated = NULL, \r\n\t@Deleted = NULL\r\n\r\n;WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY XDAteUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_ROLE\r\n)\r\nDELETE FROM toDelete WHERE RN > 1\r\n\r\nDELETE IMP_ONEIDM.WH_ROLE \r\nWHERE TECHNICALNAME IS NULL OR \r\nTARGET_SYSTEM_ID IS NULL\r\n\r\n\r\nWHILE 1=1\r\nBEGIN\r\n\tDELETE FROM [IMP_ONEIDM].[WH_ROLE] WHERE ID IN (SELECT MIN(ID)  FROM [IMP_ONEIDM].[WH_ROLE] GROUP BY TECHNICALNAME, TARGET_SYSTEM_ID HAVING COUNT(*) > 1)\r\n\r\n\tIF @@ROWCOUNT = 0 BREAK\r\nEND\r\n\r\nEXEC IMP.UPDATE_BR_RISKS\r\n\r\nEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t@PackageName = 'IMP_OneIDM_X1', \r\n\t@TableName = '[IMP_ONEIDM].[WH_ROLE_PostScript]', \r\n\t@StartTimeStr = @StartDateStr, \r\n\t@Inserted = 0, \r\n\t@Updated = 0, \r\n\t@Deleted = @@ROWCOUNT\r\n",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ACCESS.ACCESS",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ACCESS",
+      "table_column_name": "ACCESS"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ASC.ASC",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ASC",
+      "table_column_name": "ASC"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.CSC.CSC",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "CSC",
+      "table_column_name": "CSC"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.DESCRIPTION_LONG_EN.DESCRIPTION_LONG_EN",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "DESCRIPTION_LONG_EN",
+      "table_column_name": "DESCRIPTION_LONG_EN"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.DESCRIPTION_LONG_LOCAL.DESCRIPTION_LONG_LOCAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "DESCRIPTION_LONG_LOCAL",
+      "table_column_name": "DESCRIPTION_LONG_LOCAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.DESCRIPTION_SHORT_EN.DESCRIPTION_SHORT_EN",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "DESCRIPTION_SHORT_EN",
+      "table_column_name": "DESCRIPTION_SHORT_EN"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.DESCRIPTION_SHORT_LOCAL.DESCRIPTION_SHORT_LOCAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "DESCRIPTION_SHORT_LOCAL",
+      "table_column_name": "DESCRIPTION_SHORT_LOCAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISADA.ISADA",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISADA",
+      "table_column_name": "ISADA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISC.ISC",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISC",
+      "table_column_name": "ISC"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISCAA.ISCAA",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISCAA",
+      "table_column_name": "ISCAA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISCCA.ISCCA",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISCCA",
+      "table_column_name": "ISCCA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISCUA.ISCUA",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISCUA",
+      "table_column_name": "ISCUA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISORDERABLE.ISORDERABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISORDERABLE",
+      "table_column_name": "ISORDERABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.ISSEA.ISSEA",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "ISSEA",
+      "table_column_name": "ISSEA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.KEYWORDS.KEYWORDS",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "KEYWORDS",
+      "table_column_name": "KEYWORDS"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.MASTER_OF_ROLE_ID.MASTER_OF_ROLE_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "MASTER_OF_ROLE_ID",
+      "table_column_name": "MASTER_OF_ROLE_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.SERVICEOBJECTID.SERVICEOBJECTID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "SERVICEOBJECTID",
+      "table_column_name": "SERVICEOBJECTID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.SYSTEMREPORTABLE.SYSTEMREPORTABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "SYSTEMREPORTABLE",
+      "table_column_name": "SYSTEMREPORTABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.TECHNICALNAME.TECHNICALNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "TECHNICALNAME",
+      "table_column_name": "TECHNICALNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.TSRA_ACCOUNT_ID.TSRA_ACCOUNT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "TSRA_ACCOUNT_ID",
+      "table_column_name": "TSRA_ACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.WORKFLOWTYPE.WORKFLOWTYPE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "WORKFLOWTYPE",
+      "table_column_name": "WORKFLOWTYPE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    }
+  ]
+}

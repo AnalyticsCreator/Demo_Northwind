@@ -1,0 +1,77 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "DIM_RQS_CombinedrequestStatus",
+  "friendlyName": "CombinedRequestStatus",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus.CombinedRequest_status",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+      "column_Name": "CombinedRequest_status",
+      "typeID": 134,
+      "character_Maximum_Length": 15,
+      "is_Nullable": false,
+      "friendlyName": "combined_request_status",
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus.SATZ_ID",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+      "column_Name": "SATZ_ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "key",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus...count_rows (CombinedRequestStatus)",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus...count_rows (CombinedRequestStatus) delta",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_RQS_CombinedrequestStatus",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

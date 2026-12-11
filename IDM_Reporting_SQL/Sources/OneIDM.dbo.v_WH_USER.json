@@ -1,0 +1,371 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_USER",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 2,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_USER",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": true,
+  "bgColor": -983041,
+  "fgColor": -16777216,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ACCOUNTID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ACCOUNTID",
+      "typeID": 120,
+      "character_Maximum_Length": 110,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.Building",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "Building",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 36,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.COMPANY",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "COMPANY",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.COSTCENTER",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "COSTCENTER",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.COUNTRY",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "COUNTRY",
+      "typeID": 120,
+      "character_Maximum_Length": 2,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.CREATED",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "CREATED",
+      "typeID": 106,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.DEPARTMENT",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "DEPARTMENT",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.DESCRIPTION",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "DESCRIPTION",
+      "typeID": 120,
+      "character_Maximum_Length": 100,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.DISABLED",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "DISABLED",
+      "typeID": 115,
+      "is_Nullable": false,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.EXTERNALCOMPANY",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "EXTERNALCOMPANY",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.FIRSTNAME",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "FIRSTNAME",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.FULLNAME",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "FULLNAME",
+      "typeID": 120,
+      "character_Maximum_Length": 128,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.GID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "GID",
+      "typeID": 120,
+      "character_Maximum_Length": 24,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ISMASTERACCOUNT",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ISMASTERACCOUNT",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.LASTDEPARTMENT",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "LASTDEPARTMENT",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.LASTNAME",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "LASTNAME",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.LASTORGCHANGE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "LASTORGCHANGE",
+      "typeID": 106,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.LOCATION",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "LOCATION",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.MAIL",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "MAIL",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.MAILTOCONTACT",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "MAILTOCONTACT",
+      "typeID": 120,
+      "character_Maximum_Length": 256,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.MOBILE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "MOBILE",
+      "typeID": 120,
+      "character_Maximum_Length": -1,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ORGANIZATION_ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ORGANIZATION_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.OTHERTELEPHONE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "OTHERTELEPHONE",
+      "typeID": 120,
+      "character_Maximum_Length": 50,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.PERSONALCATEGORY",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "PERSONALCATEGORY",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.POSTALCODE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "POSTALCODE",
+      "typeID": 120,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.PartnerTenantID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "PartnerTenantID",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 35,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.PersonMasterIdentity",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "PersonMasterIdentity",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.RBWTITLE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "RBWTITLE",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ResponsiblePerson",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ResponsiblePerson",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.STATE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "STATE",
+      "typeID": 120,
+      "character_Maximum_Length": 64,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.STREETADDRESS",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "STREETADDRESS",
+      "typeID": 120,
+      "character_Maximum_Length": -1,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.TELEPHONE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "TELEPHONE",
+      "typeID": 120,
+      "character_Maximum_Length": -1,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ValidFrom",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ValidFrom",
+      "typeID": 106,
+      "is_Nullable": false,
+      "orderNr": 33,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.ValidTo",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "ValidTo",
+      "typeID": 106,
+      "is_Nullable": false,
+      "orderNr": 34,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_USER.XDateUpdated",
+      "hashkeyParent": "OneIDM.dbo.v_WH_USER",
+      "column_Name": "XDateUpdated",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

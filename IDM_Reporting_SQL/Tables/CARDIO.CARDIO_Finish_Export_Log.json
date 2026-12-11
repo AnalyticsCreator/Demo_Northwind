@@ -1,0 +1,48 @@
+{
+  "hashkey": "CARDIO.CARDIO_Finish_Export_Log",
+  "hashkeyParent": "CARDIO",
+  "tableTypeID": 3,
+  "schema_Name": "CARDIO",
+  "table_Name": "CARDIO_Finish_Export_Log",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "CARDIO.CARDIO_Finish_Export_Log.ACTION",
+      "hashkeyParent": "CARDIO.CARDIO_Finish_Export_Log",
+      "column_Name": "ACTION",
+      "typeID": 134,
+      "character_Maximum_Length": 6,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "CARDIO.CARDIO_Finish_Export_Log.INS_DATE",
+      "hashkeyParent": "CARDIO.CARDIO_Finish_Export_Log",
+      "column_Name": "INS_DATE",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

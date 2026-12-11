@@ -1,0 +1,7 @@
+{
+  "hashkey": "BOA_TS",
+  "macroName": "BOA_TS",
+  "languageID": 2,
+  "statement": "CONVERT(nvarchar(765), CASE CHARINDEX('::::ts', :1) WHEN 0 THEN NULL ELSE\r\n\tCASE CHARINDEX('::::org', :1) \r\n\tWHEN 0 THEN RIGHT(:1, LEN(:1) - CHARINDEX('::::ts', :1) - 4) \r\n\tELSE SUBSTRING(:1, CHARINDEX('::::ts', :1) + 5, CHARINDEX('::::org', :1) - CHARINDEX('::::ts', :1) - 5)\r\n\tEND\r\nEND)",
+  "use_existing": 0
+}

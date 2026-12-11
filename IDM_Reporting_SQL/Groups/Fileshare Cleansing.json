@@ -1,0 +1,38 @@
+{
+  "hashkey": "Fileshare Cleansing",
+  "name": "Fileshare Cleansing",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Fileshare Cleansing.M_A.MA_Finish",
+      "hashkeyParent": "Fileshare Cleansing",
+      "object_hash": "Object;8;M_A.MA_Finish",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Fileshare Cleansing.M_A.MA_Start",
+      "hashkeyParent": "Fileshare Cleansing",
+      "object_hash": "Object;8;M_A.MA_Start",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Fileshare Cleansing.REPORTS.Redundant_Assignments",
+      "hashkeyParent": "Fileshare Cleansing",
+      "object_hash": "Object;8;REPORTS.Redundant_Assignments",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

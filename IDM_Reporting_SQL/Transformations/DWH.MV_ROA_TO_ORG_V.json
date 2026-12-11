@@ -1,0 +1,861 @@
+{
+  "hashkey": "DWH.MV_ROA_TO_ORG_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "MV_ROA_TO_ORG_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[MV_ROA_TO_ORG_V] AS\r\nSELECT\r\n\t[ACCOUNT_ID] = [ACCOUNT_ID],\r\n\t[ACCOUNT_VALID_TO] = [ACCOUNT_VALID_TO],\r\n\t[DEPT_NAME] = [DEPT_NAME],\r\n\t[IS_ADA] = [IS_ADA],\r\n\t[IS_BBM] = [IS_BBM],\r\n\t[IS_CAA] = [IS_CAA],\r\n\t[IS_CCA] = [IS_CCA],\r\n\t[IS_CUA] = [IS_CUA],\r\n\t[IS_RISKY] = [IS_RISKY],\r\n\t[IS_SEA] = [IS_SEA],\r\n\t[LAST_ORG_CHANGE] = [LAST_ORG_CHANGE],\r\n\t[PERS_CATEGORY] = [PERS_CATEGORY],\r\n\t[ROLE_NAME] = [ROLE_NAME],\r\n\t[ROLE_VALID_TO] = [ROLE_VALID_TO],\r\n\t[SYSTEM_NAME] = [SYSTEM_NAME],\r\n\t[USER_NAME] = [USER_NAME],\r\n\t[WO_ID] = [WO_ID],\r\n\t[WORKFLOW_TYPE] = [WORKFLOW_TYPE],\r\n\t[WRO_ID] = [WRO_ID],\r\n\t[WRO_WO_FK] = [WRO_WO_FK],\r\n\t[WROA_ID] = [WROA_ID],\r\n\t[WTS_ID] = [WTS_ID],\r\n\t[WU_ID] = [WU_ID],\r\n\t[IS_GROUP] = 0,\r\n\t[FILTER_MASK] = 1*CASE WHEN [relevant_uad_mgr] > 0 THEN 1 ELSE 0 END +\r\n2*CASE WHEN [relevant_uad_mor] > 0 THEN 1 ELSE 0 END + \r\n4*CASE WHEN [relevant_mover_mgr] > 0 THEN 1 ELSE 0 END + \r\n8*CASE WHEN [relevant_mover_mor] > 0 THEN 1 ELSE 0 END + \r\n16*CASE WHEN [relevant_uad_mgr_rba] > 0 THEN 1 ELSE 0 END +\r\n32*CASE WHEN [relevant_uad_mor_rba] > 0 THEN 1 ELSE 0 END + \r\n64*CASE WHEN [relevant_mover_rba] > 0 THEN 1 ELSE 0 END,\r\n\t[is_fileshare_sample] = [is_fileshare_sample],\r\n\t[GBKRZ_MOR] = [GBKRZ_MOR],\r\n\t[GBKRZ_USER] = [GBKRZ_USER],\r\n\t[IS_MOR_BBM] = [IS_MOR_BBM],\r\n\t[is_rba_sample] = [is_rba_sample],\r\n\t[relevant_mover_mgr] = ABS([relevant_mover_mgr]),\r\n\t[relevant_mover_mor] = ABS([relevant_mover_mor]),\r\n\t[relevant_mover_rba] = ABS([relevant_mover_rba]),\r\n\t[relevant_mover_rba_per_year] = ABS([relevant_mover_rba_per_year]),\r\n\t[relevant_uad_mgr] = ABS([relevant_uad_mgr]),\r\n\t[relevant_uad_mgr_rba] = ABS([relevant_uad_mgr_rba]),\r\n\t[relevant_uad_mor] = ABS([relevant_uad_mor]),\r\n\t[relevant_uad_mor_rba] = ABS([relevant_uad_mor_rba]),\r\n\t[USE_FOR_SAMPLE] = [USE_FOR_SAMPLE],\r\n\t[LAST_ASSIGNED] = [LAST_ASSIGNED],\r\n\t[is_br_certified] = [is_br_certified]\r\nFROM\r\n\t[DWH].[MV_ROA_TO_ORG]\r\nUNION ALL SELECT\r\n\t[ACCOUNT_ID],\r\n\tNULL,\r\n\t[DEPT_NAME],\r\n\t[IS_ADA],\r\n\t[IS_BBM],\r\n\t[IS_CAA],\r\n\t[IS_CCA],\r\n\t[IS_CUA],\r\n\t[IS_RISKY],\r\n\t[IS_SEA],\r\n\tNULL,\r\n\t[PERS_CATEGORY],\r\n\t[ROLE_NAME],\r\n\tNULL,\r\n\t'Fileshare',\r\n\t[USER_NAME],\r\n\t[WO_ID],\r\n\t[WORKFLOW_TYPE],\r\n\t[WRO_ID],\r\n\t[WRO_WO_FK],\r\n\t[WROA_ID],\r\n\t[WTS_ID],\r\n\tNULL,\r\n\t1,\r\n\t2, -- + CASE WHEN [relevant_uad_mor_rba] > 0 OR [is_fileshare_sample] = 1 THEN 32 ELSE 0 END,\r\n\t[is_fileshare_sample],\r\n\t[GBKRZ_MOR],\r\n\tNULL,\r\n\t[IS_MOR_BBM],\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t1,\r\n\t0,\r\n\t0,\r\n\t[LAST_ASSIGNED],\r\n\t0\r\nFROM\r\n\t[DWH].[MV_ROA_TO_ORG_AD]",
+  "persistTable_Name": "MV_ROA_TO_ORG_T",
+  "persistPackage_Name": "PERS_MV_ROA_TO_ORG",
+  "table_hash": "DWH.MV_ROA_TO_ORG_V",
+  "persistTable_hash": "DWH.MV_ROA_TO_ORG_T",
+  "persistPackage_hash": "PERS_MV_ROA_TO_ORG",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.MV_ROA_TO_ORG",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "sequenceNumber": 2,
+      "table_hash": "DWH.MV_ROA_TO_ORG_AD",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ACCOUNT_ID.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "description": "ISNULL(T2.UUID, [T1].[ACCOUNT_ID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ACCOUNT_ID.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ACCOUNT_VALID_TO.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ACCOUNT_VALID_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_VALID_TO",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ACCOUNT_VALID_TO.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ACCOUNT_VALID_TO",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.DEPT_NAME.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "DEPT_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPT_NAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.DEPT_NAME.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "DEPT_NAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DEPT_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.FILTER_MASK.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "FILTER_MASK",
+      "transTable_SequenceNumber": 1,
+      "statement": "1*CASE WHEN [relevant_uad_mgr] > 0 THEN 1 ELSE 0 END +\r\n2*CASE WHEN [relevant_uad_mor] > 0 THEN 1 ELSE 0 END + \r\n4*CASE WHEN [relevant_mover_mgr] > 0 THEN 1 ELSE 0 END + \r\n8*CASE WHEN [relevant_mover_mor] > 0 THEN 1 ELSE 0 END + \r\n16*CASE WHEN [relevant_uad_mgr_rba] > 0 THEN 1 ELSE 0 END +\r\n32*CASE WHEN [relevant_uad_mor_rba] > 0 THEN 1 ELSE 0 END + \r\n64*CASE WHEN [relevant_mover_rba] > 0 THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "1*[relevant_uad_mgr] +\r\n2*[relevant_uad_mor] + \r\n4*[relevant_mover_mgr] + \r\n8*[relevant_mover_mor] + \r\n16*CASE WHEN [relevant_uad_mgr_rba] = 1 OR [is_rba_sample] = 1 THEN 1 ELSE 0 END +\r\n32*[relevant_uad_mor_rba] + \r\n64*[relevant_mover_rba]",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.FILTER_MASK.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "FILTER_MASK",
+      "transTable_SequenceNumber": 2,
+      "statement": "2, -- + CASE WHEN [relevant_uad_mor_rba] > 0 OR [is_fileshare_sample] = 1 THEN 32 ELSE 0 END",
+      "isAggregate": false,
+      "description": "2 + CASE WHEN [relevant_uad_mor_rba] = 1 OR [is_fileshare_sample] = 1 THEN 32 ELSE 0 END",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.GBKRZ_MOR.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "GBKRZ_MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GBKRZ_MOR",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.GBKRZ_MOR.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "GBKRZ_MOR",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "GBKRZ_MOR",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.GBKRZ_USER.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "GBKRZ_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GBKRZ_USER",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.GBKRZ_USER.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "GBKRZ_USER",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_ADA.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_ADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_ADA",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.ISADA = 1 OR T5.IS_ADA_AIS = 1 OR T7.ISADA = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_ADA.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_ADA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_ADA",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_BBM.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_BBM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_BBM",
+      "isAggregate": false,
+      "description": "CASE WHEN [T9].[GBKRZ] IN ('2WP', 'AE', 'AS', 'BEG', 'CC', 'CM', 'CS', 'ED', 'PS', 'M') THEN 'Y' ELSE 'N' END",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_BBM.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_BBM",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_BBM",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_CAA.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_CAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CAA",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.ISCAA = 1 OR T5.IS_CAA_AIS = 1 OR T7.ISCAA = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_CAA.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_CAA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_CAA",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_CCA.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_CCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CCA",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.ISCCA = 1 OR T5.IS_CCA_AIS = 1 OR T7.ISCCA = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_CCA.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_CCA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_CCA",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_CUA.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_CUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_CUA",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.ISCUA = 1 OR T5.IS_CUA_AIS = 1 OR T7.ISCUA = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_CUA.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_CUA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_CUA",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_GROUP.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_GROUP",
+      "transTable_SequenceNumber": 1,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_GROUP.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_GROUP",
+      "transTable_SequenceNumber": 2,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_MOR_BBM.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_MOR_BBM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_MOR_BBM",
+      "isAggregate": false,
+      "description": "CASE WHEN [T13].[RISK_BASED_APPROACH] = 'BBM' THEN 'Y' ELSE 'N' END",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_MOR_BBM.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_MOR_BBM",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_MOR_BBM",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_RISKY.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_RISKY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_RISKY",
+      "isAggregate": false,
+      "description": "CASE \r\nWHEN T4.ISCUA = 1 OR T5.IS_CUA_AIS = 1 OR T7.ISCUA = 1 THEN 1 \r\nWHEN T4.ISCCA = 1 OR T5.IS_CCA_AIS = 1 OR T7.ISCCA = 1 THEN 1\r\nWHEN T4.ISCAA = 1 OR T5.IS_CAA_AIS = 1 OR T7.ISCAA = 1 THEN 1\r\nWHEN T4.ISADA = 1 OR T5.IS_ADA_AIS = 1 OR T7.ISADA = 1 THEN 1\r\nWHEN T4.ISSEA = 1 OR T5.IS_SEA_AIS = 1 OR T7.ISSEA = 1 THEN 1\r\nELSE 0 END",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_RISKY.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_RISKY",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_RISKY",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_SEA.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_SEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_SEA",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.ISSEA = 1 OR T5.IS_SEA_AIS = 1 OR T7.ISSEA = 1 THEN 1 ELSE 0 END",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.IS_SEA.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "IS_SEA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IS_SEA",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.LAST_ASSIGNED.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "LAST_ASSIGNED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ASSIGNED",
+      "isAggregate": false,
+      "description": "ISNULL([T20].[DAT_VON_HIST], T1.DAT_VON_HIST)",
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.LAST_ASSIGNED.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "LAST_ASSIGNED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LAST_ASSIGNED",
+      "isAggregate": false,
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.LAST_ORG_CHANGE.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[LAST_ORG_CHANGE] ELSE NULL END",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.LAST_ORG_CHANGE.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.PERS_CATEGORY.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "PERS_CATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERS_CATEGORY",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[PERSONALCATEGORY])",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.PERS_CATEGORY.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "PERS_CATEGORY",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "PERS_CATEGORY",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ROLE_NAME.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ROLE_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_NAME",
+      "isAggregate": false,
+      "description": "ISNULL(T4.TECHNICALNAME, T7.TECHNICALNAME)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ROLE_NAME.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ROLE_NAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ROLE_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ROLE_VALID_TO.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ROLE_VALID_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_VALID_TO",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[VALID_TO])",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.ROLE_VALID_TO.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "ROLE_VALID_TO",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.SYSTEM_NAME.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "SYSTEM_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SYSTEM_NAME",
+      "isAggregate": false,
+      "description": "REPLACE(LEFT(T3.IDMID + ISNULL(' - ' + T3.DESCRIPTION_SHORT_EN, ''), 997) + \r\nCASE WHEN LEN(LEFT(T3.IDMID + ISNULL(' - ' + T3.DESCRIPTION_SHORT_EN, ''), 997)) = 997 THEN '...' ELSE '' END, ':', '-')",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.SYSTEM_NAME.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "SYSTEM_NAME",
+      "transTable_SequenceNumber": 2,
+      "statement": "'Fileshare'",
+      "isAggregate": false,
+      "description": "'Fileshare'",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.USER_NAME.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "USER_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_NAME",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[FULLNAME] ELSE '(anonymized)' END",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.USER_NAME.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "USER_NAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "USER_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.USE_FOR_SAMPLE.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "USE_FOR_SAMPLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USE_FOR_SAMPLE",
+      "isAggregate": false,
+      "description": "CASE\r\nWHEN\r\n\t(T3.TECHNICALNAME IN ('FileShare')) AND \r\n\t(T13.DEPARTMENT IN ('CC/ICO')) THEN 0\r\nWHEN\r\n\t(T3.TECHNICALNAME IN ('SharePoint')) AND \r\n\t(T13.DEPARTMENT IN ('CC/ICO5')) THEN 0\r\nWHEN\r\n\t(T3.TECHNICALNAME IN ('Sharepoint','Microsoft Teams','Track and Release','Docupedia','Bosch Connect','Fileshare')) THEN 0\r\nELSE 1 END",
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.USE_FOR_SAMPLE.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "USE_FOR_SAMPLE",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WORKFLOW_TYPE.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WORKFLOW_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOW_TYPE",
+      "isAggregate": false,
+      "description": "ISNULL(T4.WORKFLOWTYPE, T7.WORKFLOWTYPE)",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WORKFLOW_TYPE.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WORKFLOW_TYPE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WORKFLOW_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WO_ID.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WO_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WO_ID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WO_ID.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WO_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WO_ID",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WROA_ID.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WROA_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WROA_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[ID])",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WROA_ID.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WROA_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WROA_ID",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WRO_ID.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WRO_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WRO_ID",
+      "isAggregate": false,
+      "description": "ISNULL(T4.ID, T7.ID)",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WRO_ID.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WRO_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WRO_ID",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WRO_WO_FK.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WRO_WO_FK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WRO_WO_FK",
+      "isAggregate": false,
+      "description": "ISNULL(T10.MASTER_OF_ROLE_ID, T11.MASTER_OF_ROLE_ID)",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WRO_WO_FK.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WRO_WO_FK",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WRO_WO_FK",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WTS_ID.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WTS_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WTS_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WTS_ID.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WTS_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WTS_ID",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WU_ID.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WU_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WU_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.WU_ID.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "WU_ID",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.is_br_certified.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "is_br_certified",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_br_certified",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN [T11].[LAC_CERT] = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.is_br_certified.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "is_br_certified",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.is_fileshare_sample.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "is_fileshare_sample",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_fileshare_sample",
+      "isAggregate": false,
+      "description": "CASE WHEN [T19].[WROA_ID] IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.is_fileshare_sample.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "is_fileshare_sample",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "is_fileshare_sample",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.is_rba_sample.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "is_rba_sample",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_rba_sample",
+      "isAggregate": false,
+      "description": "CASE WHEN T25.RA_ID IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.is_rba_sample.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "is_rba_sample",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_mgr.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_mgr",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_mover_mgr",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "(ISNULL(T4.ISADA, 0) | ISNULL(T4.ISSEA, 0) | ISNULL(T4.ISCUA, 0) | ISNULL(T4.ISCCA, 0) | ISNULL(T4.ISCAA, 0) | ISNULL(T5.IS_ADA_AIS, 0) | ISNULL(T5.IS_CAA_AIS, 0) | ISNULL(T5.IS_CCA_AIS, 0) | ISNULL(T5.IS_CUA_AIS, 0) | ISNULL(T5.IS_SEA_AIS, 0)) &\r\n@IS_VALID(T1.VALID_FROM, T1.VALID_TO, GETDATE()) &\r\nCASE WHEN T4.WORKFLOWCODE > 1 THEN @2BIT(1) ELSE @2BIT(0) END &\r\nCASE WHEN ISNULL(T12.[MGR_Pr??fung abgeschlossen], '19000101') < ISNULL(T3.[LAST_ORG_CHANGE], '19000101') THEN @2BIT(1) ELSE @2BIT(0) END",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_mgr.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_mgr",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_mor.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_mor",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_mover_mor",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "(\r\n\tCASE WHEN T11.[CONFIG_VALUE] IS NULL THEN @2BIT(1) ELSE @2BIT(0) END |\r\n\tISNULL(T4.ISADA, 0) | ISNULL(T4.ISSEA, 0) | ISNULL(T4.ISCUA, 0) | ISNULL(T4.ISCCA, 0) | ISNULL(T4.ISCAA, 0) | ISNULL(T5.IS_ADA_AIS, 0) | ISNULL(T5.IS_CAA_AIS, 0) | ISNULL\t(T5.IS_CCA_AIS, 0) | ISNULL(T5.IS_CUA_AIS, 0) | ISNULL(T5.IS_SEA_AIS, 0)\r\n) & \r\n@IS_VALID(T1.VALID_FROM, T1.VALID_TO, GETDATE()) &\r\nCASE WHEN ISNULL(T12.[MOR_Pr??fung abgeschlossen], '19000101') < ISNULL(T3.[LAST_ORG_CHANGE], '19000101') THEN @2BIT(1) ELSE @2BIT(0) END\r\n",
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_mor.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_mor",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_rba.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_mover_rba",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "TRN.CHECK_RULES(0, 0, 1, NULL, T3.ID, T5.ID, T6.ID, T13.ID, T3.TECHNICALNAME, T5.DEPARTMENT, T6.TECHNICALNAME, T13.DEPARTMENT, T4.DESCRIPTION, T5.RISK_BASED_APPROACH , \r\n\tT6.ISADA, T6.ISCAA, T6.ISCCA, T6.ISCUA, T6.ISSEA, T9.IS_ADA_AIS, T9.IS_CAA_AIS, T9.IS_CCA_AIS, T9.IS_CUA_AIS, T9.IS_SEA_AIS, T1.VALID_FROM, T1.VALID_TO, T6.WORKFLOWCODE, T11.CONFIG_VALUE,\r\n\tT4.[LAST_ORG_CHANGE], T21.[MGR_Pr??fung abgeschlossen], T21.[MOR_Pr??fung abgeschlossen])",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_rba.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_rba",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_rba_per_year.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_rba_per_year",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_mover_rba_per_year",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "CASE\r\nWHEN\r\n\t(T3.TECHNICALNAME IN ('FileShare')) AND \r\n\t(T13.DEPARTMENT IN ('CC/ICO')) THEN 0\r\nWHEN\r\n\t(T3.TECHNICALNAME IN ('SharePoint')) AND \r\n\t(T13.DEPARTMENT IN ('CC/ICO5')) THEN 0\r\nWHEN\r\n\t(T3.TECHNICALNAME IN ('Sharepoint','Microsoft Teams','Track and Release','Docupedia','Bosch Connect','Fileshare')) THEN 0\r\nWHEN\r\n\t(T11.[CONFIG_VALUE] IS NOT NULL) AND \r\n\t(T5.RISK_BASED_APPROACH = 'BBM') AND \r\n\t(T6.ISADA = 1 OR T6.ISCAA = 1 OR T6.ISCCA = 1 OR T6.ISCUA = 1 OR T6.ISSEA = 1 OR T9.IS_ADA_AIS = 1 OR T9.IS_CAA_AIS = 1 OR T9.IS_CCA_AIS = 1 OR T9.IS_CUA_AIS = 1 OR T9.IS_SEA_AIS = 1) AND \r\n\t((T1.VALID_FROM IS NULL OR T1.VALID_FROM <= GETDATE()) AND (T1.VALID_TO IS NULL OR T1.VALID_TO >= GETDATE())) AND \r\n\t(YEAR(T4.[LAST_ORG_CHANGE]) = YEAR(GETDATE())) THEN 1\r\nELSE 0 END",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_mover_rba_per_year.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_mover_rba_per_year",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mgr.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mgr",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_uad_mgr",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "(ISNULL(T4.ISADA, 0) | ISNULL(T4.ISSEA, 0) | ISNULL(T4.ISCUA, 0) | ISNULL(T4.ISCCA, 0) | ISNULL(T4.ISCAA, 0) | ISNULL(T5.IS_ADA_AIS, 0) | ISNULL(T5.IS_CAA_AIS, 0) | ISNULL(T5.IS_CCA_AIS, 0) | ISNULL(T5.IS_CUA_AIS, 0) | ISNULL(T5.IS_SEA_AIS, 0)) &\r\n@IS_VALID(T1.VALID_FROM, T1.VALID_TO, GETDATE()) &\r\nCASE WHEN T4.WORKFLOWCODE > 1 THEN @2BIT(1) ELSE @2BIT(0) END",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mgr.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mgr",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mgr_rba.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mgr_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_uad_mgr_rba",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "TRN.CHECK_RULES(1, 0, 0, NULL, T3.ID, T5.ID, T6.ID, T13.ID, T3.TECHNICALNAME, T5.DEPARTMENT, T6.TECHNICALNAME, T13.DEPARTMENT, T4.DESCRIPTION, T5.RISK_BASED_APPROACH , \r\n\tT6.ISADA, T6.ISCAA, T6.ISCCA, T6.ISCUA, T6.ISSEA, T9.IS_ADA_AIS, T9.IS_CAA_AIS, T9.IS_CCA_AIS, T9.IS_CUA_AIS, T9.IS_SEA_AIS, T1.VALID_FROM, T1.VALID_TO, T6.WORKFLOWCODE, T11.CONFIG_VALUE,\r\n\tT4.[LAST_ORG_CHANGE], T21.[MGR_Pr??fung abgeschlossen], T21.[MOR_Pr??fung abgeschlossen])",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mgr_rba.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mgr_rba",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mor.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mor",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_uad_mor",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "(\r\n\tCASE WHEN T11.[CONFIG_VALUE] IS NULL THEN @2BIT(1) ELSE @2BIT(0) END |\r\n\tISNULL(T4.ISADA, 0) | ISNULL(T4.ISSEA, 0) | ISNULL(T4.ISCUA, 0) | ISNULL(T4.ISCCA, 0) | ISNULL(T4.ISCAA, 0) | ISNULL(T5.IS_ADA_AIS, 0) | ISNULL(T5.IS_CAA_AIS, 0) | ISNULL(T5.IS_CCA_AIS, 0) | ISNULL(T5.IS_CUA_AIS, 0) | ISNULL(T5.IS_SEA_AIS, 0)\r\n) & \r\n@IS_VALID(T1.VALID_FROM, T1.VALID_TO, GETDATE())",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mor.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mor",
+      "transTable_SequenceNumber": 2,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mor_rba.1",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mor_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "relevant_uad_mor_rba",
+      "statement": "ABS(@this)",
+      "isAggregate": false,
+      "description": "TRN.CHECK_RULES(0, 1, 0, NULL, T3.ID, T5.ID, T6.ID, T13.ID, T3.TECHNICALNAME, T5.DEPARTMENT, T6.TECHNICALNAME, T13.DEPARTMENT, T4.DESCRIPTION, T5.RISK_BASED_APPROACH , \r\n\tT6.ISADA, T6.ISCAA, T6.ISCCA, T6.ISCUA, T6.ISSEA, T9.IS_ADA_AIS, T9.IS_CAA_AIS, T9.IS_CCA_AIS, T9.IS_CUA_AIS, T9.IS_SEA_AIS, T1.VALID_FROM, T1.VALID_TO, T6.WORKFLOWCODE, T11.CONFIG_VALUE,\r\n\tT4.[LAST_ORG_CHANGE], T21.[MGR_Pr??fung abgeschlossen], T21.[MOR_Pr??fung abgeschlossen])",
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.relevant_uad_mor_rba.2",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "columnName": "relevant_uad_mor_rba",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "relevant_uad_mor_rba",
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 43
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MV_ROA_TO_ORG_V.CARDIO.CARDIO.MV_ROA_TO_ORG",
+      "hashkeyParent": "DWH.MV_ROA_TO_ORG_V",
+      "star_hash": "CARDIO",
+      "star_Transformation_Name": "MV_ROA_TO_ORG",
+      "star_TransformationID_hash": "CARDIO.MV_ROA_TO_ORG",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,48 @@
+{
+  "hashkey": "TRN.config",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 3,
+  "schema_Name": "TRN",
+  "table_Name": "config",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "TRN.config.CONFIG_VALUE",
+      "hashkeyParent": "TRN.config",
+      "column_Name": "CONFIG_VALUE",
+      "typeID": 120,
+      "character_Maximum_Length": 50,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "TRN.config.KEY_NAME",
+      "hashkeyParent": "TRN.config",
+      "column_Name": "KEY_NAME",
+      "typeID": 120,
+      "character_Maximum_Length": 50,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

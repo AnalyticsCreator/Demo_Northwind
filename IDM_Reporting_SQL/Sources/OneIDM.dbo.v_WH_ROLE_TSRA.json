@@ -1,0 +1,44 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_ROLE_TSRA",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 2,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_ROLE_TSRA",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE_TSRA.ACCOUNT_ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE_TSRA",
+      "column_Name": "ACCOUNT_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 2,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE_TSRA.ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE_TSRA",
+      "column_Name": "ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE_TSRA.ROLE_ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ROLE_TSRA",
+      "column_Name": "ROLE_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 3,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

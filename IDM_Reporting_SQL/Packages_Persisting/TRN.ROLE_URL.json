@@ -1,0 +1,14 @@
+{
+  "hashkey": "TRN.ROLE_URL",
+  "hashkeyParent": "PERS_TRN_ROLE_URL",
+  "package_hash": "PERS_TRN_ROLE_URL",
+  "transformation_hash": "TRN.ROLE_URL",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "incrementColumn_hash": "TRN.ROLE_URL.SATZ_ID",
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

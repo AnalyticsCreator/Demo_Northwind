@@ -1,0 +1,79 @@
+{
+  "hashkey": "IDMWAREHOUSE.Snapshot2Groups",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "description": "internal table",
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "Snapshot2Groups",
+  "friendlyName": "Snapshot2Groups",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": true,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Groups.GroupID",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Groups",
+      "column_Name": "GroupID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": true,
+      "olapRefColumn_TableHash": "IDMWAREHOUSE.SnapshotGroups",
+      "olapRefColumn_ColumnName": "ID"
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Groups.SnapshotID",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Groups",
+      "column_Name": "SnapshotID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": true,
+      "olapRefColumn_TableHash": "IDMWAREHOUSE.Snapshot",
+      "olapRefColumn_ColumnName": "SATZ_ID"
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Groups...count_rows (Snapshot2Groups)",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Groups",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.Snapshot2Groups...count_rows (Snapshot2Groups) delta",
+      "hashkeyParent": "IDMWAREHOUSE.Snapshot2Groups",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

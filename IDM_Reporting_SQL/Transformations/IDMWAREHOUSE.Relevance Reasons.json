@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Relevance Reasons",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Relevance Reasons",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Relevance Reasons] AS\r\nSELECT\r\n\tT1.[Flag],\r\n\tT1.[reason]\r\nFROM\r\n\t[DWH].[Relevance Reasons] T1",
+  "table_hash": "IDMWAREHOUSE.Relevance Reasons",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.Relevance Reasons",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

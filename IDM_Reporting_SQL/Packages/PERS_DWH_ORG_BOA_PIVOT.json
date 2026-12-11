@@ -1,0 +1,9 @@
+{
+  "hashkey": "PERS_DWH_ORG_BOA_PIVOT",
+  "packageName": "PERS_DWH_ORG_BOA_PIVOT",
+  "packageTypeID": 3,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": []
+}

@@ -1,0 +1,51 @@
+{
+  "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+  "hashkeyParent": "EXPORT_REDUNDANT_ASSIGNMENTS",
+  "table_hash": "REPORTS.Redundant_Assignments",
+  "source_hash": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+  "doTruncate": true,
+  "truncateStatement": "DELETE FROM \"Automation\".\"tmptbl_CleanUp_Redundant_Assignments\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS..MOR",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "table_column_name": "MOR"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS.APPLICATION.APPLICATION",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "source_column_name": "APPLICATION",
+      "table_column_name": "APPLICATION"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS.ID.SATZ_ID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "source_column_name": "ID",
+      "table_column_name": "SATZ_ID"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS.MOR_DIVISION.MOR_DIVISION",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "source_column_name": "MOR_DIVISION",
+      "table_column_name": "MOR_DIVISION"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS.MOR_ORGID.MOR_ORGID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "source_column_name": "MOR_ORGID",
+      "table_column_name": "MOR_ORGID"
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS.SHARE_NAME.SHARE_NAME",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "source_column_name": "SHARE_NAME",
+      "table_column_name": "SHARE_NAME"
+    }
+  ]
+}

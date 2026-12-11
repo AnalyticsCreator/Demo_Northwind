@@ -1,0 +1,50 @@
+{
+  "hashkey": "DWH.SnapshotGroups",
+  "hashkeyParent": "DWH",
+  "tableTypeID": 3,
+  "schema_Name": "DWH",
+  "table_Name": "SnapshotGroups",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "DWH.SnapshotGroups.ID",
+      "hashkeyParent": "DWH.SnapshotGroups",
+      "column_Name": "ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "DWH.SnapshotGroups.snapshot_group",
+      "hashkeyParent": "DWH.SnapshotGroups",
+      "column_Name": "snapshot_group",
+      "typeID": 134,
+      "character_Maximum_Length": 7,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

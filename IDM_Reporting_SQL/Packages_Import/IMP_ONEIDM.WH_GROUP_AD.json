@@ -1,0 +1,60 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_GROUP_AD",
+  "hashkeyParent": "IMP_OneIDM_X3",
+  "table_hash": "IMP_ONEIDM.WH_GROUP_AD",
+  "source_hash": "OneIDM.dbo.v_WH_GROUP_AD",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY ID) AS RN\r\n\tFROM IMP_ONEIDM.WH_GROUP_AD\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.CanonicalName.CanonicalName",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "CanonicalName",
+      "table_column_name": "CanonicalName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.DisplayName.DisplayName",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "DisplayName",
+      "table_column_name": "DisplayName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.DistinguishedName.DistinguishedName",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "DistinguishedName",
+      "table_column_name": "DistinguishedName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.RBSourceSystem.RBSourceSystem",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "RBSourceSystem",
+      "table_column_name": "RBSourceSystem"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.SAMAccountName.SAMAccountName",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "SAMAccountName",
+      "table_column_name": "SAMAccountName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.TECHNICALNAME.TECHNICALNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "TECHNICALNAME",
+      "table_column_name": "TECHNICALNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_AD.isSecurity.IsSecurity",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_AD",
+      "source_column_name": "isSecurity",
+      "table_column_name": "IsSecurity"
+    }
+  ]
+}

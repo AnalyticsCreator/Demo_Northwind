@@ -1,0 +1,103 @@
+{
+  "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+  "hashkeyParent": "FileshareCleansing",
+  "sourceTypeID": 1,
+  "source_Schema": "Automation",
+  "source_Name": "tmptbl_CleanUp_Redundant_Assignments",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.ACCOUNT_ID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "ACCOUNT_ID",
+      "typeID": 120,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.APPLICATION",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "APPLICATION",
+      "typeID": 120,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.FileshareGUID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "FileshareGUID",
+      "typeID": 120,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.ID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "ID",
+      "typeID": 101,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.MOR_DIVISION",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "MOR_DIVISION",
+      "typeID": 120,
+      "character_Maximum_Length": 24,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.MOR_ORGID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "MOR_ORGID",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.PermissionFolderID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "PermissionFolderID",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.RoleID",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "RoleID",
+      "typeID": 115,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments.SHARE_NAME",
+      "hashkeyParent": "FileshareCleansing.Automation.tmptbl_CleanUp_Redundant_Assignments",
+      "column_Name": "SHARE_NAME",
+      "typeID": 120,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

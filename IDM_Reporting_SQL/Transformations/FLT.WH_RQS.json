@@ -1,0 +1,358 @@
+{
+  "hashkey": "FLT.WH_RQS",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_RQS",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_RQS] AS\r\nSELECT\r\n\t[Applicant] = [T1].[Applicant],\r\n\t[ApprovalComment] = [T1].[ApprovalComment],\r\n\t[ApprovalDecision] = [T1].[ApprovalDecision],\r\n\t[ApprovalReason] = [T1].[ApprovalReason],\r\n\t[Approver] = [T1].[Approver],\r\n\t[Beneficary] = [T1].[Beneficary],\r\n\t[BulkApproval] = [T1].[BulkApproval],\r\n\t[BulkID] = [T1].[BulkID],\r\n\t[CombinedrequestID] = [T1].[CombinedrequestID],\r\n\t[CustomizationVersion] = [T1].[CustomizationVersion],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DecisionDate] = [T1].[DecisionDate],\r\n\t[DecisionType] = [T1].[DecisionType],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[LastModified] = [T1].[LastModified],\r\n\t[ReasonForAplication] = [T1].[ReasonForAplication],\r\n\t[RequestEnd] = [T1].[RequestEnd],\r\n\t[RequestStart] = [T1].[RequestStart],\r\n\t[RequestState] = [T1].[RequestState],\r\n\t[RiskEvaluationID] = [T1].[RiskEvaluationID],\r\n\t[Rolename] = [T1].[Rolename],\r\n\t[RoleOfApprover] = [T1].[RoleOfApprover],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[SinglerequestID] = [T1].[SinglerequestID],\r\n\t[System] = [T1].[System],\r\n\t[TargetSystemAccountID] = [T1].[TargetSystemAccountID],\r\n\t[Type] = [T1].[Type],\r\n\t[ValidFrom] = [T1].[ValidFrom],\r\n\t[ValidUntil] = [T1].[ValidUntil],\r\n\t[WORKFLOWACTORTYPE] = [T1].[WORKFLOWACTORTYPE],\r\n\t[WorkflowStepID] = [T1].[WorkflowStepID],\r\n\t[Workflowtype] = [T1].[Workflowtype]\r\nFROM\r\n\t[STG_ONEIDM].[WH_RQS] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.WH_RQS",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_RQS.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "sequenceNumber": 1,
+      "table_hash": "STG_ONEIDM.WH_RQS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_RQS.Applicant.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "Applicant",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Applicant",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_RQS.ApprovalComment.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "ApprovalComment",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalComment",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.WH_RQS.ApprovalDecision.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "ApprovalDecision",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalDecision",
+      "isAggregate": false,
+      "description": "CAST([T2].[ApprovalDecision] AS NVARCHAR (255))",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.WH_RQS.ApprovalReason.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "ApprovalReason",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalReason",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_RQS.Approver.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "Approver",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Approver",
+      "isAggregate": false,
+      "description": "CAST([T2].[Approver] AS NVARCHAR (500))",
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 3
+    },
+    {
+      "hashkey": "FLT.WH_RQS.Beneficary.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "Beneficary",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Beneficary",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.WH_RQS.BulkApproval.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "BulkApproval",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkApproval",
+      "isAggregate": false,
+      "description": "CAST([T2].[BulkApproval] AS INT)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_RQS.BulkID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "BulkID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_RQS.CombinedrequestID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "CombinedrequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CombinedrequestID",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_RQS.CustomizationVersion.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "CustomizationVersion",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CustomizationVersion",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.WH_RQS.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_MappingOneIDM: End of validity period",
+      "sequenceNumber": 11,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_RQS.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_MappingOneIDM: Start of validity period",
+      "sequenceNumber": 12,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_RQS.DecisionDate.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "DecisionDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DecisionDate",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.WH_RQS.DecisionType.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "DecisionType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DecisionType",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(16), NULL)",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.WH_RQS.LastModified.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "LastModified",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastModified",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.WH_RQS.ReasonForAplication.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "ReasonForAplication",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ReasonForAplication",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.WH_RQS.RequestEnd.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "RequestEnd",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestEnd",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.WH_RQS.RequestStart.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "RequestStart",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestStart",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.WH_RQS.RequestState.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "RequestState",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestState",
+      "isAggregate": false,
+      "description": "CAST([T2].[RequestState] AS NVARCHAR (255))",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.WH_RQS.RiskEvaluationID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "RiskEvaluationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RiskEvaluationID",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.WH_RQS.RoleOfApprover.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "RoleOfApprover",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleOfApprover",
+      "isAggregate": false,
+      "description": "CAST([T2].[RoleOfApprover] AS NVARCHAR (255))",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "FLT.WH_RQS.Rolename.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "Rolename",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Rolename",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.WH_RQS.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_MappingOneIDM: Surrogate key",
+      "sequenceNumber": 24,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_RQS.SinglerequestID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "SinglerequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SinglerequestID",
+      "isAggregate": false,
+      "description": "CAST(NULLIF([T2].[SingleRequestID],'0') AS NVARCHAR (38))",
+      "sequenceNumber": 25,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_RQS.System.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "System",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "System",
+      "isAggregate": false,
+      "description": "COALESCE(T1.[System], T2.[IDMID], 'Unknown')",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "FLT.WH_RQS.TargetSystemAccountID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "TargetSystemAccountID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TargetSystemAccountID",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "FLT.WH_RQS.Type.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "Type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Type",
+      "isAggregate": false,
+      "description": "CAST([T2].[Type] AS NVARCHAR (255))",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "FLT.WH_RQS.ValidFrom.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "ValidFrom",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidFrom",
+      "isAggregate": false,
+      "description": "CONVERT(date, NULL)",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "FLT.WH_RQS.ValidUntil.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "ValidUntil",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidUntil",
+      "isAggregate": false,
+      "description": "CONVERT(date, NULL)",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "FLT.WH_RQS.WORKFLOWACTORTYPE.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "WORKFLOWACTORTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWACTORTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "FLT.WH_RQS.WorkflowStepID.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "WorkflowStepID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WorkflowStepID",
+      "isAggregate": false,
+      "description": "CAST([T2].[WorkflowStepID] AS NVARCHAR (38))",
+      "sequenceNumber": 32,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.WH_RQS.Workflowtype.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "Workflowtype",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Workflowtype",
+      "isAggregate": false,
+      "description": "CAST([T2].[WorkflowType] AS NVARCHAR (255))",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "FLT.WH_RQS.is_oneidm.1",
+      "hashkeyParent": "FLT.WH_RQS",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 15
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

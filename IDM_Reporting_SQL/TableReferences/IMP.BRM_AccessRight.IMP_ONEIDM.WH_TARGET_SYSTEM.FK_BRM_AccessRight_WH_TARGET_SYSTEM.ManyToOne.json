@@ -1,0 +1,20 @@
+{
+  "hashkey": "IMP.BRM_AccessRight.IMP_ONEIDM.WH_TARGET_SYSTEM.FK_BRM_AccessRight_WH_TARGET_SYSTEM.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "IMP.BRM_AccessRight",
+  "table2_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+  "description": "FK_BRM_AccessRight_WH_TARGET_SYSTEM",
+  "parentDescription": "",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IMP.BRM_AccessRight.IMP_ONEIDM.WH_TARGET_SYSTEM.FK_BRM_AccessRight_WH_TARGET_SYSTEM.IdmApplicationId.IDMID",
+      "hashkeyParent": "IMP.BRM_AccessRight.IMP_ONEIDM.WH_TARGET_SYSTEM.FK_BRM_AccessRight_WH_TARGET_SYSTEM.ManyToOne",
+      "column_Name1": "IdmApplicationId",
+      "column_Name2": "IDMID"
+    }
+  ]
+}

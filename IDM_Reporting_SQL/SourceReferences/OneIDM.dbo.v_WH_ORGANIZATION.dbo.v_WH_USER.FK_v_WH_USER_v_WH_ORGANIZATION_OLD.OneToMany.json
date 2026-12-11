@@ -1,0 +1,20 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_ORGANIZATION.dbo.v_WH_USER.FK_v_WH_USER_v_WH_ORGANIZATION_OLD.OneToMany",
+  "hashkeyParent": "OneIDM",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "source_Schema1": "dbo",
+  "source_Name1": "v_WH_ORGANIZATION",
+  "source_Schema2": "dbo",
+  "source_Name2": "v_WH_USER",
+  "description": "FK_v_WH_USER_v_WH_ORGANIZATION_OLD",
+  "inheritance": 0,
+  "iSourceReferenceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ORGANIZATION.dbo.v_WH_USER.FK_v_WH_USER_v_WH_ORGANIZATION_OLD.ID.LASTDEPARTMENT",
+      "column_Name1": "ID",
+      "column_Name2": "LASTDEPARTMENT"
+    }
+  ],
+  "use_existing": 0
+}

@@ -1,0 +1,31 @@
+{
+  "hashkey": "DWH.DIM_CARDIO_STATUS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_CARDIO_STATUS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_CARDIO_STATUS] AS\r\nSELECT 0 SATZ_ID, 'Not available' Name, 'No data is available' Description, 'black' color, 0 status, 'Not finished' [Consolidated name], 0 [consolidated_priority]\r\nUNION SELECT 1, 'Finished', 'Control not required', 'green', 1, 'Finished', 1\r\nUNION ALL SELECT 2, 'In progress', 'Control in progress in time (within 4 weeks)', 'lightgreen', 4, 'Not finished', 2\r\nUNION ALL SELECT 3, 'Required', 'Control required but not started and still in time (within 4 weeks)', 'lightgreen', 2, 'Not finished', 2\r\nUNION ALL SELECT 4, 'In progress, overdue', 'Control in progress but overdue', 'red', 5, 'Not finished', 2\r\nUNION ALL SELECT 5, 'Overdue', 'Control is overdue', 'red', 3, 'Not finished', 2\r\n",
+  "table_hash": "DWH.DIM_CARDIO_STATUS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_CARDIO_STATUS.IDM.IDMWAREHOUSE.Cardio Status",
+      "hashkeyParent": "DWH.DIM_CARDIO_STATUS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Cardio Status",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Cardio Status",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

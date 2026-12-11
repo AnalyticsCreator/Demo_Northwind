@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.MISSING_USER_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "MISSING_USER_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[MISSING_USER_V] AS\r\nSELECT\r\n\t[CREATED] = '20000101',\r\n\t[DELETEDSINCE] = CONVERT(datetime, NULL), \r\n\t[LASTMODIFIED] = CONVERT(datetime, NULL), \r\n\t[ACCOUNTID] = A.[ACCOUNT_ID], \r\n\t[COMPANY] = 'unavailable - missing user master data',\r\n\t[COSTCENTER] = 'unavailable - missing user master data',\r\n\t[COUNTRY] = 'unavailable - missing user master data',\r\n\t[DISABLED] = 0,\r\n\t[FIRSTNAME] = '',\r\n\t[FULLNAME] = 'unavailable - missing user master data',\r\n\t[LASTNAME] = '',\r\n\t[LOCATION] = 'unavailable - missing user master data',\r\n\t[MAIL] = 'unavailable - missing user master data',\r\n\t[MOBILE] = '',\r\n\t[OTHERTELEPHONE] = '',\r\n\t[PERSONALCATEGORY] = '(unavailable - missing user master data)',\r\n\t[POSTALCODE] = '',\r\n\t[RBWTITLE] = '',\r\n\t[STATE] = '',\r\n\t[STREETADDRESS] = '',\r\n\t[TELEPHONE] = '',\r\n\t[ORGANIZATION_ID] = '',\r\n\t[ORGANIZATION_ID_OLD] = '',\r\n\t[LAST_ORG_CHANGE] = CONVERT(datetime, NULL), \r\n\t[GID] = '',\r\n\t[ID] = CONVERT(varchar(38), A.[ID]),\r\n\t[DESCRIPTION] = '(unavailable - missing user master data)'\r\nFROM\r\n\t(\r\n\t\tSELECT  \r\n\t\t\tA.ACCOUNT_ID,\r\n\t\t\tID = COALESCE(A1.ID, A2.ID, A.ID)\r\n\t\tFROM\r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\tACCOUNT_ID = UPPER(ACCOUNT_ID),\r\n\t\t\t\t\tID = ISNULL(CONVERT(nvarchar(38), 1000000000 + TRY_CONVERT(int, MIN(ID))), CONVERT(nvarchar(38), MIN(ID)))\r\n\t\t\t\tFROM\r\n\t\t\t\t\tIMP_ONEIDM.WH_ACCOUNT_BCD U\r\n\t\t\t\tWHERE \r\n\t\t\t\t\tU.ACCOUNT_ID IS NOT NULL AND\r\n\t\t\t\t\tEXISTS (SELECT 1 FROM IMP.WH_TARGET_SYSTEM_T T WHERE T.ID = U.TARGET_SYSTEM_ID) AND\r\n\t\t\t\t\tNOT EXISTS (SELECT 1 FROM IMP.WH_USER_P T WHERE UPPER(T.ACCOUNTID) = UPPER(U.ACCOUNT_ID))\r\n\t\t\t\tGROUP BY\r\n\t\t\t\t\tUPPER(ACCOUNT_ID)\r\n\t\t\t) A\r\n\t\t\tLEFT JOIN \r\n\t\t\t(\r\n\t\t\t\tSELECT\r\n\t\t\t\t\tACCOUNT_ID = UPPER(ACCOUNT_ID),\r\n\t\t\t\t\tID = MAX(ID)\r\n\t\t\t\tFROM\r\n\t\t\t\t\t[FLT].[WH_ACCOUNT] \r\n\t\t\t\tWHERE\r\n\t\t\t\t\tDAT_BIS_HIST = '99991231'\r\n\t\t\t\tGROUP BY\r\n\t\t\t\t\tUPPER(ACCOUNT_ID)\r\n\t\t\t) A1 ON\r\n\t\t\t\tA1.ACCOUNT_ID = A.ACCOUNT_ID\r\n\t\t\tLEFT JOIN \r\n\t\t\t(\r\n\t\t\t\tSELECT\r\n\t\t\t\t\tACCOUNT_ID = UPPER(ACCOUNT_ID),\r\n\t\t\t\t\tID = MAX(ID)\r\n\t\t\t\tFROM\r\n\t\t\t\t\t[FLT].[WH_ACCOUNT] \r\n\t\t\t\tGROUP BY\r\n\t\t\t\t\tUPPER(ACCOUNT_ID)\r\n\t\t\t) A2 ON\r\n\t\t\t\tA2.ACCOUNT_ID = A.ACCOUNT_ID\r\n\r\n\t) A",
+  "table_hash": "IMP.MISSING_USER_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

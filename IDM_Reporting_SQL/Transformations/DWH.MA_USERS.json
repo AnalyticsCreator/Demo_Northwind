@@ -1,0 +1,163 @@
+{
+  "hashkey": "DWH.MA_USERS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_USERS",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_USERS] AS\r\nSELECT\r\n\t[GUID_Users] = CONVERT(nvarchar(38), [T1].[ID]),\r\n\t[Org] = [T2].[ORGID],\r\n\t[UserID] = [T1].[ACCOUNTID],\r\n\t[Full Name] = [T1].[FULLNAME],\r\n\t[Last Org Change] = [T1].[LAST_ORG_CHANGE],\r\n\t[Cost Center] = [T1].[COSTCENTER],\r\n\t[Location] = [T1].[LOCATION],\r\n\t[Identity Type] = [T1].[DESCRIPTION],\r\n\t[Is User in IdM] = [T1].[is_user_in_idm]\r\nFROM\r\n\t[FLT].[WH_USER] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ORGANIZATION_ID] AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\tT1.DISABLED = 0 AND\r\n\t1 = 1",
+  "table_hash": "DWH.MA_USERS",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.DISABLED = 0",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MA_USERS.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.MA_USERS.2",
+      "hashkeyParent": "DWH.MA_USERS",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MA_USERS.Cost Center.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Cost Center",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COSTCENTER",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), [T1].[COSTCENTER])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MA_USERS.Full Name.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Full Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FULLNAME",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(400), [T1].[FULLNAME])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MA_USERS.GUID_Users.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "GUID_Users",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "CONVERT(nvarchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[ID])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MA_USERS.Identity Type.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Identity Type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[PERSONALCATEGORY])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.MA_USERS.Is User in IdM.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Is User in IdM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_user_in_idm",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.MA_USERS.Last Org Change.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Last Org Change",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "description": "CASE WHEN T3.UUID IS NULL THEN [T1].[LAST_ORG_CHANGE] ELSE NULL END",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.MA_USERS.Location.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Location",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOCATION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(200), [T1].[LOCATION])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.MA_USERS.Org.2",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "Org",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_USERS.UserID.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "columnName": "UserID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 4
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.MA_USERS.2.1",
+      "hashkeyParent": "DWH.MA_USERS",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_USER",
+      "tableRef_Description": "FK_WH_ORGANIZATION_WH_USER_3697503938758649698"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_USERS.M_A.M_A.Users",
+      "hashkeyParent": "DWH.MA_USERS",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "Users",
+      "star_TransformationID_hash": "M_A.Users",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

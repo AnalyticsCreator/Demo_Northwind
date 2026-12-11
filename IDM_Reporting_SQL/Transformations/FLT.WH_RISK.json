@@ -1,0 +1,202 @@
+{
+  "hashkey": "FLT.WH_RISK",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_RISK",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_RISK] AS\r\nSELECT\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETEDSINCE] = [T1].[DELETEDSINCE],\r\n\t[ID] = [T1].[ID],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[LANGU1] = [T1].[LANGU1],\r\n\t[LANGU2] = [T1].[LANGU2],\r\n\t[LASTMODIFIED] = [T1].[LASTMODIFIED],\r\n\t[LOCNUM] = [T1].[LOCNUM],\r\n\t[NAME] = [T1].[NAME],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[TEXT1] = [T1].[TEXT1],\r\n\t[TEXT2] = [T1].[TEXT2],\r\n\t[TYPE] = [T1].[TYPE]\r\nFROM\r\n\t[STG].[WH_RISK] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n\t1 = 1",
+  "table_hash": "FLT.WH_RISK",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4')",
+  "description": "Risks f?r verschiedene Targetsysteme",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_RISK.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_RISK",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_RISK.CREATED.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "description": "NULLIF([T1].[CREATED], 0) ",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_RISK.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_RISK: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_RISK.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_RISK: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_RISK.DELETEDSINCE.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CAST(NULL AS datetime)",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_RISK.ID.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[ID])",
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_RISK.LANGU1.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "LANGU1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LANGU1",
+      "isAggregate": false,
+      "description": "CAST([T1].[LANGU1] AS NVARCHAR (20))",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_RISK.LANGU2.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "LANGU2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LANGU2",
+      "isAggregate": false,
+      "description": "CAST([T1].[LANGU2] AS NVARCHAR (20))",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.WH_RISK.LASTMODIFIED.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.WH_RISK.LOCNUM.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "LOCNUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOCNUM",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [LOCNUM])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.WH_RISK.NAME.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NAME",
+      "isAggregate": false,
+      "description": "CAST([T1].[NAME] AS NVARCHAR (100))",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.WH_RISK.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_RISK: Surrogate key",
+      "sequenceNumber": 12,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.WH_RISK.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.WH_RISK.TEXT1.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "TEXT1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TEXT1",
+      "isAggregate": false,
+      "description": "CAST([T1].[TEXT1] AS NVARCHAR (1000))",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.WH_RISK.TEXT2.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "TEXT2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TEXT2",
+      "isAggregate": false,
+      "description": "CAST([T1].[TEXT2] AS NVARCHAR (1000))",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.WH_RISK.TYPE.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.WH_RISK.is_oneidm.1",
+      "hashkeyParent": "FLT.WH_RISK",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 6
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

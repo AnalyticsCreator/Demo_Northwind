@@ -1,0 +1,10 @@
+{
+  "hashkey": "HIST_WH_ROLE_TO_AD.PERS_RA_TO_RQS",
+  "package_hash": "HIST_WH_ROLE_TO_AD",
+  "childPackage_hash": "PERS_RA_TO_RQS",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": false,
+  "use_existing": 0
+}

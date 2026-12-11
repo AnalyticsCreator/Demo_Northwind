@@ -1,0 +1,128 @@
+{
+  "hashkey": "CARDIO",
+  "name": "CARDIO",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "CARDIO.CARDIO.MV_ROA_TO_ORG",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.MV_ROA_TO_ORG",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_AMR",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_AMR",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_LEADERS",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_LEADERS",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_ORGANIZATIONS",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_ORGANIZATIONS",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_RISK",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_RISK",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_ROLE",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_ROLE",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_ROLE_RISK",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_ROLE_RISK",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_TARGET_SYSTEM",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_TARGET_SYSTEM",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.CARDIO.WH_USER",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;8;CARDIO.WH_USER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;16;RBW_CARDIO_EXTERNAL.IDM_REPORTING_IMPORT_LOG",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "CARDIO.TRN.RBA_STATISTICS_T",
+      "hashkeyParent": "CARDIO",
+      "object_hash": "Object;2;TRN.RBA_STATISTICS_T",
+      "updateSuccessors": true,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

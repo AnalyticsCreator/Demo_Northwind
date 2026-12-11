@@ -1,0 +1,23 @@
+{
+  "hashkey": "DWH.CARDIO_Export_Date_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "CARDIO_Export_Date_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[CARDIO_Export_Date_V] AS\r\nSELECT TOP 1 ExportDate, SnapshotID\r\nFROM \r\n\t[DWH].[CARDIO_Export_Date]",
+  "table_hash": "DWH.CARDIO_Export_Date_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

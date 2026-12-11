@@ -1,0 +1,72 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+  "hashkeyParent": "IMP_OneIDM_RA",
+  "table_hash": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+  "source_hash": "OneIDM.dbo.v_WH_ROLE_ASSIGNMENT",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY xDateUpdated DESC) AS RN\r\n\tFROM IMP_ONEIDM.WH_ROLE_ASSIGNMENT\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.BulkApproval.BulkApproval",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "BulkApproval",
+      "table_column_name": "BulkApproval"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.Group_ID.Group_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "Group_ID",
+      "table_column_name": "Group_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.IsApproved.IsApproved",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "IsApproved",
+      "table_column_name": "IsApproved"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.SYSTEMREPORTABLE.SYSTEMREPORTABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "SYSTEMREPORTABLE",
+      "table_column_name": "SYSTEMREPORTABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.VALID_FROM.VALID_FROM",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "VALID_FROM",
+      "table_column_name": "VALID_FROM"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.VALID_TO.VALID_TO",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "VALID_TO",
+      "table_column_name": "VALID_TO"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    }
+  ]
+}

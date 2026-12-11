@@ -1,0 +1,20 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_ROLE_TSRA.dbo.v_WH_ROLE.FK_v_WH_ROLE_TSRA_v_WH_ROLE.ManyToOne",
+  "hashkeyParent": "OneIDM",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "source_Schema1": "dbo",
+  "source_Name1": "v_WH_ROLE_TSRA",
+  "source_Schema2": "dbo",
+  "source_Name2": "v_WH_ROLE",
+  "description": "FK_v_WH_ROLE_TSRA_v_WH_ROLE",
+  "inheritance": 0,
+  "iSourceReferenceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ROLE_TSRA.dbo.v_WH_ROLE.FK_v_WH_ROLE_TSRA_v_WH_ROLE.ROLE_ID.ID",
+      "column_Name1": "ROLE_ID",
+      "column_Name2": "ID"
+    }
+  ],
+  "use_existing": 0
+}

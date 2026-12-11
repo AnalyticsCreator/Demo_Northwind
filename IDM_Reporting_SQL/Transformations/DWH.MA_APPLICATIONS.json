@@ -1,0 +1,110 @@
+{
+  "hashkey": "DWH.MA_APPLICATIONS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_APPLICATIONS",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_APPLICATIONS] AS\r\nSELECT\r\n\t[ApplicationID] = CONVERT(nvarchar(38), [T1].[ID]),\r\n\t[Application] = [T1].[IDMID],\r\n\t[App Description] = [T1].[DESCRIPTION_SHORT_EN],\r\n\t[Application_Category] = [T1].[TARGET_SYSTEM_TYPE],\r\n\t[Application Owner] = [T2].[ORGID]\r\nFROM\r\n\t[FLT].[WH_TARGET_SYSTEM] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\tT2.DEPARTMENT = TRIM(T1.APP_OWNERS) AND\r\nT2.DELETEDSINCE IS NULL AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\t1 = 1",
+  "table_hash": "DWH.MA_APPLICATIONS",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.1",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.2",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.DEPARTMENT = TRIM(T1.APP_OWNERS) AND\r\nT2.DELETEDSINCE IS NULL",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.App Description.1",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "columnName": "App Description",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.Application Owner.2",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "columnName": "Application Owner",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.Application.1",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "columnName": "Application",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IDMID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.ApplicationID.1",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "columnName": "ApplicationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "CONVERT(nvarchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[ID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.Application_Category.1",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "columnName": "Application_Category",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_APPLICATIONS.M_A.M_A.Applications",
+      "hashkeyParent": "DWH.MA_APPLICATIONS",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "Applications",
+      "star_TransformationID_hash": "M_A.Applications",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

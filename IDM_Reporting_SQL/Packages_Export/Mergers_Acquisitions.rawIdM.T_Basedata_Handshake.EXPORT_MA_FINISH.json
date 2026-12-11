@@ -1,0 +1,22 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.EXPORT_MA_FINISH",
+  "hashkeyParent": "EXPORT_MA_FINISH",
+  "table_hash": "M_A.MA_Finish",
+  "source_hash": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake",
+  "doTruncate": false,
+  "truncateStatement": "TRUNCATE TABLE \"rawIdM\".\"T_Basedata_Handshake\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.EXPORT_MA_FINISH.Date.Date",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.EXPORT_MA_FINISH",
+      "source_column_name": "Date",
+      "table_column_name": "Date"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.EXPORT_MA_FINISH.Status.Status",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.EXPORT_MA_FINISH",
+      "source_column_name": "Status",
+      "table_column_name": "Status"
+    }
+  ]
+}

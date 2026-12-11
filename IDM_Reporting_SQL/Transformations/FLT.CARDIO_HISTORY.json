@@ -1,0 +1,171 @@
+{
+  "hashkey": "FLT.CARDIO_HISTORY",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "CARDIO_HISTORY",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[CARDIO_HISTORY] AS\r\nSELECT\r\n\t[CARDIO_ID] = [T1].[CARDIO_ID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DATA_DATE] = [T1].[DATA_DATE],\r\n\t[FILTER_MASK] = [T1].[FILTER_MASK],\r\n\t[FINISH_DATE] = [T1].[FINISH_DATE],\r\n\t[ORG_ID] = [T1].[ORG_ID],\r\n\t[ORGANIZATION_DURING_CONTROL] = [T1].[ORGANIZATION_DURING_CONTROL],\r\n\t[PROGRESS] = [T1].[PROGRESS],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[START_DATE] = [T1].[START_DATE],\r\n\t[STATUS] = [T1].[STATUS],\r\n\t[TOTAL_ROLES] = [T1].[TOTAL_ROLES]\r\nFROM\r\n\t[STG].[CARDIO_HISTORY] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.CARDIO_HISTORY",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "sequenceNumber": 1,
+      "table_hash": "STG.CARDIO_HISTORY",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.CARDIO_ID.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "CARDIO_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CARDIO_ID",
+      "isAggregate": false,
+      "description": "MAX([T1].[CARDIO_ID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.DATA_DATE.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "DATA_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DATA_DATE",
+      "isAggregate": false,
+      "description": "MAX([T1].[DATA_DATE])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "CARDIO_HISTORY: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "CARDIO_HISTORY: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.FILTER_MASK.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "FILTER_MASK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FILTER_MASK",
+      "isAggregate": false,
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.FINISH_DATE.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "FINISH_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FINISH_DATE",
+      "isAggregate": false,
+      "description": "MAX([T1].[LAST_FRZ_DATE])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.ORGANIZATION_DURING_CONTROL.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "ORGANIZATION_DURING_CONTROL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_DURING_CONTROL",
+      "isAggregate": false,
+      "description": "MAX([T1].[ORGANIZATION_DURING_CONTROL])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.ORG_ID.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "ORG_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORG_ID",
+      "isAggregate": false,
+      "sequenceNumber": 7,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.PROGRESS.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "PROGRESS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PROGRESS",
+      "isAggregate": false,
+      "description": "ISNULL(T2.PROGRESS, 100)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.SATZ_ID.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "CARDIO_HISTORY: Surrogate key",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.START_DATE.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "START_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "START_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 11,
+      "pK_Ordinal_Position": 3
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.STATUS.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "STATUS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STATUS",
+      "isAggregate": false,
+      "description": "ISNULL(T2.STATUS, 1)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.CARDIO_HISTORY.TOTAL_ROLES.1",
+      "hashkeyParent": "FLT.CARDIO_HISTORY",
+      "columnName": "TOTAL_ROLES",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TOTAL_ROLES",
+      "isAggregate": false,
+      "description": "MAX([T1].[TOTAL_ROLES])",
+      "sequenceNumber": 13
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,90 @@
+{
+  "hashkey": "FLT.ALL_RISK_COMBINATIONS_V",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "ALL_RISK_COMBINATIONS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[ALL_RISK_COMBINATIONS_V] AS\r\nSELECT\r\n\t[ALL_RISKS] = [T1].[ALL_RISKS],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[HASHCODE] = [T1].[HASHCODE],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[ALL_RISK_COMBINATIONS_V] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.ALL_RISK_COMBINATIONS_V",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.ALL_RISK_COMBINATIONS_V.1",
+      "hashkeyParent": "FLT.ALL_RISK_COMBINATIONS_V",
+      "sequenceNumber": 1,
+      "table_hash": "STG.ALL_RISK_COMBINATIONS_V",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.ALL_RISK_COMBINATIONS_V.ALL_RISKS.1",
+      "hashkeyParent": "FLT.ALL_RISK_COMBINATIONS_V",
+      "columnName": "ALL_RISKS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ALL_RISKS",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.ALL_RISK_COMBINATIONS_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.ALL_RISK_COMBINATIONS_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "ALL_RISK_COMBINATIONS_V: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.ALL_RISK_COMBINATIONS_V.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.ALL_RISK_COMBINATIONS_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "ALL_RISK_COMBINATIONS_V: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.ALL_RISK_COMBINATIONS_V.HASHCODE.1",
+      "hashkeyParent": "FLT.ALL_RISK_COMBINATIONS_V",
+      "columnName": "HASHCODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HASHCODE",
+      "isAggregate": false,
+      "sequenceNumber": 4,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.ALL_RISK_COMBINATIONS_V.SATZ_ID.1",
+      "hashkeyParent": "FLT.ALL_RISK_COMBINATIONS_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "ALL_RISK_COMBINATIONS_V: Surrogate key",
+      "sequenceNumber": 5,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

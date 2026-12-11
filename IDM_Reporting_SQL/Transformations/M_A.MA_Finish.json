@@ -1,0 +1,23 @@
+{
+  "hashkey": "M_A.MA_Finish",
+  "hashkeyParent": "M_A",
+  "transTypeID": 3,
+  "schema_Name": "M_A",
+  "transformation_Name": "MA_Finish",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [M_A].[MA_Finish] AS\r\nSELECT\r\n\tT1.[Date],\r\n\tT1.[Status]\r\nFROM\r\n\t[DWH].[MA_Finish] T1",
+  "table_hash": "M_A.MA_Finish",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.MA_Finish",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

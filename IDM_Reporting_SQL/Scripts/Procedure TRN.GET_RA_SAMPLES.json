@@ -1,0 +1,9 @@
+{
+  "hashkey": "Procedure TRN.GET_RA_SAMPLES",
+  "scriptTypeID": 2,
+  "script_Name": "Procedure TRN.GET_RA_SAMPLES",
+  "seqNr": 8,
+  "script1": "CREATE PROCEDURE TRN.GET_RA_SAMPLES AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\r\n\tCREATE TABLE #T\r\n\t(\r\n\t\tID int NOT NULL IDENTITY(1,1),\r\n\t\tGBKRZ nvarchar(24), \r\n\t\t[total] int, \r\n\t\t[samples] int,\r\n\t\tPRIMARY KEY CLUSTERED(ID)\r\n\t)\r\n\r\n\r\n\tINSERT INTO #T(GBKRZ, [total], [samples])\r\n\tSELECT GBKRZ, [total], [samples]\r\n\tFROM\r\n\t\t[TRN].[RBA_STATISTICS_T]\r\n\tWHERE\r\n\t\tsamples > 0 AND\r\n\t\tGBKRZ IS NOT NULL\r\n\tORDER BY 1\r\n\r\n\tTRUNCATE TABLE TRN.RA_SAMPLES\r\n\r\n\tDECLARE \r\n\t\t@ID int = -1,\r\n\t\t@num_samples int,\r\n\t\t@GBKRZ nvarchar(24)\r\n\r\n\tWHILE 1=1\r\n\tBEGIN\r\n\t\tSELECT TOP 1 \r\n\t\t\t@ID = ID,\r\n\t\t\t@GBKRZ = GBKRZ,\r\n\t\t\t@num_samples = samples\r\n\t\tFROM\r\n\t\t\t#T\r\n\t\tWHERE\t\t\t\r\n\t\t\tID > @ID\r\n\t\tORDER BY \r\n\t\t\tID\r\n\r\n\t\tIF @@ROWCOUNT = 0 BREAK\r\n\r\n\t\tINSERT INTO TRN.RA_SAMPLES(RA_ID, GBKRZ)\r\n\t\tSELECT TOP (@num_samples) WROA_ID, @GBKRZ\r\n\t\tFROM\r\n\t\t\tDWH.MV_ROA_TO_ORG_T\r\n\t\tWHERE\r\n\t\t\tGBKRZ_USER = @GBKRZ AND\r\n\t\t\tIS_BBM = 'Y' AND\r\n\t\t\t[IS_CUA] = 1 AND\r\n\t\t\t[USE_FOR_SAMPLE] = 1 AND\r\n\t\t\t(is_br_certified IS NULL OR is_br_certified = 0) AND\r\n\t\t\tWRO_WO_FK <> 0 AND\r\n\t\t\t[PERS_CATEGORY] LIKE '%GID' AND\r\n\t\t\t([relevant_mover_rba] = 0 OR [relevant_mover_rba] IN (SELECT ID FROM IMP.CHECK_RBA_RULES WHERE isSample = 1)) AND\r\n\t\t\t([relevant_uad_mgr_rba] = 0 OR [relevant_uad_mgr_rba] IN (SELECT ID FROM IMP.CHECK_RBA_RULES WHERE isSample = 1))\r\n\t\tORDER BY NEWID()\r\n\tEND\r\nEND\r\nGO",
+  "inactive": false,
+  "use_existing": 0
+}

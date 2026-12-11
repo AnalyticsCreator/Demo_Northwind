@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.Missing Tables",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Missing Tables",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Missing Tables] AS\r\nSELECT \r\n\tTableName\r\n\t,LoadDate = MAX(CASE \r\n\t\t\tWHEN STATUS = 'finished'\r\n\t\t\t\tTHEN StartTime\r\n\t\t\tELSE NULL\r\n\t\t\tEND)\r\nFROM \r\n\tLOG.PACKAGE_RUN_LOG\r\nWHERE \r\n\tTableName LIKE '%IMP]%'\r\n\tAND RIGHT(TableName, 3) <> '_2]'\r\n\tAND TableName NOT IN (\r\n\t\t'[IMP].[MVIEW_WH_ALL_ASSIGNMENTS]'\r\n\t\t,'[IMP].[VIEW_WH_ACCOUNT_ATTRS]'\r\n\t\t,'[IMP].[WH_CCA_CUA]'\r\n\t\t,'[IMP].[WH_CCA_DEFINITION]'\r\n\t\t,'[IMP].[WH_CUA_DEFINITION]'\r\n\t\t,'[IMP].[WH_RISK_ASSIGNMENT]'\r\n\t\t,'[IMP].[C_LAC_BUSINESSROLES]'\r\n\t\t,'[IMP].[OLAP_Snapshots]'\r\n\t\t)\r\nGROUP BY \r\n\tTableName\r\nHAVING \r\n\tDATEDIFF(dd, MAX(CASE \r\n\t\t\t\tWHEN STATUS = 'finished'\r\n\t\t\t\t\tTHEN StartTime\r\n\t\t\t\tELSE NULL\r\n\t\t\t\tEND), GETDATE()) > 1",
+  "table_hash": "DWH.Missing Tables",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Missing Tables.MONITORING.MONITORING.Missing Tables",
+      "hashkeyParent": "DWH.Missing Tables",
+      "star_hash": "MONITORING",
+      "star_Transformation_Name": "Missing Tables",
+      "star_TransformationID_hash": "MONITORING.Missing Tables",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

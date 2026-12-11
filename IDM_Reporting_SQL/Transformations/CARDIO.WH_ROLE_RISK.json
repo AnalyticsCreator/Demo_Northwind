@@ -1,0 +1,23 @@
+{
+  "hashkey": "CARDIO.WH_ROLE_RISK",
+  "hashkeyParent": "CARDIO",
+  "transTypeID": 3,
+  "schema_Name": "CARDIO",
+  "transformation_Name": "WH_ROLE_RISK",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [CARDIO].[WH_ROLE_RISK] AS\r\nSELECT\r\n\tT1.[CREATED],\r\n\tT1.[DELETEDSINCE],\r\n\tT1.[ID],\r\n\tT1.[LASTMODIFIED],\r\n\tT1.[RISK_ID],\r\n\tT1.[ROLE_ASSIGNMENT_ID],\r\n\tT1.[TARGET_SYSTEM_ID]\r\nFROM\r\n\t[DWH].[WH_ROLE_RISK_CARDIO] T1",
+  "table_hash": "CARDIO.WH_ROLE_RISK",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.WH_ROLE_RISK_CARDIO",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

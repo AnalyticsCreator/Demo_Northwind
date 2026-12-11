@@ -1,0 +1,88 @@
+{
+  "hashkey": "MPEC",
+  "name": "MPEC",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.DIM_PORTALUSER_V",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_PORTALUSER_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.F_CUSTOMERPORTALS_V",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_CUSTOMERPORTALS_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.Organization Parent Application Owner",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Application Owner",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.Organization Parent MoR MPEC",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR MPEC",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.Organization Parent User MPEC",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User MPEC",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MPEC.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "MPEC",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

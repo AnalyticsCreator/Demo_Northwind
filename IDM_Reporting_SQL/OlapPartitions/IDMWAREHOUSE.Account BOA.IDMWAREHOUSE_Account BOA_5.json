@@ -1,0 +1,7 @@
+{
+  "hashkey": "IDMWAREHOUSE.Account BOA.IDMWAREHOUSE_Account BOA_5",
+  "table_hash": "IDMWAREHOUSE.Account BOA",
+  "name": "IDMWAREHOUSE_Account BOA_5",
+  "sql": "DECLARE\r\n\t@From bigint, \r\n\t@To bigint\r\nEXEC CFG.GET_OLAP_PARTITION_PARAMETER 'IDMWAREHOUSE', 'Account BOA', 5, @From OUT, @To OUT\r\nSELECT * FROM [IDMWAREHOUSE].[Account BOA] WHERE [SATZ_ID] > @From AND [SATZ_ID] <= @To OPTION(USE HINT('ENABLE_PARALLEL_PLAN_PREFERENCE'))",
+  "use_existing": 0
+}

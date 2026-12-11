@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_RQS_WorkflowActorType",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "DIM_RQS_WorkflowActorType",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[DIM_RQS_WorkflowActorType] AS\r\nSELECT\r\n\tT1.[SATZ_ID],\r\n\tT1.[workflow_actor],\r\n\tT1.[workflow_actor_original]\r\nFROM\r\n\t[DWH].[DIM_RQS_WorkflowActorType] T1",
+  "table_hash": "IDMWAREHOUSE.DIM_RQS_WorkflowActorType",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_RQS_WorkflowActorType",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

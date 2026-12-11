@@ -1,0 +1,9 @@
+{
+  "hashkey": "Change database collation",
+  "scriptTypeID": 1,
+  "script_Name": "Change database collation",
+  "seqNr": 1,
+  "script1": "ALTER DATABASE CURRENT COLLATE Latin1_General_CI_AS;",
+  "inactive": false,
+  "use_existing": 0
+}

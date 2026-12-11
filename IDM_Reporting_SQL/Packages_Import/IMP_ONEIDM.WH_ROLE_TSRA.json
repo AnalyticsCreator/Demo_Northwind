@@ -1,0 +1,30 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE_TSRA",
+  "hashkeyParent": "IMP_OneIDM_X2",
+  "table_hash": "IMP_ONEIDM.WH_ROLE_TSRA",
+  "source_hash": "OneIDM.dbo.v_WH_ROLE_TSRA",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ROLE_ID, ACCOUNT_ID, ROW_NUMBER() OVER (PARTITION BY ROLE_ID, ACCOUNT_ID ORDER BY ROLE_ID, ACCOUNT_ID) AS RN\r\n\tFROM IMP_ONEIDM.WH_ROLE_TSRA\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_TSRA.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_TSRA",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_TSRA.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_TSRA",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_TSRA.ROLE_ID.ROLE_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_TSRA",
+      "source_column_name": "ROLE_ID",
+      "table_column_name": "ROLE_ID"
+    }
+  ]
+}

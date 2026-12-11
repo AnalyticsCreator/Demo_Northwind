@@ -1,0 +1,84 @@
+{
+  "hashkey": "TRN.WH_ROLE_TSRA_AGG",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "WH_ROLE_TSRA_AGG",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [TRN].[WH_ROLE_TSRA_AGG] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[ACCOUNT_ID] = STRING_AGG([T2].[ACCOUNTID], ','),\r\n\t[ROLE_ID] = [T1].[ROLE_ID]\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ROLE_TSRA] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[WH_USER] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ACCOUNT_ID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\nGROUP BY\r\n\t\t[SNAPSHOTS].[SnapshotID],\r\n\t[T1].[ROLE_ID]",
+  "table_hash": "TRN.WH_ROLE_TSRA_AGG",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.WH_ROLE_TSRA_AGG.1",
+      "hashkeyParent": "TRN.WH_ROLE_TSRA_AGG",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ROLE_TSRA",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_TSRA_AGG.2",
+      "hashkeyParent": "TRN.WH_ROLE_TSRA_AGG",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.WH_ROLE_TSRA_AGG.ACCOUNT_ID.2",
+      "hashkeyParent": "TRN.WH_ROLE_TSRA_AGG",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ACCOUNTID",
+      "statement": "STRING_AGG(@this, ',')",
+      "isAggregate": true,
+      "description": "STRING_AGG([T2].[ACCOUNTID], ',')",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "TRN.WH_ROLE_TSRA_AGG.ROLE_ID.1",
+      "hashkeyParent": "TRN.WH_ROLE_TSRA_AGG",
+      "columnName": "ROLE_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ID",
+      "isAggregate": false,
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "TRN.WH_ROLE_TSRA_AGG.2.1",
+      "hashkeyParent": "TRN.WH_ROLE_TSRA_AGG",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_USER",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_TSRA",
+      "tableRef_Description": "FK_WH_ROLE_TSRA_WH_USER"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

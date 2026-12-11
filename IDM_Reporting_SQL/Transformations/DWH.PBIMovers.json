@@ -1,0 +1,122 @@
+{
+  "hashkey": "DWH.PBIMovers",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBIMovers",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBIMovers] AS\r\nSELECT\r\n\t[Move Type Text] = [T1].[Move Type Text],\r\n\t[AccountID] = [T1].[AccountID],\r\n\t[FK_ORGANIZAITON_FROM] = [T1].[FK_ORGANIZAITON_FROM],\r\n\t[FK_ORGANIZAITON_TO] = [T1].[FK_ORGANIZAITON_TO],\r\n\t[FK_ROLE] = [T1].[FK_ROLE],\r\n\t[FK_SNAPSHOT] = [T1].[FK_SNAPSHOT],\r\n\t[MoveType] = [T1].[MoveType],\r\n\t[System] = [T1].[System]\r\nFROM\r\n\t[PBI].[PBIMovers] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBIMovers",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBIMovers.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBIMovers",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBIMovers.AccountID.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "AccountID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AccountID",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.PBIMovers.FK_ORGANIZAITON_FROM.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "FK_ORGANIZAITON_FROM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANIZAITON_FROM",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.PBIMovers.FK_ORGANIZAITON_TO.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "FK_ORGANIZAITON_TO",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANIZAITON_TO",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.PBIMovers.FK_ROLE.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.PBIMovers.FK_SNAPSHOT.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 13,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.PBIMovers.Move Type Text.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "Move Type Text",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Move Type Text",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.PBIMovers.MoveType.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "MoveType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MoveType",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.PBIMovers.System.1",
+      "hashkeyParent": "DWH.PBIMovers",
+      "columnName": "System",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "System",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBIMovers.ANALYTICS.ANALYTICS.PBIMovers",
+      "hashkeyParent": "DWH.PBIMovers",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBIMovers",
+      "star_TransformationID_hash": "ANALYTICS.PBIMovers",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

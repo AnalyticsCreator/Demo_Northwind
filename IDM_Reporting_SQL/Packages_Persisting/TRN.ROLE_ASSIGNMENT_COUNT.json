@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.ROLE_ASSIGNMENT_COUNT",
+  "hashkeyParent": "PERS_TRN_RA_COUNT",
+  "package_hash": "PERS_TRN_RA_COUNT",
+  "transformation_hash": "TRN.ROLE_ASSIGNMENT_COUNT",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

@@ -1,0 +1,88 @@
+{
+  "hashkey": "IT-Role Catalog",
+  "name": "IT-Role Catalog",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.F_ROLES",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ROLES",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.Organization Parent Application Owner",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Application Owner",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.Organization Parent MoR RC",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR RC",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.Snapshot",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.Snapshot2Hash",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Hash",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role Catalog.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "IT-Role Catalog",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

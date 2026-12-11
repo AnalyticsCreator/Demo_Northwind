@@ -1,0 +1,756 @@
+{
+  "hashkey": "IDM Reporting Template Unified",
+  "configType": 4,
+  "depAllowDataLoss": false,
+  "depAllowIncompatiblePlatform": true,
+  "depTestCases": false,
+  "depAllowLayersInOtherDB": false,
+  "depBackupDatabaseBeforeChanges": false,
+  "depBlockWhenDriftDetected": false,
+  "depDACPAC": true,
+  "depDeployDatabaseInSingleUserMode": false,
+  "depDirectory": "C:\\AnalyticsCreator\\Deploy",
+  "depDropObjectsNotInSource": true,
+  "depDWH": false,
+  "depPackageType": 2019,
+  "depPowerBI": false,
+  "depQlik": false,
+  "depSSISConfiguration": false,
+  "depTableau": false,
+  "dwhAzureAD": false,
+  "dwhdb": "master",
+  "dwhIntegratedSecurity": true,
+  "dwhPassword": "",
+  "dwhServer": "localhost",
+  "dwhTrustServerCertificate": true,
+  "dwhUser": "",
+  "envVar": "ACR_ENV",
+  "name": "IDM Reporting Template Unified",
+  "olapCompability": "2012",
+  "olapCreateCube": false,
+  "olapCurrentUser": false,
+  "olapdb": "",
+  "olapPassword": "",
+  "olapProcess": false,
+  "olapServer": "",
+  "olapServiceAccount": false,
+  "olapUsePartitions": false,
+  "olapUsePerspectives": false,
+  "olapUser": "",
+  "olapxmla": false,
+  "setEnvVar": false,
+  "sqlCompability": 2017,
+  "tabCompability": "2019",
+  "tabCreateCube": false,
+  "tabCurrentUser": true,
+  "tabdb": "IDM_Reporting_Test",
+  "tabModel": "IDM_Reporting_Test",
+  "tabPassword": "",
+  "tabProcess": false,
+  "tabServer": "localhost",
+  "tabServiceAccount": false,
+  "tabUsePartitions": true,
+  "tabUsePerspectives": true,
+  "tabUser": "",
+  "tabxmla": true,
+  "useProjectReference": true,
+  "tabConnectorName": "DB_IDM_Reporting_SQL",
+  "use_existing": 0,
+  "iDeploymentPackages": [
+    {
+      "hashkey": "IDM Reporting Template Unified.ANALYTICS_GetMovers",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "ANALYTICS_GetMovers",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.CHECK_P_IMPORT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "CHECK_P_IMPORT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_CARDIO",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_CARDIO",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_CARDIO_FINISH_LOG",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_CARDIO_FINISH_LOG",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_CARDIO_START_LOG",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_CARDIO_START_LOG",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_MA",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_MA",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_MA_FINISH",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_MA_FINISH",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_MA_START",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_MA_START",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_REDUNDANT_ASSIGNMENTS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_REDUNDANT_ASSIGNMENTS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_REDUNDANT_ASSIGNMENTS_FINISH",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_REDUNDANT_ASSIGNMENTS_FINISH",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.EXPORT_REDUNDANT_ASSIGNMENTS_START",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "EXPORT_REDUNDANT_ASSIGNMENTS_START",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.FILESHARE_SAMPLES",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "FILESHARE_SAMPLES",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.FILL_BR_FACT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "FILL_BR_FACT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.GET_RA_SAMPLES",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "GET_RA_SAMPLES",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_BMR",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_BMR",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_CARDIO",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_CARDIO",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_CMS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_CMS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_KPI",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_KPI",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_LOCATIONS1",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_LOCATIONS1",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_MPEC",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_MPEC",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_OLAP_STATISTICS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_OLAP_STATISTICS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_OneIDM_GROUP",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_OneIDM_GROUP",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_OneIDM_RQS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_OneIDM_RQS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_OneIDM_X1",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_OneIDM_X1",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_ROLE_MOR",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_ROLE_MOR",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_STAGE2",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_STAGE2",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WHDB1",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WHDB1",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WHDB2",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WHDB2",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WHDB_RA",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WHDB_RA",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WHDB_ROLE_RISK",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WHDB_ROLE_RISK",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WH_GROUP_PARENTS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WH_GROUP_PARENTS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WH_ROLE",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WH_ROLE",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.HIST_WH_ROLE_TO_AD",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "HIST_WH_ROLE_TO_AD",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_Business Roles1",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_Business Roles1",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_CARDIO",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_CARDIO",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_CARDIO_DATE",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_CARDIO_DATE",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_CMS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_CMS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OLAP",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OLAP",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OLAP_STATISTICS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OLAP_STATISTICS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_BR",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_BR",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_GROUP",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_GROUP",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_OldRQS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_OldRQS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_RA",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_RA",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_RQS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_RQS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_X1",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_X1",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_X2",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_X2",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.IMP_OneIDM_X3",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "IMP_OneIDM_X3",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_BOA_ROLE_ORG_LEVEL",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_BOA_ROLE_ORG_LEVEL",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_BR_RA_COUNT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_BR_RA_COUNT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_BR_TO_RISK",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_BR_TO_RISK",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_BR_TO_ROLE_RISK",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_BR_TO_ROLE_RISK",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_CONSISTENCY_LOG",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_CONSISTENCY_LOG",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_DIM_BR_TO_RA",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_DIM_BR_TO_RA",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_DWH_LAST_ORG_CHANGE",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_DWH_LAST_ORG_CHANGE",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_DWH_ORG",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_DWH_ORG",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_DWH_ORG_BOA_PIVOT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_DWH_ORG_BOA_PIVOT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_DWH_REPORTS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_DWH_REPORTS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_DWH_ROLE",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_DWH_ROLE",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_FACT_KPI_MANAGER_BR",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_FACT_KPI_MANAGER_BR",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_IMP_ROLE",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_IMP_ROLE",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_KPI_MANAGER",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_KPI_MANAGER",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_KPI_ORG_BR_V",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_KPI_ORG_BR_V",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_MOVER_RA_28_T",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_MOVER_RA_28_T",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_MV_ROA_TO_ORG",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_MV_ROA_TO_ORG",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ORG_ARM_AND_DEPUTY",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ORG_ARM_AND_DEPUTY",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ORG_MGR_AND_DEPUTY",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ORG_MGR_AND_DEPUTY",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_RA_CHANGES",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_RA_CHANGES",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_RA_FILESHARE_CLEAN",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_RA_FILESHARE_CLEAN",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_RA_TO_RQS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_RA_TO_RQS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ROLES_IN_AD",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ROLES_IN_AD",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ROLE_ASSIGNMENT_CREATION",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ROLE_ASSIGNMENT_CREATION",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ROLE_EXCLUDE_FROM_BR",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ROLE_EXCLUDE_FROM_BR",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_ROLE_EXCLUDE_FROM_CHECK",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_ROLE_EXCLUDE_FROM_CHECK",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_RQS_ACCOUNT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_RQS_ACCOUNT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_Redundant_Assignments",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_Redundant_Assignments",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_SNAPSHOT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_SNAPSHOT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_BR_RA_TO_RA",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_BR_RA_TO_RA",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_CADRIO_LAST_DATE",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_CADRIO_LAST_DATE",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_KPI_ORG_V2",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_KPI_ORG_V2",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_RA_COUNT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_RA_COUNT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_RBA_STATISTICS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_RBA_STATISTICS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_ROLE_REALNAME",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_ROLE_REALNAME",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_ROLE_TO_AD",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_ROLE_TO_AD",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_ROLE_URL",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_ROLE_URL",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_RQS_ALONE_REQUESTS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_RQS_ALONE_REQUESTS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_RQS_COMBINED_STATUS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_RQS_COMBINED_STATUS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_TRN_TARGET_SYSTEM",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_TRN_TARGET_SYSTEM",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_USERS_Disabled",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_USERS_Disabled",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_USER_ACCOUNT",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_USER_ACCOUNT",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_USER_NUM_DAYS_UNTIL_READY",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_USER_NUM_DAYS_UNTIL_READY",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.PERS_WH_ROLE_ASSIGNMENT_ROLES_T",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "PERS_WH_ROLE_ASSIGNMENT_ROLES_T",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.SET_RBA_RULES",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "SET_RBA_RULES",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.SSAS_Performance",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "SSAS_Performance",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.TRN_LOAD_RISK_AFTER_APPROVAL",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "TRN_LOAD_RISK_AFTER_APPROVAL",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.WH_GROUP_PARENTS",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "WH_GROUP_PARENTS",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified.Workflow productive",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "package_hash": "Workflow productive",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "adf": false
+    }
+  ],
+  "iDeploymentVariables": [
+    {
+      "hashkey": "IDM Reporting Template Unified..$(DB_IDM_REP2_ANALYTICS_DB)",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "variableName": "$(DB_IDM_REP2_ANALYTICS_DB)",
+      "variableValue": "DB_IDM_REP2_ANALYTICS_Q"
+    },
+    {
+      "hashkey": "IDM Reporting Template Unified..$(DB_IDM_REP2_ANALYTICS_SRV)",
+      "hashkeyParent": "IDM Reporting Template Unified",
+      "deployment_hash": "IDM Reporting Template Unified",
+      "variableName": "$(DB_IDM_REP2_ANALYTICS_SRV)",
+      "variableValue": "SI0VSQL92"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+  "hashkeyParent": "EXPORT_CARDIO",
+  "table_hash": "CARDIO.WH_ROLE_RISK",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"RBW_CARDIO_EXTERNAL\".\"WH_ROLE_RISK_2\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.CREATED.CREATED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.DELETEDSINCE.DELETEDSINCE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "DELETEDSINCE",
+      "table_column_name": "DELETEDSINCE"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.ID.ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.LASTMODIFIED.LASTMODIFIED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "LASTMODIFIED",
+      "table_column_name": "LASTMODIFIED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.RISK_ID.RISK_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "RISK_ID",
+      "table_column_name": "RISK_ID"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.ROLE_ASSIGNMENT_ID.ROLE_ASSIGNMENT_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "ROLE_ASSIGNMENT_ID",
+      "table_column_name": "ROLE_ASSIGNMENT_ID"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_ROLE_RISK_2.EXPORT_CARDIO",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    }
+  ]
+}

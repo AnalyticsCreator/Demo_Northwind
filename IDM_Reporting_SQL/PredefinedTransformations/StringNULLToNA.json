@@ -1,0 +1,7 @@
+{
+  "hashkey": "StringNULLToNA",
+  "name": "StringNULLToNA",
+  "checkStatement": "SrcType IN ('varchar', 'nvarchar', 'char', 'nchar')",
+  "transStatement": "'ISNULL(' + Column_Name + ', '''')'",
+  "use_existing": 0
+}

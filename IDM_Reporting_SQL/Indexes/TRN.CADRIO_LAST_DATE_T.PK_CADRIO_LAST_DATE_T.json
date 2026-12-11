@@ -1,0 +1,29 @@
+{
+  "hashkey": "TRN.CADRIO_LAST_DATE_T.PK_CADRIO_LAST_DATE_T",
+  "table_hash": "TRN.CADRIO_LAST_DATE_T",
+  "index_Name": "PK_CADRIO_LAST_DATE_T",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": true,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "CADRIO_LAST_DATE_T.PK_CADRIO_LAST_DATE_T.1",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE_T.PK_CADRIO_LAST_DATE_T",
+      "column_Name": "ORG_ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "CADRIO_LAST_DATE_T.PK_CADRIO_LAST_DATE_T.2",
+      "hashkeyParent": "TRN.CADRIO_LAST_DATE_T.PK_CADRIO_LAST_DATE_T",
+      "column_Name": "FK_SNAPSHOT",
+      "ordinal_Position": 2,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

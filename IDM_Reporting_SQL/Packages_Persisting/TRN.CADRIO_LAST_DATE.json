@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.CADRIO_LAST_DATE",
+  "hashkeyParent": "PERS_TRN_CADRIO_LAST_DATE",
+  "package_hash": "PERS_TRN_CADRIO_LAST_DATE",
+  "transformation_hash": "TRN.CADRIO_LAST_DATE",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

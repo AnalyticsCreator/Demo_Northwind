@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Comparison ResOw",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Comparison ResOw",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Comparison ResOw] AS\r\nSELECT\r\n\tT1.[SATZ_ID],\r\n\tT1.[text]\r\nFROM\r\n\t[DWH].[Comparison ResOw] T1",
+  "table_hash": "IDMWAREHOUSE.Comparison ResOw",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.Comparison ResOw",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

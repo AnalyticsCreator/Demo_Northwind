@@ -1,0 +1,7 @@
+{
+  "hashkey": "MAXBIT",
+  "macroName": "MAXBIT",
+  "languageID": 2,
+  "statement": "@2BIT(MAX(:1 + 0))",
+  "use_existing": 0
+}

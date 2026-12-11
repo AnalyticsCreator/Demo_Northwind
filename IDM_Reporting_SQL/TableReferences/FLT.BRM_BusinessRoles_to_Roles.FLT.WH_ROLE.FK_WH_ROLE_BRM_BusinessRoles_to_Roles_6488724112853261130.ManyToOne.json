@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.BRM_BusinessRoles_to_Roles.FLT.WH_ROLE.FK_WH_ROLE_BRM_BusinessRoles_to_Roles_6488724112853261130.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.BRM_BusinessRoles_to_Roles",
+  "table2_hash": "FLT.WH_ROLE",
+  "description": "FK_WH_ROLE_BRM_BusinessRoles_to_Roles_6488724112853261130",
+  "parentDescription": "FK_WH_ROLE_BRM_BusinessRoles_to_Roles_6488724112853261130",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.BRM_BusinessRoles_to_Roles.FLT.WH_ROLE.FK_WH_ROLE_BRM_BusinessRoles_to_Roles_6488724112853261130.ROLE_ID.ID",
+      "hashkeyParent": "FLT.BRM_BusinessRoles_to_Roles.FLT.WH_ROLE.FK_WH_ROLE_BRM_BusinessRoles_to_Roles_6488724112853261130.ManyToOne",
+      "column_Name1": "ROLE_ID",
+      "column_Name2": "ID"
+    }
+  ]
+}

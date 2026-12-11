@@ -1,0 +1,56 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 2,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_ACCOUNT_ATTRS",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": true,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS.ID",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS",
+      "column_Name": "ID",
+      "typeID": 134,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS.KEY",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS",
+      "column_Name": "KEY",
+      "typeID": 120,
+      "character_Maximum_Length": 128,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 2,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS.VALUE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS",
+      "column_Name": "VALUE",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS.XDateUpdated",
+      "hashkeyParent": "OneIDM.dbo.v_WH_ACCOUNT_ATTRS",
+      "column_Name": "XDateUpdated",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

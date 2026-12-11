@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_RQS.FLT.WH_USER.FK_WH_RQS_WH_USER_APPROVER.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_RQS",
+  "table2_hash": "FLT.WH_USER",
+  "description": "FK_WH_RQS_WH_USER_APPROVER",
+  "parentDescription": "FK_WH_RQS_WH_USER_APPROVER",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_RQS.FLT.WH_USER.FK_WH_RQS_WH_USER_APPROVER.Approver.ACCOUNTID",
+      "hashkeyParent": "FLT.WH_RQS.FLT.WH_USER.FK_WH_RQS_WH_USER_APPROVER.ManyToOne",
+      "column_Name1": "Approver",
+      "column_Name2": "ACCOUNTID"
+    }
+  ]
+}

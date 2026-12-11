@@ -1,0 +1,20 @@
+{
+  "hashkey": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.IDMWAREHOUSE.DIM_ITSPManagedGroups.FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_DIM_ITSPManagedGroups_FK_ITSPManagedGroups_6099210054294654787.ManyToMany",
+  "cardinalityTypeID": 5,
+  "joinTypeID": 2,
+  "table1_hash": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+  "table2_hash": "IDMWAREHOUSE.DIM_ITSPManagedGroups",
+  "description": "FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_DIM_ITSPManagedGroups_FK_ITSPManagedGroups_6099210054294654787",
+  "parentDescription": "FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_DIM_ITSPManagedGroups_FK_ITSPManagedGroups",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.IDMWAREHOUSE.DIM_ITSPManagedGroups.FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_DIM_ITSPManagedGroups_FK_ITSPManagedGroups_6099210054294654787.FK_ITSPManagedGroups.FK_ROLE",
+      "hashkeyParent": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.IDMWAREHOUSE.DIM_ITSPManagedGroups.FK_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_DIM_ITSPManagedGroups_FK_ITSPManagedGroups_6099210054294654787.ManyToMany",
+      "column_Name1": "FK_ITSPManagedGroups",
+      "column_Name2": "FK_ROLE"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "hashkey": "HIST_WHDB_RA.HIST_WHDB2",
+  "package_hash": "HIST_WHDB_RA",
+  "childPackage_hash": "HIST_WHDB2",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 1,
+  "exclude": false,
+  "use_existing": 0
+}

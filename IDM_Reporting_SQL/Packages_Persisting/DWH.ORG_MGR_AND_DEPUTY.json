@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.ORG_MGR_AND_DEPUTY",
+  "hashkeyParent": "PERS_ORG_MGR_AND_DEPUTY",
+  "package_hash": "PERS_ORG_MGR_AND_DEPUTY",
+  "transformation_hash": "DWH.ORG_MGR_AND_DEPUTY",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

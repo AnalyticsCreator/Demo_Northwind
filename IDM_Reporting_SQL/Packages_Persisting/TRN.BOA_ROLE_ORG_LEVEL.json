@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.BOA_ROLE_ORG_LEVEL",
+  "hashkeyParent": "PERS_BOA_ROLE_ORG_LEVEL",
+  "package_hash": "PERS_BOA_ROLE_ORG_LEVEL",
+  "transformation_hash": "TRN.BOA_ROLE_ORG_LEVEL",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

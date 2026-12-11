@@ -1,0 +1,33 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT_ID",
+  "hashkeyParent": "IMP_ONEIDM",
+  "tableTypeID": 11,
+  "schema_Name": "IMP_ONEIDM",
+  "table_Name": "WH_ROLE_ASSIGNMENT_ID",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT_ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_ASSIGNMENT_ID",
+      "column_Name": "ID",
+      "typeID": 133,
+      "character_Maximum_Length": 16,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

@@ -1,0 +1,84 @@
+{
+  "hashkey": "TRN.TARGET_SYSTEM_WITH_OWNER",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "TARGET_SYSTEM_WITH_OWNER",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [TRN].[TARGET_SYSTEM_WITH_OWNER] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[TARGETSYSTEM_ID] = [T1].[TARGETSYSTEM_ID],\r\n\t[cnt] = COUNT(*)\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_TARGET_SYSTEM_APP_OWNER] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tINNER JOIN [FLT].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\t[T2].[ORGID] = T1.[APPLICATION_OWNER_ORGID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\nGROUP BY\r\n\t\t[SNAPSHOTS].[SnapshotID],\r\n\t[T1].[TARGETSYSTEM_ID]",
+  "persistTable_Name": "TARGET_SYSTEM_WITH_OWNER_T",
+  "persistPackage_Name": "PERS_TRN_TARGET_SYSTEM",
+  "table_hash": "TRN.TARGET_SYSTEM_WITH_OWNER",
+  "persistTable_hash": "TRN.TARGET_SYSTEM_WITH_OWNER_T",
+  "persistPackage_hash": "PERS_TRN_TARGET_SYSTEM",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_WITH_OWNER.1",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_WITH_OWNER",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_WITH_OWNER.2",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_WITH_OWNER",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_WITH_OWNER.TARGETSYSTEM_ID.1",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_WITH_OWNER",
+      "columnName": "TARGETSYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGETSYSTEM_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(38), [T1].[TARGETSYSTEM_ID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_WITH_OWNER.cnt",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_WITH_OWNER",
+      "columnName": "cnt",
+      "statement": "COUNT(*)",
+      "isAggregate": true,
+      "description": "COUNT(*)",
+      "sequenceNumber": 2
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_WITH_OWNER.2.1",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_WITH_OWNER",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_TARGET_SYSTEM_APP_OWNER",
+      "tableRef_Description": "FK_WH_TARGET_SYSTEM_APP_OWNER_WH_ORGANIZATION_2638560014220666460"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

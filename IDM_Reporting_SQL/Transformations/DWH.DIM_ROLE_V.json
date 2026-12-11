@@ -1,0 +1,655 @@
+{
+  "hashkey": "DWH.DIM_ROLE_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ROLE_V",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ROLE_V] AS\r\nSELECT\r\n\t[CREATED] = CONVERT(date, [T1].[CREATED]),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[DELETEDSINCE] = CONVERT(date, [T1].[DELETEDSINCE]),\r\n\t[DESCRIPTION_LONG_EN] = LEFT([T1].[DESCRIPTION_LONG_EN], 3500),\r\n\t[DESCRIPTION_LONG_LOCAL] = LEFT([T1].[DESCRIPTION_LONG_LOCAL], 3500),\r\n\t[DESCRIPTION_SHORT_EN] = LEFT([T1].[DESCRIPTION_SHORT_EN], 1400),\r\n\t[DESCRIPTION_SHORT_LOCAL] = LEFT([T1].[DESCRIPTION_SHORT_LOCAL], 1400),\r\n\t[ID] = RTRIM(LTRIM(ISNULL([T1].[ID], ''))),\r\n\t[ISADA] = ISNULL([T1].[ISADA], 0),\r\n\t[ISCAA] = ISNULL([T1].[ISCAA], 0),\r\n\t[ISCCA] = ISNULL([T1].[ISCCA], 0),\r\n\t[ISCUA] = ISNULL([T1].[ISCUA], 0),\r\n\t[ISSEA] = ISNULL([T1].[ISSEA], 0),\r\n\t[LASTMODIFIED] = CONVERT(date, [T1].[LASTMODIFIED]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = RTRIM(LTRIM(ISNULL([T1].[TARGET_SYSTEM_ID], ''))),\r\n\t[TECHNICALNAME] = LEFT([T1].[TECHNICALNAME], 160),\r\n\t[WORKFLOWTYPE] = 'Workflow ' + [T1].[WORKFLOWTYPE],\r\n\t[is_in_idm_catalog] = ISNULL([T1].[is_in_idm_catalog], 0),\r\n\t[Url1] = RTRIM(LTRIM(ISNULL([T3].[URL], ''))),\r\n\t[ROLE_REALNAME] = LEFT([T2].[ROLE_REALNAME], 200),\r\n\t[role_name_short] = LEFT([T1].[TECHNICALNAME], 20),\r\n\t[workflow_number] = RTRIM(LTRIM(ISNULL([T1].[WORKFLOWTYPE], ''))),\r\n\t[is_oneidm] = ISNULL([T1].[is_oneidm], 0),\r\n\t[ad_group_managed_by] = CASE [T1].[GroupManagedBy]\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'AIM-FS' THEN 'AIM-FS'\r\nWHEN '' THEN '(not available)'\r\nWHEN 'Loc' THEN 'Loc'\r\nWHEN 'WOM' THEN 'Managed via COMPAS'\r\nWHEN 'WOMEmp' THEN 'Managed via COMPAS (distribution list)'\r\nWHEN 'IdM' THEN 'IdM'\r\nELSE NULL END ,\r\n\t[DISTINGUISHNAME] = RTRIM(LTRIM(ISNULL([T1].[DISTINGUISHNAME], ''))),\r\n\t[is_fileshare] = CASE WHEN T4.TECHNICALNAME = 'BCD' OR T4.TECHNICALNAME = 'Fileshare' THEN 1 ELSE 0 END,\r\n\t[MPA-AR] = RTRIM(LTRIM(ISNULL([T5].[ACCOUNT_ID], ''))),\r\n\t[KEYWORDS] = RTRIM(LTRIM(ISNULL([T1].[KEYWORDS], ''))),\r\n\t[ISORDERABLE] = [T1].[ISORDERABLE],\r\n\t[ASC] = [T1].[ASC],\r\n\t[CSC] = [T1].[CSC],\r\n\t[ISC] = [T1].[ISC],\r\n\t[excluded_recert_mgr_rba] = NULL,\r\n\t[excluded_recert_mor_rba] = NULL,\r\n\t[excluded_recert_mover_rba] = NULL,\r\n\t[excluded_recert_mgr] = NULL,\r\n\t[excluded_recert_mor] = NULL,\r\n\t[excluded_recert_mover_mgr] = NULL,\r\n\t[excluded_recert_mover_mor] = NULL\r\nFROM\r\n\t[FLT].[WH_ROLE] [T1] (NOLOCK)\r\n\tLEFT JOIN [TRN].[ROLE_REALNAME_T] [T2] (NOLOCK) ON \r\n\t\tT2.ROLE_ID = T1.ID\r\n\tLEFT JOIN [TRN].[ROLE_URL_T] [T3] (NOLOCK) ON \r\n\t\tT3.SATZ_ID = T1.SATZ_ID\r\n\tLEFT JOIN [FLT].[WH_TARGET_SYSTEM] [T4] (NOLOCK) ON \r\n\t\t[T4].[ID] = T1.[TARGET_SYSTEM_ID] AND \r\n\t\t[T4].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [TRN].[WH_ROLE_TSRA_AGG] [T5] (NOLOCK) ON \r\n\t\tT5.ROLE_ID = T1.ID AND \r\nT5.FK_SNAPSHOT = 1\r\n\tLEFT JOIN [FLT].[WH_ROLE_MOR] [T6] (NOLOCK) ON \r\n\t\t[T6].[ID] = T1.[ID] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T6].[DAT_VON_HIST] AND [T6].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T7] (NOLOCK) ON \r\n\t\t[T7].[ORGID] = T6.[MASTER_OF_ROLE_ORGID] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T7].[DAT_VON_HIST] AND [T7].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[ROLE_EXCLUDE_FROM_CHECK] [T8] (NOLOCK) ON \r\n\t\tT8.ROLE_NAME = T1.TECHNICALNAME AND\r\nISNULL(T8.MOR, T7.DEPARTMENT) = T7.DEPARTMENT AND\r\nISNULL(T8.APPLICATION, T4.TECHNICALNAME) = T4.TECHNICALNAME AND\r\nT1.DAT_BIS_HIST BETWEEN T8.ValidFrom AND T8.ValidTo\r\n\tLEFT JOIN [STG].[BRM_BusinessRole] [T9] (NOLOCK) ON \r\n\t\tT4.[TECHNICALNAME] IN ('Business Role', 'Business Roles') AND\r\nT9.[ID] = T1.[TECHNICALNAME] AND \r\n\t\t[T9].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[CREATED] = CONVERT(date, NULL),\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[DELETEDSINCE] = CONVERT(date, NULL),\r\n\t[DESCRIPTION_LONG_EN] = NULL,\r\n\t[DESCRIPTION_LONG_LOCAL] = NULL,\r\n\t[DESCRIPTION_SHORT_EN] = '(unavailable IT-Role - missing IT-Role-Catalog)',\r\n\t[DESCRIPTION_SHORT_LOCAL] = NULL,\r\n\t[ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ISADA] = ISNULL(NULL, 0),\r\n\t[ISCAA] = ISNULL(NULL, 0),\r\n\t[ISCCA] = ISNULL(NULL, 0),\r\n\t[ISCUA] = ISNULL(NULL, 0),\r\n\t[ISSEA] = ISNULL(NULL, 0),\r\n\t[LASTMODIFIED] = CONVERT(date, NULL),\r\n\t[SATZ_ID] = 0,\r\n\t[TARGET_SYSTEM_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[TECHNICALNAME] = '(unavailable IT-Role - missing IT-Role-Catalog)',\r\n\t[WORKFLOWTYPE] = '(unavailable IT-Role - missing IT-Role-Catalog)',\r\n\t[is_in_idm_catalog] = ISNULL(NULL, 0),\r\n\t[Url1] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ROLE_REALNAME] = NULL,\r\n\t[role_name_short] = NULL,\r\n\t[workflow_number] = RTRIM(LTRIM(ISNULL('(unavailable Workflow Type)', ''))),\r\n\t[is_oneidm] = ISNULL(NULL, 0),\r\n\t[ad_group_managed_by] = NULL,\r\n\t[DISTINGUISHNAME] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[is_fileshare] = 0,\r\n\t[MPA-AR] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[KEYWORDS] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ISORDERABLE] = NULL,\r\n\t[ASC] = NULL,\r\n\t[CSC] = NULL,\r\n\t[ISC] = NULL,\r\n\t[excluded_recert_mgr_rba] = 0,\r\n\t[excluded_recert_mor_rba] = NULL,\r\n\t[excluded_recert_mover_rba] = NULL,\r\n\t[excluded_recert_mgr] = NULL,\r\n\t[excluded_recert_mor] = NULL,\r\n\t[excluded_recert_mover_mgr] = NULL,\r\n\t[excluded_recert_mover_mor] = NULL",
+  "persistTable_Name": "DIM_ROLE_T",
+  "persistPackage_Name": "PERS_DWH_ROLE",
+  "table_hash": "DWH.DIM_ROLE_V",
+  "persistTable_hash": "DWH.DIM_ROLE_T",
+  "persistPackage_hash": "PERS_DWH_ROLE",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_ROLE_V.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.2",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 2,
+      "table_hash": "TRN.ROLE_REALNAME_T",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.ROLE_ID = T1.ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.3",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 3,
+      "table_hash": "TRN.ROLE_URL_T",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T3.SATZ_ID = T1.SATZ_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.4",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T4",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.5",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 5,
+      "table_hash": "TRN.WH_ROLE_TSRA_AGG",
+      "tableAlias": "T5",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "filter_Statement": "T5.ROLE_ID = T1.ID AND \r\nT5.FK_SNAPSHOT = 1",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.6",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 6,
+      "table_hash": "FLT.WH_ROLE_MOR",
+      "tableAlias": "T6",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.7",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 7,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T7",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.8",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 8,
+      "table_hash": "FLT.ROLE_EXCLUDE_FROM_CHECK",
+      "tableAlias": "T8",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T8.ROLE_NAME = T1.TECHNICALNAME AND\r\nISNULL(T8.MOR, T7.DEPARTMENT) = T7.DEPARTMENT AND\r\nISNULL(T8.APPLICATION, T4.TECHNICALNAME) = T4.TECHNICALNAME AND\r\nT1.DAT_BIS_HIST BETWEEN T8.ValidFrom AND T8.ValidTo",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.9",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "sequenceNumber": 9,
+      "table_hash": "STG.BRM_BusinessRole",
+      "tableAlias": "T9",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T4.[TECHNICALNAME] IN ('Business Role', 'Business Roles') AND\r\nT9.[ID] = T1.[TECHNICALNAME]",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ASC.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASC",
+      "statement": "@this",
+      "isAggregate": false,
+      "description": "[T1].[ASC]",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.CREATED.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.CSC.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CSC",
+      "statement": "@this",
+      "isAggregate": false,
+      "description": "[T1].[CSC]",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_ROLE: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_ROLE: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DESCRIPTION_LONG_EN.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_EN",
+      "statement": "LEFT(@this, 3500)",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_LONG_EN], 3500)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DESCRIPTION_LONG_LOCAL.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_LOCAL",
+      "statement": "LEFT(@this, 3500)",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_LONG_LOCAL], 3500)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "statement": "LEFT(@this, 1400)",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "description": "LEFT([T1].[DESCRIPTION_SHORT_EN], 1400)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "statement": "LEFT(@this, 1400)",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_SHORT_LOCAL], 1400)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DISTINGUISHNAME.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "DISTINGUISHNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISTINGUISHNAME",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ID.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 9,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISADA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISADA",
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISC.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISC",
+      "statement": "@this",
+      "isAggregate": false,
+      "description": "[T1].[ISC]",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISCAA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCAA",
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISCCA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISCUA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCUA",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISORDERABLE.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISORDERABLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISORDERABLE",
+      "statement": "@this",
+      "isAggregate": false,
+      "description": "[T1].[ISORDERABLE]",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ISSEA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISSEA",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.KEYWORDS.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "KEYWORDS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KEYWORDS",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.MPA-AR.5",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "MPA-AR",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "description": "STRING_AGG([T2].[ACCOUNTID], ',')",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ROLE_REALNAME.2",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ROLE_REALNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ROLE_REALNAME",
+      "statement": "LEFT(@this, 200)",
+      "isAggregate": false,
+      "description": "MAX([T2].[ROLE_REALNAME])",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ROLE: Surrogate key",
+      "sequenceNumber": 17,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.TECHNICALNAME.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "statement": "LEFT(@this, 160)",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "description": "LEFT([T1].[TECHNICALNAME], 160)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.Url1.3",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "Url1",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "URL",
+      "statement": "",
+      "isAggregate": false,
+      "description": "dbo.GetFirstUrl([T1].[DESCRIPTION_LONG_EN])",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.WORKFLOWTYPE.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "statement": "'Workflow ' + @this",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "description": "CONVERT(varchar(10), [T1].[WORKFLOWTYPE])",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.ad_group_managed_by.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "ad_group_managed_by",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GroupManagedBy",
+      "statement": "CASE @this\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'AIM-FS' THEN 'AIM-FS'\r\nWHEN '' THEN '(not available)'\r\nWHEN 'Loc' THEN 'Loc'\r\nWHEN 'WOM' THEN 'Managed via COMPAS'\r\nWHEN 'WOMEmp' THEN 'Managed via COMPAS (distribution list)'\r\nWHEN 'IdM' THEN 'IdM'\r\nELSE NULL END ",
+      "isAggregate": false,
+      "description": "CASE [T1].[GroupManagedBy]\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'AIM-FS' THEN 'AIM-FS'\r\nWHEN '' THEN '(not available)'\r\nWHEN 'Loc' THEN 'Loc'\r\nWHEN 'WOM' THEN 'Managed via COMPAS'\r\nWHEN 'WOMEmp' THEN 'Managed via COMPAS (distribution list)'\r\nWHEN 'IdM' THEN 'IdM'\r\nELSE NULL END ",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mgr",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mgr",
+      "isAggregate": false,
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mgr_rba",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mgr_rba",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "CASE WHEN T8.SATZ_ID IS NULL then 0 ELSE 1 END",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mor",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mor",
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mor_rba",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mor_rba",
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mover_mgr",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mover_mgr",
+      "isAggregate": false,
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mover_mor",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mover_mor",
+      "isAggregate": false,
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.excluded_recert_mover_rba",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "excluded_recert_mover_rba",
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.is_fileshare",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "is_fileshare",
+      "statement": "CASE WHEN T4.TECHNICALNAME = 'BCD' OR T4.TECHNICALNAME = 'Fileshare' THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "CASE WHEN T4.SATZ_ID IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.is_in_idm_catalog.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_in_idm_catalog",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.is_oneidm.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.role_name_short.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "role_name_short",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "statement": "LEFT(@this, 20)",
+      "isAggregate": false,
+      "description": "LEFT([T1].[TECHNICALNAME], 35)",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.workflow_number.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "columnName": "workflow_number",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "isAggregate": false,
+      "defaultValue": "'(unavailable Workflow Type)'",
+      "sequenceNumber": 26
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.DIM_ROLE_V.4.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "transTable1_SequenceNumber": 4,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableRef_Table2_hash": "FLT.WH_ROLE",
+      "tableRef_Description": "FK_WH_TARGET_SYSTEM_WH_ROLE_6139589469203131394"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.6.1",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "transTable1_SequenceNumber": 6,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ROLE_MOR",
+      "tableRef_Table2_hash": "FLT.WH_ROLE",
+      "tableRef_Description": "FK_WH_ROLE_WH_ROLE_MOR_1507011988856652234"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.7.6",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "transTable1_SequenceNumber": 7,
+      "transTable2_SequenceNumber": 6,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_MOR",
+      "tableRef_Description": "FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199"
+    }
+  ],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_ROLE_V.Anonymization",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.NumberNULLToZero",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.Trim",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_V.XmlToString",
+      "hashkeyParent": "DWH.DIM_ROLE_V",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

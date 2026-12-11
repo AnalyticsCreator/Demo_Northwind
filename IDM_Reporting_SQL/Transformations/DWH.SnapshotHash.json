@@ -1,0 +1,36 @@
+{
+  "hashkey": "DWH.SnapshotHash",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "SnapshotHash",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[SnapshotHash] AS\r\nSELECT  \r\n\tSnapshotHash = S1.SATZ_ID* 1000 + S2.SnapshotID\r\nFROM\r\n\t[DWH].[DIM_Snapshot] S1\r\n\tINNER JOIN CFG.SNAPSHOTS S2 ON\r\n\t\tS2.SnapshotID >= S1.SATZ_ID",
+  "persistTable_Name": "SnapshotHash_T",
+  "persistPackage_Name": "PERS_SNAPSHOT",
+  "table_hash": "DWH.SnapshotHash",
+  "persistTable_hash": "DWH.SnapshotHash_T",
+  "persistPackage_hash": "PERS_SNAPSHOT",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.SnapshotHash.IDM.IDMWAREHOUSE.SnapshotHash",
+      "hashkeyParent": "DWH.SnapshotHash",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "SnapshotHash",
+      "star_TransformationID_hash": "IDMWAREHOUSE.SnapshotHash",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

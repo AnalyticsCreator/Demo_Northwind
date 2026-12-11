@@ -1,0 +1,21 @@
+{
+  "hashkey": "TRN.RA_TO_RQS_T.PK_RA_TO_RQS_T",
+  "table_hash": "TRN.RA_TO_RQS_T",
+  "index_Name": "PK_RA_TO_RQS_T",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": true,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "RA_TO_RQS_T.PK_RA_TO_RQS_T.1",
+      "hashkeyParent": "TRN.RA_TO_RQS_T.PK_RA_TO_RQS_T",
+      "column_Name": "FK_RA",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

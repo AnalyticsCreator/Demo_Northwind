@@ -1,0 +1,188 @@
+{
+  "hashkey": "IT-Role assignments",
+  "name": "IT-Role assignments",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.DIM_FILESHARE",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_FILESHARE",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.DIM_ITSPManagedGroups",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_ITSPManagedGroups",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_ORG_ROLE_HOLDERS",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.IT-Role parent",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.IT-Role parent",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.NORISKS_V",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.NORISKS_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Organization Parent Application Owner",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Application Owner",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Organization Parent MoR",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Organization Parent MoR Fileshare",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR Fileshare",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Organization Parent User",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.RISKS_V",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.RISKS_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Risk Type IDM",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Type IDM",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Risk Type Missing IDM",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Type Missing IDM",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.Snapshot2Hash",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Hash",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IT-Role assignments.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "IT-Role assignments",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

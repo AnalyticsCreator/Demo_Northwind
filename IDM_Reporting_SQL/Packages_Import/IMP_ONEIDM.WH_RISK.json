@@ -1,0 +1,84 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_RISK",
+  "hashkeyParent": "IMP_OneIDM_X1",
+  "table_hash": "IMP_ONEIDM.WH_RISK",
+  "source_hash": "OneIDM.dbo.v_WH_RISK",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY XDAteUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_RISK\r\n)\r\nDELETE FROM toDelete WHERE RN > 1\r\n",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.LANGU1.LANGU1",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "LANGU1",
+      "table_column_name": "LANGU1"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.LANGU2.LANGU2",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "LANGU2",
+      "table_column_name": "LANGU2"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.LOCNUM.LOCNUM",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "LOCNUM",
+      "table_column_name": "LOCNUM"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.NAME.NAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "NAME",
+      "table_column_name": "NAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.SYSTEMREPORTABLE.SYSTEMREPORTABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "SYSTEMREPORTABLE",
+      "table_column_name": "SYSTEMREPORTABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.TEXT1.TEXT1",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "TEXT1",
+      "table_column_name": "TEXT1"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.TEXT2.TEXT2",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "TEXT2",
+      "table_column_name": "TEXT2"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.TYPE.TYPE",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "TYPE",
+      "table_column_name": "TYPE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_RISK.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_RISK",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "hashkey": "IMP.BRM_BusinessRoleCatalog_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "BRM_BusinessRoleCatalog_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[BRM_BusinessRoleCatalog_V] AS\r\nSELECT\r\n\t[CreatedBy] = [T1].[CreatedBy],\r\n\t[CreatedUTC] = TRY_CONVERT(datetime, [T1].[CreatedUTC]),\r\n\t[ID] = CONVERT(varchar(38), [T1].[Id]),\r\n\t[IsEnabledForCertification] = [T1].[IsEnabledForCertification],\r\n\t[Name] = [T1].[Name],\r\n\t[OWNER_ACCOUNT_ID] = [T1].[OwnerUserId],\r\n\t[OWNER_USER_ID] = [T2].[ID],\r\n\t[OWNER_ORG_ID] = [T3].[ORGID],\r\n\t[OWNER_LOCATION] = [T3].[STKRZ],\r\n\t[OWNER_DEPARTMENT] = [T3].[DEPARTMENT]\r\nFROM\r\n\t[IMP].[BRM_BusinessRoleCatalog] [T1] (NOLOCK)\r\n\tLEFT JOIN [IMP_ONEIDM].[WH_USER] [T2] (NOLOCK) ON \r\n\t\t[T2].[ACCOUNTID] = T1.[OwnerUserId]\r\n\tLEFT JOIN [IMP].[WH_ORGANIZATION_V] [T3] (NOLOCK) ON \r\n\t\t[T3].[ID] = T2.[ORGANIZATION_ID]\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP.BRM_BusinessRoleCatalog_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.BRM_BusinessRoleCatalog",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.2",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "sequenceNumber": 2,
+      "table_hash": "IMP_ONEIDM.WH_USER",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.3",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "sequenceNumber": 3,
+      "table_hash": "IMP.WH_ORGANIZATION_V",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "[T3].[ID] = T2.[ORGANIZATION_ID]",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.CreatedBy.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "CreatedBy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CreatedBy",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.CreatedUTC.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "CreatedUTC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CreatedUTC",
+      "statement": "TRY_CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CreatedUTC])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.ID.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Id",
+      "statement": "CONVERT(varchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 3,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.IsEnabledForCertification.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "IsEnabledForCertification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsEnabledForCertification",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.Name.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.OWNER_ACCOUNT_ID.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "OWNER_ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OwnerUserId",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.OWNER_DEPARTMENT.3",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "OWNER_DEPARTMENT",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.OWNER_LOCATION.3",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "OWNER_LOCATION",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "STKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.OWNER_ORG_ID.3",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "OWNER_ORG_ID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.OWNER_USER_ID.2",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "columnName": "OWNER_USER_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog_V.2.1",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "IMP_ONEIDM.WH_USER",
+      "tableRef_Table2_hash": "IMP.BRM_BusinessRoleCatalog",
+      "tableRef_Description": "FK_BRM_BusinessRoleCatalog_WH_USER"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

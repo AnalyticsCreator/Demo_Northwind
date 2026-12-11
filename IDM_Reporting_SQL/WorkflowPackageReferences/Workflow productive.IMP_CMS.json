@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.IMP_CMS",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "IMP_CMS",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

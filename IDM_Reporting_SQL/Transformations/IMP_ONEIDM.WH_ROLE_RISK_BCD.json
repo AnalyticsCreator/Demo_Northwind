@@ -1,0 +1,117 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+  "hashkeyParent": "IMP_ONEIDM",
+  "transTypeID": 1,
+  "schema_Name": "IMP_ONEIDM",
+  "transformation_Name": "WH_ROLE_RISK_BCD",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP_ONEIDM].[WH_ROLE_RISK_BCD] AS\r\nSELECT\r\n\t[CREATED] = MIN([T1].[CREATED]),\r\n\t[ID] = MIN([T1].[ID]),\r\n\t[RISK_ID] = [T1].[RISK_ID],\r\n\t[ROLE_ASSIGNMENT_ID] = TRY_CONVERT(nvarchar(38), TRY_CONVERT(uniqueidentifier, TRY_CONVERT(varbinary(16), [T1].[ROLE_ASSIGNMENT_ID], 2))),\r\n\t[TARGET_SYSTEM_ID] = CASE WHEN [T1].[TARGET_SYSTEM_ID] IN (\r\n'ccaafc74-b66e-497e-baab-25f13014d4d1',\r\n'a9e79757-3f45-4c0f-9d0d-c3125ad31dc5',\r\n'78218570-462b-438d-b016-7dd47544a2f9',\r\n'6858b08c-99ad-4db8-b816-a69e9856877e',\r\n'6ab259b8-3eb7-4e42-922b-0a7961aa21e4')\r\nTHEN '9fbd8960-abad-4ca3-b575-4393fddcfdfa' ELSE [T1].[TARGET_SYSTEM_ID] END,\r\n\t[XDateUpdated] = MAX([T1].[XDateUpdated])\r\nFROM\r\n\t[IMP_ONEIDM].[WH_ROLE_RISK] [T1] (NOLOCK)\r\n\tINNER JOIN [IMP_ONEIDM].[WH_TARGET_SYSTEM] [T2] (NOLOCK) ON \r\n\t\tT2.ID = T1.TARGET_SYSTEM_ID\r\nWHERE\r\n\t1 = 1\r\nGROUP BY\r\n\t [T1].[RISK_ID],\r\n\tTRY_CONVERT(nvarchar(38), TRY_CONVERT(uniqueidentifier, TRY_CONVERT(varbinary(16), [T1].[ROLE_ASSIGNMENT_ID], 2))),\r\n\tCASE WHEN [T1].[TARGET_SYSTEM_ID] IN (\r\n'ccaafc74-b66e-497e-baab-25f13014d4d1',\r\n'a9e79757-3f45-4c0f-9d0d-c3125ad31dc5',\r\n'78218570-462b-438d-b016-7dd47544a2f9',\r\n'6858b08c-99ad-4db8-b816-a69e9856877e',\r\n'6ab259b8-3eb7-4e42-922b-0a7961aa21e4')\r\nTHEN '9fbd8960-abad-4ca3-b575-4393fddcfdfa' ELSE [T1].[TARGET_SYSTEM_ID] END",
+  "table_hash": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "sequenceNumber": 1,
+      "table_hash": "IMP_ONEIDM.WH_ROLE_RISK",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.2",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "sequenceNumber": 2,
+      "table_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "T2.ID = T1.TARGET_SYSTEM_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.CREATED.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "statement": "MIN(@this)",
+      "isAggregate": true,
+      "description": "MIN([T1].[CREATED])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.ID.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "MIN(@this)",
+      "isAggregate": true,
+      "description": "MIN([T1].[ID])",
+      "sequenceNumber": 2,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.RISK_ID.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "columnName": "RISK_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RISK_ID",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.ROLE_ASSIGNMENT_ID.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "columnName": "ROLE_ASSIGNMENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ASSIGNMENT_ID",
+      "statement": "TRY_CONVERT(nvarchar(38), TRY_CONVERT(uniqueidentifier, TRY_CONVERT(varbinary(16), @this, 2)))",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(nvarchar(38), TRY_CONVERT(uniqueidentifier, TRY_CONVERT(varbinary(16), [T1].[ROLE_ASSIGNMENT_ID], 2)))",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "statement": "@BCD(@this)",
+      "isAggregate": false,
+      "description": "@BCD([T1].[TARGET_SYSTEM_ID])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK_BCD.XDateUpdated.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK_BCD",
+      "columnName": "XDateUpdated",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "XDateUpdated",
+      "statement": "MAX(@this)",
+      "isAggregate": true,
+      "description": "MAX([T1].[XDateUpdated])",
+      "sequenceNumber": 7
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,58 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+  "hashkeyParent": "EXPORT_MA",
+  "table_hash": "M_A.Organizations",
+  "source_hash": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"rawIdM\".\"T_BaseData_Organisation_IdM\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.GE.GE",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "GE",
+      "table_column_name": "GE"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.Location.Location",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "Location",
+      "table_column_name": "Location"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.OrgID.OrgID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "OrgID",
+      "table_column_name": "OrgID"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.OrgPath.OrgPath",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "OrgPath",
+      "table_column_name": "OrgPath"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.OrgType.OrgType",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "OrgType",
+      "table_column_name": "OrgType"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.Organization.Organization",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "Organization",
+      "table_column_name": "Organization"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.Root.Root",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "Root",
+      "table_column_name": "Root"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA.Top.Top",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_BaseData_Organisation_IdM.EXPORT_MA",
+      "source_column_name": "Top",
+      "table_column_name": "Top"
+    }
+  ]
+}

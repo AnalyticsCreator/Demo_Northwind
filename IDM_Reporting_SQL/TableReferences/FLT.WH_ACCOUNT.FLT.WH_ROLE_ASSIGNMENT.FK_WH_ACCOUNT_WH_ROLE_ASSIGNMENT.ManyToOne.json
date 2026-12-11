@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK_WH_ACCOUNT_WH_ROLE_ASSIGNMENT.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_ACCOUNT",
+  "table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+  "description": "FK_WH_ACCOUNT_WH_ROLE_ASSIGNMENT",
+  "parentDescription": "FK_WH_ACCOUNT_WH_ROLE_ASSIGNMENT",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK_WH_ACCOUNT_WH_ROLE_ASSIGNMENT.ID.ACCOUNT_ID",
+      "hashkeyParent": "FLT.WH_ACCOUNT.FLT.WH_ROLE_ASSIGNMENT.FK_WH_ACCOUNT_WH_ROLE_ASSIGNMENT.ManyToOne",
+      "column_Name1": "ID",
+      "column_Name2": "ACCOUNT_ID"
+    }
+  ]
+}

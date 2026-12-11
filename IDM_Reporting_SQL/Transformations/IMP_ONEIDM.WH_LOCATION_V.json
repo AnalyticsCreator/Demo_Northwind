@@ -1,0 +1,118 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_LOCATION_V",
+  "hashkeyParent": "IMP_ONEIDM",
+  "transTypeID": 1,
+  "schema_Name": "IMP_ONEIDM",
+  "transformation_Name": "WH_LOCATION_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP_ONEIDM].[WH_LOCATION_V] AS\r\nSELECT\r\n\t[ISO-Code] = CONVERT(nvarchar(50), [T1].[ISO_Code]),\r\n\t[Location code] = CONVERT(nvarchar(50), [T1].[LocationCode]),\r\n\t[Location (DE)] = RTRIM(LTRIM([T1].[LocationDE])),\r\n\t[Location (EN)] = RTRIM(LTRIM([T1].[LocationEN])),\r\n\t[Country (DE)] = RTRIM(LTRIM([T2].[Country (DE)])),\r\n\t[Country (EN)] = RTRIM(LTRIM([T2].[Country (EN)]))\r\nFROM\r\n\t[IMP_ONEIDM].[WH_LOCATION] [T1] (NOLOCK)\r\n\tLEFT JOIN [IMP].[COUNTRIES] [T2] (NOLOCK) ON \r\n\t\tT2.ISO_Code = T1.ISO_Code\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP_ONEIDM.WH_LOCATION_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "sequenceNumber": 1,
+      "table_hash": "IMP_ONEIDM.WH_LOCATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.2",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "sequenceNumber": 2,
+      "table_hash": "IMP.COUNTRIES",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.ISO_Code = T1.ISO_Code",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.Country (DE).2",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "columnName": "Country (DE)",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Country (DE)",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.Country (EN).2",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "columnName": "Country (EN)",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Country (EN)",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.ISO-Code.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "columnName": "ISO-Code",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISO_Code",
+      "statement": "CONVERT(nvarchar(50), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ISO_Code])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.Location (DE).1",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "columnName": "Location (DE)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LocationDE",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.Location (EN).1",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "columnName": "Location (EN)",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LocationEN",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.Location code.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "columnName": "Location code",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LocationCode",
+      "statement": "CONVERT(nvarchar(50), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[LocationCode])",
+      "sequenceNumber": 2,
+      "pK_Ordinal_Position": 1
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_LOCATION_V.Trim",
+      "hashkeyParent": "IMP_ONEIDM.WH_LOCATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    }
+  ],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

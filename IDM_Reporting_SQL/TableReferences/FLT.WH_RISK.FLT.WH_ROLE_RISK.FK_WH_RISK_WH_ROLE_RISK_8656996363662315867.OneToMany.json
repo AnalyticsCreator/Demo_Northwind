@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_RISK.FLT.WH_ROLE_RISK.FK_WH_RISK_WH_ROLE_RISK_8656996363662315867.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.WH_RISK",
+  "table2_hash": "FLT.WH_ROLE_RISK",
+  "description": "FK_WH_RISK_WH_ROLE_RISK_8656996363662315867",
+  "parentDescription": "FK_WH_RISK_WH_ROLE_RISK_8656996363662315867",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_RISK.FLT.WH_ROLE_RISK.FK_WH_RISK_WH_ROLE_RISK_8656996363662315867.ID.RISK_ID",
+      "hashkeyParent": "FLT.WH_RISK.FLT.WH_ROLE_RISK.FK_WH_RISK_WH_ROLE_RISK_8656996363662315867.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "RISK_ID"
+    }
+  ]
+}

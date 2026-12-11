@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION.FLT.WH_ROLE_MOR.FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_ORGANIZATION",
+  "table2_hash": "FLT.WH_ROLE_MOR",
+  "description": "FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199",
+  "parentDescription": "FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.FLT.WH_ROLE_MOR.FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199.ORGID.MASTER_OF_ROLE_ORGID",
+      "hashkeyParent": "FLT.WH_ORGANIZATION.FLT.WH_ROLE_MOR.FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199.OneToMany",
+      "column_Name1": "ORGID",
+      "column_Name2": "MASTER_OF_ROLE_ORGID"
+    }
+  ]
+}

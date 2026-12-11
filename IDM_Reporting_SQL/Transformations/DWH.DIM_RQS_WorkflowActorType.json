@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_RQS_WorkflowActorType",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RQS_WorkflowActorType",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RQS_WorkflowActorType] AS\r\nSELECT 0 AS SATZ_ID, 'NOT AVAILABLE' AS workflow_actor_original, '(not available)' AS workflow_actor UNION ALL\r\nSELECT 1, 'APPLICATION_OWNER', 'IT Application Owner' UNION ALL\r\nSELECT 2, 'COMMERCIAL_MANAGER', 'Commercial Manager' UNION ALL\r\nSELECT 3, 'DEPARTMENT_MANAGER', 'Department Manager' UNION ALL\r\nSELECT 4, 'EXECUTIVE_MANAGER', 'Executive Manager' UNION ALL\r\nSELECT 5, 'EXPORT_CONTROL_APPROVER', 'Export Control Approver' UNION ALL\r\nSELECT 6, 'MANAGER', 'Manager' UNION ALL\r\nSELECT 7, 'MANUAL_PROVISIONING', 'Manual Provisioning' UNION ALL\r\nSELECT 8, 'MASTER_OF_ROLE', 'Access Right Owner' UNION ALL\r\nSELECT 9, 'RCA_CHECK', 'Risk Evalution Check' UNION ALL\r\nSELECT 10, 'SAP_BASIS_ADMINISTRATOR', 'SAP Basis Administrator' UNION ALL\r\nSELECT 11, 'TARGET_SYSTEM_ACCOUNT_APPROVER', 'User Account Approver' UNION ALL\r\nSELECT 12, 'TARGET_SYSTEM_ADMIN', 'Manual Provisioning Administrator' UNION ALL\r\nSELECT 13, 'TARGET_SYSTEM_OWNER', 'System Owner' UNION ALL\r\nSELECT 14, 'TARGET_SYSTEM_ROLE_ADMIN', 'Manual Provisioning Administrator - Access Right' UNION ALL\r\nSELECT 15, 'USER_ADMIN', 'Identity Administrator' UNION ALL\r\nSELECT 16, 'USER_APPROVAL_EXTENSION', 'Extend Approval' UNION ALL\r\nSELECT 17, 'USER_NON_DISCLOSURE_AGREEMENT', 'Non-Disclosure Agreement Required'\r\n",
+  "table_hash": "DWH.DIM_RQS_WorkflowActorType",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_RQS_WorkflowActorType.IDM.IDMWAREHOUSE.DIM_RQS_WorkflowActorType",
+      "hashkeyParent": "DWH.DIM_RQS_WorkflowActorType",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_RQS_WorkflowActorType",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_RQS_WorkflowActorType",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

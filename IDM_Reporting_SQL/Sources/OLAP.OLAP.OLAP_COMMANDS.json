@@ -1,0 +1,114 @@
+{
+  "hashkey": "OLAP.OLAP.OLAP_COMMANDS",
+  "hashkeyParent": "OLAP",
+  "sourceTypeID": 4,
+  "source_Schema": "OLAP",
+  "source_Name": "OLAP_COMMANDS",
+  "query": "SELECT * FROM $System.DISCOVER_COMMANDS",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_CPU_TIME_MS",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_CPU_TIME_MS",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_ELAPSED_TIME_MS",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_ELAPSED_TIME_MS",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_END_TIME",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_END_TIME",
+      "typeID": 621,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_READS",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_READS",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_READ_KB",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_READ_KB",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_START_TIME",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_START_TIME",
+      "typeID": 621,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_TEXT",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_TEXT",
+      "typeID": 614,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_WRITES",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_WRITES",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.COMMAND_WRITE_KB",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "COMMAND_WRITE_KB",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.SESSION_COMMAND_COUNT",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "SESSION_COMMAND_COUNT",
+      "typeID": 609,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.OLAP_COMMANDS.SESSION_SPID",
+      "hashkeyParent": "OLAP.OLAP.OLAP_COMMANDS",
+      "column_Name": "SESSION_SPID",
+      "typeID": 609,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 0,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

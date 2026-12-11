@@ -1,0 +1,48 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_GROUP",
+  "hashkeyParent": "IMP_OneIDM_GROUP",
+  "table_hash": "IMP_ONEIDM.WH_GROUP",
+  "source_hash": "OneIDM.dbo.v_WH_GROUP",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY xDateUpdated DESC) AS RN\r\n\tFROM IMP_ONEIDM.WH_GROUP\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP.ROLE_NAME.ROLE_NAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP",
+      "source_column_name": "ROLE_NAME",
+      "table_column_name": "ROLE_NAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP.ROLE_REALNAME.ROLE_REALNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP",
+      "source_column_name": "ROLE_REALNAME",
+      "table_column_name": "ROLE_REALNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP.XMarkedForDeletion.XMarkedForDeletion",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP",
+      "source_column_name": "XMarkedForDeletion",
+      "table_column_name": "XMarkedForDeletion"
+    }
+  ]
+}

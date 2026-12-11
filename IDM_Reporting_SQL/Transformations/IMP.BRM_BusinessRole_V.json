@@ -1,0 +1,155 @@
+{
+  "hashkey": "IMP.BRM_BusinessRole_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "BRM_BusinessRole_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[BRM_BusinessRole_V] AS\r\nSELECT\r\n\t[CatalogId] = CONVERT(varchar(38), [T1].[CatalogId]),\r\n\t[Countries] = [T1].[Countries],\r\n\t[CreatedUTC] = TRY_CONVERT(datetime, [T1].[CreatedUTC]),\r\n\t[Description] = CONVERT(nvarchar(4000), [T1].[Description]),\r\n\t[Divisions] = [T1].[Divisions],\r\n\t[HasCertification] = [T1].[HasCertification],\r\n\t[ID] = CONVERT(varchar(38), [T1].[Id]),\r\n\t[Locations] = [T1].[Locations],\r\n\t[Name] = [T1].[Name],\r\n\t[OWNER_ORG_ID] = [T1].[OwnerOrganization],\r\n\t[UseHierarchy] = [T1].[UseHierarchy],\r\n\t[UseInOrganizationIds] = [T1].[UseInOrganizationIds]\r\nFROM\r\n\t[IMP].[BRM_BusinessRole] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP.BRM_BusinessRole_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.BRM_BusinessRole",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.CatalogId.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "CatalogId",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CatalogId",
+      "statement": "CONVERT(varchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[CatalogId])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.Countries.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "Countries",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Countries",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.CreatedUTC.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "CreatedUTC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CreatedUTC",
+      "statement": "TRY_CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[CreatedUTC])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.Description.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "Description",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Description",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T1].[Description])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.Divisions.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "Divisions",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Divisions",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.HasCertification.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "HasCertification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HasCertification",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.ID.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Id",
+      "statement": "CONVERT(varchar(38), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 7,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.Locations.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "Locations",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Locations",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.Name.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.OWNER_ORG_ID.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "OWNER_ORG_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OwnerOrganization",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.UseHierarchy.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "UseHierarchy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseHierarchy",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole_V.UseInOrganizationIds.1",
+      "hashkeyParent": "IMP.BRM_BusinessRole_V",
+      "columnName": "UseInOrganizationIds",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseInOrganizationIds",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

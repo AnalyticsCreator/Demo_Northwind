@@ -1,0 +1,206 @@
+{
+  "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "WH_ORGANIZATIONS_CARDIO",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[WH_ORGANIZATIONS_CARDIO] AS\r\nSELECT\r\n\t[WO_ID] = [T2].[ORGID],\r\n\t[CREATED] = [T2].[CREATED],\r\n\t[DELETED] = CONVERT(datetime, [T2].[DELETEDSINCE]),\r\n\t[MODIFIED] = [T2].[LASTMODIFIED],\r\n\t[DEPT] = [T2].[DEPARTMENT],\r\n\t[ORG_DIVISION] = [T2].[GBKRZ],\r\n\t[ORG_ID] = [T2].[ORGID],\r\n\t[REAL_TYPE] = [T2].[REALTYPE],\r\n\t[LOCATION] = [T2].[STKRZ],\r\n\t[TYPE] = [T2].[TYPE],\r\n\t[WO_WO_FK] = [T4].[ORGID],\r\n\t[IS_RBA] = CASE WHEN [T2].[RISK_BASED_APPROACH] = 'BBM' THEN 1 ELSE 0 END,\r\n\t[WO_ID_OLD] = NULL\r\nFROM\r\n\t[DWH].[CARDIO_Export_Date_V] [T1] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_ORGANIZATION] [T2] (NOLOCK) ON \r\n\t\tT1.ExportDate BETWEEN T2.DAT_VON_HIST AND T2.DAT_BIS_HIST\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T4] (NOLOCK) ON \r\n\t\tT4.ID = T2.PARENT_ID AND\r\nT1.ExportDate BETWEEN T4.DAT_VON_HIST AND T4.DAT_BIS_HIST\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.WH_ORGANIZATIONS_CARDIO",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.1",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.CARDIO_Export_Date_V",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "T1.ExportDate BETWEEN T2.DAT_VON_HIST AND T2.DAT_BIS_HIST",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.4",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T4",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T4.ID = T2.PARENT_ID AND\r\nT1.ExportDate BETWEEN T4.DAT_VON_HIST AND T4.DAT_BIS_HIST",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.CREATED.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.DELETED.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "DELETED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DELETEDSINCE",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.DEPT.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "DEPT",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.IS_RBA.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "IS_RBA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "RISK_BASED_APPROACH",
+      "statement": "CASE WHEN @this = 'BBM' THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[RISK_BASED_APPROACH] = 'BBM' THEN 1 ELSE 0 END",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.LOCATION.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "LOCATION",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "STKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(10), [T1].[STKRZ])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.MODIFIED.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "MODIFIED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.ORG_DIVISION.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "ORG_DIVISION",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "GBKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.ORG_ID.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "ORG_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.REAL_TYPE.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "REAL_TYPE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "REALTYPE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), @this)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.TYPE.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "TYPE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "TYPE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), [T1].[TYPE])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.WO_ID.2",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "WO_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.WO_ID_OLD",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "WO_ID_OLD",
+      "statement": "NULL",
+      "isAggregate": false,
+      "description": "NULL",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.WO_WO_FK.4",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "columnName": "WO_WO_FK",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 11
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.WH_ORGANIZATIONS_CARDIO.CARDIO.CARDIO.WH_ORGANIZATIONS",
+      "hashkeyParent": "DWH.WH_ORGANIZATIONS_CARDIO",
+      "star_hash": "CARDIO",
+      "star_Transformation_Name": "WH_ORGANIZATIONS",
+      "star_TransformationID_hash": "CARDIO.WH_ORGANIZATIONS",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

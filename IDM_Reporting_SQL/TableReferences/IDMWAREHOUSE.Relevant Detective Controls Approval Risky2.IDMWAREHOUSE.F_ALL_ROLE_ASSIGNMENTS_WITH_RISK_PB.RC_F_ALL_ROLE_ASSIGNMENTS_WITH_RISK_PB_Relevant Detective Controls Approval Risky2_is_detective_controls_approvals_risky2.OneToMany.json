@@ -1,0 +1,20 @@
+{
+  "hashkey": "IDMWAREHOUSE.Relevant Detective Controls Approval Risky2.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.RC_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Relevant Detective Controls Approval Risky2_is_detective_controls_approvals_risky2.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 1,
+  "table1_hash": "IDMWAREHOUSE.Relevant Detective Controls Approval Risky2",
+  "table2_hash": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+  "description": "RC_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Relevant Detective Controls Approval Risky2_is_detective_controls_approvals_risky2",
+  "parentDescription": "",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Relevant Detective Controls Approval Risky2.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.RC_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Relevant Detective Controls Approval Risky2_is_detective_controls_approvals_risky2.ID.is_detective_controls_approvals_risky2",
+      "hashkeyParent": "IDMWAREHOUSE.Relevant Detective Controls Approval Risky2.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.RC_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB_Relevant Detective Controls Approval Risky2_is_detective_controls_approvals_risky2.OneToMany",
+      "column_Name1": "ID",
+      "column_Name2": "is_detective_controls_approvals_risky2"
+    }
+  ]
+}

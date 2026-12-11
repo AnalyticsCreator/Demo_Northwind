@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB2",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

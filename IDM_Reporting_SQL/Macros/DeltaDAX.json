@@ -1,0 +1,7 @@
+{
+  "hashkey": "DeltaDAX",
+  "macroName": "DeltaDAX",
+  "languageID": 4,
+  "statement": ":1 - \r\nIF\r\n(\r\n    \"daily\" IN VALUES('Snapshot Groups'[snapshot_group]), \r\n    CALCULATE\r\n    (\r\n        :1, ALL('Snapshot'),\r\n        DATEADD('Snapshot'[date], -1, day)\r\n    ),\r\n    CALCULATE\r\n    (\r\n        :1, ALL('Snapshot'),\r\n        DATEADD('Snapshot'[date], -1, month)\r\n    )\r\n)\r\n",
+  "use_existing": 0
+}

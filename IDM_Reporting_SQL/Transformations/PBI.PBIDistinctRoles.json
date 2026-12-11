@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIDistinctRoles",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIDistinctRoles",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIDistinctRoles] AS\r\nSELECT DISTINCT \r\n\tro.[ID]\r\nFROM \r\n\t[STG].[WH_ROLE] ro \r\n\tINNER JOIN [STG].[WH_ROLE_MOR] mor on \r\n\t\tro.ID = mor.ID AND \r\n\t\tro.DAT_BIS_HIST BETWEEN mor.DAT_VON_HIST AND mor.DAT_BIS_HIST \r\n\tINNER JOIN [STG].[WH_ORGANIZATION] org on \r\n\t\tmor.MASTER_OF_ROLE_ORGID = org.ORGID\r\n\tINNER JOIN [PBI].[PBIRiskChanges] R ON \r\n\t\tR.[ID] = ro.[ID] AND \r\n\t\tro.[DELETEDSINCE] is null AND \r\n\t\tro.[TARGET_SYSTEM_ID] NOT IN (SELECT TARGET_SYSTEM_ID FROM [PBI].[PBIExcludedApplications])",
+  "table_hash": "PBI.PBIDistinctRoles",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

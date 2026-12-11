@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.HIST_ROLE_MOR",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "HIST_ROLE_MOR",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

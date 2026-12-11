@@ -1,0 +1,37 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE.IX_1",
+  "table_hash": "IMP_ONEIDM.WH_ROLE",
+  "index_Name": "IX_1",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": false,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "WH_ROLE.IX_1.1",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE.IX_1",
+      "column_Name": "TECHNICALNAME",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "WH_ROLE.IX_1.2",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE.IX_1",
+      "column_Name": "TARGET_SYSTEM_ID",
+      "ordinal_Position": 2,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "WH_ROLE.IX_1.3",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE.IX_1",
+      "column_Name": "ID",
+      "ordinal_Position": 3,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

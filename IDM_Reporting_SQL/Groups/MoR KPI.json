@@ -1,0 +1,48 @@
+{
+  "hashkey": "MoR KPI",
+  "name": "MoR KPI",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "MoR KPI.IDMWAREHOUSE.F_KPI_ORG",
+      "hashkeyParent": "MoR KPI",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_KPI_ORG",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MoR KPI.IDMWAREHOUSE.Organization Parent MoR KPI",
+      "hashkeyParent": "MoR KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR KPI",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MoR KPI.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "MoR KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "MoR KPI.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "MoR KPI",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

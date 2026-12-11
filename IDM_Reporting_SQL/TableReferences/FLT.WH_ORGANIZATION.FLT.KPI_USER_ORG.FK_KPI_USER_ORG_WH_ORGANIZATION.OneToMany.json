@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION.FLT.KPI_USER_ORG.FK_KPI_USER_ORG_WH_ORGANIZATION.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_ORGANIZATION",
+  "table2_hash": "FLT.KPI_USER_ORG",
+  "description": "FK_KPI_USER_ORG_WH_ORGANIZATION",
+  "parentDescription": "FK_KPI_USER_ORG_WH_ORGANIZATION",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.FLT.KPI_USER_ORG.FK_KPI_USER_ORG_WH_ORGANIZATION.ORGID.ORGANIZATION_ORGID",
+      "hashkeyParent": "FLT.WH_ORGANIZATION.FLT.KPI_USER_ORG.FK_KPI_USER_ORG_WH_ORGANIZATION.OneToMany",
+      "column_Name1": "ORGID",
+      "column_Name2": "ORGANIZATION_ORGID"
+    }
+  ]
+}

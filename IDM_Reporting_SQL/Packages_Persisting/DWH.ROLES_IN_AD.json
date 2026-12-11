@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.ROLES_IN_AD",
+  "hashkeyParent": "PERS_ROLES_IN_AD",
+  "package_hash": "PERS_ROLES_IN_AD",
+  "transformation_hash": "DWH.ROLES_IN_AD",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

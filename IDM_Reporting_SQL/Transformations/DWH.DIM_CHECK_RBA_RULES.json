@@ -1,0 +1,530 @@
+{
+  "hashkey": "DWH.DIM_CHECK_RBA_RULES",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_CHECK_RBA_RULES",
+  "createDummyEntry": true,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_CHECK_RBA_RULES] AS\r\nSELECT\r\n\t[App_Name] = [T1].[App_Name],\r\n\t[CARDIO_User] = [T1].[CARDIO_User],\r\n\t[DateFrom] = [T1].[DateFrom],\r\n\t[DateTo] = [T1].[DateTo],\r\n\t[Description] = [T1].[Description],\r\n\t[Exclude_Roles] = [T1].[Exclude_Roles],\r\n\t[ID] = [T1].[ID],\r\n\t[is_rba] = [T1].[is_rba],\r\n\t[is_standard] = [T1].[is_standard],\r\n\t[isADA] = [T1].[isADA],\r\n\t[isBoschEmployee] = [T1].[isBoschEmployee],\r\n\t[isCAA] = [T1].[isCAA],\r\n\t[isCCA] = [T1].[isCCA],\r\n\t[isCUA] = [T1].[isCUA],\r\n\t[isMoR_BBM] = [T1].[isMoR_BBM],\r\n\t[isMover] = [T1].[isMover],\r\n\t[isRisky] = [T1].[isRisky],\r\n\t[isSEA] = [T1].[isSEA],\r\n\t[isUser_BBM] = [T1].[isUser_BBM],\r\n\t[Mgr] = [T1].[Mgr],\r\n\t[MoR] = [T1].[MoR],\r\n\t[MoR_Division] = [T1].[MoR_Division],\r\n\t[MoR_Name] = [T1].[MoR_Name],\r\n\t[Mover] = [T1].[Mover_Mgr],\r\n\t[Org_Name] = [T1].[Org_Name],\r\n\t[OrgLevel1] = [T1].[OrgLevel1],\r\n\t[OrgLevel2] = [T1].[OrgLevel2],\r\n\t[OrgLevel3] = [T1].[OrgLevel3],\r\n\t[Priority] = [T1].[Priority],\r\n\t[RA_IsValid] = [T1].[RA_IsValid],\r\n\t[Relevant] = [T1].[Relevant],\r\n\t[Role_Name] = [T1].[Role_Name],\r\n\t[User_Division] = [T1].[User_Division],\r\n\t[AROIsDeleted] = [T1].[AROIsDeleted],\r\n\t[AssignmentInCurrentYear] = [T1].[AssignmentInCurrentYear],\r\n\t[BelongToCertifiedBR] = [T1].[BelongToCertifiedBR],\r\n\t[CriticalityClassification] = [T1].[CriticalityClassification],\r\n\t[IsDynamicBR] = [T1].[IsDynamicBR],\r\n\t[isFileshareSample] = [T1].[isFileshareSample],\r\n\t[IsProductiveApplication] = [T1].[IsProductiveApplication],\r\n\t[isSample] = [T1].[isSample],\r\n\t[LastOrgChangeInCurrentYear] = [T1].[LastOrgChangeInCurrentYear],\r\n\t[Mover_MoR] = [T1].[Mover_MoR],\r\n\t[RoleASC] = [T1].[RoleASC],\r\n\t[RoleCSC] = [T1].[RoleCSC],\r\n\t[RoleISC] = [T1].[RoleISC],\r\n\t[UserOrgIsDeleted] = [T1].[UserOrgIsDeleted],\r\n\t[Workflowcode_min] = [T1].[Workflowcode_min]\r\nFROM\r\n\t[IMP].[CHECK_RBA_RULES] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[App_Name] = NULL,\r\n\t[CARDIO_User] = NULL,\r\n\t[DateFrom] = NULL,\r\n\t[DateTo] = NULL,\r\n\t[Description] = 'No rule found',\r\n\t[Exclude_Roles] = NULL,\r\n\t[ID] = 0,\r\n\t[is_rba] = NULL,\r\n\t[is_standard] = NULL,\r\n\t[isADA] = NULL,\r\n\t[isBoschEmployee] = NULL,\r\n\t[isCAA] = NULL,\r\n\t[isCCA] = NULL,\r\n\t[isCUA] = NULL,\r\n\t[isMoR_BBM] = NULL,\r\n\t[isMover] = NULL,\r\n\t[isRisky] = NULL,\r\n\t[isSEA] = NULL,\r\n\t[isUser_BBM] = NULL,\r\n\t[Mgr] = NULL,\r\n\t[MoR] = NULL,\r\n\t[MoR_Division] = NULL,\r\n\t[MoR_Name] = NULL,\r\n\t[Mover] = NULL,\r\n\t[Org_Name] = NULL,\r\n\t[OrgLevel1] = NULL,\r\n\t[OrgLevel2] = NULL,\r\n\t[OrgLevel3] = NULL,\r\n\t[Priority] = NULL,\r\n\t[RA_IsValid] = NULL,\r\n\t[Relevant] = NULL,\r\n\t[Role_Name] = NULL,\r\n\t[User_Division] = NULL,\r\n\t[AROIsDeleted] = NULL,\r\n\t[AssignmentInCurrentYear] = NULL,\r\n\t[BelongToCertifiedBR] = NULL,\r\n\t[CriticalityClassification] = NULL,\r\n\t[IsDynamicBR] = NULL,\r\n\t[isFileshareSample] = NULL,\r\n\t[IsProductiveApplication] = NULL,\r\n\t[isSample] = NULL,\r\n\t[LastOrgChangeInCurrentYear] = NULL,\r\n\t[Mover_MoR] = NULL,\r\n\t[RoleASC] = NULL,\r\n\t[RoleCSC] = NULL,\r\n\t[RoleISC] = NULL,\r\n\t[UserOrgIsDeleted] = NULL,\r\n\t[Workflowcode_min] = NULL",
+  "table_hash": "DWH.DIM_CHECK_RBA_RULES",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.CHECK_RBA_RULES",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.AROIsDeleted.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "AROIsDeleted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AROIsDeleted",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.App_Name.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "App_Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "App_Name",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.AssignmentInCurrentYear.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "AssignmentInCurrentYear",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AssignmentInCurrentYear",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.BelongToCertifiedBR.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "BelongToCertifiedBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BelongToCertifiedBR",
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.CARDIO_User.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "CARDIO_User",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CARDIO_User",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.CriticalityClassification.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "CriticalityClassification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CriticalityClassification",
+      "isAggregate": false,
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.DateFrom.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "DateFrom",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DateFrom",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.DateTo.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "DateTo",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DateTo",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Description.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Description",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Description",
+      "isAggregate": false,
+      "defaultValue": "'No rule found'",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Exclude_Roles.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Exclude_Roles",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Exclude_Roles",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.ID.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "sequenceNumber": 7,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IsDynamicBR.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "IsDynamicBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsDynamicBR",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IsProductiveApplication.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "IsProductiveApplication",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsProductiveApplication",
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.LastOrgChangeInCurrentYear.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "LastOrgChangeInCurrentYear",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastOrgChangeInCurrentYear",
+      "isAggregate": false,
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Mgr.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Mgr",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Mgr",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.MoR.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "MoR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MoR",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.MoR_Division.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "MoR_Division",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MoR_Division",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.MoR_Name.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "MoR_Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MoR_Name",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Mover.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Mover",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Mover_Mgr",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Mover_MoR.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Mover_MoR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Mover_MoR",
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.OrgLevel1.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "OrgLevel1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OrgLevel1",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.OrgLevel2.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "OrgLevel2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OrgLevel2",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.OrgLevel3.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "OrgLevel3",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OrgLevel3",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Org_Name.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Org_Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Org_Name",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Priority.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Priority",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Priority",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.RA_IsValid.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "RA_IsValid",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RA_IsValid",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Relevant.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Relevant",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Relevant",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.RoleASC.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "RoleASC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleASC",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.RoleCSC.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "RoleCSC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleCSC",
+      "isAggregate": false,
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.RoleISC.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "RoleISC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleISC",
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Role_Name.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Role_Name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Role_Name",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.UserOrgIsDeleted.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "UserOrgIsDeleted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UserOrgIsDeleted",
+      "isAggregate": false,
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.User_Division.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "User_Division",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "User_Division",
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.Workflowcode_min.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "Workflowcode_min",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Workflowcode_min",
+      "isAggregate": false,
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isADA.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isADA",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isBoschEmployee.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isBoschEmployee",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isBoschEmployee",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isCAA.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isCAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isCAA",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isCCA.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isCCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isCCA",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isCUA.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isCUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isCUA",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isFileshareSample.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isFileshareSample",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isFileshareSample",
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isMoR_BBM.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isMoR_BBM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isMoR_BBM",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isMover.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isMover",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isMover",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isRisky.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isRisky",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isRisky",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isSEA.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isSEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isSEA",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isSample.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isSample",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isSample",
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.isUser_BBM.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "isUser_BBM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "isUser_BBM",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.is_rba.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "is_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_rba",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.is_standard.1",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "columnName": "is_standard",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_standard",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mgr_rba_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mgr_rba_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mgr_rba_reason",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mgr_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mgr_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mgr_reason",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mor_rba_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mor_rba_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mor_rba_reason",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mor_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mor_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mor_reason",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mover_mgr_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mover_mgr_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mover_mgr_reason",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mover_mor_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mover_mor_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mover_mor_reason",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_CHECK_RBA_RULES.IDM.IDMWAREHOUSE.relevant_mover_rba_reason",
+      "hashkeyParent": "DWH.DIM_CHECK_RBA_RULES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_mover_rba_reason",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_mover_rba_reason",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

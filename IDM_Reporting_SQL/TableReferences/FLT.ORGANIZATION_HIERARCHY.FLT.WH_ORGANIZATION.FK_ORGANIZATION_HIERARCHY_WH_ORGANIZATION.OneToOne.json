@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.ORGANIZATION_HIERARCHY.FLT.WH_ORGANIZATION.FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION.OneToOne",
+  "cardinalityTypeID": 2,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+  "table2_hash": "FLT.WH_ORGANIZATION",
+  "description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION",
+  "parentDescription": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION",
+  "inactive": false,
+  "inheritance": 1,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.FLT.WH_ORGANIZATION.FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION.ID.ID",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY.FLT.WH_ORGANIZATION.FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION.OneToOne",
+      "column_Name1": "ID",
+      "column_Name2": "ID"
+    }
+  ]
+}

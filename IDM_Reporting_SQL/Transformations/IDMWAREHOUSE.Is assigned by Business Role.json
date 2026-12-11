@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Is assigned by Business Role",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Is assigned by Business Role",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Is assigned by Business Role] AS\r\nSELECT\r\n\tT1.[description],\r\n\tT1.[ID],\r\n\tT1.[name],\r\n\tT1.[YesNo]\r\nFROM\r\n\t[DWH].[Is assigned by Business Role] T1",
+  "table_hash": "IDMWAREHOUSE.Is assigned by Business Role",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.Is assigned by Business Role",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

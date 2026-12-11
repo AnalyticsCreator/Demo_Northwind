@@ -1,0 +1,52 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2",
+  "hashkeyParent": "RBW_CARDIO_EXTERNAL",
+  "sourceTypeID": 1,
+  "source_Schema": "RBW_CARDIO_EXTERNAL",
+  "source_Name": "WH_TARGET_SYSTEM_APP_OWNER_2",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": true,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2.ORDER_IDX",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2",
+      "column_Name": "ORDER_IDX",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2.WTSA_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2",
+      "column_Name": "WTSA_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2.WTSA_WO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2",
+      "column_Name": "WTSA_WO_FK",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2.WTSA_WTS_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_TARGET_SYSTEM_APP_OWNER_2",
+      "column_Name": "WTSA_WTS_FK",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 4,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

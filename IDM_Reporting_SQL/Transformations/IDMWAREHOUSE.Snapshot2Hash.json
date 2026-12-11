@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Snapshot2Hash",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Snapshot2Hash",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Snapshot2Hash] AS\r\nSELECT\r\n\tT1.[FK_SNAPSHOT],\r\n\tT1.[SnapshotHash]\r\nFROM\r\n\t[DWH].[Snapshot2Hash_T] T1",
+  "table_hash": "IDMWAREHOUSE.Snapshot2Hash",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.Snapshot2Hash",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

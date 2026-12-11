@@ -1,0 +1,9 @@
+{
+  "hashkey": "Set SSIS variables in SSIS_Configuration",
+  "scriptTypeID": 3,
+  "script_Name": "Set SSIS variables in SSIS_Configuration",
+  "seqNr": 1,
+  "script1": "UPDATE CFG.SSIS_Configurations\r\nSET ConfiguredValue = (SELECT '\"' + CONVERT(varchar(10), ISNULL(DATEADD(dd, -1, MAX(UPD_DATE)), '19000101'), 23) + '\"' FROM STG.CARDIO_ROLE_ASSIGNMENTS (NOLOCK))\r\nWHERE PackagePath = '\\Package.Variables[User::UPD_DATE].Properties[Expression]'",
+  "inactive": false,
+  "use_existing": 0
+}

@@ -1,0 +1,51 @@
+{
+  "hashkey": "IMP.ROLE_ASSIGNMENT_ALL_RISKS",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 3,
+  "schema_Name": "IMP",
+  "table_Name": "ROLE_ASSIGNMENT_ALL_RISKS",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.ROLE_ASSIGNMENT_ALL_RISKS.HASHCODE",
+      "hashkeyParent": "IMP.ROLE_ASSIGNMENT_ALL_RISKS",
+      "column_Name": "HASHCODE",
+      "description": "CONVERT(varbinary(16), HASHBYTES('MD5', STRING_AGG(T2.NAME, ',') WITHIN GROUP ( ORDER BY T2.NAME )))",
+      "typeID": 133,
+      "character_Maximum_Length": 16,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IMP.ROLE_ASSIGNMENT_ALL_RISKS.ID",
+      "hashkeyParent": "IMP.ROLE_ASSIGNMENT_ALL_RISKS",
+      "column_Name": "ID",
+      "description": "CONVERT(nvarchar(38), [T1].[ROLE_ASSIGNMENT_ID])",
+      "typeID": 120,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_TRN_RQS_COMBINED_STATUS",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_TRN_RQS_COMBINED_STATUS",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

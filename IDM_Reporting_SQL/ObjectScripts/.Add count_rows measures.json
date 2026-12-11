@@ -1,0 +1,7 @@
+{
+  "hashkey": ".Add count_rows measures",
+  "name": "Add count_rows measures",
+  "statement": "INSERT INTO CFG.MEASURES([TableID], [Name], [StatementTAB], [OLAP_DisplayFolder], [IsHidden])\r\nSELECT T.TableID, 'count_rows ({TableName})', 'COUNTROWS(''{TableName}'')', 'Measures', 0\r\nFROM\r\n\tCFG.TABLES T\r\n\tINNER JOIN CFG.SCHEMAS S ON\r\n\t\tS.SchemaID = T.SchemaID AND\r\n\t\tS.Schema_Name = 'IDMWAREHOUSE'\r\nWHERE\r\n\tNOT EXISTS (SELECT 1 FROM CFG.MEASURES M WHERE M.TableID = T.TableID AND M.Name = 'count_rows ({TableName})')\r\n\r\nINSERT INTO CFG.MEASURES([TableID], [Name], [StatementTAB], [OLAP_DisplayFolder], [IsHidden])\r\nSELECT T.TableID, 'count_rows ({TableName}) delta', '@DeltaDAX(''{TableName}''[count_rows ({TableName})])', 'Measures delta', 0\r\nFROM\r\n\tCFG.TABLES T\r\n\tINNER JOIN CFG.SCHEMAS S ON\r\n\t\tS.SchemaID = T.SchemaID AND\r\n\t\tS.Schema_Name = 'IDMWAREHOUSE'\r\nWHERE\r\n\tNOT EXISTS (SELECT 1 FROM CFG.MEASURES M WHERE M.TableID = T.TableID AND M.Name = 'count_rows ({TableName}) delta')\r\n",
+  "iObjectScriptParams": [],
+  "use_existing": 0
+}

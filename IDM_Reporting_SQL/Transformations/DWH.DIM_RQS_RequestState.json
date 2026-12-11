@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_RQS_RequestState",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RQS_RequestState",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RQS_RequestState] AS\r\nSELECT 0 AS SATZ_ID, 'NOT AVAILABLE' AS request_state_original, '(not available)' AS request_state  \r\nUNION ALL SELECT 1, 'OPEN', '(not available)'\r\nUNION ALL SELECT 2, 'PROVISIONING', 'In provisioning' \r\nUNION ALL SELECT 3, 'READY_APPROVED', 'Approved' \r\nUNION ALL SELECT 4, 'READY_REJECTED', 'Not approved' \r\nUNION ALL SELECT 5, 'READY_SYSTEM_REJECTED', 'Rejected by IT Application' \r\nUNION ALL SELECT 6, 'REQUEST_READY_ERROR', 'Rejected by IT Application' \r\nUNION ALL SELECT 7, 'STATE_SYSTEM_REJECTED', 'Error'\r\nUNION ALL SELECT 8, 'Aborted', 'Not approved' -- deprecated\r\nUNION ALL SELECT 9, 'Assigned', 'Approved' -- deprecated\r\nUNION ALL SELECT 10, 'Dismissed', 'Not approved' -- deprecated\r\nUNION ALL SELECT 11, 'Unsubscribed', 'Approved' -- deprecated\r\nUNION ALL SELECT 12, 'Aborted by system deletion', 'Rejected by IT Application'\r\nUNION ALL SELECT 13, 'Error', 'Error'\r\nUNION ALL SELECT 14, 'Finally rejected', 'Not approved'\r\nUNION ALL SELECT 15, 'Provisioned', 'Approved'\r\nUNION ALL SELECT 16, 'Success', 'Approved'\r\nUNION ALL SELECT 17, 'System Error', 'Error'\r\nUNION ALL SELECT 18, 'System denied', 'Error'\r\nUNION ALL SELECT 19, 'System offline', 'Error'\r\nUNION ALL SELECT 20, 'Waiting for account', 'Waiting for account'\r\nUNION ALL SELECT 21, 'Warning', 'Approved with warning'\r\nUNION ALL SELECT 22, 'Withdrawn', 'Withdrawn'\r\nUNION ALL SELECT 23, 'Waiting for request', 'In progress'\r\nUNION ALL SELECT 24, 'In Approval', 'In progress'\r\nUNION ALL SELECT 25, 'Finally approved', 'Approval workflow completed'\r\nUNION ALL SELECT 26, 'In Provisioning', 'In provisioning'\r\nUNION ALL SELECT 27, 'Assigned by self-service', 'Approved'\r\nUNION ALL SELECT 28, 'In Process', 'In progress' \r\nUNION ALL SELECT 29, 'Recertified', 'Approved'\r\nUNION ALL SELECT 30, 'Approved', 'In progress'\r\nUNION ALL SELECT 31, 'Denied',  'Not approved'",
+  "table_hash": "DWH.DIM_RQS_RequestState",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_RQS_RequestState.IDM.IDMWAREHOUSE.DIM_RQS_RequestState",
+      "hashkeyParent": "DWH.DIM_RQS_RequestState",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_RQS_RequestState",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_RQS_RequestState",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

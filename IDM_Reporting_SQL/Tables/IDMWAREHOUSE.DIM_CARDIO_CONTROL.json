@@ -1,0 +1,91 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "DIM_CARDIO_CONTROL",
+  "friendlyName": "CARDIO Control",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL.Name",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "column_Name": "Name",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL.SATZ_ID",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "column_Name": "SATZ_ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL.risk_based_approach",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "column_Name": "risk_based_approach",
+      "typeID": 134,
+      "character_Maximum_Length": 19,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL...count_rows (CARDIO Control)",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_CARDIO_CONTROL...count_rows (CARDIO Control) delta",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_CARDIO_CONTROL",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

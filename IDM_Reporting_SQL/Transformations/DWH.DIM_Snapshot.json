@@ -1,0 +1,34 @@
+{
+  "hashkey": "DWH.DIM_Snapshot",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_Snapshot",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW DWH.DIM_Snapshot AS \r\nSELECT\t\r\n\tSATZ_ID = [SnapshotID],\r\n\t[Name] = CONVERT(varchar(7), [Date], 120),\r\n\t[Description] = [Description],\r\n\t[Date] = [Date],\r\n\t[PredecessorID] = LAG([SnapshotID], 1, 0) OVER (ORDER BY [Date]),\r\n\tIsLast = CASE WHEN [Date] = (SELECT MIN([Date]) FROM [CFG].[SNAPSHOTS]) THEN 1 ELSE 0 END,\r\n\tIsFirst = CASE WHEN [Date] = (SELECT MAX([Date]) FROM [CFG].[SNAPSHOTS]) THEN 1 ELSE 0 END,\r\n\tIsDaily = CASE WHEN DATEDIFF(dd, [Date], (SELECT MAX([Date]) FROM [CFG].[SNAPSHOTS])) < 8 THEN 1 ELSE 0 END,\r\n\tIsMonthly = CASE WHEN DAY([Date]) = 15 THEN 1 ELSE 0 END,\r\n\t[Date-1m] = DATEADD(mm, -1, [Date])\r\nFROM \r\n\t[CFG].[SNAPSHOTS]",
+  "table_hash": "DWH.DIM_Snapshot",
+  "isCreated": true,
+  "isFact": false,
+  "description": "SNAPSHOT",
+  "createResultTable": false,
+  "isDistinct": false,
+  "specialType": 1,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_Snapshot.IDM.IDMWAREHOUSE.Snapshot",
+      "hashkeyParent": "DWH.DIM_Snapshot",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Snapshot",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Snapshot",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

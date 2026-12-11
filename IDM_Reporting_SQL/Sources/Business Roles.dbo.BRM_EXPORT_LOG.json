@@ -1,0 +1,35 @@
+{
+  "hashkey": "Business Roles.dbo.BRM_EXPORT_LOG",
+  "hashkeyParent": "Business Roles",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "BRM_EXPORT_LOG",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Business Roles.dbo.BRM_EXPORT_LOG.Date",
+      "hashkeyParent": "Business Roles.dbo.BRM_EXPORT_LOG",
+      "column_Name": "Date",
+      "typeID": 106,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Business Roles.dbo.BRM_EXPORT_LOG.Status",
+      "hashkeyParent": "Business Roles.dbo.BRM_EXPORT_LOG",
+      "column_Name": "Status",
+      "typeID": 120,
+      "character_Maximum_Length": 20,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

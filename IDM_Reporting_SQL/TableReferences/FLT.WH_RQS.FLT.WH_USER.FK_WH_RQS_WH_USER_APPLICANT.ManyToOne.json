@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_RQS.FLT.WH_USER.FK_WH_RQS_WH_USER_APPLICANT.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_RQS",
+  "table2_hash": "FLT.WH_USER",
+  "description": "FK_WH_RQS_WH_USER_APPLICANT",
+  "parentDescription": "FK_WH_RQS_WH_USER_APPLICANT",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_RQS.FLT.WH_USER.FK_WH_RQS_WH_USER_APPLICANT.Applicant.ACCOUNTID",
+      "hashkeyParent": "FLT.WH_RQS.FLT.WH_USER.FK_WH_RQS_WH_USER_APPLICANT.ManyToOne",
+      "column_Name1": "Applicant",
+      "column_Name2": "ACCOUNTID"
+    }
+  ]
+}

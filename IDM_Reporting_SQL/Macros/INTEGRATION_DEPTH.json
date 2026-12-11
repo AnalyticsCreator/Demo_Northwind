@@ -1,0 +1,7 @@
+{
+  "hashkey": "INTEGRATION_DEPTH",
+  "macroName": "INTEGRATION_DEPTH",
+  "languageID": 2,
+  "statement": "CASE\r\n\tWHEN :1 = 1 THEN 1 --Fully Managed\r\n\tWHEN :2 = 0 AND :1 = 0 AND T1.TARGET_SYSTEM_TYPE <> 'waveset' THEN 3 --Reporting only\r\n\tWHEN :2 = 1 AND :1 = 0 THEN 3 --Reporting only\r\n\tWHEN :2 = 1 AND :1 = 3 THEN 4 --Unavailable\r\n\tELSE 2 --Manual Provisioniong\r\nEND",
+  "use_existing": 0
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "CARDIO.WH_ORGANIZATIONS",
+  "hashkeyParent": "CARDIO",
+  "transTypeID": 3,
+  "schema_Name": "CARDIO",
+  "transformation_Name": "WH_ORGANIZATIONS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [CARDIO].[WH_ORGANIZATIONS] AS\r\nSELECT\r\n\tT1.[WO_ID],\r\n\tT1.[CREATED],\r\n\tT1.[DELETED],\r\n\tT1.[MODIFIED],\r\n\tT1.[DEPT],\r\n\tT1.[ORG_DIVISION],\r\n\tT1.[ORG_ID],\r\n\tT1.[REAL_TYPE],\r\n\tT1.[LOCATION],\r\n\tT1.[TYPE],\r\n\tT1.[WO_WO_FK],\r\n\tT1.[IS_RBA],\r\n\tT1.[WO_ID_OLD]\r\nFROM\r\n\t[DWH].[WH_ORGANIZATIONS_CARDIO] T1",
+  "table_hash": "CARDIO.WH_ORGANIZATIONS",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.WH_ORGANIZATIONS_CARDIO",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

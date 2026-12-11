@@ -1,0 +1,53 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_LOCATION",
+  "hashkeyParent": "OneIDM",
+  "sourceTypeID": 2,
+  "source_Schema": "dbo",
+  "source_Name": "v_WH_LOCATION",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_LOCATION.ISO_Code",
+      "hashkeyParent": "OneIDM.dbo.v_WH_LOCATION",
+      "column_Name": "ISO_Code",
+      "typeID": 120,
+      "character_Maximum_Length": 2,
+      "is_Nullable": false,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_LOCATION.LocationCode",
+      "hashkeyParent": "OneIDM.dbo.v_WH_LOCATION",
+      "column_Name": "LocationCode",
+      "typeID": 120,
+      "character_Maximum_Length": 5,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_LOCATION.LocationDE",
+      "hashkeyParent": "OneIDM.dbo.v_WH_LOCATION",
+      "column_Name": "LocationDE",
+      "typeID": 120,
+      "character_Maximum_Length": 50,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OneIDM.dbo.v_WH_LOCATION.LocationEN",
+      "hashkeyParent": "OneIDM.dbo.v_WH_LOCATION",
+      "column_Name": "LocationEN",
+      "typeID": 120,
+      "character_Maximum_Length": 50,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

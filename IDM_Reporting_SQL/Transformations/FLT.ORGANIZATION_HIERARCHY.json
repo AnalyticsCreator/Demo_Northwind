@@ -1,0 +1,271 @@
+{
+  "hashkey": "FLT.ORGANIZATION_HIERARCHY",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "ORGANIZATION_HIERARCHY",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[ORGANIZATION_HIERARCHY] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ID] = [T1].[ID],\r\n\t[Level] = [T1].[Level],\r\n\t[Level1] = [T1].[Level1],\r\n\t[Level10] = [T1].[Level10],\r\n\t[Level11] = [T1].[Level11],\r\n\t[Level12] = [T1].[Level12],\r\n\t[Level13] = [T1].[Level13],\r\n\t[Level14] = [T1].[Level14],\r\n\t[Level15] = [T1].[Level15],\r\n\t[Level16] = [T1].[Level16],\r\n\t[Level17] = [T1].[Level17],\r\n\t[Level18] = [T1].[Level18],\r\n\t[Level2] = [T1].[Level2],\r\n\t[Level3] = [T1].[Level3],\r\n\t[Level4] = [T1].[Level4],\r\n\t[Level5] = [T1].[Level5],\r\n\t[Level6] = [T1].[Level6],\r\n\t[Level7] = [T1].[Level7],\r\n\t[Level8] = [T1].[Level8],\r\n\t[Level9] = [T1].[Level9],\r\n\t[ORGID] = [T1].[ORGID],\r\n\t[PARENT_ID] = [T1].[PARENT_ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[ORGANIZATION_HIERARCHY] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "sequenceNumber": 1,
+      "table_hash": "STG.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "ORGANIZATION_HIERARCHY: End of validity period",
+      "sequenceNumber": 1,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "ORGANIZATION_HIERARCHY: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.ID.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 3,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level1.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level1",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level10.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level10",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level10",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level11.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level11",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level11",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level12.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level12",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level12",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level13.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level13",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level13",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level14.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level14",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level14",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level15.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level15",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level15",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level16.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level16",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level16",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level17.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level17",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level17",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level18.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level18",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level18",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level2.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level2",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level3.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level3",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level3",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level4.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level4",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level4",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level5.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level5",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level5",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level6.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level6",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level6",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level7.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level7",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level7",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level8.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level8",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level8",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.Level9.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "Level9",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level9",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.ORGID.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.PARENT_ID.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "PARENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PARENT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "FLT.ORGANIZATION_HIERARCHY.SATZ_ID.1",
+      "hashkeyParent": "FLT.ORGANIZATION_HIERARCHY",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "ORGANIZATION_HIERARCHY: Surrogate key",
+      "sequenceNumber": 25,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

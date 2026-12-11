@@ -1,0 +1,7 @@
+{
+  "hashkey": ".Historization: set persisting flag off",
+  "name": "Historization: set persisting flag off",
+  "statement": "UPDATE CFG.HIST_TABLE_REFERENCES R\r\nSET PersistSource = 0\r\nWHERE PersistSource = 1",
+  "iObjectScriptParams": [],
+  "use_existing": 0
+}

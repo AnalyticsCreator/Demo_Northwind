@@ -1,0 +1,135 @@
+{
+  "hashkey": "FLT.CMS_RECIPIENT_TYPE",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "CMS_RECIPIENT_TYPE",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[CMS_RECIPIENT_TYPE] AS\r\nSELECT\r\n\t[ASSISTANT] = [T1].[ASSISTANT],\r\n\t[ASSISTANT_PHONE] = [T1].[ASSISTANT_PHONE],\r\n\t[BEN_ID] = [T1].[BEN_ID],\r\n\t[BEN_SID] = [T1].[BEN_SID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DOMAIN] = [T1].[DOMAIN],\r\n\t[MSXRECIPIENTTYPDET] = [T1].[MSXRECIPIENTTYPDET],\r\n\t[PID] = [T1].[PID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[CMS_RECIPIENT_TYPE] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.CMS_RECIPIENT_TYPE",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "sequenceNumber": 1,
+      "table_hash": "STG.CMS_RECIPIENT_TYPE",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.ASSISTANT.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "ASSISTANT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASSISTANT",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.ASSISTANT_PHONE.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "ASSISTANT_PHONE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASSISTANT_PHONE",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.BEN_ID.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "BEN_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BEN_ID",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.BEN_SID.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "BEN_SID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BEN_SID",
+      "isAggregate": false,
+      "sequenceNumber": 4,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "CMS_RECIPIENT_TYPE: End of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "CMS_RECIPIENT_TYPE: Start of validity period",
+      "sequenceNumber": 6,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.DOMAIN.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "DOMAIN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DOMAIN",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.MSXRECIPIENTTYPDET.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "MSXRECIPIENTTYPDET",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MSXRECIPIENTTYPDET",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.PID.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "PID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PID",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.CMS_RECIPIENT_TYPE.SATZ_ID.1",
+      "hashkeyParent": "FLT.CMS_RECIPIENT_TYPE",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "CMS_RECIPIENT_TYPE: Surrogate key",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

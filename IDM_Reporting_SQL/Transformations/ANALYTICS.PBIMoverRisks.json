@@ -1,0 +1,23 @@
+{
+  "hashkey": "ANALYTICS.PBIMoverRisks",
+  "hashkeyParent": "ANALYTICS",
+  "transTypeID": 3,
+  "schema_Name": "ANALYTICS",
+  "transformation_Name": "PBIMoverRisks",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [ANALYTICS].[PBIMoverRisks] AS\r\nSELECT\r\n\tT1.[Risks],\r\n\tT1.[AccountID],\r\n\tT1.[FK_ORGANIZAITON_TO],\r\n\tT1.[FK_ROLE],\r\n\tT1.[FK_SNAPSHOT],\r\n\tT1.[MoveType],\r\n\tT1.[RASatzID],\r\n\tT1.[RiskType],\r\n\tT1.[System]\r\nFROM\r\n\t[DWH].[PBIMoverRisks] T1\r\nWHERE\r\n\tFK_SNAPSHOT <= CASE WHEN EXISTS (SELECT 1 FROM IDMWAREHOUSE.Snapshot WHERE SATZ_ID > 1) THEN 1000000 ELSE 1 END",
+  "table_hash": "ANALYTICS.PBIMoverRisks",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.PBIMoverRisks",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

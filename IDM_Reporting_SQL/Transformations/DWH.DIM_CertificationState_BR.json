@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_CertificationState_BR",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_CertificationState_BR",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_CertificationState_BR] AS\r\nSELECT 0 SATZ_ID, 'Unknown' State\r\nUNION ALL SELECT 1, 'Not started'\r\nUNION ALL SELECT 2, 'In progress'\r\nUNION ALL SELECT 3, 'Re-started'\r\nUNION ALL SELECT 4, 'Completed'",
+  "table_hash": "DWH.DIM_CertificationState_BR",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_CertificationState_BR.IDM.IDMWAREHOUSE.CertificationState_BR",
+      "hashkeyParent": "DWH.DIM_CertificationState_BR",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "CertificationState_BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.CertificationState_BR",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,40 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA",
+  "hashkeyParent": "EXPORT_MA",
+  "table_hash": "M_A.Applications",
+  "source_hash": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"rawIdM\".\"T_Basedata_User_IdM_Authorizations_Applications\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA.App Description.App Description",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA",
+      "source_column_name": "App Description",
+      "table_column_name": "App Description"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA.Application Owner.Application Owner",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA",
+      "source_column_name": "Application Owner",
+      "table_column_name": "Application Owner"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA.Application.Application",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA",
+      "source_column_name": "Application",
+      "table_column_name": "Application"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA.ApplicationID.ApplicationID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA",
+      "source_column_name": "ApplicationID",
+      "table_column_name": "ApplicationID"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA.Application_Category.Application_Category",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Applications.EXPORT_MA",
+      "source_column_name": "Application_Category",
+      "table_column_name": "Application_Category"
+    }
+  ]
+}

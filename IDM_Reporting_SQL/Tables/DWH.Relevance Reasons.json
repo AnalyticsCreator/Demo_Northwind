@@ -1,0 +1,50 @@
+{
+  "hashkey": "DWH.Relevance Reasons",
+  "hashkeyParent": "DWH",
+  "tableTypeID": 3,
+  "schema_Name": "DWH",
+  "table_Name": "Relevance Reasons",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "DWH.Relevance Reasons.Flag",
+      "hashkeyParent": "DWH.Relevance Reasons",
+      "column_Name": "Flag",
+      "typeID": 101,
+      "numeric_Scale": 0,
+      "numeric_Precision": 19,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "DWH.Relevance Reasons.reason",
+      "hashkeyParent": "DWH.Relevance Reasons",
+      "column_Name": "reason",
+      "typeID": 134,
+      "character_Maximum_Length": 51,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

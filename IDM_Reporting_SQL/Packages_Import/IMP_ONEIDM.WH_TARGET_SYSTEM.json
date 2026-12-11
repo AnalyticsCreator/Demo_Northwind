@@ -1,0 +1,204 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+  "hashkeyParent": "IMP_OneIDM_X2",
+  "table_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+  "source_hash": "OneIDM.dbo.v_WH_TARGET_SYSTEM",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY XDateUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_TARGET_SYSTEM\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.ACCOUNTWORKFLOWTYPE.ACCOUNTWORKFLOWTYPE",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "ACCOUNTWORKFLOWTYPE",
+      "table_column_name": "ACCOUNTWORKFLOWTYPE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.APPLICATION_OWNER_ID.APPLICATION_OWNER_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "APPLICATION_OWNER_ID",
+      "table_column_name": "APPLICATION_OWNER_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.ASC.ASC",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "ASC",
+      "table_column_name": "ASC"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.AutoAccountCreation.AutoAccountCreation",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "AutoAccountCreation",
+      "table_column_name": "AutoAccountCreation"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.CONNECTEDTOIDM.CONNECTEDTOIDM",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "CONNECTEDTOIDM",
+      "table_column_name": "CONNECTEDTOIDM"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.CSC.CSC",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "CSC",
+      "table_column_name": "CSC"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.CUSTOMERPORTAL.CUSTOMERPORTAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "CUSTOMERPORTAL",
+      "table_column_name": "CUSTOMERPORTAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.CriticalityClassification.CriticalityClassification",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "CriticalityClassification",
+      "table_column_name": "CriticalityClassification"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.DESCRIPTION_SHORT_EN.DESCRIPTION_SHORT_EN",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "DESCRIPTION_SHORT_EN",
+      "table_column_name": "DESCRIPTION_SHORT_EN"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.DESCRIPTION_SHORT_LOCAL.DESCRIPTION_SHORT_LOCAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "DESCRIPTION_SHORT_LOCAL",
+      "table_column_name": "DESCRIPTION_SHORT_LOCAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.DISPLAYNAME.DISPLAYNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "DISPLAYNAME",
+      "table_column_name": "DISPLAYNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.IDMID.IDMID",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "IDMID",
+      "table_column_name": "IDMID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.ISA315Classification.ISA315Classification",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "ISA315Classification",
+      "table_column_name": "ISA315Classification"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.ISC.ISC",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "ISC",
+      "table_column_name": "ISC"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.ISREPORTABLE.ISREPORTABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "ISREPORTABLE",
+      "table_column_name": "ISREPORTABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.IntegrationFinished.IntegrationFinished",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "IntegrationFinished",
+      "table_column_name": "IntegrationFinished"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.IsDeleted.IsDeleted",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "IsDeleted",
+      "table_column_name": "IsDeleted"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.IsSyncDisabled.IsSyncDisabled",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "IsSyncDisabled",
+      "table_column_name": "IsSyncDisabled"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.LASTMODRISKRUN.LASTMODRISKRUN",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "LASTMODRISKRUN",
+      "table_column_name": "LASTMODRISKRUN"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.LastSuccesfullySyncDate.LastSuccesfullySyncDate",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "LastSuccesfullySyncDate",
+      "table_column_name": "LastSuccesfullySyncDate"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.LeanIX_ID.LeanIX_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "LeanIX_ID",
+      "table_column_name": "LeanIX_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.NEEDSAPPROVAL.NEEDSAPPROVAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "NEEDSAPPROVAL",
+      "table_column_name": "NEEDSAPPROVAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.NEEDSNONDISCLOSUREAGREEMENT.NEEDSNONDISCLOSUREAGREEMENT",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "NEEDSNONDISCLOSUREAGREEMENT",
+      "table_column_name": "NEEDSNONDISCLOSUREAGREEMENT"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.PROVIDER.PROVIDER",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "PROVIDER",
+      "table_column_name": "PROVIDER"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.QSYSTEM.QSYSTEM",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "QSYSTEM",
+      "table_column_name": "QSYSTEM"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.RBAIS_VERSION.RBAIS_VERSION",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "RBAIS_VERSION",
+      "table_column_name": "RBAIS_VERSION"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.TARGET_SYSTEM_TYPE.TARGET_SYSTEM_TYPE",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "TARGET_SYSTEM_TYPE",
+      "table_column_name": "TARGET_SYSTEM_TYPE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.TECHNICALNAME.TECHNICALNAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "TECHNICALNAME",
+      "table_column_name": "TECHNICALNAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.USING_RBAIS.USING_RBAIS",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "USING_RBAIS",
+      "table_column_name": "USING_RBAIS"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_TARGET_SYSTEM.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_TARGET_SYSTEM",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    }
+  ]
+}

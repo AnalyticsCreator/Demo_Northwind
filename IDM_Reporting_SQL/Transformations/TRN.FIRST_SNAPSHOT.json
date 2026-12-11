@@ -1,0 +1,23 @@
+{
+  "hashkey": "TRN.FIRST_SNAPSHOT",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "FIRST_SNAPSHOT",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[FIRST_SNAPSHOT] AS\r\nSELECT CONVERT(date, '19800101') date",
+  "table_hash": "TRN.FIRST_SNAPSHOT",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

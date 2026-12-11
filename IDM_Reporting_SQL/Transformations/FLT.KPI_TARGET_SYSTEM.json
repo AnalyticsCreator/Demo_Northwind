@@ -1,0 +1,272 @@
+{
+  "hashkey": "FLT.KPI_TARGET_SYSTEM",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "KPI_TARGET_SYSTEM",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[KPI_TARGET_SYSTEM] AS\r\nSELECT\r\n\t[AccLastMod] = [T1].[AccLastMod],\r\n\t[AccountCount] = [T1].[AccountCount],\r\n\t[COUNT_RA] = [T1].[COUNT_RA],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ID] = [T1].[ID],\r\n\t[IS_IN_RC] = [T1].[IS_IN_RC],\r\n\t[ISCCA_Rated] = [T1].[ISCCA_Rated],\r\n\t[NoAppOwner] = [T1].[NoAppOwner],\r\n\t[NUM_ADA] = [T1].[NUM_ADA],\r\n\t[NUM_CAA] = [T1].[NUM_CAA],\r\n\t[NUM_CCA] = [T1].[NUM_CCA],\r\n\t[NUM_CUA] = [T1].[NUM_CUA],\r\n\t[NUM_ROLES_IN_RC] = [T1].[NUM_ROLES_IN_RC],\r\n\t[NUM_ROLES_NOT_IN_RC] = [T1].[NUM_ROLES_NOT_IN_RC],\r\n\t[NUM_SEA] = [T1].[NUM_SEA],\r\n\t[NUM_USER_WO_RISK] = [T1].[NUM_USER_WO_RISK],\r\n\t[NUM_USERS] = [T1].[NUM_USERS],\r\n\t[NUM_USERS_NOT_IN_IDM] = [T1].[NUM_USERS_NOT_IN_IDM],\r\n\t[NUM_USERS_WITH_RISK] = [T1].[NUM_USERS_WITH_RISK],\r\n\t[RiskDefCount] = [T1].[RiskDefCount],\r\n\t[RiskLastMod] = [T1].[RiskLastMod],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[KPI_TARGET_SYSTEM] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.KPI_TARGET_SYSTEM",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "sequenceNumber": 1,
+      "table_hash": "STG.KPI_TARGET_SYSTEM",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.AccLastMod.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "AccLastMod",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AccLastMod",
+      "isAggregate": false,
+      "description": "MAX(T1.LASTMODIFIED)",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.AccountCount.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "AccountCount",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AccountCount",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[AccountCount], 0)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.COUNT_RA.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "COUNT_RA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNT_RA",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[COUNT_RA], 0)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "KPI_TARGET_SYSTEM: End of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "KPI_TARGET_SYSTEM: Start of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.ID.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[ID])",
+      "sequenceNumber": 6,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.ISCCA_Rated.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "ISCCA_Rated",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA_Rated",
+      "isAggregate": false,
+      "description": "SUM([T1].[ISCCA_Rated])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.IS_IN_RC.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "IS_IN_RC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_IN_RC",
+      "isAggregate": false,
+      "description": "CASE WHEN EXISTS \r\n(\r\n\tSELECT 1 FROM IMP.WH_ROLE WHERE DELETEDSINCE IS NULL AND TARGET_SYSTEM_ID = T1.ID\r\n) THEN 1 ELSE 0 END",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_ADA.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_ADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ADA",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_ADA_DIS)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_CAA.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_CAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CAA",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_CAA_DIS)",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_CCA.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_CCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CCA",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_CCA_DIS)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_CUA.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_CUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CUA",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_CUA_DIS)",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_ROLES_IN_RC.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_ROLES_IN_RC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ROLES_IN_RC",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT \r\n\t\tCOUNT(DISTINCT ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE WHERE DELETEDSINCE IS NULL AND TARGET_SYSTEM_ID = T1.ID\r\n)",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_ROLES_NOT_IN_RC.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_ROLES_NOT_IN_RC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ROLES_NOT_IN_RC",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT COUNT(DISTINCT ROLE_ID) \r\n\tFROM \r\n\t\tIMP.WH_ROLE_ASSIGNMENT RA \r\n\tWHERE \r\n\t\tRA.DELETEDSINCE IS NULL AND \r\n\t\tRA.TARGET_SYSTEM_ID = T1.ID AND \r\n\t\tNOT EXISTS(\r\n\t\t\tSELECT 1 \r\n\t\t\tFROM \r\n\t\t\t\tIMP.WH_ROLE R \r\n\t\t\tWHERE \r\n\t\t\t\tR.DELETEDSINCE IS NULL AND \r\n\t\t\t\tR.ID = RA.ROLE_ID)\r\n)\r\n\t",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_SEA.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_SEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_SEA",
+      "isAggregate": false,
+      "description": "SUM(T1.NUM_SEA_DIS)",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_USERS.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_USERS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT T1.USER_ID)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_USERS_NOT_IN_IDM.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_USERS_NOT_IN_IDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS_NOT_IN_IDM",
+      "isAggregate": false,
+      "description": "COUNT(*)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_USERS_WITH_RISK.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_USERS_WITH_RISK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS_WITH_RISK",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN \r\n\tT1.ISADA <> 0 OR\r\n\tT1.ISCAA <> 0 OR\r\n\tT1.ISCCA <> 0 OR\r\n\tT1.ISCUA <> 0 OR\r\n\tT1.ISSEA <> 0\r\nTHEN T1.USER_ID ELSE NULL END)",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NUM_USER_WO_RISK.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NUM_USER_WO_RISK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USER_WO_RISK",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT CASE WHEN \r\n\tT1.ISADA = 0 AND\r\n\tT1.ISCAA = 0 AND\r\n\tT1.ISCCA = 0 AND\r\n\tT1.ISCUA = 0 AND\r\n\tT1.ISSEA = 0\r\nTHEN T1.USER_ID ELSE NULL END)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.NoAppOwner.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "NoAppOwner",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NoAppOwner",
+      "isAggregate": false,
+      "description": "CASE WHEN NOT EXISTS (SELECT 1 FROM IMP.WH_TARGET_SYSTEM_APP_OWNER O WHERE O.TARGETSYSTEM_ID = T1.ID) THEN 1 ELSE 0 END",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.RiskDefCount.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "RiskDefCount",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RiskDefCount",
+      "isAggregate": false,
+      "description": "ISNULL([T3].[RiskDefCount], 0)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.RiskLastMod.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "RiskLastMod",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RiskLastMod",
+      "isAggregate": false,
+      "description": "MAX(T1.LASTMODIFIED)",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.KPI_TARGET_SYSTEM.SATZ_ID.1",
+      "hashkeyParent": "FLT.KPI_TARGET_SYSTEM",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "KPI_TARGET_SYSTEM: Surrogate key",
+      "sequenceNumber": 23,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

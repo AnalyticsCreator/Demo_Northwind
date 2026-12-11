@@ -1,0 +1,23 @@
+{
+  "hashkey": "TRN.F_ROLE_MISSING",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "F_ROLE_MISSING",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [TRN].[F_ROLE_MISSING] AS\r\nSELECT \r\n\tFK_ROLE = -T1.SATZ_ID,\r\n\tFK_TARGET_SYSTEM = T2.SATZ_ID,\r\n\tSnapshotHash = MIN(S.SnapshotID)*1000 + MAX(S.SnapshotID),\r\n\tIsActual = CASE WHEN MIN(S.SnapshotID) = 1 THEN 1 ELSE 0 END\r\nFROM\r\n\tCFG.SNAPSHOTS S\r\n\tINNER JOIN [FLT].[WH_GROUP] T1 ON\r\n\t\tS.Date BETWEEN T1.DAT_VON_HIST AND T1.DAT_BIS_HIST\r\n\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] T2 ON\r\n\t\tT2.ID = T1.TARGET_SYSTEM_ID AND\r\n\t\tS.Date BETWEEN T2.DAT_VON_HIST AND T2.DAT_BIS_HIST\t\t\t\r\nWHERE\r\n\tNOT EXISTS \r\n\t(\r\n\t\tSELECT 1 \r\n\t\tFROM [FLT].[WH_ROLE] T3\r\n\t\tWHERE\r\n\t\t\tT3.TARGET_SYSTEM_ID = T1.TARGET_SYSTEM_ID AND \r\n\t\t\tT3.TECHNICALNAME = T1.ROLE_NAME AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN T3.DAT_VON_HIST AND T3.DAT_BIS_HIST\r\n\t)\r\nGROUP BY\r\n\tT1.SATZ_ID,\r\n\tT2.SATZ_ID",
+  "table_hash": "TRN.F_ROLE_MISSING",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

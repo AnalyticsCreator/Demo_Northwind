@@ -1,0 +1,199 @@
+{
+  "hashkey": "FLT.V_CARDIO_TO_REPORTING",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "V_CARDIO_TO_REPORTING",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[V_CARDIO_TO_REPORTING] AS\r\nSELECT\r\n\t[CARDIO_ID] = [T1].[CARDIO_ID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DATA_FROM] = [T1].[DATA_FROM],\r\n\t[FILTER_MASK] = [T1].[FILTER_MASK],\r\n\t[FINISHED] = [T1].[FINISHED],\r\n\t[LAST_ORG_CHANGE] = [T1].[LAST_ORG_CHANGE],\r\n\t[ORG_ID] = [T1].[ORG_ID],\r\n\t[PLAN_END_MGR] = [T1].[PLAN_END_MGR],\r\n\t[PLAN_END_MOR] = [T1].[PLAN_END_MOR],\r\n\t[PLAN_START_MGR] = [T1].[PLAN_START_MGR],\r\n\t[PLAN_START_MOR] = [T1].[PLAN_START_MOR],\r\n\t[PROGRESS] = [T1].[PROGRESS],\r\n\t[REASON] = [T1].[REASON],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[STARTED] = [T1].[STARTED],\r\n\t[STATUS] = [T1].[STATUS]\r\nFROM\r\n\t[STG].[V_CARDIO_TO_REPORTING] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.V_CARDIO_TO_REPORTING",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "sequenceNumber": 1,
+      "table_hash": "STG.V_CARDIO_TO_REPORTING",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.CARDIO_ID.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "CARDIO_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CARDIO_ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.DATA_FROM.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "DATA_FROM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DATA_FROM",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "V_CARDIO_TO_REPORTING: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "V_CARDIO_TO_REPORTING: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.FILTER_MASK.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "FILTER_MASK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FILTER_MASK",
+      "isAggregate": false,
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.FINISHED.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "FINISHED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FINISHED",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.LAST_ORG_CHANGE.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.ORG_ID.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "ORG_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORG_ID",
+      "isAggregate": false,
+      "sequenceNumber": 8,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.PLAN_END_MGR.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "PLAN_END_MGR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PLAN_END_MGR",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.PLAN_END_MOR.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "PLAN_END_MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PLAN_END_MOR",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.PLAN_START_MGR.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "PLAN_START_MGR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PLAN_START_MGR",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.PLAN_START_MOR.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "PLAN_START_MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PLAN_START_MOR",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.PROGRESS.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "PROGRESS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PROGRESS",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.REASON.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "REASON",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REASON",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.SATZ_ID.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "V_CARDIO_TO_REPORTING: Surrogate key",
+      "sequenceNumber": 15,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.STARTED.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "STARTED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STARTED",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.STATUS.1",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING",
+      "columnName": "STATUS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STATUS",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

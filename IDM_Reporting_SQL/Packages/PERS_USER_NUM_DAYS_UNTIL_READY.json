@@ -1,0 +1,9 @@
+{
+  "hashkey": "PERS_USER_NUM_DAYS_UNTIL_READY",
+  "packageName": "PERS_USER_NUM_DAYS_UNTIL_READY",
+  "packageTypeID": 3,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": []
+}

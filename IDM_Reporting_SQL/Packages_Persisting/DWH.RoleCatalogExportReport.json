@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.RoleCatalogExportReport",
+  "hashkeyParent": "PERS_DWH_REPORTS",
+  "package_hash": "PERS_DWH_REPORTS",
+  "transformation_hash": "DWH.RoleCatalogExportReport",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

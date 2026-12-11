@@ -1,0 +1,83 @@
+{
+  "hashkey": "IMP.BRM_AccessRight",
+  "hashkeyParent": "IMP_Business Roles1",
+  "table_hash": "IMP.BRM_AccessRight",
+  "source_hash": "Business Roles.dbo.AccessRight",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.BRM_AccessRight.ApprovedByUserId.ApprovedByUserId",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "ApprovedByUserId",
+      "table_column_name": "ApprovedByUserId"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.ApprovedDateUTC.ApprovedDateUTC",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "ApprovedDateUTC",
+      "table_column_name": "ApprovedDateUTC"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.AvailableApproverUserIds.AvailableApproverUserIds",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "AvailableApproverUserIds",
+      "table_column_name": "AvailableApproverUserIds"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.BusinessRoleId.BusinessRoleId",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "BusinessRoleId",
+      "table_column_name": "BusinessRoleId"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.CertificationApprovedByUserId.CertificationApprovedByUserId",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "CertificationApprovedByUserId",
+      "table_column_name": "CertificationApprovedByUserId"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.CertificationApprovedDateUTC.CertificationApprovedDateUTC",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "CertificationApprovedDateUTC",
+      "table_column_name": "CertificationApprovedDateUTC"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.CertificationAvailableApproverUserIds.CertificationAvailableApproverUserIds",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "CertificationAvailableApproverUserIds",
+      "table_column_name": "CertificationAvailableApproverUserIds"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.CertificationCertificationDecision.CertificationCertificationDecision",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "CertificationCertificationDecision",
+      "table_column_name": "CertificationCertificationDecision"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.CertificationDecision.CertificationDecision",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "CertificationDecision",
+      "table_column_name": "CertificationDecision"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.IdmAccessRightId.IdmAccessRightId",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "IdmAccessRightId",
+      "table_column_name": "IdmAccessRightId"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.IdmApplicationId.IdmApplicationId",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "IdmApplicationId",
+      "table_column_name": "IdmApplicationId"
+    },
+    {
+      "hashkey": "IMP.BRM_AccessRight.IsCertificationStarted.IsCertificationStarted",
+      "hashkeyParent": "IMP.BRM_AccessRight",
+      "source_column_name": "IsCertificationStarted",
+      "table_column_name": "IsCertificationStarted"
+    }
+  ]
+}

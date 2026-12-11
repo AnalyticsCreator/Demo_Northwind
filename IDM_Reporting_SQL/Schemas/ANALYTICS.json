@@ -1,0 +1,8 @@
+{
+  "hashkey": "ANALYTICS",
+  "schema_Name": "ANALYTICS",
+  "layer_Name": "Datamart layer",
+  "schemaTypeID": 5,
+  "description": "Analytics",
+  "use_existing": 0
+}

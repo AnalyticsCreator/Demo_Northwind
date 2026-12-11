@@ -1,0 +1,9 @@
+{
+  "hashkey": "OneIDM",
+  "connectorName": "OneIDM",
+  "connectionString": "PROVIDER=MSOLEDBSQL;Data Source=rb-oneidm-d-dbsrv2;Initial Catalog=DB_ONEIDM_CENTRAL_D_SQL;User Id=DDBSQLoperate_CentralDB;Password=\"#OneIDM#\";",
+  "connectorTypeID": 1,
+  "quotedIdentifier": "\"",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

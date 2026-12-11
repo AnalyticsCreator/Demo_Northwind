@@ -1,0 +1,76 @@
+{
+  "hashkey": "OLAP.OLAP.SSAS_Performance",
+  "hashkeyParent": "OLAP",
+  "sourceTypeID": 4,
+  "source_Schema": "OLAP",
+  "source_Name": "SSAS_Performance",
+  "query": "DEFINE\r\n  VAR __DS0FilterTable = \r\n    TREATAS({\"M/BDX-CS1\"}, 'Organization MoR'[master_of_role])\r\n\r\n  VAR __DS0FilterTable2 = \r\n    TREATAS({\"Access Right Owner ??? Recertification\"}, 'Relevant UAD MoR'[flag])\r\n\t\r\n  VAR __DS0FilterTable3 = \r\n    FILTER(\r\n      KEEPFILTERS(VALUES('Organization User'[deleted_since])),\r\n      ISBLANK('Organization User'[deleted_since])\r\n    )\r\n\r\n  VAR __DS0FilterTable4 = \r\n    TREATAS({\"Yes\"}, 'Is current data'[Valid_data_of_today])\r\n\r\nEVALUATE\r\n  SUMMARIZECOLUMNS(\r\n    __DS0FilterTable,\r\n    __DS0FilterTable2,\r\n    __DS0FilterTable3,\r\n    __DS0FilterTable4,\r\n    \"SUM_of_Is_Risky_Assignment___IT_Role_Assignment_facts_\", IGNORE(\r\n      '_IT-Role Assignment facts'[SUM of Is Risky Assignment (_IT-Role Assignment facts)]\r\n    ),\r\n    \"DISTINCTCOUNT_of_IT_Role_Assignment___IT_Role_Assignment_facts_\", IGNORE(\r\n      '_IT-Role Assignment facts'[DISTINCTCOUNT of IT-Role Assignment (_IT-Role Assignment facts)]\r\n    ),\r\n    \"DISTINCTCOUNT_of_Organization_User___IT_Role_Assignment_facts_\", IGNORE(\r\n      '_IT-Role Assignment facts'[DISTINCTCOUNT of Organization User (_IT-Role Assignment facts)]\r\n    ),\r\n    \"DISTINCTCOUNT_of_Organization_MoR___IT_Role_Assignment_facts_\", IGNORE(\r\n      '_IT-Role Assignment facts'[DISTINCTCOUNT of Organization MoR (_IT-Role Assignment facts)]\r\n    ),\r\n    \"DISTINCTCOUNT_of_User___IT_Role_Assignment_facts_\", IGNORE('_IT-Role Assignment facts'[DISTINCTCOUNT of User (_IT-Role Assignment facts)]),\r\n    \"DISTINCTCOUNT_of_Application___IT_Role_Assignment_facts_\", IGNORE(\r\n      '_IT-Role Assignment facts'[DISTINCTCOUNT of Application (_IT-Role Assignment facts)]\r\n    ),\r\n    \"DISTINCTCOUNT_of_IT_Role___IT_Role_Assignment_facts_\", IGNORE(\r\n      '_IT-Role Assignment facts'[DISTINCTCOUNT of IT-Role (_IT-Role Assignment facts)]\r\n    )\r\n  )",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[DISTINCTCOUNT_of_Application___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[DISTINCTCOUNT_of_Application___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[DISTINCTCOUNT_of_IT_Role_Assignment___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[DISTINCTCOUNT_of_IT_Role_Assignment___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[DISTINCTCOUNT_of_IT_Role___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[DISTINCTCOUNT_of_IT_Role___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[DISTINCTCOUNT_of_Organization_MoR___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[DISTINCTCOUNT_of_Organization_MoR___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[DISTINCTCOUNT_of_Organization_User___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[DISTINCTCOUNT_of_Organization_User___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[DISTINCTCOUNT_of_User___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[DISTINCTCOUNT_of_User___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "OLAP.OLAP.SSAS_Performance.[SUM_of_Is_Risky_Assignment___IT_Role_Assignment_facts_]",
+      "hashkeyParent": "OLAP.OLAP.SSAS_Performance",
+      "column_Name": "[SUM_of_Is_Risky_Assignment___IT_Role_Assignment_facts_]",
+      "typeID": 619,
+      "is_Nullable": true,
+      "orderNr": 0,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

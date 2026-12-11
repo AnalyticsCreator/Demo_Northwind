@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_BOA_ROLE_ORG_LEVEL",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_BOA_ROLE_ORG_LEVEL",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

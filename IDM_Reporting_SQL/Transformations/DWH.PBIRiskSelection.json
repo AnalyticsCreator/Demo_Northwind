@@ -1,0 +1,92 @@
+{
+  "hashkey": "DWH.PBIRiskSelection",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBIRiskSelection",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBIRiskSelection] AS\r\nSELECT\r\n\t[ADA] = [T1].[ADA],\r\n\t[CAA] = [T1].[CAA],\r\n\t[CCA] = [T1].[CCA],\r\n\t[CUA] = [T1].[CUA],\r\n\t[SEA] = [T1].[SEA]\r\nFROM\r\n\t[PBI].[PBIRiskSelection] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBIRiskSelection",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBIRiskSelection.1",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBIRiskSelection",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBIRiskSelection.ADA.1",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "columnName": "ADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ADA",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.PBIRiskSelection.CAA.1",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "columnName": "CAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CAA",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.PBIRiskSelection.CCA.1",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "columnName": "CCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CCA",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.PBIRiskSelection.CUA.1",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "columnName": "CUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CUA",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.PBIRiskSelection.SEA.1",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "columnName": "SEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SEA",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBIRiskSelection.ANALYTICS.ANALYTICS.PBIRiskSelection",
+      "hashkeyParent": "DWH.PBIRiskSelection",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBIRiskSelection",
+      "star_TransformationID_hash": "ANALYTICS.PBIRiskSelection",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

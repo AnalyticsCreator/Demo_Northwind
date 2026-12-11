@@ -1,0 +1,248 @@
+{
+  "hashkey": "DWH.PBIRiskChanges",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBIRiskChanges",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PBIRiskChanges] AS\r\nSELECT\r\n\t[FK_MOR] = [T1].[FK_MOR],\r\n\t[FK_ROLE] = [T1].[FK_ROLE],\r\n\t[FK_TARGET_SYSTEM] = [T1].[FK_TARGET_SYSTEM],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DESCRIPTION_LONG_EN] = [T1].[DESCRIPTION_LONG_EN],\r\n\t[DESCRIPTION_LONG_LOCAL] = [T1].[DESCRIPTION_LONG_LOCAL],\r\n\t[DESCRIPTION_SHORT_EN] = [T1].[DESCRIPTION_SHORT_EN],\r\n\t[DESCRIPTION_SHORT_LOCAL] = [T1].[DESCRIPTION_SHORT_LOCAL],\r\n\t[ID] = [T1].[ID],\r\n\t[IDNum] = [T1].[IDNum],\r\n\t[is_in_idm_catalog] = [T1].[is_in_idm_catalog],\r\n\t[ISADA] = [T1].[ISADA],\r\n\t[ISCAA] = [T1].[ISCAA],\r\n\t[ISCCA] = [T1].[ISCCA],\r\n\t[ISCUA] = [T1].[ISCUA],\r\n\t[ISSEA] = [T1].[ISSEA],\r\n\t[RowNum] = [T1].[RowNum],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[TECHNICALNAME] = [T1].[TECHNICALNAME],\r\n\t[WORKFLOWTYPE] = [T1].[WORKFLOWTYPE],\r\n\t[FK_SNAPSHOT] = [T1].[FK_SNAPSHOT]\r\nFROM\r\n\t[PBI].[PBIRiskChanges] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PBIRiskChanges",
+  "isCreated": true,
+  "isFact": true,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBIRiskChanges.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "sequenceNumber": 1,
+      "table_hash": "PBI.PBIRiskChanges",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBIRiskChanges.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.DESCRIPTION_LONG_EN.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_EN",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.DESCRIPTION_LONG_LOCAL.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_LOCAL",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.FK_MOR.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "FK_MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_MOR",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.FK_ROLE.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.FK_SNAPSHOT.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "FK_SNAPSHOT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 22,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.FK_TARGET_SYSTEM.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.ID.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.IDNum.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "IDNum",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IDNum",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.ISADA.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISADA",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.ISCAA.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCAA",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.ISCCA.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.ISCUA.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCUA",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.ISSEA.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISSEA",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.RowNum.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "RowNum",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RowNum",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.TECHNICALNAME.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.WORKFLOWTYPE.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.PBIRiskChanges.is_in_idm_catalog.1",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_in_idm_catalog",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBIRiskChanges.ANALYTICS.ANALYTICS.PBIRiskChanges",
+      "hashkeyParent": "DWH.PBIRiskChanges",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBIRiskChanges",
+      "star_TransformationID_hash": "ANALYTICS.PBIRiskChanges",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBISystems",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBISystems",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBISystems] AS\r\nSELECT \r\n\t[ID],\r\n\t[Display Name] = MIN([DISPLAYNAME]),\r\n\t[SATZ_ID] = MAX([SATZ_ID])\r\nFROM \r\n\t[STG].[WH_TARGET_SYSTEM]\r\nGROUP BY \r\n\t[ID]",
+  "table_hash": "PBI.PBISystems",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

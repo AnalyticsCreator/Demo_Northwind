@@ -1,0 +1,10 @@
+{
+  "hashkey": "GetFirstUrl",
+  "scriptTypeID": 1,
+  "script_Name": "GetFirstUrl",
+  "seqNr": 3,
+  "description": "Get first Url from text",
+  "script1": "CREATE FUNCTION dbo.GetFirstUrl(@s nvarchar(max))\r\nRETURNS NVARCHAR(1024) AS\r\nBEGIN\r\n\tDECLARE \r\n\t\t@FirstPos int,\r\n\t\t@LastPos int,\r\n\t\t@Url nvarchar(1024) = NULL\r\n\r\n\tSET @FirstPos = CHARINDEX('https://', @s, 0) \r\n\tIF @FirstPos = 0\r\n\t\tSET @FirstPos = CHARINDEX('\\\\', @s, 0) \r\n\tIF @FirstPos = 0\r\n\t\tSET @FirstPos = CHARINDEX('http://', @s, 0) \r\n\r\n\tIF @FirstPos > 0\r\n\tBEGIN\r\n\t\tSET @LastPos = CHARINDEX(' ', @s, @FirstPos + 8)\r\n\t\tIF @LastPos = 0\r\n\t\t\tSET @LastPos = LEN(@s)\r\n\t\tSET @Url = SUBSTRING(@s, @FirstPos, @LastPos - @FirstPos + 1)\r\n\tEND \r\n\r\n\tSET @Url = LTRIM(RTRIM(@Url))\r\n\tIF RIGHT(@Url, 1) = ';'\r\n\t\tSET @Url = LEFT(@Url, LEN(@Url) -1)\r\n\r\n\tRETURN @Url\r\nEND\r\nGO",
+  "inactive": false,
+  "use_existing": 0
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIRiskChangesMove",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIRiskChangesMove",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIRiskChangesMove] AS\r\nSELECT \r\n\tR.[ID],\r\n\tR.[ISADA],\r\n\tR.[ISCAA],\r\n\tR.[ISCCA],\r\n\tR.[ISCUA],\r\n\tR.[ISSEA],\r\n\tROW_NUMBER() OVER(PARTITION BY R.[ID] ORDER BY R.[DAT_BIS_HIST]) +1 AS [ROW_Num],\r\n\tCAST(R.[ID] AS VARCHAR(20)) +  CAST(ROW_NUMBER() OVER(PARTITION BY R.[ID] ORDER BY R.[DAT_BIS_HIST]) +1 AS VARCHAR(20)) AS [IDNum]\r\nFROM \r\n\t[STG].[WH_ROLE] R\r\n\tINNER JOIN [STG].[WH_ROLE_MOR] M ON\r\n\t\tM.ID = R.ID AND\r\n\t\tR.DAT_BIS_HIST BETWEEN M.DAT_VON_HIST AND M.DAT_BIS_HIST \r\nWHERE \r\n\tR.[ID] IN \r\n\t(\r\n\t\tSELECT\r\n\t\t\t[ID]\r\n\t\tFROM\r\n\t\t\t[STG].[WH_ROLE]\r\n\t\tWHERE\r\n\t\t\t[DELETEDSINCE] IS NULL AND \r\n\t\t\t[TARGET_SYSTEM_ID] NOT IN (SELECT TARGET_SYSTEM_ID FROM [PBI].[PBIExcludedApplications])\r\n\t\tGROUP BY \r\n\t\t\t[ID]\r\n\t\tHAVING \r\n\t\t\tCOUNT(*) > 1 AND\t\r\n\t\t\t(\r\n\t\t\t\t(\r\n\t\t\t\t\tSUM(CAST([ISADA] AS int)) >= 1 AND\r\n\t\t\t\t\tCOUNT(*) > SUM(CAST([ISADA] AS int)) \r\n\t\t\t\t) OR\r\n\t\t\t\t(\r\n\t\t\t\t\tSUM(CAST([ISCAA] AS int)) >= 1 AND\r\n\t\t\t\t\tCOUNT(*) > SUM(CAST([ISCAA] AS int))\r\n\t\t\t\t) OR\r\n\t\t\t\t(\r\n\t\t\t\t\tSUM(CAST([ISCCA] AS int)) >= 1 AND\r\n\t\t\t\t\tCOUNT(*) > SUM(CAST([ISCCA] AS int))\r\n\t\t\t\t) OR\r\n\t\t\t\t(\r\n\t\t\t\t\tSUM(CAST([ISCUA] AS int)) >= 1 AND\r\n\t\t\t\t\tCOUNT(*) > SUM(CAST([ISCUA] AS int))\r\n\t\t\t\t) OR\r\n\t\t\t\t(\r\n\t\t\t\t\tSUM(CAST([ISSEA] AS int)) >= 1 AND\r\n\t\t\t\t\tCOUNT(*) > SUM(CAST([ISSEA] AS int))\r\n\t\t\t\t)\r\n\t\t\t)\r\n\t)",
+  "table_hash": "PBI.PBIRiskChangesMove",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

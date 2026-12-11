@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.FACT_BR_CANDIDATES",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "FACT_BR_CANDIDATES",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[FACT_BR_CANDIDATES] AS\r\nSELECT\r\n\tT1.[COUNT_BR],\r\n\tT1.[COUNT_RA],\r\n\tT1.[COUNT_USER],\r\n\tT1.[FK_BR],\r\n\tT1.[FK_USER],\r\n\tT1.[FK_BR_CATALOG],\r\n\tT1.[FK_MOBR],\r\n\tT1.[FK_ORGANISATION]\r\nFROM\r\n\t[DWH].[FACT_BR_CANDIDATES] T1",
+  "table_hash": "IDMWAREHOUSE.FACT_BR_CANDIDATES",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.FACT_BR_CANDIDATES",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

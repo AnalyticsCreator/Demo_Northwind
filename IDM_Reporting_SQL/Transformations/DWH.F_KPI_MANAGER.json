@@ -1,0 +1,428 @@
+{
+  "hashkey": "DWH.F_KPI_MANAGER",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "F_KPI_MANAGER",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [DWH].[F_KPI_MANAGER] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[FK_ORG] = [T1].[SATZ_ID],\r\n\t[FK_USER] = [T2].[SATZ_ID],\r\n\t[ORGID] = [T1].[ORGID],\r\n\t[ADA] = ISNULL([T5].[ADA], 0),\r\n\t[CAA] = ISNULL([T5].[CAA], 0),\r\n\t[CCA] = ISNULL([T5].[CCA], 0),\r\n\t[CUA] = ISNULL([T5].[CUA], 0),\r\n\t[SEA] = ISNULL([T5].[SEA], 0),\r\n\t[RISKY] = ISNULL([T5].[RISKY], 0),\r\n\t[ISCCA_Rated] = ISNULL([T5].[ISCCA_Rated], 0),\r\n\t[LAST_ORG_CHANGE] = CONVERT(date, [T2].[LAST_ORG_CHANGE]),\r\n\t[USER_CREATED] = CONVERT(date, [T2].[CREATED]),\r\n\t[NUM_DAYS_UNTIL_READY] = CASE \r\n\tWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 AND \r\n\tT3.ACCOUNTID IS NULL THEN 0\r\n\tELSE T3.[NUM_DAYS_UNTIL_READY] \r\nEND,\r\n\t[HAS_ACCOUNT] = CASE WHEN T6.ACCOUNT_ID IS NULL THEN 0 ELSE 1 END,\r\n\t[HAS_RA] = CASE WHEN T5.FK_USER IS NULL THEN 0 ELSE 1 END,\r\n\t[is_joiner_wo_account] = CASE \r\n\tWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 AND \r\n\tT2.LAST_ORG_CHANGE IS NULL AND \r\n\tT3.ACCOUNTID IS NULL THEN 1 ELSE 0 \r\nEND,\r\n\t[NUM_ACCOUNTS] = ISNULL([T6].[NUM_ACCOUNTS], 0),\r\n\t[NUM_RA] = ISNULL([T5].[NUM_RA], 0),\r\n\t[FK_ORG_HIER] = [T4].[SATZ_ID],\r\n\t[is_joiner_mover_relevant] = CASE \r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END,\r\n\t[text_joiner_mover] = CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 'Mover'\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) < 28 THEN 'New mover'\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 'Joiner'\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) < 28 THEN 'New joiner'\r\nELSE '(no change)' END,\r\n\t[is_joiner_relevant] = CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 0\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END,\r\n\t[is_mover_relevant] = CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END,\r\n\t[count_permanent_assignments] = [T7].[COUNT_RA_OLD],\r\n\t[count_assignments] = [T7].[COUNT_RA_NEW],\r\n\t[count_changed_assignments] = T7.COUNT_RA_NEW - T7.COUNT_RA_OLD\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_ORGANIZATION] [T1] (NOLOCK) ON \r\n\t\tT1.DELETEDSINCE IS NULL AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tINNER JOIN [FLT].[WH_USER] [T2] (NOLOCK) ON \r\n\t\t[T2].[ORGANIZATION_ID] = T1.[ID] AND \r\n\t\tT2.DELETEDSINCE IS NULL AND\r\nT2.DISABLED = 0 AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tLEFT JOIN [TRN].[USER_NUM_DAYS_UNTIL_READY_T] [T3] (NOLOCK) ON \r\n\t\tT3.FK_SNAPSHOT =  [SNAPSHOTS].[SnapshotID] AND\r\nT3.ACCOUNTID = T2.ACCOUNTID\r\n\tINNER JOIN [FLT].[ORGANIZATION_HIERARCHY] [T4] (NOLOCK) ON \r\n\t\t[T4].[ID] = T1.[ID] AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T4].[DAT_VON_HIST] AND [T4].[DAT_BIS_HIST]\r\n\tLEFT JOIN [TRN].[KPI_MANAGER_T] [T5] (NOLOCK) ON \r\n\t\tT5.FK_SNAPSHOT = [SNAPSHOTS].[SnapshotID] AND\r\nT5.FK_USER = T2.SATZ_ID\r\n\tLEFT JOIN [TRN].[USER_ACCOUNT_T] [T6] (NOLOCK) ON \r\n\t\tT6.FK_SNAPSHOT = [SNAPSHOTS].[SnapshotID] AND\r\nT6.ACCOUNT_ID = T2.ACCOUNTID\r\n\tLEFT JOIN [TRN].[MOVER_RA_28_T] [T7] (NOLOCK) ON \r\n\t\tT7.FK_SNAPSHOT =  [SNAPSHOTS].[SnapshotID] AND\r\nT7.ACCOUNTID = T2.ACCOUNTID\r\nWHERE\r\n\tSNAPSHOTS.SnapshotID IN (1,101,102,103,104,105,106,107,108,109,110,111,112)",
+  "table_hash": "DWH.F_KPI_MANAGER",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.1",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "filter_Statement": "T1.DELETEDSINCE IS NULL",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.2",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "filter_Statement": "T2.DELETEDSINCE IS NULL AND\r\nT2.DISABLED = 0",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.3",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 3,
+      "table_hash": "TRN.USER_NUM_DAYS_UNTIL_READY_T",
+      "tableAlias": "T3",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T3.FK_SNAPSHOT =  [SNAPSHOTS].[SnapshotID] AND\r\nT3.ACCOUNTID = T2.ACCOUNTID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.4",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T4",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 5,
+      "table_hash": "TRN.KPI_MANAGER_T",
+      "tableAlias": "T5",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T5.FK_SNAPSHOT = [SNAPSHOTS].[SnapshotID] AND\r\nT5.FK_USER = T2.SATZ_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.6",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 6,
+      "table_hash": "TRN.USER_ACCOUNT_T",
+      "tableAlias": "T6",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T6.FK_SNAPSHOT = [SNAPSHOTS].[SnapshotID] AND\r\nT6.ACCOUNT_ID = T2.ACCOUNTID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.7",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "sequenceNumber": 7,
+      "table_hash": "TRN.MOVER_RA_28_T",
+      "tableAlias": "T7",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T7.FK_SNAPSHOT =  [SNAPSHOTS].[SnapshotID] AND\r\nT7.ACCOUNTID = T2.ACCOUNTID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.ADA.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "ADA",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "ADA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T7.IS_ADA_AIS = 1 OR T6.ISADA = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.CAA.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "CAA",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "CAA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T7.IS_CAA_AIS = 1 OR T6.ISCAA = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.CCA.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "CCA",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "CCA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T7.IS_CCA_AIS = 1 OR T6.ISCCA = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.CUA.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "CUA",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "CUA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T7.IS_CUA_AIS = 1 OR T6.ISCUA = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.FK_ORG.1",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "FK_ORG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ORGANIZATION: Surrogate key",
+      "sequenceNumber": 1,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.FK_ORG_HIER.4",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "FK_ORG_HIER",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "ORGANIZATION_HIERARCHY: Surrogate key",
+      "sequenceNumber": 20,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.FK_USER.2",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_USER: Surrogate key",
+      "sequenceNumber": 2,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.HAS_ACCOUNT",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "HAS_ACCOUNT",
+      "statement": "CASE WHEN T6.ACCOUNT_ID IS NULL THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T3.SATZ_ID IS NULL THEN 0 ELSE 1 END)",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.HAS_RA",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "HAS_RA",
+      "statement": "CASE WHEN T5.FK_USER IS NULL THEN 0 ELSE 1 END",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T5.SATZ_ID IS NULL THEN 0 ELSE 1 END)",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.ISCCA_Rated.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "ISCCA_Rated",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "ISCCA_Rated",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN [T8].[ROLE_NAME] IS NULL  AND T7.IS_CCA_AIS = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.LAST_ORG_CHANGE.2",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "LAST_ORG_CHANGE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LAST_ORG_CHANGE",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "MAX([T2].[LAST_ORG_CHANGE])",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.NUM_ACCOUNTS.6",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "NUM_ACCOUNTS",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "NUM_ACCOUNTS",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "COUNT(DISTINCT T3.SATZ_ID)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.NUM_DAYS_UNTIL_READY",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "NUM_DAYS_UNTIL_READY",
+      "statement": "CASE \r\n\tWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 AND \r\n\tT3.ACCOUNTID IS NULL THEN 0\r\n\tELSE T3.[NUM_DAYS_UNTIL_READY] \r\nEND",
+      "isAggregate": false,
+      "description": "MAX(CASE \r\n--Old LAST_ORG_CHANGE\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) > 365 THEN NULL\r\n--Old Created\r\nWHEN T2.LAST_ORG_CHANGE IS NULL AND DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) > 365 THEN NULL\r\n--No account and no RA\r\nWHEN T5.SATZ_ID IS NULL AND T3.SATZ_ID IS NULL THEN NULL \r\n--Mover, has no RA but account in 4 weeks\r\nWHEN T2.LAST_ORG_CHANGE IS NOT NULL AND T5.SATZ_ID IS NULL AND CONVERT(date, T3.CREATED) BETWEEN CONVERT(date, T2.LAST_ORG_CHANGE) AND DATEADD(wk, 4, CONVERT(date, T2.LAST_ORG_CHANGE)) THEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, T3.CREATED)\r\n--Mover, has RA in 4 weeks\r\nWHEN T2.LAST_ORG_CHANGE IS NOT NULL AND CONVERT(date, T5.CREATED) BETWEEN CONVERT(date, T2.LAST_ORG_CHANGE) AND DATEADD(wk, 4, CONVERT(date, T2.LAST_ORG_CHANGE)) THEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, T5.CREATED)\r\n--Mover, has RA but no RA in 4 weeks\r\nWHEN T2.LAST_ORG_CHANGE IS NOT NULL AND T5.SATZ_ID IS NOT NULL THEN 0\r\n--Mover, has no RA but ACC and no ACC in 4 weeks\r\nWHEN T2.LAST_ORG_CHANGE IS NOT NULL AND T3.SATZ_ID IS NOT NULL THEN 0\r\n--Joiner, has no RA but account in 4 weeks\r\nWHEN T5.SATZ_ID IS NULL AND CONVERT(date, T3.CREATED) BETWEEN CONVERT(date, T2.CREATED) AND DATEADD(wk, 4, CONVERT(date, T2.CREATED)) THEN DATEDIFF(dd, T2.CREATED, T3.CREATED)\r\n--Joiner, has RA in 4 weeks\r\nWHEN CONVERT(date, T5.CREATED) BETWEEN CONVERT(date, T2.CREATED) AND DATEADD(wk, 4, CONVERT(date, T2.CREATED)) THEN DATEDIFF(dd, T2.CREATED, T5.CREATED)\r\nELSE NULL END)",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.NUM_RA.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "NUM_RA",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "NUM_RA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "SUM(CASE WHEN T5.SATZ_ID IS NOT NULL AND NOT (ISNULL(T5.VALID_FROM, '19000101') > GETDATE() OR (ISNULL(T5.VALID_TO, '99991231') < GETDATE())) THEN 1 ELSE 0 END)",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.ORGID.1",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "MAX([T1].[ORGID])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.RISKY.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "RISKY",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "RISKY",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T7.IS_ADA_AIS = 1 OR T7.IS_CAA_AIS = 1 OR T7.IS_CCA_AIS = 1 OR T7.IS_CUA_AIS = 1 OR T7.IS_SEA_AIS = 1 OR \r\nT6.ISADA = 1 OR T6.ISCAA = 1 OR T6.ISCCA = 1 OR T6.ISCUA = 1 OR T6.ISSEA = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.SEA.5",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "SEA",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "SEA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "MAX(CASE WHEN T7.IS_SEA_AIS = 1 OR T6.ISSEA = 1 THEN 1 ELSE 0 END)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.USER_CREATED.2",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "USER_CREATED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CREATED",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "MAX([T2].[CREATED])",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.count_assignments.7",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "count_assignments",
+      "transTable_SequenceNumber": 7,
+      "column_ColumnName": "COUNT_RA_NEW",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.count_changed_assignments",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "count_changed_assignments",
+      "statement": "T7.COUNT_RA_NEW - T7.COUNT_RA_OLD",
+      "isAggregate": false,
+      "description": "T7.COUNT_RA_NEW - T7.COUNT_RA_OLD",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.count_permanent_assignments.7",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "count_permanent_assignments",
+      "transTable_SequenceNumber": 7,
+      "column_ColumnName": "COUNT_RA_OLD",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.is_joiner_mover_relevant",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "is_joiner_mover_relevant",
+      "statement": "CASE \r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END",
+      "isAggregate": false,
+      "description": "MAX(CASE \r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END)",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.is_joiner_relevant",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "is_joiner_relevant",
+      "statement": "CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 0\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END",
+      "isAggregate": false,
+      "description": "MAX(CASE \r\nWHEN \r\nDATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 AND\r\nNOT DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END)",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.is_joiner_wo_account",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "is_joiner_wo_account",
+      "statement": "CASE \r\n\tWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 AND \r\n\tT2.LAST_ORG_CHANGE IS NULL AND \r\n\tT3.ACCOUNTID IS NULL THEN 1 ELSE 0 \r\nEND",
+      "isAggregate": false,
+      "description": "1 - MAX(\r\n--Joiner, has no RA but account in 4 weeks\r\nWHEN T5.SATZ_ID IS NULL AND T2.LAST_ORG_CHANGE IS NULL AND DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) <= 365 AND CONVERT(date, T3.CREATED) BETWEEN CONVERT(date, T2.CREATED) AND DATEADD(wk, 4, CONVERT(date, T2.CREATED)) THEN 1\r\n--Joiner, has RA in 4 weeks\r\nWHEN T2.LAST_ORG_CHANGE IS NULL AND DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) <= 365 AND CONVERT(date, T5.CREATED) BETWEEN CONVERT(date, T2.CREATED) AND DATEADD(wk, 4, CONVERT(date, T2.CREATED)) THEN 1\r\nELSE 0 END)",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.is_mover_relevant",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "is_mover_relevant",
+      "statement": "CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END",
+      "isAggregate": false,
+      "description": "MAX(CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 1\r\nELSE 0 END)",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.text_joiner_mover",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "columnName": "text_joiner_mover",
+      "statement": "CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 'Mover'\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) < 28 THEN 'New mover'\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 'Joiner'\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) < 28 THEN 'New joiner'\r\nELSE '(no change)' END",
+      "isAggregate": false,
+      "description": "MAX(CASE \r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 'Mover'\r\nWHEN DATEDIFF(dd, T2.LAST_ORG_CHANGE, SNAPSHOTS.Date) < 28 THEN 'New mover'\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) BETWEEN 28 AND 365 THEN 'Joiner'\r\nWHEN DATEDIFF(dd, T2.CREATED, SNAPSHOTS.Date) < 28 THEN 'New joiner'\r\nELSE '(no change)' END)",
+      "sequenceNumber": 22
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.2.1",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_USER",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_WH_ORGANIZATION_WH_USER_3697503938758649698"
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.4.1",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "transTable1_SequenceNumber": 4,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.F_KPI_MANAGER.IDM.IDMWAREHOUSE.F_KPI_MANAGER",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "F_KPI_MANAGER",
+      "star_TransformationID_hash": "IDMWAREHOUSE.F_KPI_MANAGER",
+      "isFact": true,
+      "filter_Statement": "@Check_SNAPSHOT()"
+    }
+  ],
+  "iTransformationSnapshots": [
+    {
+      "hashkey": "DWH.F_KPI_MANAGERActual Date",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "snapshot_hash": "Actual Date"
+    },
+    {
+      "hashkey": "DWH.F_KPI_MANAGERMonthly",
+      "hashkeyParent": "DWH.F_KPI_MANAGER",
+      "snapshotGroup": "Monthly"
+    }
+  ]
+}

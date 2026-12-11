@@ -1,0 +1,20 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_ITSPManagedGroups.IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups.FK_Organization Parent MoR ITSPManagedGroups_DIM_ITSPManagedGroups_id_7117446959311933629.ManyToMany",
+  "cardinalityTypeID": 5,
+  "joinTypeID": 3,
+  "table1_hash": "IDMWAREHOUSE.DIM_ITSPManagedGroups",
+  "table2_hash": "IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups",
+  "description": "FK_Organization Parent MoR ITSPManagedGroups_DIM_ITSPManagedGroups_id_7117446959311933629",
+  "parentDescription": "FK_Organization Parent MoR ITSPManagedGroups_DIM_ITSPManagedGroups_id",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ITSPManagedGroups.IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups.FK_Organization Parent MoR ITSPManagedGroups_DIM_ITSPManagedGroups_id_7117446959311933629.MORID.id",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ITSPManagedGroups.IDMWAREHOUSE.Organization Parent MoR ITSPManagedGroups.FK_Organization Parent MoR ITSPManagedGroups_DIM_ITSPManagedGroups_id_7117446959311933629.ManyToMany",
+      "column_Name1": "MORID",
+      "column_Name2": "id"
+    }
+  ]
+}

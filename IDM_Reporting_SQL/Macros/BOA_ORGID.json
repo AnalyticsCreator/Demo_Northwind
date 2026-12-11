@@ -1,0 +1,7 @@
+{
+  "hashkey": "BOA_ORGID",
+  "macroName": "BOA_ORGID",
+  "languageID": 2,
+  "statement": "CASE CHARINDEX('::::org=', :1) WHEN 0 THEN NULL ELSE TRY_CONVERT(int,  REPLACE(RIGHT(:1, LEN(:1) - CHARINDEX('::::org=', :1) - 5), 'M', '-')) END",
+  "use_existing": 0
+}

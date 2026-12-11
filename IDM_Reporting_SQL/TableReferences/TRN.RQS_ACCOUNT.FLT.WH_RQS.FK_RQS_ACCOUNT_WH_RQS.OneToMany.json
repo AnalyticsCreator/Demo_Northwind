@@ -1,0 +1,20 @@
+{
+  "hashkey": "TRN.RQS_ACCOUNT.FLT.WH_RQS.FK_RQS_ACCOUNT_WH_RQS.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 2,
+  "table1_hash": "TRN.RQS_ACCOUNT",
+  "table2_hash": "FLT.WH_RQS",
+  "description": "FK_RQS_ACCOUNT_WH_RQS",
+  "parentDescription": "FK_RQS_ACCOUNT_WH_RQS",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "TRN.RQS_ACCOUNT.FLT.WH_RQS.FK_RQS_ACCOUNT_WH_RQS.FK_RQS.SATZ_ID",
+      "hashkeyParent": "TRN.RQS_ACCOUNT.FLT.WH_RQS.FK_RQS_ACCOUNT_WH_RQS.OneToMany",
+      "column_Name1": "FK_RQS",
+      "column_Name2": "SATZ_ID"
+    }
+  ]
+}

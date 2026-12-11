@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.BR_RA_AGG",
+  "hashkeyParent": "PERS_TRN_BR_RA_TO_RA",
+  "package_hash": "PERS_TRN_BR_RA_TO_RA",
+  "transformation_hash": "TRN.BR_RA_AGG",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

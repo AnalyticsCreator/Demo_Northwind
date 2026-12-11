@@ -1,0 +1,23 @@
+{
+  "hashkey": "CARDIO.LAST_ORG_CHANGE",
+  "hashkeyParent": "CARDIO",
+  "transTypeID": 3,
+  "schema_Name": "CARDIO",
+  "transformation_Name": "LAST_ORG_CHANGE",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [CARDIO].[LAST_ORG_CHANGE] AS\r\nSELECT\r\n\tT1.[LAST_ORG_CHANGE_MGR],\r\n\tT1.[LAST_ORG_CHANGE_MGR_28],\r\n\tT1.[LAST_ORG_CHANGE_MOR],\r\n\tT1.[LAST_ORG_CHANGE_MOR_28],\r\n\tT1.[ORG_ID]\r\nFROM\r\n\t[DWH].[LAST_ORG_CHANGE_T] T1",
+  "table_hash": "CARDIO.LAST_ORG_CHANGE",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.LAST_ORG_CHANGE",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

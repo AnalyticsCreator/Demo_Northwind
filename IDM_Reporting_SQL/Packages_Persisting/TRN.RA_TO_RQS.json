@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.RA_TO_RQS",
+  "hashkeyParent": "PERS_RA_TO_RQS",
+  "package_hash": "PERS_RA_TO_RQS",
+  "transformation_hash": "TRN.RA_TO_RQS",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

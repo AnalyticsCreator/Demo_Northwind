@@ -1,0 +1,119 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails",
+  "hashkeyParent": "IMP_OneIDM_BR",
+  "table_hash": "IMP_ONEIDM.WH_BusinessRoleDetails",
+  "source_hash": "OneIDM.dbo.v_WH_BusinessRoleDetails",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.BusinessRoleName.BusinessRoleName",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "BusinessRoleName",
+      "table_column_name": "BusinessRoleName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.BusinessRoleOwner.BusinessRoleOwner",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "BusinessRoleOwner",
+      "table_column_name": "BusinessRoleOwner"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.CCC_Division.CCC_Division",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "CCC_Division",
+      "table_column_name": "CCC_Division"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.DESCRIPTION_LONG_EN.DESCRIPTION_LONG_EN",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "DESCRIPTION_LONG_EN",
+      "table_column_name": "DESCRIPTION_LONG_EN"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.DESCRIPTION_LONG_LOCAL.DESCRIPTION_LONG_LOCAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "DESCRIPTION_LONG_LOCAL",
+      "table_column_name": "DESCRIPTION_LONG_LOCAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.DESCRIPTION_SHORT_EN.DESCRIPTION_SHORT_EN",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "DESCRIPTION_SHORT_EN",
+      "table_column_name": "DESCRIPTION_SHORT_EN"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.DESCRIPTION_SHORT_LOCAL.DESCRIPTION_SHORT_LOCAL",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "DESCRIPTION_SHORT_LOCAL",
+      "table_column_name": "DESCRIPTION_SHORT_LOCAL"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.DepartmentName.DepartmentName",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "DepartmentName",
+      "table_column_name": "DepartmentName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.ISADA.ISADA",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "ISADA",
+      "table_column_name": "ISADA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.ISCAA.ISCAA",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "ISCAA",
+      "table_column_name": "ISCAA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.ISCCA.ISCCA",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "ISCCA",
+      "table_column_name": "ISCCA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.ISCUA.ISCUA",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "ISCUA",
+      "table_column_name": "ISCUA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.ISSEA.ISSEA",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "ISSEA",
+      "table_column_name": "ISSEA"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.Ident_locality.Ident_locality",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "Ident_locality",
+      "table_column_name": "Ident_locality"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.IsDynamicBR.IsDynamicBR",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "IsDynamicBR",
+      "table_column_name": "IsDynamicBR"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.Iso3166_2.Iso3166_2",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "Iso3166_2",
+      "table_column_name": "Iso3166_2"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.Orderable.Orderable",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "Orderable",
+      "table_column_name": "Orderable"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleDetails.WorkflowType.WorkflowType",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleDetails",
+      "source_column_name": "WorkflowType",
+      "table_column_name": "WorkflowType"
+    }
+  ]
+}

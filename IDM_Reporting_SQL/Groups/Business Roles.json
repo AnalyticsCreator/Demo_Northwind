@@ -1,0 +1,208 @@
+{
+  "hashkey": "Business Roles",
+  "name": "Business Roles",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Account BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Account BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.DIM_BR_DIVISION",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_BR_DIVISION",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.DIM_BR_LOCATION",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_BR_LOCATION",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.FACT_BR_ASSIGNMENT",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_BR_ASSIGNMENT",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.FACT_BR_CANDIDATES",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_BR_CANDIDATES",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.FACT_BR_SIMILARITY",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_BR_SIMILARITY",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.FACT_BUSINESS_ROLES",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_BUSINESS_ROLES",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Organisation Parent BR Catalog Admin",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organisation Parent BR Catalog Admin",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Organisation Parent BR Catalog Owner",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organisation Parent BR Catalog Owner",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Organisation User BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organisation User BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Organization Parent MoBR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoBR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Organization Parent MoR BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Organization Parent User BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Risk Type BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Type BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Risk Type Missing BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Type Missing BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.Risk Types BR assigned",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Types BR assigned",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.IDMWAREHOUSE.User BR",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;8;IDMWAREHOUSE.User BR",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.TRN.KPI_ORG_BR2_T",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;2;TRN.KPI_ORG_BR2_T",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Business Roles.TRN.KPI_ORG_BR_T",
+      "hashkeyParent": "Business Roles",
+      "object_hash": "Object;2;TRN.KPI_ORG_BR_T",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

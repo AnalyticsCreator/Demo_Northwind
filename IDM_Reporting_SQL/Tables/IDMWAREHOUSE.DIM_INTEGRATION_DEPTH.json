@@ -1,0 +1,76 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "DIM_INTEGRATION_DEPTH",
+  "friendlyName": "Integration Depth",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH.ID",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+      "column_Name": "ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "id",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH.Name",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+      "column_Name": "Name",
+      "typeID": 134,
+      "character_Maximum_Length": 19,
+      "is_Nullable": false,
+      "friendlyName": "name",
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH...count_rows (Integration Depth)",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH...count_rows (Integration Depth) delta",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_INTEGRATION_DEPTH",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "hashkey": "IMP.OLAP_Snapshots",
+  "hashkeyParent": "IMP_OLAP",
+  "table_hash": "IMP.OLAP_Snapshots",
+  "source_hash": "OLAP.OLAP.Snapshots",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.OLAP_Snapshots.[Date].Date",
+      "hashkeyParent": "IMP.OLAP_Snapshots",
+      "source_column_name": "[Date]",
+      "table_column_name": "Date"
+    },
+    {
+      "hashkey": "IMP.OLAP_Snapshots.[Description].Description",
+      "hashkeyParent": "IMP.OLAP_Snapshots",
+      "source_column_name": "[Description]",
+      "table_column_name": "Description"
+    },
+    {
+      "hashkey": "IMP.OLAP_Snapshots.[SnapshotID].SnapshotID",
+      "hashkeyParent": "IMP.OLAP_Snapshots",
+      "source_column_name": "[SnapshotID]",
+      "table_column_name": "SnapshotID"
+    },
+    {
+      "hashkey": "IMP.OLAP_Snapshots.[Snapshot_Name].Snapshot_Name",
+      "hashkeyParent": "IMP.OLAP_Snapshots",
+      "source_column_name": "[Snapshot_Name]",
+      "table_column_name": "Snapshot_Name"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.BRM_BusinessRoles_to_Roles_FJ",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "BRM_BusinessRoles_to_Roles_FJ",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[BRM_BusinessRoles_to_Roles_FJ] AS\r\nSELECT\r\n\t[ApprovedByUserId] = CASE WHEN T2.[BusinessRoleId] IS NULL THEN 'IDT7FE' ELSE T2.[ApprovedByUserId] END,\r\n\t[ApprovedDateUTC] = T2.[ApprovedDateUTC],\r\n\t[AvailableApproverUserIds] = T2.[AvailableApproverUserIds],\r\n\t[BusinessRoleId] = ISNULL(T1.[BusinessRoleId], T2.[BusinessRoleId]),\r\n\t[CertificationApprovedByUserId] = T2.[CertificationApprovedByUserId],\r\n\t[CertificationApprovedDateUTC] = T2.[CertificationApprovedDateUTC],\r\n\t[CertificationAvailableApproverUserIds] = T2.[CertificationAvailableApproverUserIds],\r\n\t[CertificationCertificationDecision] = T2.[CertificationCertificationDecision],\r\n\t[CertificationDecision] = CASE \r\n\t\tWHEN T1.[BusinessRoleId] IS NOT NULL AND T1.[ApprovalOption] = 1 THEN 'AcceptWithDelegate' \r\n\t\tWHEN T1.[BusinessRoleId] IS NOT NULL THEN 'AcceptWithConfirmation'\r\n\t\tELSE T2.[CertificationDecision] END,\r\n\t[IsCertificationStarted] = ISNULL(T2.[IsCertificationStarted], 0),\r\n\t[ROLE_ID] = ISNULL(T1.[ROLE_ID], T2.[ROLE_ID]),\r\n\t[Source] = CASE \r\n\t\tWHEN T1.[BusinessRoleId] IS NOT NULL AND T2.[BusinessRoleId] IS NOT NULL THEN 'Both' \r\n\t\tWHEN T1.[BusinessRoleId] IS NOT NULL THEN 'OneIDM' \r\n\t\tELSE 'AccessHub' END\r\nFROM\r\n\t[IMP_ONEIDM].[WH_BusinessRoleContents_V] T1\r\n\tFULL JOIN [IMP].[BRM_BusinessRoles_to_Roles] T2 ON\r\n\t\tCONVERT(nvarchar(40), T2.[BusinessRoleId]) = [T1].[BusinessRoleId] AND\r\n\t\tT2.ROLE_ID = T1.ROLE_ID\r\nUNION ALL SELECT\n\tNULL, NULL, NULL, '', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL\nWHERE\n\t1 = 0;",
+  "table_hash": "IMP.BRM_BusinessRoles_to_Roles_FJ",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

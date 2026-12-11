@@ -1,0 +1,231 @@
+{
+  "hashkey": "DWH.MA_ROLES",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_ROLES",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_ROLES] AS\r\nSELECT\r\n\t[RoleID] = [T1].[ID],\r\n\t[ApplicationID] = [T1].[TARGET_SYSTEM_ID],\r\n\t[Role name] = [T1].[TECHNICALNAME],\r\n\t[Master of Role] = [T3].[ORGID],\r\n\t[WF type] = [T1].[WORKFLOWTYPE],\r\n\t[Role Risks CUA] = [T1].[ISCUA],\r\n\t[Role Risks SEA] = [T1].[ISSEA],\r\n\t[Role Risks ADA] = [T1].[ISADA],\r\n\t[Role Risks CAA] = [T1].[ISCAA],\r\n\t[Role Risks CCA] = [T1].[ISCCA],\r\n\t[Role short description DE] = [T1].[DESCRIPTION_SHORT_LOCAL],\r\n\t[Role short description EN] = [T1].[DESCRIPTION_SHORT_EN],\r\n\t[Role long description DE] = [T1].[DESCRIPTION_LONG_LOCAL],\r\n\t[Role long description EN] = [T1].[DESCRIPTION_LONG_EN],\r\n\t[Is in IdM Catalog] = [T1].[is_in_idm_catalog]\r\nFROM\r\n\t[FLT].[WH_ROLE] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ROLE_MOR] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ID] AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T3] (NOLOCK) ON \r\n\t\t[T3].[ORGID] = T2.[MASTER_OF_ROLE_ORGID] AND \r\n\t\tT3.DELETEDSINCE IS NULL AND \r\n\t\t[T3].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\t1 = 1",
+  "table_hash": "DWH.MA_ROLES",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.MA_ROLES.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.2",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ROLE_MOR",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.3",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T3",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "filter_Statement": "T3.DELETEDSINCE IS NULL",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.MA_ROLES.ApplicationID.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "ApplicationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Is in IdM Catalog.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Is in IdM Catalog",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_in_idm_catalog",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Master of Role.3",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Master of Role",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role Risks ADA.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role Risks ADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISADA",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role Risks CAA.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role Risks CAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCAA",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role Risks CCA.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role Risks CCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role Risks CUA.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role Risks CUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCUA",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role Risks SEA.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role Risks SEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISSEA",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role long description DE.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role long description DE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_LOCAL",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role long description EN.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role long description EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_EN",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role name.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role short description DE.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role short description DE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.Role short description EN.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "Role short description EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.RoleID.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "RoleID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.WF type.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "columnName": "WF type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.MA_ROLES.2.1",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ROLE_MOR",
+      "tableRef_Table2_hash": "FLT.WH_ROLE",
+      "tableRef_Description": "FK_WH_ROLE_WH_ROLE_MOR_1507011988856652234"
+    },
+    {
+      "hashkey": "DWH.MA_ROLES.3.2",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "transTable1_SequenceNumber": 3,
+      "transTable2_SequenceNumber": 2,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_MOR",
+      "tableRef_Description": "FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_ROLES.M_A.M_A.Roles",
+      "hashkeyParent": "DWH.MA_ROLES",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "Roles",
+      "star_TransformationID_hash": "M_A.Roles",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

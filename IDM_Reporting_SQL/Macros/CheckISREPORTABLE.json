@@ -1,0 +1,7 @@
+{
+  "hashkey": "CheckISREPORTABLE",
+  "macroName": "CheckISREPORTABLE",
+  "languageID": 2,
+  "statement": ":1 >= :1 /* CASE @@SERVERNAME WHEN 'SI0DBP45' THEN 2 WHEN 'SI0VSQL92' THEN 1 ELSE 0 END */",
+  "use_existing": 0
+}

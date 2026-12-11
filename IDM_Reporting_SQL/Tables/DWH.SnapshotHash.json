@@ -1,0 +1,34 @@
+{
+  "hashkey": "DWH.SnapshotHash",
+  "hashkeyParent": "DWH",
+  "tableTypeID": 3,
+  "schema_Name": "DWH",
+  "table_Name": "SnapshotHash",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "DWH.SnapshotHash.SnapshotHash",
+      "hashkeyParent": "DWH.SnapshotHash",
+      "column_Name": "SnapshotHash",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

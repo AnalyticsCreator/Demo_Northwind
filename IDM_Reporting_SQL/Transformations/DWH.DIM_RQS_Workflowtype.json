@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_RQS_Workflowtype",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_RQS_Workflowtype",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_RQS_Workflowtype] AS\r\nSELECT 0 AS SATZ_ID, 'NOT AVAILABLE' AS workflow_type_original, 'Workflow (not available)' AS workflow_type, -1 AS workflow_number \r\nUNION ALL SELECT 1, 'WORKFLOW_ZERO', 'Workflow 0', 0 \r\nUNION ALL SELECT 2, 'WORKFLOW_ONE', 'Workflow 1', 1 \r\nUNION ALL SELECT 3, 'WORKFLOW_TWO', 'Workflow 2', 2 \r\nUNION ALL SELECT 4, 'WORKFLOW_THREE', 'Workflow 3', 3 \r\nUNION ALL SELECT 5, 'WORKFLOW_FOUR', 'Workflow 4', 4 \r\nUNION ALL SELECT 6, 'WORKFLOW_FIVE', 'Workflow 5', 5\r\nUNION ALL SELECT 7, 'NULL', 'Workflow (not available)', -1\r\nUNION ALL SELECT 8, '0', 'Workflow 0', 0\r\nUNION ALL SELECT 9, '1', 'Workflow 1', 1\r\nUNION ALL SELECT 10, '2', 'Workflow 2', 2\r\nUNION ALL SELECT 11, '5', 'Workflow 5', 5",
+  "table_hash": "DWH.DIM_RQS_Workflowtype",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_RQS_Workflowtype.IDM.IDMWAREHOUSE.DIM_RQS_Workflowtype",
+      "hashkeyParent": "DWH.DIM_RQS_Workflowtype",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_RQS_Workflowtype",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_RQS_Workflowtype",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

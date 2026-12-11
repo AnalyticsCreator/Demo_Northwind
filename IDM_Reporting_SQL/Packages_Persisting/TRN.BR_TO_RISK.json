@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.BR_TO_RISK",
+  "hashkeyParent": "PERS_BR_TO_RISK",
+  "package_hash": "PERS_BR_TO_RISK",
+  "transformation_hash": "TRN.BR_TO_RISK",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

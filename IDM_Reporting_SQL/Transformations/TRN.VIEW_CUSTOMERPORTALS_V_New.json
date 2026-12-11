@@ -1,0 +1,23 @@
+{
+  "hashkey": "TRN.VIEW_CUSTOMERPORTALS_V_New",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "VIEW_CUSTOMERPORTALS_V_New",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[VIEW_CUSTOMERPORTALS_V_New] AS\r\nSELECT DISTINCT\r\n\tDEPARTMENT = O.DEPARTMENT,\r\n\tEMAIL = U.MAIL,\r\n\tFIRSTNAME = U.FIRSTNAME,\r\n\tLASTNAME = U.LASTNAME,\r\n\tPORTALUSERID = A1.REALACCOUNT_ID,\r\n\tRBUSERID = A.ACCOUNT_ID,\r\n\tROLES = R.TECHNICALNAME,\r\n\tSYSTEM = T.IDMID,\r\n\tRA.VALID_FROM,\r\n\tRA.VALID_TO\r\nFROM \r\n\t[STG].[WH_ACCOUNT] A\r\n\tLEFT JOIN \r\n\t(\r\n\t\tSELECT\r\n\t\t\tA.ACCOUNT_ID, \r\n\t\t\tA.TARGET_SYSTEM_ID,\r\n\t\t\tREALACCOUNT_ID = STRING_AGG(A.REALACCOUNT_ID, ',') WITHIN GROUP ( ORDER BY A.REALACCOUNT_ID )\r\n\t\tFROM\r\n\t\t\t[STG].[WH_ACCOUNT] A\r\n\t\t\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] T ON\r\n\t\t\t\tT.ID = A.TARGET_SYSTEM_ID AND\r\n\t\t\t\tT.DAT_BIS_HIST = '99991231' AND\r\n\t\t\t\tT.[CUSTOMERPORTAL] = 1\r\n\t\tWHERE\r\n\t\t\tA.REALACCOUNT_ID NOT LIKE 'user=%' AND\r\n\t\t\tA.DAT_BIS_HIST = '99991231'\r\n\t\tGROUP BY\r\n\t\t\tACCOUNT_ID, \r\n\t\t\tTARGET_SYSTEM_ID\r\n\t) A1 ON\r\n\t\tA1.ACCOUNT_ID = A.ACCOUNT_ID AND\r\n\t\tA1.TARGET_SYSTEM_ID = A.TARGET_SYSTEM_ID\r\n\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] T ON\r\n\t\tT.ID = A.TARGET_SYSTEM_ID AND\r\n\t\tT.DAT_BIS_HIST = '99991231' AND\r\n\t\tT.[CUSTOMERPORTAL] = 1\r\n\tLEFT JOIN [FLT].[WH_ROLE_ASSIGNMENT] RA ON\r\n\t\tRA.ACCOUNT_ID = A.ID AND\r\n\t\tRA.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN [FLT].[WH_ROLE] R ON\r\n\t\tR.ID = RA.ROLE_ID AND\r\n\t\tR.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN [FLT].[WH_USER] U ON\r\n\t\tU.ACCOUNTID = A.ACCOUNT_ID AND\r\n\t\tU.DAT_BIS_HIST = '99991231'\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] O ON\r\n\t\tO.ID = U.ORGANIZATION_ID AND\r\n\t\tO.DAT_BIS_HIST = '99991231'\r\nWHERE \r\n\tA.DAT_BIS_HIST = '99991231' AND\r\n\tA.REALACCOUNT_ID LIKE 'user=%'",
+  "table_hash": "TRN.VIEW_CUSTOMERPORTALS_V_New",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

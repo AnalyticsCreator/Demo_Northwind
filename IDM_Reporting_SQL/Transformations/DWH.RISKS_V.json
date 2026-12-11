@@ -1,0 +1,72 @@
+{
+  "hashkey": "DWH.RISKS_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "RISKS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[RISKS_V] AS\r\nSELECT 1 ID, 0 RiskTypeID, 'no Risk' RISK\r\nUNION ALL SELECT 2, 1, 'SEA'\r\nUNION ALL SELECT 3, 2, 'CUA'\r\nUNION ALL SELECT 4, 3, 'CUA'\r\nUNION ALL SELECT 5, 3, 'SEA'\r\nUNION ALL SELECT 6, 4, 'CCA'\r\nUNION ALL SELECT 7, 5, 'CCA'\r\nUNION ALL SELECT 8, 5, 'SEA'\r\nUNION ALL SELECT 9, 6, 'CCA'\r\nUNION ALL SELECT 10, 6, 'CUA'\r\nUNION ALL SELECT 11, 7, 'CCA'\r\nUNION ALL SELECT 12, 7, 'CUA'\r\nUNION ALL SELECT 13, 7, 'SEA'\r\nUNION ALL SELECT 14, 8, 'CAA'\r\nUNION ALL SELECT 15, 9, 'CAA'\r\nUNION ALL SELECT 16, 9, 'SEA'\r\nUNION ALL SELECT 17, 10, 'CAA'\r\nUNION ALL SELECT 18, 10, 'CUA'\r\nUNION ALL SELECT 19, 11, 'CAA'\r\nUNION ALL SELECT 20, 11, 'CUA'\r\nUNION ALL SELECT 21, 11, 'SEA'\r\nUNION ALL SELECT 22, 12, 'CAA'\r\nUNION ALL SELECT 23, 12, 'CCA'\r\nUNION ALL SELECT 24, 13, 'CAA'\r\nUNION ALL SELECT 25, 13, 'CCA'\r\nUNION ALL SELECT 26, 13, 'SEA'\r\nUNION ALL SELECT 27, 14, 'CAA'\r\nUNION ALL SELECT 28, 14, 'CCA'\r\nUNION ALL SELECT 29, 14, 'CUA'\r\nUNION ALL SELECT 30, 15, 'CAA'\r\nUNION ALL SELECT 31, 15, 'CCA'\r\nUNION ALL SELECT 32, 15, 'CUA'\r\nUNION ALL SELECT 33, 15, 'SEA'\r\nUNION ALL SELECT 34, 16, 'ADA'\r\nUNION ALL SELECT 35, 17, 'ADA'\r\nUNION ALL SELECT 36, 17, 'SEA'\r\nUNION ALL SELECT 37, 18, 'ADA'\r\nUNION ALL SELECT 38, 18, 'CUA'\r\nUNION ALL SELECT 39, 19, 'ADA'\r\nUNION ALL SELECT 40, 19, 'CUA'\r\nUNION ALL SELECT 41, 19, 'SEA'\r\nUNION ALL SELECT 42, 20, 'ADA'\r\nUNION ALL SELECT 43, 20, 'CCA'\r\nUNION ALL SELECT 44, 21, 'ADA'\r\nUNION ALL SELECT 45, 21, 'CCA'\r\nUNION ALL SELECT 46, 21, 'SEA'\r\nUNION ALL SELECT 47, 22, 'ADA'\r\nUNION ALL SELECT 48, 22, 'CCA'\r\nUNION ALL SELECT 49, 22, 'CUA'\r\nUNION ALL SELECT 50, 23, 'ADA'\r\nUNION ALL SELECT 51, 23, 'CCA'\r\nUNION ALL SELECT 52, 23, 'CUA'\r\nUNION ALL SELECT 53, 23, 'SEA'\r\nUNION ALL SELECT 54, 24, 'ADA'\r\nUNION ALL SELECT 55, 24, 'CAA'\r\nUNION ALL SELECT 56, 25, 'ADA'\r\nUNION ALL SELECT 57, 25, 'CAA'\r\nUNION ALL SELECT 58, 25, 'SEA'\r\nUNION ALL SELECT 59, 26, 'ADA'\r\nUNION ALL SELECT 60, 26, 'CAA'\r\nUNION ALL SELECT 61, 26, 'CUA'\r\nUNION ALL SELECT 62, 27, 'ADA'\r\nUNION ALL SELECT 63, 27, 'CAA'\r\nUNION ALL SELECT 64, 27, 'CUA'\r\nUNION ALL SELECT 65, 27, 'SEA'\r\nUNION ALL SELECT 66, 28, 'ADA'\r\nUNION ALL SELECT 67, 28, 'CAA'\r\nUNION ALL SELECT 68, 28, 'CCA'\r\nUNION ALL SELECT 69, 29, 'ADA'\r\nUNION ALL SELECT 70, 29, 'CAA'\r\nUNION ALL SELECT 71, 29, 'CCA'\r\nUNION ALL SELECT 72, 29, 'SEA'\r\nUNION ALL SELECT 73, 30, 'ADA'\r\nUNION ALL SELECT 74, 30, 'CAA'\r\nUNION ALL SELECT 75, 30, 'CCA'\r\nUNION ALL SELECT 76, 30, 'CUA'\r\nUNION ALL SELECT 77, 31, 'ADA'\r\nUNION ALL SELECT 78, 31, 'CAA'\r\nUNION ALL SELECT 79, 31, 'CCA'\r\nUNION ALL SELECT 80, 31, 'CUA'\r\nUNION ALL SELECT 81, 31, 'SEA'",
+  "table_hash": "DWH.RISKS_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.RISKS_V.IDM.IDMWAREHOUSE.RISKS_V",
+      "hashkeyParent": "DWH.RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "RISKS_V",
+      "star_TransformationID_hash": "IDMWAREHOUSE.RISKS_V",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.RISKS_V.IDM.IDMWAREHOUSE.Risk Type BR",
+      "hashkeyParent": "DWH.RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type BR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.RISKS_V.IDM.IDMWAREHOUSE.Risk Type BR assigned",
+      "hashkeyParent": "DWH.RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type BR assigned",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type BR assigned",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.RISKS_V.IDM.IDMWAREHOUSE.Risk Type IDM",
+      "hashkeyParent": "DWH.RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type IDM",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type IDM",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.RISKS_V.IDM.IDMWAREHOUSE.Risk Type Owner ResOw",
+      "hashkeyParent": "DWH.RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Owner ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Owner ResOw",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.RISKS_V.IDM.IDMWAREHOUSE.Risk Type Ressource ResOw",
+      "hashkeyParent": "DWH.RISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Ressource ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Ressource ResOw",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

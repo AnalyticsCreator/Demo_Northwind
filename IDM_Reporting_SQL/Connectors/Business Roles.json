@@ -1,0 +1,9 @@
+{
+  "hashkey": "Business Roles",
+  "connectorName": "Business Roles",
+  "connectionString": "PROVIDER=MSOLEDBSQL;Data Source=abtv5271;Initial Catalog=BRM-DataExport;User Id=ExtReportingExportUserQ;Password=Xz=#AccessHub#;",
+  "connectorTypeID": 1,
+  "quotedIdentifier": "\"",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

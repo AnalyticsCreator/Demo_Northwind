@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION.FLT.WH_ROLE.FK_BOA_ROLE_WH_ORGANIZATION.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_ORGANIZATION",
+  "table2_hash": "FLT.WH_ROLE",
+  "description": "FK_BOA_ROLE_WH_ORGANIZATION",
+  "parentDescription": "FK_BOA_ROLE_WH_ORGANIZATION",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.FLT.WH_ROLE.FK_BOA_ROLE_WH_ORGANIZATION.ORGID.BOA_ORGID",
+      "hashkeyParent": "FLT.WH_ORGANIZATION.FLT.WH_ROLE.FK_BOA_ROLE_WH_ORGANIZATION.OneToMany",
+      "column_Name1": "ORGID",
+      "column_Name2": "BOA_ORGID"
+    }
+  ]
+}

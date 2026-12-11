@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIRiskCategories",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIRiskCategories",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIRiskCategories] AS\r\nSELECT \r\n\t[FK_ROLE] = [SATZ_ID], \r\n\tisRisk, \r\n\t[Risk] = RIGHT(Risk,3)\r\nFROM \r\n\t(\r\n\t\tSELECT DISTINCT \r\n\t\t\t[SATZ_ID], \r\n\t\t\t[ISADA], \r\n\t\t\t[ISCAA], \r\n\t\t\t[ISCCA], \r\n\t\t\t[ISCUA], \r\n\t\t\t[ISSEA]\r\n\t\tFROM \r\n\t\t\t[STG].[WH_ROLE]\r\n\t\tWHERE \r\n\t\t\t[DELETEDSINCE] IS NULL \r\n\t) R\r\n\tUNPIVOT \r\n\t\t(isRisk FOR Risk IN ([ISADA], [ISCAA], [ISCCA], [ISCUA], [ISSEA])) AS risk\r\nWHERE \r\n\tisRisk <> 0",
+  "table_hash": "PBI.PBIRiskCategories",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

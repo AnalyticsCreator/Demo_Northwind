@@ -1,0 +1,89 @@
+{
+  "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG",
+  "hashkeyParent": "IMP_CARDIO",
+  "table_hash": "IMP.CRO_RECERTIFICATION_CONFIG",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_RECERTIFICATION_CONFIG",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.CONFIG_TYPE.CONFIG_TYPE",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "CONFIG_TYPE",
+      "table_column_name": "CONFIG_TYPE"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.CONFIG_YEAR.CONFIG_YEAR",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "CONFIG_YEAR",
+      "table_column_name": "CONFIG_YEAR"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.CRC_ID.CRC_ID",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "CRC_ID",
+      "table_column_name": "CRC_ID"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.END_DATE.END_DATE",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "END_DATE",
+      "table_column_name": "END_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.INS_DATE.INS_DATE",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "INS_DATE",
+      "table_column_name": "INS_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.INS_USER.INS_USER",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "INS_USER",
+      "table_column_name": "INS_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.IS_ACTIVE.IS_ACTIVE",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "IS_ACTIVE",
+      "table_column_name": "IS_ACTIVE"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.SEND_EMAIL.SEND_EMAIL",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "SEND_EMAIL",
+      "table_column_name": "SEND_EMAIL"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.SEND_EMAIL_COPY.SEND_EMAIL_COPY",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "SEND_EMAIL_COPY",
+      "table_column_name": "SEND_EMAIL_COPY"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.START_DATE.START_DATE",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "START_DATE",
+      "table_column_name": "START_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.UPD_DATE.UPD_DATE",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "UPD_DATE",
+      "table_column_name": "UPD_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.UPD_USER.UPD_USER",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "UPD_USER",
+      "table_column_name": "UPD_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_RECERTIFICATION_CONFIG.WO_ID.WO_ID",
+      "hashkeyParent": "IMP.CRO_RECERTIFICATION_CONFIG",
+      "source_column_name": "WO_ID",
+      "table_column_name": "WO_ID"
+    }
+  ]
+}

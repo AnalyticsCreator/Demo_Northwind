@@ -1,0 +1,824 @@
+{
+  "hashkey": "DWH.DIM_ROLE_U_Catalog",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ROLE_U_Catalog",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ROLE_U_Catalog] AS\r\nSELECT\r\n\t[CREATED] = [CREATED],\r\n\t[DAT_BIS_HIST] = CONVERT(date, [DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [DAT_VON_HIST]),\r\n\t[DELETEDSINCE] = [DELETEDSINCE],\r\n\t[DESCRIPTION_LONG_EN] = [DESCRIPTION_LONG_EN],\r\n\t[DESCRIPTION_LONG_LOCAL] = [DESCRIPTION_LONG_LOCAL],\r\n\t[DESCRIPTION_SHORT_EN] = [DESCRIPTION_SHORT_EN],\r\n\t[DESCRIPTION_SHORT_LOCAL] = [DESCRIPTION_SHORT_LOCAL],\r\n\t[ID] = [ID],\r\n\t[is_in_idm_catalog] = [is_in_idm_catalog],\r\n\t[is_oneidm] = [is_oneidm],\r\n\t[ISADA] = [ISADA],\r\n\t[ISCAA] = [ISCAA],\r\n\t[ISCCA] = [ISCCA],\r\n\t[ISCUA] = [ISCUA],\r\n\t[ISSEA] = [ISSEA],\r\n\t[LASTMODIFIED] = [LASTMODIFIED],\r\n\t[role_name_short] = [role_name_short],\r\n\t[ROLE_REALNAME] = [ROLE_REALNAME],\r\n\t[SATZ_ID] = [SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = [TARGET_SYSTEM_ID],\r\n\t[TECHNICALNAME] = [TECHNICALNAME],\r\n\t[Url1] = [Url1],\r\n\t[workflow_number] = [workflow_number],\r\n\t[WORKFLOWTYPE] = [WORKFLOWTYPE],\r\n\t[ad_group_managed_by] = [ad_group_managed_by],\r\n\t[distinguishname] = [DISTINGUISHNAME],\r\n\t[is_in_application_only] = 0,\r\n\t[TSRA] = [MPA-AR],\r\n\t[Action] = 'Ignore',\r\n\t[Keywords] = [KEYWORDS],\r\n\t[Access right requestable] = '',\r\n\t[System Line Import] = '',\r\n\t[excluded_recert_mgr_rba] = CASE WHEN [excluded_recert_mgr_rba] = 1 THEN 'Yes' ELSE 'No' END,\r\n\t[excluded_recert_mor_rba] = CASE WHEN [excluded_recert_mor_rba] = 1 THEN 'Yes' ELSE 'No' END,\r\n\t[excluded_recert_mover_rba] = CASE WHEN [excluded_recert_mover_rba] = 1 THEN 'Yes' ELSE 'No' END,\r\n\t[excluded_recert_mgr] = [excluded_recert_mgr],\r\n\t[excluded_recert_mor] = [excluded_recert_mor],\r\n\t[excluded_recert_mover_mgr] = [excluded_recert_mover_mgr],\r\n\t[excluded_recert_mover_mor] = [excluded_recert_mover_mor],\r\n\t[is_orderable] = CASE WHEN [ISORDERABLE] = 1 THEN 'Yes' ELSE 'No' END\r\nFROM\r\n\t[DWH].[DIM_ROLE_T]\r\nUNION ALL SELECT\r\n\tNULL,\r\n\t[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST],\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\t[ID],\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\tNULL,\r\n\tNULL,\r\n\t[ROLE_REALNAME],\r\n\t[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID],\r\n\t[ROLE_NAME],\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\t1,\r\n\t'',\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL\r\nFROM\r\n\t[TRN].[WH_ROLE_MISSING]",
+  "table_hash": "DWH.DIM_ROLE_U_Catalog",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.DIM_ROLE_T",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "sequenceNumber": 2,
+      "table_hash": "TRN.WH_ROLE_MISSING",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Access right requestable.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Access right requestable",
+      "transTable_SequenceNumber": 1,
+      "statement": "''",
+      "isAggregate": false,
+      "description": "''",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Access right requestable.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Access right requestable",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Action.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Action",
+      "transTable_SequenceNumber": 1,
+      "statement": "'Ignore'",
+      "isAggregate": false,
+      "description": "'Ignore'",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Action.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Action",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.CREATED.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.CREATED.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "WH_ROLE: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DAT_BIS_HIST.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "WH_ROLE: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DAT_VON_HIST.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DELETEDSINCE.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_LONG_EN.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_EN",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_LONG_EN], 3500)",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_LONG_EN.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_LONG_LOCAL.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_LOCAL",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_LONG_LOCAL], 3500)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_LONG_LOCAL.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_SHORT_EN], 1400)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_SHORT_EN.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "isAggregate": false,
+      "description": "LEFT([T1].[DESCRIPTION_SHORT_LOCAL], 1400)",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.DESCRIPTION_SHORT_LOCAL.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ID.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 9,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ID.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISADA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISADA",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISADA.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISCAA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCAA",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISCAA.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISCCA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISCCA.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISCUA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCUA",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISCUA.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISSEA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISSEA",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ISSEA.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Keywords.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Keywords",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KEYWORDS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "''",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Keywords.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Keywords",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.LASTMODIFIED.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ROLE_REALNAME.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ROLE_REALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_REALNAME",
+      "isAggregate": false,
+      "description": "MAX([T2].[ROLE_REALNAME])",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ROLE_REALNAME.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ROLE_REALNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ROLE_REALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ROLE: Surrogate key",
+      "sequenceNumber": 20,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.SATZ_ID.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.System Line Import.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "System Line Import",
+      "transTable_SequenceNumber": 1,
+      "statement": "''",
+      "isAggregate": false,
+      "description": "''",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.System Line Import.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "System Line Import",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.TARGET_SYSTEM_ID.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.TECHNICALNAME.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "description": "LEFT([T1].[TECHNICALNAME], 160)",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.TECHNICALNAME.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ROLE_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.TSRA.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "TSRA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MPA-AR",
+      "statement": "",
+      "isAggregate": false,
+      "description": "STRING_AGG([T2].[ACCOUNTID], ',')",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.TSRA.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "TSRA",
+      "transTable_SequenceNumber": 2,
+      "statement": "''",
+      "isAggregate": false,
+      "description": "''",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Url1.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Url1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Url1",
+      "isAggregate": false,
+      "description": "dbo.GetFirstUrl([T1].[DESCRIPTION_LONG_EN])",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.Url1.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "Url1",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.WORKFLOWTYPE.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(10), [T1].[WORKFLOWTYPE])",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.WORKFLOWTYPE.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ad_group_managed_by.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ad_group_managed_by",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ad_group_managed_by",
+      "isAggregate": false,
+      "description": "CASE [T1].[GroupManagedBy]\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'AIM-FS' THEN 'AIM-FS'\r\nWHEN '' THEN '(not available)'\r\nWHEN 'Loc' THEN 'Loc'\r\nWHEN 'WOM' THEN 'Managed via COMPAS'\r\nWHEN 'WOMEmp' THEN 'Managed via COMPAS (distribution list)'\r\nWHEN 'IdM' THEN 'IdM'\r\nELSE NULL END ",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.ad_group_managed_by.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "ad_group_managed_by",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.distinguishname.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "distinguishname",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISTINGUISHNAME",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.distinguishname.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "distinguishname",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mgr.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mgr",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mgr",
+      "isAggregate": false,
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mgr.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mgr",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mgr_rba.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mgr_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mgr_rba",
+      "statement": "CASE WHEN @this = 1 THEN 'Yes' ELSE 'No' END",
+      "isAggregate": false,
+      "description": "CASE WHEN T8.SATZ_ID IS NULL then 0 ELSE 1 END",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mgr_rba.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mgr_rba",
+      "transTable_SequenceNumber": 2,
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mor.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mor",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mor",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mor.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mor",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mor_rba.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mor_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mor_rba",
+      "statement": "CASE WHEN @this = 1 THEN 'Yes' ELSE 'No' END",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mor_rba.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mor_rba",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mover_mgr.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mover_mgr",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mover_mgr",
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mover_mgr.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mover_mgr",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mover_mor.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mover_mor",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mover_mor",
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mover_mor.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mover_mor",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mover_rba.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mover_rba",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "excluded_recert_mover_rba",
+      "statement": "CASE WHEN @this = 1 THEN 'Yes' ELSE 'No' END",
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.excluded_recert_mover_rba.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "excluded_recert_mover_rba",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_in_application_only.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_in_application_only",
+      "transTable_SequenceNumber": 1,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_in_application_only.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_in_application_only",
+      "transTable_SequenceNumber": 2,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_in_idm_catalog.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_in_idm_catalog",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_in_idm_catalog.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_oneidm.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_oneidm.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_orderable.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_orderable",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISORDERABLE",
+      "statement": "CASE WHEN @this = 1 THEN 'Yes' ELSE 'No' END",
+      "isAggregate": false,
+      "description": "[T1].[ISORDERABLE]",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.is_orderable.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "is_orderable",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.role_name_short.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "role_name_short",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "role_name_short",
+      "isAggregate": false,
+      "description": "LEFT([T1].[TECHNICALNAME], 35)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.role_name_short.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "role_name_short",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.workflow_number.1",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "workflow_number",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "workflow_number",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.workflow_number.2",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "columnName": "workflow_number",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 24
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ROLE_U_Catalog.IDM.IDMWAREHOUSE.DIM_ROLE",
+      "hashkeyParent": "DWH.DIM_ROLE_U_Catalog",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ROLE",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ROLE",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

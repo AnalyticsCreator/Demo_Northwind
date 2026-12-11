@@ -1,0 +1,90 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+  "hashkeyParent": "IMP_OneIDM_X3",
+  "table_hash": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+  "source_hash": "OneIDM.dbo.v_WH_GROUP_HAS_ROLE",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY XDAteUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_GROUP_HAS_ROLE\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.ADSGroup_ID.ADSGroup_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "ADSGroup_ID",
+      "table_column_name": "ADSGroup_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.ApprovalRequestID.ApprovalRequestID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "ApprovalRequestID",
+      "table_column_name": "ApprovalRequestID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.Approver.Approver",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "Approver",
+      "table_column_name": "Approver"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.DateExpires.DateExpires",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "DateExpires",
+      "table_column_name": "DateExpires"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.GROUP_ID.GROUP_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "GROUP_ID",
+      "table_column_name": "GROUP_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.GroupManagedBy.GroupManagedBy",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "GroupManagedBy",
+      "table_column_name": "GroupManagedBy"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.MoROrgID.MoROrgID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "MoROrgID",
+      "table_column_name": "MoROrgID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.XMarkedForDeletion.XMarkedForDeletion",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "XMarkedForDeletion",
+      "table_column_name": "XMarkedForDeletion"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_HAS_ROLE.XObjectKey.XObjectKey",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_HAS_ROLE",
+      "source_column_name": "XObjectKey",
+      "table_column_name": "XObjectKey"
+    }
+  ]
+}

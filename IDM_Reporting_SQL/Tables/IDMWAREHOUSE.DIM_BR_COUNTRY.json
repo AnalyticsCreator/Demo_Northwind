@@ -1,0 +1,92 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "DIM_BR_COUNTRY",
+  "friendlyName": "Country of BR",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_BR_COUNTRY.DAT_BIS_HIST",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "column_Name": "DAT_BIS_HIST",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_BR_COUNTRY.FK_BR",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "column_Name": "FK_BR",
+      "typeID": 101,
+      "numeric_Scale": 0,
+      "numeric_Precision": 19,
+      "is_Nullable": false,
+      "friendlyName": "business_role_id",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": true,
+      "olapRefColumn_TableHash": "IDMWAREHOUSE.DIM_BUSINESS_ROLES",
+      "olapRefColumn_ColumnName": "SATZ_ID"
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_BR_COUNTRY.country",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "column_Name": "country",
+      "typeID": 120,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_BR_COUNTRY...count_rows (Country of BR)",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_BR_COUNTRY...count_rows (Country of BR) delta",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

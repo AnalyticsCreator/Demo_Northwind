@@ -1,0 +1,34 @@
+{
+  "hashkey": "TRN.BR_TO_RA_0",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 3,
+  "schema_Name": "TRN",
+  "table_Name": "BR_TO_RA_0",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "TRN.BR_TO_RA_0.FK_RA",
+      "hashkeyParent": "TRN.BR_TO_RA_0",
+      "column_Name": "FK_RA",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

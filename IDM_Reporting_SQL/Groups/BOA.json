@@ -1,0 +1,68 @@
+{
+  "hashkey": "BOA",
+  "name": "BOA",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "BOA.IDMWAREHOUSE.FACT_BOA",
+      "hashkeyParent": "BOA",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_BOA",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "BOA.IDMWAREHOUSE.Organization Parent User BOA",
+      "hashkeyParent": "BOA",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User BOA",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "BOA.IDMWAREHOUSE.Snapshot",
+      "hashkeyParent": "BOA",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot",
+      "updateSuccessors": false,
+      "updatePredecessors": false,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "BOA.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "BOA",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "BOA.IDMWAREHOUSE.Snapshot2Hash",
+      "hashkeyParent": "BOA",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Hash",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "BOA.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "BOA",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

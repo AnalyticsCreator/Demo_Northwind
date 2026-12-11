@@ -1,0 +1,451 @@
+{
+  "hashkey": "DWH.ROLE_TO_AD_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "ROLE_TO_AD_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[ROLE_TO_AD_V] AS\r\nSELECT\r\n\t[AD_DISTINGUISHNAME] = [T3].[DISTINGUISHNAME],\r\n\t[AD_NAME] = CASE WHEN T1.Type IN (1,2) THEN [T3].[TECHNICALNAME] ELSE NULL END,\r\n\t[Application] = ISNULL([T5].[Application], CASE T1.IsFileshare WHEN 1 THEN 'Fileshare' ELSE 'ITSPManagedGroups' END),\r\n\t[ApprovalRequestID] = CASE WHEN T1.Type IN (1,2) THEN ISNULL([T5].[ApprovalRequestID], '') ELSE NULL END,\r\n\t[Approver] = CASE WHEN T1.Type IN (1,2) THEN ISNULL([T5].[Approver], '') ELSE NULL END,\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[FK_AD_ROLE] = [T1].[FK_AD_ROLE],\r\n\t[FK_ROLE] = [T1].[FK_ROLE],\r\n\t[FK_TARGET_ROLE] = [T1].[FK_TARGET_ROLE],\r\n\t[FK_TARGET_SYSTEM] = [T1].[FK_TARGET_SYSTEM],\r\n\t[GroupManagedBy] = CASE WHEN T1.Type = 4 THEN NULL ELSE \r\nCASE ISNULL([T5].[GroupManagedBy], '')\r\nWHEN '' THEN 'Managed separately or manually'\r\nWHEN 'AIM-FS' THEN 'Managed via Automated File Service Access Management'\r\nWHEN 'IdM' THEN 'Managed via Identity Management (IdM)'\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'Loc' THEN 'Managed by COMPAS (location based groups)'\r\nWHEN 'WOM' THEN 'Managed by COMPAS (office holders)'\r\nWHEN 'WOMEmp' THEN 'Managed by COMPAS (associates in organization)'\r\nELSE [T5].[GroupManagedBy] END END,\r\n\t[Path] = CASE \r\n\tWHEN T1.FK_GP = 0 THEN T3.TECHNICALNAME \r\n\tWHEN T1.FK_GP IS NULL THEN NULL\r\n\tELSE CONVERT(nvarchar(4000), T7.Path)\r\nEND,\r\n\t[ROLE_DISTINGUISHNAME] = [T2].[DISTINGUISHNAME],\r\n\t[ROLE_NAME] = [T2].[TECHNICALNAME],\r\n\t[TARGET_NAME] = [T4].[TECHNICALNAME],\r\n\t[Type] = CASE [T1].[Type]\r\nWHEN 1 THEN 'Assignment via AD Group'\r\nWHEN 2 THEN 'Assignment via a parent AD Group'\r\nWHEN 3 THEN 'Direct assignment'\r\nELSE NULL END,\r\n\t[Access] = CASE \r\n\tWHEN T4.TECHNICALNAME LIKE '%Delegate' THEN 'Delegate'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Visitors' THEN 'Fileshare Visitors'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Members' THEN 'Fileshare Members'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Advanced Support' THEN 'Advanced Support'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Bypass' THEN 'Bypass'\r\nELSE NULL END,\r\n\t[Link] = TRIM(CASE \r\n\tWHEN T4.TECHNICALNAME LIKE '%Delegate' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 8)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Visitors' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 18)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Members' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 17)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Advanced Support' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 16)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Bypass' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 6)\r\nELSE NULL END),\r\n\t[Server] = REPLACE(LEFT( T4.TECHNICALNAME, CHARINDEX('\\',  T4.TECHNICALNAME, 3)), '\\', ''),\r\n\t[Filepath] = TRIM(CASE \r\nWHEN T4.TECHNICALNAME LIKE '%Delegate' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 8)\r\nWHEN T4.TECHNICALNAME LIKE '%Fileshare Visitors' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 18)\r\nWHEN T4.TECHNICALNAME LIKE '%Fileshare Members' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 17)\r\nWHEN T4.TECHNICALNAME LIKE '%Advanced Support' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 16)\r\nWHEN T4.TECHNICALNAME LIKE '%Bypass' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 6)\r\nELSE NULL END),\r\n\t[WORKFLOWTYPE] = CASE WHEN T1.Type = 4 THEN '(not available)' ELSE 'Workflow ' + [T4].[WORKFLOWTYPE] END,\r\n\t[ISADA] = ISNULL([T4].[ISADA], 0),\r\n\t[ISCAA] = ISNULL([T4].[ISCAA], 0),\r\n\t[ISCCA] = ISNULL([T4].[ISCCA], 0),\r\n\t[ISCUA] = ISNULL([T4].[ISCUA], 0),\r\n\t[ISSEA] = ISNULL([T4].[ISSEA], 0),\r\n\t[RISKS] = CASE WHEN T4.ISADA = 1 OR T4.ISCAA = 1 OR T4.ISCCA = 1 OR T4.ISCUA = 1 OR T4.ISSEA = 1 THEN\r\nLEFT(CASE WHEN T4.ISADA = 1 THEN 'ADA, ' ELSE '' END + \r\nCASE WHEN T4.ISCAA = 1 THEN 'CAA, ' ELSE '' END + \r\nCASE WHEN T4.ISCCA = 1 THEN 'CCA, ' ELSE '' END + \r\nCASE WHEN T4.ISCUA = 1 THEN 'CUA, ' ELSE '' END + \r\nCASE WHEN T4.ISSEA = 1 THEN 'SEA, ' ELSE '' END, T4.ISADA*5 + T4.ISCAA*5 + T4.ISCCA*5 + T4.ISCUA*5 + T4.ISSEA*5 - 2)\r\nELSE NULL END,\r\n\t[DESCRIPTION] = [T4].[DESCRIPTION_SHORT_EN],\r\n\t[MORID] = [T1].[MORID],\r\n\t[MORID1] = [T1].[MORID],\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST])\r\nFROM\r\n\t[DWH].[ROLE_TO_AD_T] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_ROLE] [T2] (NOLOCK) ON \r\n\t\tT2.SATZ_ID = T1.FK_ROLE\r\n\tLEFT JOIN [FLT].[WH_ROLE] [T3] (NOLOCK) ON \r\n\t\tT3.SATZ_ID = T1.FK_AD_ROLE\r\n\tLEFT JOIN [FLT].[WH_ROLE] [T4] (NOLOCK) ON \r\n\t\tT4.SATZ_ID = T1.FK_TARGET_ROLE\r\n\tLEFT JOIN [FLT].[WH_ROLE_TO_AD] [T5] (NOLOCK) ON \r\n\t\tT5.SATZ_ID = T1.FK_RTA\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T6] (NOLOCK) ON \r\n\t\tT6.SATZ_ID = T1.MORID\r\n\tLEFT JOIN [FLT].[WH_GROUP_PARENTS] [T7] (NOLOCK) ON \r\n\t\tT7.SATZ_ID = T1.FK_GP\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1",
+  "table_hash": "DWH.ROLE_TO_AD_V",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.ROLE_TO_AD_T",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.2",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.SATZ_ID = T1.FK_ROLE",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.3",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T3.SATZ_ID = T1.FK_AD_ROLE",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T4",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T4.SATZ_ID = T1.FK_TARGET_ROLE",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.5",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 5,
+      "table_hash": "FLT.WH_ROLE_TO_AD",
+      "tableAlias": "T5",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T5.SATZ_ID = T1.FK_RTA",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.6",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 6,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T6",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T6.SATZ_ID = T1.MORID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.7",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "sequenceNumber": 7,
+      "table_hash": "FLT.WH_GROUP_PARENTS",
+      "tableAlias": "T7",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T7.SATZ_ID = T1.FK_GP",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.AD_DISTINGUISHNAME.3",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "AD_DISTINGUISHNAME",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DISTINGUISHNAME",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.AD_NAME.3",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "AD_NAME",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "TECHNICALNAME",
+      "statement": "CASE WHEN T1.Type IN (1,2) THEN @this ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.Type IN (1,2) THEN [T3].[TECHNICALNAME] ELSE NULL END",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Access",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Access",
+      "statement": "CASE \r\n\tWHEN T4.TECHNICALNAME LIKE '%Delegate' THEN 'Delegate'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Visitors' THEN 'Fileshare Visitors'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Members' THEN 'Fileshare Members'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Advanced Support' THEN 'Advanced Support'\r\n\tWHEN T4.TECHNICALNAME LIKE '%Bypass' THEN 'Bypass'\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE \r\n\tWHEN TARGET_NAME LIKE '%Delegate' THEN 'Delegate'\r\n\tWHEN TARGET_NAME LIKE '%Fileshare Visitors' THEN 'Fileshare Visitors'\r\n\tWHEN TARGET_NAME LIKE '%Fileshare Members' THEN 'Fileshare Members'\r\n\tWHEN TARGET_NAME LIKE '%Advanced Support' THEN 'Advanced Support'\r\n\tWHEN TARGET_NAME LIKE '%Bypass' THEN 'Bypass'\r\nELSE NULL END",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Application.5",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Application",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "Application",
+      "statement": "ISNULL(@this, CASE T1.IsFileshare WHEN 1 THEN 'Fileshare' ELSE 'ITSPManagedGroups' END)",
+      "isAggregate": false,
+      "description": "ISNULL([T5].[Application], CASE T1.IsFileshare WHEN 1 THEN 'Fileshare' ELSE 'ITSPManagedGroups' END)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ApprovalRequestID.5",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ApprovalRequestID",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "ApprovalRequestID",
+      "statement": "CASE WHEN T1.Type IN (1,2) THEN ISNULL(@this, '') ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.Type IN (1,2) THEN ISNULL([T5].[ApprovalRequestID], '') ELSE NULL END",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Approver.5",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Approver",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "Approver",
+      "statement": "CASE WHEN T1.Type IN (1,2) THEN ISNULL(@this, '') ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.Type IN (1,2) THEN ISNULL([T5].[Approver], '') ELSE NULL END",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "CONVERT(date, [T1].[DAT_BIS_HIST])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(date, [T1].[DAT_VON_HIST])",
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.DESCRIPTION.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "DESCRIPTION",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.FK_AD_ROLE.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "FK_AD_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_AD_ROLE",
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.FK_ROLE.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.FK_TARGET_ROLE.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "FK_TARGET_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_TARGET_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.FK_TARGET_SYSTEM.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Filepath",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Filepath",
+      "statement": "TRIM(CASE \r\nWHEN T4.TECHNICALNAME LIKE '%Delegate' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 8)\r\nWHEN T4.TECHNICALNAME LIKE '%Fileshare Visitors' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 18)\r\nWHEN T4.TECHNICALNAME LIKE '%Fileshare Members' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 17)\r\nWHEN T4.TECHNICALNAME LIKE '%Advanced Support' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 16)\r\nWHEN T4.TECHNICALNAME LIKE '%Bypass' THEN SUBSTRING(T4.TECHNICALNAME, CHARINDEX('\\', T4.TECHNICALNAME, 3) + 1, LEN(T4.TECHNICALNAME) - CHARINDEX('\\', T4.TECHNICALNAME, 3) - 6)\r\nELSE NULL END)",
+      "isAggregate": false,
+      "description": "TRIM(CASE \r\n\tWHEN TARGET_NAME LIKE '%Delegate' THEN SUBSTRING(TARGET_NAME, CHARINDEX('\\', TARGET_NAME, 3) + 1, LEN(TARGET_NAME) - CHARINDEX('\\', TARGET_NAME, 3) - 8)\r\n\tWHEN TARGET_NAME LIKE '%Fileshare Visitors' THEN SUBSTRING(TARGET_NAME, CHARINDEX('\\', TARGET_NAME, 3) + 1, LEN(TARGET_NAME) - CHARINDEX('\\', TARGET_NAME, 3) - 18)\r\n\tWHEN TARGET_NAME LIKE '%Fileshare Members' THEN SUBSTRING(TARGET_NAME, CHARINDEX('\\', TARGET_NAME, 3) + 1, LEN(TARGET_NAME) - CHARINDEX('\\', TARGET_NAME, 3) - 17)\r\n\tWHEN TARGET_NAME LIKE '%Advanced Support' THEN SUBSTRING(TARGET_NAME, CHARINDEX('\\', TARGET_NAME, 3) + 1, LEN(TARGET_NAME) - CHARINDEX('\\', TARGET_NAME, 3) - 16)\r\n\tWHEN TARGET_NAME LIKE '%Bypass' THEN SUBSTRING(TARGET_NAME, CHARINDEX('\\', TARGET_NAME, 3) + 1, LEN(TARGET_NAME) - CHARINDEX('\\', TARGET_NAME, 3) - 6)\r\nELSE NULL END)",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.GroupManagedBy.5",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "GroupManagedBy",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "GroupManagedBy",
+      "statement": "CASE WHEN T1.Type = 4 THEN NULL ELSE \r\nCASE ISNULL(@this, '')\r\nWHEN '' THEN 'Managed separately or manually'\r\nWHEN 'AIM-FS' THEN 'Managed via Automated File Service Access Management'\r\nWHEN 'IdM' THEN 'Managed via Identity Management (IdM)'\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'Loc' THEN 'Managed by COMPAS (location based groups)'\r\nWHEN 'WOM' THEN 'Managed by COMPAS (office holders)'\r\nWHEN 'WOMEmp' THEN 'Managed by COMPAS (associates in organization)'\r\nELSE @this END END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.Type = 4 THEN NULL ELSE \r\nCASE ISNULL([T5].[GroupManagedBy], '')\r\nWHEN '' THEN 'Managed separately or manually'\r\nWHEN 'AIM-FS' THEN 'Managed via Automated File Service Access Management'\r\nWHEN 'IdM' THEN 'Managed via Identity Management (IdM)'\r\nWHEN 'ITSP' THEN 'Managed via IT Service Portal'\r\nWHEN 'Loc' THEN 'Managed by COMPAS (location based groups)'\r\nWHEN 'WOM' THEN 'Managed by COMPAS (office holders)'\r\nWHEN 'WOMEmp' THEN 'Managed by COMPAS (associates in organization)'\r\nELSE [T5].[GroupManagedBy] END END",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ISADA.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ISADA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[ISADA], 0)",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ISCAA.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ISCAA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[ISCAA], 0)",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ISCCA.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ISCCA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[ISCCA], 0)",
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ISCUA.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ISCUA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[ISCUA], 0)",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ISSEA.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ISSEA",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "description": "ISNULL([T4].[ISSEA], 0)",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Link",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Link",
+      "statement": "TRIM(CASE \r\n\tWHEN T4.TECHNICALNAME LIKE '%Delegate' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 8)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Visitors' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 18)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Fileshare Members' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 17)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Advanced Support' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 16)\r\n\tWHEN T4.TECHNICALNAME LIKE '%Bypass' THEN LEFT(T4.TECHNICALNAME, LEN(T4.TECHNICALNAME) - 6)\r\nELSE NULL END)",
+      "isAggregate": false,
+      "description": "TRIM(CASE \r\n\tWHEN TARGET_NAME LIKE '%Delegate' THEN LEFT(TARGET_NAME, LEN(TARGET_NAME) - 8)\r\n\tWHEN TARGET_NAME LIKE '%Fileshare Visitors' THEN LEFT(TARGET_NAME, LEN(TARGET_NAME) - 18)\r\n\tWHEN TARGET_NAME LIKE '%Fileshare Members' THEN LEFT(TARGET_NAME, LEN(TARGET_NAME) - 17)\r\n\tWHEN TARGET_NAME LIKE '%Advanced Support' THEN LEFT(TARGET_NAME, LEN(TARGET_NAME) - 16)\r\n\tWHEN TARGET_NAME LIKE '%Bypass' THEN LEFT(TARGET_NAME, LEN(TARGET_NAME) - 6)\r\nELSE NULL END)",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.MORID.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "MORID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MORID",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.MORID1.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "MORID1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MORID",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Path",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Path",
+      "statement": "CASE \r\n\tWHEN T1.FK_GP = 0 THEN T3.TECHNICALNAME \r\n\tWHEN T1.FK_GP IS NULL THEN NULL\r\n\tELSE CONVERT(nvarchar(4000), T7.Path)\r\nEND",
+      "isAggregate": false,
+      "description": "CASE \r\n\tWHEN T1.FK_GP = 0 THEN T3.TECHNICALNAME \r\n\tWHEN T1.FK_GP IS NULL THEN NULL\r\n\tELSE CONVERT(nvarchar(4000), T7.Path)\r\nEND",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.RISKS",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "RISKS",
+      "statement": "CASE WHEN T4.ISADA = 1 OR T4.ISCAA = 1 OR T4.ISCCA = 1 OR T4.ISCUA = 1 OR T4.ISSEA = 1 THEN\r\nLEFT(CASE WHEN T4.ISADA = 1 THEN 'ADA, ' ELSE '' END + \r\nCASE WHEN T4.ISCAA = 1 THEN 'CAA, ' ELSE '' END + \r\nCASE WHEN T4.ISCCA = 1 THEN 'CCA, ' ELSE '' END + \r\nCASE WHEN T4.ISCUA = 1 THEN 'CUA, ' ELSE '' END + \r\nCASE WHEN T4.ISSEA = 1 THEN 'SEA, ' ELSE '' END, T4.ISADA*5 + T4.ISCAA*5 + T4.ISCCA*5 + T4.ISCUA*5 + T4.ISSEA*5 - 2)\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE WHEN T4.ISADA = 1 OR T4.ISCAA = 1 OR T4.ISCCA = 1 OR T4.ISCUA = 1 OR T4.ISSEA = 1 THEN\r\nLEFT(CASE WHEN T4.ISADA = 1 THEN 'ADA, ' ELSE '' END + \r\nCASE WHEN T4.ISCAA = 1 THEN 'CAA, ' ELSE '' END + \r\nCASE WHEN T4.ISCCA = 1 THEN 'CCA, ' ELSE '' END + \r\nCASE WHEN T4.ISCUA = 1 THEN 'CUA, ' ELSE '' END + \r\nCASE WHEN T4.ISSEA = 1 THEN 'SEA, ' ELSE '' END, T4.ISADA*5 + T4.ISCAA*5 + T4.ISCCA*5 + T4.ISCUA*5 + T4.ISSEA*5 - 2)\r\nELSE NULL END",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ROLE_DISTINGUISHNAME.2",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ROLE_DISTINGUISHNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DISTINGUISHNAME",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.ROLE_NAME.2",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "ROLE_NAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Server",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Server",
+      "statement": "REPLACE(LEFT( T4.TECHNICALNAME, CHARINDEX('\\',  T4.TECHNICALNAME, 3)), '\\', '')",
+      "isAggregate": false,
+      "description": "REPLACE(LEFT(TARGET_NAME, CHARINDEX('\\', TARGET_NAME, 3)), '\\', '')",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.TARGET_NAME.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "TARGET_NAME",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.Type.1",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "Type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Type",
+      "statement": "CASE @this\r\nWHEN 1 THEN 'Assignment via AD Group'\r\nWHEN 2 THEN 'Assignment via a parent AD Group'\r\nWHEN 3 THEN 'Direct assignment'\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE [T1].[Type]\r\nWHEN 1 THEN 'Assignment via AD Group'\r\nWHEN 2 THEN 'Assignment via a parent AD Group'\r\nWHEN 3 THEN 'Direct assignment'\r\nELSE NULL END",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.WORKFLOWTYPE.4",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "statement": "CASE WHEN T1.Type = 4 THEN '(not available)' ELSE 'Workflow ' + @this END",
+      "isAggregate": false,
+      "description": "CASE WHEN T1.Type = 4 THEN '(not available)' ELSE 'Workflow ' + [T4].[WORKFLOWTYPE] END",
+      "sequenceNumber": 22
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.IDM.IDMWAREHOUSE.DIM_FILESHARE",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_FILESHARE",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_FILESHARE",
+      "isFact": false,
+      "filter_Statement": "Application = 'Fileshare' AND @Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.ROLE_TO_AD_V.IDM.IDMWAREHOUSE.DIM_ITSPManagedGroups",
+      "hashkeyParent": "DWH.ROLE_TO_AD_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ITSPManagedGroups",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ITSPManagedGroups",
+      "isFact": false,
+      "filter_Statement": "Application = 'ITSPManagedGroups' AND @Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

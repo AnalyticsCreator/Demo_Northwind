@@ -1,0 +1,570 @@
+{
+  "hashkey": "DWH.DIM_TARGET_SYSTEM_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_TARGET_SYSTEM_V",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_TARGET_SYSTEM_V] AS\r\nSELECT\r\n\t[CREATED] = CONVERT(date, [T1].[CREATED]),\r\n\t[DELETEDSINCE] = CONVERT(date, [T1].[DELETEDSINCE]),\r\n\t[LASTMODIFIED] = CONVERT(date, [T1].[LASTMODIFIED]),\r\n\t[QSYSTEM] = [T1].[QSYSTEM],\r\n\t[ACCOUNTWORKFLOWTYPE] = CASE [T1].[ACCOUNTWORKFLOWTYPE] \r\nWHEN 'WORKFLOW_ZERO' THEN '0'\r\nWHEN 'WORKFLOW_ONE' THEN '1'\r\nWHEN 'WORKFLOW_TWO' THEN '2'\r\nWHEN 'WORKFLOW_THREE' THEN '3'\r\nWHEN 'WORKFLOW_FOUR' THEN '4'\r\nWHEN 'WORKFLOW_FIVE' THEN '5'\r\nELSE 'Unknown workflow type ' + [T1].[ACCOUNTWORKFLOWTYPE]\r\nEND,\r\n\t[CONNECTEDTOIDM] = [T1].[CONNECTEDTOIDM],\r\n\t[DESCRIPTION_SHORT_EN] = RTRIM(LTRIM(ISNULL([T1].[DESCRIPTION_SHORT_EN], ''))),\r\n\t[DESCRIPTION_SHORT_LOCAL] = RTRIM(LTRIM(ISNULL([T1].[DESCRIPTION_SHORT_LOCAL], ''))),\r\n\t[DISPLAYNAME] = RTRIM(LTRIM(ISNULL([T1].[DISPLAYNAME], ''))),\r\n\t[IDMID] = RTRIM(LTRIM(ISNULL([T1].[IDMID], ''))),\r\n\t[NEEDSAPPROVAL] = [T1].[NEEDSAPPROVAL],\r\n\t[NEEDSNONDISCLOSUREAGREEMENT] = [T1].[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t[TARGET_SYSTEM_TYPE] = RTRIM(LTRIM(ISNULL([T1].[TARGET_SYSTEM_TYPE], ''))),\r\n\t[TECHNICALNAME] = RTRIM(LTRIM(ISNULL([T1].[TECHNICALNAME], ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL([T1].[ID], ''))),\r\n\t[IDM_INTEGRATION_TYPE] = CASE CASE\r\n\tWHEN T1.CONNECTEDTOIDM = 1 THEN 1 --Fully Managed\r\n\tWHEN T1.is_oneidm = 0 AND T1.CONNECTEDTOIDM = 0 AND T1.TARGET_SYSTEM_TYPE <> 'waveset' THEN 3 --Reporting only\r\n\tWHEN T1.is_oneidm = 1 AND T1.CONNECTEDTOIDM = 0 THEN 3 --Reporting only\r\n\tWHEN T1.is_oneidm = 1 AND T1.CONNECTEDTOIDM = 3 THEN 4 --Unavailable\r\n\tELSE 2 --Manual Provisioniong\r\nEND\r\nWHEN 1 THEN 'Fully Managed'\r\nWHEN 2 THEN 'Manual Provisioning'\r\nWHEN 3 THEN 'Reporting only'\r\nELSE 'Unavailable'\r\nEND,\r\n\t[USING_RBAIS] = [T1].[USING_RBAIS],\r\n\t[USING_ROLE_CAT] = [T1].[USING_ROLE_CAT],\r\n\t[RBAIS_VERSION] = RTRIM(LTRIM(ISNULL([T1].[RBAIS_VERSION], ''))),\r\n\t[APP_OWNERS] = RTRIM(LTRIM(ISNULL([T1].[APP_OWNERS], ''))),\r\n\t[BOA_LINK] = [T1].[BOA_LINK],\r\n\t[LAST_RISK_RUN] = CONVERT(date, [T1].[LAST_RISK_RUN]),\r\n\t[QSYSTEM_FLAG] = CASE WHEN [T1].[QSYSTEM] = 0 THEN 'Productive' else 'Non-Productive' END,\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[LastSuccesfullySyncDate] = CONVERT(date, ISNULL([T1].[LastSuccesfullySyncDate], T2.AccLastMod)),\r\n\t[PROVIDER] = RTRIM(LTRIM(ISNULL([T1].[PROVIDER], ''))),\r\n\t[AccountApprovalRequired] = CASE WHEN [T1].[AutoAccountCreation] = 1 THEN 'No' ELSE 'Yes' END,\r\n\t[IsDeleted] = ISNULL([T1].[IsDeleted], 0),\r\n\t[IsSyncDisabled] = [T1].[IsSyncDisabled],\r\n\t[CUSTOMERPORTAL] = [T1].[CUSTOMERPORTAL],\r\n\t[CUSTOMERPORTAL_TXT] = CASE WHEN [T1].[CUSTOMERPORTAL] = 1 THEN 'Yes' ELSE 'No' END,\r\n\t[ASC] = [T1].[ASC],\r\n\t[CSC] = [T1].[CSC],\r\n\t[IS_SAP] = [T1].[IS_SAP],\r\n\t[ISA315Classification] = RTRIM(LTRIM(ISNULL([T1].[ISA315Classification], ''))),\r\n\t[ISC] = [T1].[ISC],\r\n\t[CriticalityClassification] = RTRIM(LTRIM(ISNULL([T1].[CriticalityClassification], ''))),\r\n\t[IntegrationFinished] = CASE WHEN [T1].[IntegrationFinished] = 1 THEN 'Yes' ELSE 'No' END,\r\n\t[LeanIX_ID] = RTRIM(LTRIM(ISNULL([T1].[LeanIX_ID], ''))),\r\n\t[IsNARA] = NULLIF(CASE \r\nWHEN \r\n\tT1.TARGET_SYSTEM_TYPE <> 'SAP' AND\n\tEXISTS (SELECT 1 FROM IMP_ONEIDM.WH_RISK R WHERE R.TARGET_SYSTEM_ID = T1.ID)\r\nTHEN 'Yes' ELSE 'No' END, NULL)\n \r\nFROM\r\n\t[FLT].[WH_TARGET_SYSTEM] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[KPI_TARGET_SYSTEM] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ID] AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[CREATED] = CONVERT(date, NULL),\r\n\t[DELETEDSINCE] = CONVERT(date, NULL),\r\n\t[LASTMODIFIED] = CONVERT(date, NULL),\r\n\t[QSYSTEM] = NULL,\r\n\t[ACCOUNTWORKFLOWTYPE] = '(unknown application)',\r\n\t[CONNECTEDTOIDM] = NULL,\r\n\t[DESCRIPTION_SHORT_EN] = RTRIM(LTRIM(ISNULL('(not available)', ''))),\r\n\t[DESCRIPTION_SHORT_LOCAL] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[DISPLAYNAME] = RTRIM(LTRIM(ISNULL('(unknown application)', ''))),\r\n\t[IDMID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[NEEDSAPPROVAL] = NULL,\r\n\t[NEEDSNONDISCLOSUREAGREEMENT] = NULL,\r\n\t[TARGET_SYSTEM_TYPE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[TECHNICALNAME] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL(0, ''))),\r\n\t[IDM_INTEGRATION_TYPE] = 'n/a',\r\n\t[USING_RBAIS] = NULL,\r\n\t[USING_ROLE_CAT] = NULL,\r\n\t[RBAIS_VERSION] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[APP_OWNERS] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[BOA_LINK] = NULL,\r\n\t[LAST_RISK_RUN] = CONVERT(date, NULL),\r\n\t[QSYSTEM_FLAG] = NULL,\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[SATZ_ID] = 0,\r\n\t[is_oneidm] = NULL,\r\n\t[LastSuccesfullySyncDate] = NULL,\r\n\t[PROVIDER] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[AccountApprovalRequired] = NULL,\r\n\t[IsDeleted] = 0,\r\n\t[IsSyncDisabled] = NULL,\r\n\t[CUSTOMERPORTAL] = NULL,\r\n\t[CUSTOMERPORTAL_TXT] = NULL,\r\n\t[ASC] = NULL,\r\n\t[CSC] = NULL,\r\n\t[IS_SAP] = NULL,\r\n\t[ISA315Classification] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ISC] = NULL,\r\n\t[CriticalityClassification] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[IntegrationFinished] = NULL,\r\n\t[LeanIX_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[IsNARA] = 'No'",
+  "table_hash": "DWH.DIM_TARGET_SYSTEM_V",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.2",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.KPI_TARGET_SYSTEM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.ACCOUNTWORKFLOWTYPE.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "ACCOUNTWORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTWORKFLOWTYPE",
+      "statement": "CASE @this \r\nWHEN 'WORKFLOW_ZERO' THEN '0'\r\nWHEN 'WORKFLOW_ONE' THEN '1'\r\nWHEN 'WORKFLOW_TWO' THEN '2'\r\nWHEN 'WORKFLOW_THREE' THEN '3'\r\nWHEN 'WORKFLOW_FOUR' THEN '4'\r\nWHEN 'WORKFLOW_FIVE' THEN '5'\r\nELSE 'Unknown workflow type ' + @this\r\nEND",
+      "isAggregate": false,
+      "defaultValue": "'(unknown application)'",
+      "description": "CASE @this \r\nWHEN 'WORKFLOW_ZERO' THEN '0'\r\nWHEN 'WORKFLOW_ONE' THEN '1'\r\nWHEN 'WORKFLOW_TWO' THEN '2'\r\nWHEN 'WORKFLOW_THREE' THEN '3'\r\nWHEN 'WORKFLOW_FOUR' THEN '4'\r\nWHEN 'WORKFLOW_FIVE' THEN '5'\r\nELSE 'Unknown workflow type ' + @this\r\nEND",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.APP_OWNERS.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "APP_OWNERS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "APP_OWNERS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(8000), STUFF(\r\n(\r\n\tSELECT DISTINCT ', ' + O.DEPARTMENT\r\n\tFROM \r\n\t\t[IDMWAREHOUSE].[WH_TARGET_SYSTEM_APP_OWNER] A\r\n\t\tINNER JOIN [IDMWAREHOUSE].[WH_ORGANIZATION] O ON\r\n\t\t\tO.ID = A.APPLICATION_OWNER_ID\r\n\tWHERE \r\n\t\tA.TARGETSYSTEM_ID = T1.ID\r\n\tFOR XML PATH('')\r\n), \r\n1, 1, ''))",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.ASC.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASC",
+      "isAggregate": false,
+      "description": "CONVERT(int, NULL)",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.AccountApprovalRequired.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "AccountApprovalRequired",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AutoAccountCreation",
+      "statement": "CASE WHEN @this = 1 THEN 'No' ELSE 'Yes' END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[AutoAccountCreation] = 1 THEN 'Yes' ELSE 'No' END",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.BOA_LINK.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "BOA_LINK",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BOA_LINK",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CONVERT(bit, MAX(ISNULL(T2.SYSTEM_IN_BOA, T3.[TARGET_SYSTEM_SYSTEM_IN_BOA])))",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.CONNECTEDTOIDM.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "CONNECTEDTOIDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONNECTEDTOIDM",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.CREATED.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.CSC.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CSC",
+      "isAggregate": false,
+      "description": "CONVERT(int, NULL)",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.CUSTOMERPORTAL.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "CUSTOMERPORTAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CUSTOMERPORTAL",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.CUSTOMERPORTAL_TXT.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "CUSTOMERPORTAL_TXT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CUSTOMERPORTAL",
+      "statement": "CASE WHEN @this = 1 THEN 'Yes' ELSE 'No' END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[CUSTOMERPORTAL] = 1 THEN 'Yes' ELSE 'No' END",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.CriticalityClassification.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "CriticalityClassification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CriticalityClassification",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(64), NULL)",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_TARGET_SYSTEM: End of validity period",
+      "sequenceNumber": 24,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_TARGET_SYSTEM: Start of validity period",
+      "sequenceNumber": 25,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "description": "CAST(NULL as datetime)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "isAggregate": false,
+      "defaultValue": "'(not available)'",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DISPLAYNAME.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "DISPLAYNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISPLAYNAME",
+      "isAggregate": false,
+      "defaultValue": "'(unknown application)'",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.ID.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "CONVERT(varchar(38), [T1].[ID])",
+      "sequenceNumber": 15,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IDMID.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IDMID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IDMID",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IDM_INTEGRATION_TYPE",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IDM_INTEGRATION_TYPE",
+      "statement": "CASE @INTEGRATION_DEPTH(T1.CONNECTEDTOIDM, T1.is_oneidm)\r\nWHEN 1 THEN 'Fully Managed'\r\nWHEN 2 THEN 'Manual Provisioning'\r\nWHEN 3 THEN 'Reporting only'\r\nELSE 'Unavailable'\r\nEND",
+      "isAggregate": false,
+      "defaultValue": "'n/a'",
+      "description": "CASE\r\n\tWHEN T1.CONNECTEDTOIDM = 1 THEN 'Full Managed'\r\n\tWHEN T1.CONNECTEDTOIDM = 0 AND T1.TARGET_SYSTEM_TYPE <> 'XLSheet' THEN 'Manual Provisioning'\r\n\tWHEN T1.CONNECTEDTOIDM = 0 AND T1.TARGET_SYSTEM_TYPE = 'XLSheet' THEN 'Reporting only'\r\n\tELSE 'n/a'\r\nEND\r\n",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.ISA315Classification.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "ISA315Classification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISA315Classification",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(8), NULL)",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.ISC.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISC",
+      "isAggregate": false,
+      "description": "CONVERT(int, NULL)",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IS_SAP.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IS_SAP",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IS_SAP",
+      "isAggregate": false,
+      "description": "CONVERT(bit, CASE WHEN [T1].[TARGET_SYSTEM_TYPE] = 'SAPDirect' THEN 1 ELSE 0 END)",
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IntegrationFinished.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IntegrationFinished",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IntegrationFinished",
+      "statement": "CASE WHEN @this = 1 THEN 'Yes' ELSE 'No' END",
+      "isAggregate": false,
+      "description": "CONVERT(bit, NULL)",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IsDeleted.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IsDeleted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsDeleted",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T1].[IsDeleted], 0)",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IsNARA",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IsNARA",
+      "statement": "NULLIF(CASE \r\nWHEN \r\n\tT1.TARGET_SYSTEM_TYPE <> 'SAP' AND\n\tEXISTS (SELECT 1 FROM IMP_ONEIDM.WH_RISK R WHERE R.TARGET_SYSTEM_ID = T1.ID)\r\nTHEN 'Yes' ELSE 'No' END, NULL)\n ",
+      "isAggregate": false,
+      "defaultValue": "'No'",
+      "description": "NULLIF(CASE \r\nWHEN \r\n\tT1.TARGET_SYSTEM_TYPE <> 'SAP' AND\n\tEXISTS (SELECT 1 FROM IMP_ONEIDM.WH_RISK R WHERE R.TARGET_SYSTEM_ID = T1.ID)\r\nTHEN 1 ELSE 0 END, NULL)\n ",
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IsSyncDisabled.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "IsSyncDisabled",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsSyncDisabled",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.LAST_RISK_RUN.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "LAST_RISK_RUN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_RISK_RUN",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CASE \r\nWHEN MAX(ISNULL(T2.USING_RBAIS, T3.[TARGET_SYSTEM_USING_RBAIS])) = 1 \r\nTHEN MAX(ISNULL(T2.LASTMODRISKRUN, T3.[TARGET_SYSTEM_LAST_RISK_RUN]))\r\nELSE NULL END",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.LastSuccesfullySyncDate.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "LastSuccesfullySyncDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastSuccesfullySyncDate",
+      "statement": "CONVERT(date, ISNULL(@this, T2.AccLastMod))",
+      "isAggregate": false,
+      "description": "NULL",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.LeanIX_ID.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "LeanIX_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LeanIX_ID",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(64), NULL)",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.NEEDSAPPROVAL.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "NEEDSAPPROVAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NEEDSAPPROVAL",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.NEEDSNONDISCLOSUREAGREEMENT.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "NEEDSNONDISCLOSUREAGREEMENT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NEEDSNONDISCLOSUREAGREEMENT",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.PROVIDER.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "PROVIDER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PROVIDER",
+      "isAggregate": false,
+      "description": "'LEGACY'",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.QSYSTEM.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "QSYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "QSYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.QSYSTEM_FLAG.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "QSYSTEM_FLAG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "QSYSTEM",
+      "statement": "CASE WHEN @this = 0 THEN 'Productive' else 'Non-Productive' END",
+      "isAggregate": false,
+      "description": "CASE WHEN @this = 0 THEN 'Productive' else 'Non-Productive' END",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.RBAIS_VERSION.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "RBAIS_VERSION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RBAIS_VERSION",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CASE WHEN MAX(ISNULL(T2.USING_RBAIS, T3.[TARGET_SYSTEM_USING_RBAIS])) =  1 \r\nTHEN MAX(ISNULL(T2.VERSION, T3.[TARGET_SYSTEM_RBAIS_VERSION]))\r\nELSE NULL END",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_TARGET_SYSTEM: Surrogate key",
+      "sequenceNumber": 26,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.TARGET_SYSTEM_TYPE.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "TARGET_SYSTEM_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.TECHNICALNAME.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.USING_RBAIS.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "USING_RBAIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USING_RBAIS",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CONVERT(bit, MAX(ISNULL(T2.USING_RBAIS, T3.[TARGET_SYSTEM_USING_RBAIS])))",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.USING_ROLE_CAT.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "USING_ROLE_CAT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USING_ROLE_CAT",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CONVERT(bit, MAX(ISNULL(T2.USING_ROLE_CATALOG, T3.[TARGET_SYSTEM_USING_ROLE_CAT])))",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.is_oneidm.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 27
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.2.1",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.KPI_TARGET_SYSTEM",
+      "tableRef_Table2_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableRef_Description": "RC_KPI_TARGET_SYSTEM_WH_TARGET_SYSTEM_ID"
+    }
+  ],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.Anonymization",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.Trim",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.XmlToString",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_TARGET_SYSTEM_V.IDM.IDMWAREHOUSE.DIM_TARGET_SYSTEM",
+      "hashkeyParent": "DWH.DIM_TARGET_SYSTEM_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_TARGET_SYSTEM",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_TARGET_SYSTEM",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,109 @@
+{
+  "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[DETECTIVE_CONTROLS_APPROVALS_SAMPLES] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[num_sample] = [T1].[num_sample],\r\n\t[num_users] = [T1].[num_users],\r\n\t[role_assignment_id] = [T1].[role_assignment_id],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TARGET_SYSTEM_ID] = [T1].[TARGET_SYSTEM_ID]\r\nFROM\r\n\t[STG].[DETECTIVE_CONTROLS_APPROVALS_SAMPLES] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4') AND\r\n\t1 = 1",
+  "table_hash": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.TARGET_SYSTEM_ID NOT IN ('f0f3453d-cf8c-4e3e-bd2d-5382eebea2d4')",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "sequenceNumber": 1,
+      "table_hash": "STG.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "DETECTIVE_CONTROLS_APPROVALS_SAMPLES_V: End of validity period",
+      "sequenceNumber": 1,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "DETECTIVE_CONTROLS_APPROVALS_SAMPLES_V: Start of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.SATZ_ID.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "DETECTIVE_CONTROLS_APPROVALS_SAMPLES_V: Surrogate key",
+      "sequenceNumber": 6,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.num_sample.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "num_sample",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "num_sample",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.num_users.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "num_users",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "num_users",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES.role_assignment_id.1",
+      "hashkeyParent": "FLT.DETECTIVE_CONTROLS_APPROVALS_SAMPLES",
+      "columnName": "role_assignment_id",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "role_assignment_id",
+      "isAggregate": false,
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

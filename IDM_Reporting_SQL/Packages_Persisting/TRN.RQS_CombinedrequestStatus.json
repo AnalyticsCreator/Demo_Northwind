@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.RQS_CombinedrequestStatus",
+  "hashkeyParent": "PERS_TRN_RQS_COMBINED_STATUS",
+  "package_hash": "PERS_TRN_RQS_COMBINED_STATUS",
+  "transformation_hash": "TRN.RQS_CombinedrequestStatus",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

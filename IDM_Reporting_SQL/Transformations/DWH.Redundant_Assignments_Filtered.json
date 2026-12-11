@@ -1,0 +1,143 @@
+{
+  "hashkey": "DWH.Redundant_Assignments_Filtered",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "Redundant_Assignments_Filtered",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Redundant_Assignments_Filtered] AS\r\nSELECT\r\n\t[ACCOUNT_ID] = [T1].[ACCOUNT_ID],\r\n\t[APPLICATION] = [T1].[APPLICATION],\r\n\t[MOR] = [T1].[MOR],\r\n\t[MOR_DIVISION] = [T1].[MOR_DIVISION],\r\n\t[MOR_ORGID] = [T1].[MOR_ORGID],\r\n\t[ORGANIZATION_PATH] = [T1].[ORGANIZATION_PATH],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[SHARE_NAME] = [T1].[SHARE_NAME],\r\n\t[AMR] = [T1].[AMR]\r\nFROM\r\n\t[DWH].[Redundant_Assignments] [T1] (NOLOCK)\r\nWHERE\r\n\tT1.AMR = 'SAD1FE' OR\r\nT1.AMR LIKE 'SAD1FE;%' OR\r\nT1.AMR LIKE '%;SAD1FE' OR\r\nT1.AMR LIKE '%;SAD1FE;%' AND\r\n\t1 = 1",
+  "persistTable_Name": "Redundant_Assignments_Filtered_T",
+  "persistPackage_Name": "PERS_Redundant_Assignments",
+  "table_hash": "DWH.Redundant_Assignments_Filtered",
+  "persistTable_hash": "DWH.Redundant_Assignments_Filtered_T",
+  "persistPackage_hash": "PERS_Redundant_Assignments",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.AMR = 'SAD1FE' OR\r\nT1.AMR LIKE 'SAD1FE;%' OR\r\nT1.AMR LIKE '%;SAD1FE' OR\r\nT1.AMR LIKE '%;SAD1FE;%'",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.Redundant_Assignments",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.ACCOUNT_ID.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "description": "@NormalizeAccountID([T1].[ACCOUNT_ID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.AMR.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "AMR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AMR",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.APPLICATION.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "APPLICATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "APPLICATION",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.MOR.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOR",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.MOR_DIVISION.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "MOR_DIVISION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOR_DIVISION",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.MOR_ORGID.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "MOR_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOR_ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.ORGANIZATION_PATH.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "ORGANIZATION_PATH",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_PATH",
+      "isAggregate": false,
+      "description": "CASE T8.Level\r\nWHEN 1 THEN '| ' + T8.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |'\r\nELSE NULL END",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.SATZ_ID.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "WH_ROLE_ASSIGNMENT: Surrogate key",
+      "sequenceNumber": 7,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "Redundant_Assignments"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.SHARE_NAME.1",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "columnName": "SHARE_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SHARE_NAME",
+      "isAggregate": false,
+      "description": "ISNULL(T5.TECHNICALNAME, T2.ROLE_NAME)",
+      "sequenceNumber": 8
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Redundant_Assignments_Filtered.REPORTS.REPORTS.Redundant_Assignments",
+      "hashkeyParent": "DWH.Redundant_Assignments_Filtered",
+      "star_hash": "REPORTS",
+      "star_Transformation_Name": "Redundant_Assignments",
+      "star_TransformationID_hash": "REPORTS.Redundant_Assignments",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

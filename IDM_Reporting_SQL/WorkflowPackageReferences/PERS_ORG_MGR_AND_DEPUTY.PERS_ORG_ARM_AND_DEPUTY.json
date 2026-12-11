@@ -1,0 +1,10 @@
+{
+  "hashkey": "PERS_ORG_MGR_AND_DEPUTY.PERS_ORG_ARM_AND_DEPUTY",
+  "package_hash": "PERS_ORG_MGR_AND_DEPUTY",
+  "childPackage_hash": "PERS_ORG_ARM_AND_DEPUTY",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": false,
+  "use_existing": 0
+}

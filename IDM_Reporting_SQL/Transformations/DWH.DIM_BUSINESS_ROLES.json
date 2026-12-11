@@ -1,0 +1,258 @@
+{
+  "hashkey": "DWH.DIM_BUSINESS_ROLES",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_BUSINESS_ROLES",
+  "createDummyEntry": false,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_BUSINESS_ROLES] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[ID] = [T1].[ID],\r\n\t[SATZ_ID] = ISNULL([T1].[SATZ_ID], 0),\r\n\t[NAME] = [T1].[Name],\r\n\t[COMMENTS] = [T1].[Description],\r\n\t[BUSINESSPROCESS] = CONVERT(nvarchar(100), NULL),\r\n\t[COUNTRY] = [T1].[Countries],\r\n\t[DIVISION] = [T1].[Divisions],\r\n\t[LOCATION] = [T1].[Locations],\r\n\t[BR_CERTIFIED] = [T1].[HasCertification],\r\n\t[KeyName] = CONCAT(T1.NAME, ' (', T1.ID, ')'),\r\n\t[UseHierarchy] = [T1].[UseHierarchy],\r\n\t[UseInOrganizationIds] = [T1].[UseInOrganizationIds],\r\n\t[Source] = [T1].[Source],\r\n\t[UseInOrganizationNames] = (\r\n\tSELECT STRING_AGG(O.DEPARTMENT, ';') WITHIN GROUP ( ORDER BY O.DEPARTMENT)\r\n\tFROM \r\n\t\tSTRING_SPLIT(T1.[UseInOrganizationIds], ';') S\r\n\t\tINNER JOIN FLT.WH_ORGANIZATION O ON\r\n\t\t\tO.ORGID = S.value AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n),\r\n\t[IsDynamicBR] = [T1].[IsDynamicBR]\r\nFROM\r\n\t[FLT].[BRM_BusinessRole] [T1] (NOLOCK)\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1",
+  "table_hash": "DWH.DIM_BUSINESS_ROLES",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.BRM_BusinessRole",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.BR_CERTIFIED.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "BR_CERTIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HasCertification",
+      "statement": "",
+      "isAggregate": false,
+      "description": "CASE WHEN [T1].[BR_CERTIFIED] = 'T' THEN 1 ELSE 0 END",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.BUSINESSPROCESS.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "BUSINESSPROCESS",
+      "transTable_SequenceNumber": 1,
+      "statement": "CONVERT(nvarchar(100), NULL)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(100), NULL)",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.COMMENTS.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "COMMENTS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Description",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T1].[Description])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.COUNTRY.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "COUNTRY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Countries",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "BUSINESS_ROLES: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "BUSINESS_ROLES: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.DIVISION.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "DIVISION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Divisions",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.ID.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[Id])",
+      "sequenceNumber": 4,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.IsDynamicBR.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "IsDynamicBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsDynamicBR",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.KeyName",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "KeyName",
+      "statement": "CONCAT(T1.NAME, ' (', T1.ID, ')')",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(12), T1.ID) + ':' + T1.NAME",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.LOCATION.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Locations",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.NAME.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Name",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL([T1].[SATZ_ID], 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T1].[SATZ_ID], 0)",
+      "sequenceNumber": 6,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.Source.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "Source",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Source",
+      "isAggregate": false,
+      "description": "'AccessHub'",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.UseHierarchy.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "UseHierarchy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseHierarchy",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.UseInOrganizationIds.1",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "UseInOrganizationIds",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UseInOrganizationIds",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.UseInOrganizationNames",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "columnName": "UseInOrganizationNames",
+      "statement": "(\r\n\tSELECT STRING_AGG(O.DEPARTMENT, ';') WITHIN GROUP ( ORDER BY O.DEPARTMENT)\r\n\tFROM \r\n\t\tSTRING_SPLIT(T1.[UseInOrganizationIds], ';') S\r\n\t\tINNER JOIN FLT.WH_ORGANIZATION O ON\r\n\t\t\tO.ORGID = S.value AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n)",
+      "isAggregate": false,
+      "description": "(\r\n\tSELECT STRING_AGG(O.DEPARTMENT, ';') WITHIN GROUP ( ORDER BY O.DEPARTMENT)\r\n\tFROM \r\n\t\tSTRING_SPLIT(T1.[UseInOrganizationIds], ';') S\r\n\t\tINNER JOIN FLT.WH_ORGANIZATION O ON\r\n\t\t\tO.ORGID = S.value AND\r\n\t\t\tT1.DAT_BIS_HIST BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST\r\n)",
+      "sequenceNumber": 18
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.IDM.IDMWAREHOUSE.Business Role Assignment",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Business Role Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Business Role Assignment",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.IDM.IDMWAREHOUSE.Business Role Candidate",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Business Role Candidate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Business Role Candidate",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.IDM.IDMWAREHOUSE.DIM_BUSINESS_ROLES",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_BUSINESS_ROLES",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_BUSINESS_ROLES",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.IDM.IDMWAREHOUSE.Find Business Role",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Find Business Role",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Find Business Role",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_BUSINESS_ROLES.IDM.IDMWAREHOUSE.Within Business Role",
+      "hashkeyParent": "DWH.DIM_BUSINESS_ROLES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Within Business Role",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Within Business Role",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

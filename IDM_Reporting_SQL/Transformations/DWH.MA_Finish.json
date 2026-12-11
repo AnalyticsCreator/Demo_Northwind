@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.MA_Finish",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "MA_Finish",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[MA_Finish] AS\r\nSELECT [Date] = GETDATE(), [Status] = 1",
+  "table_hash": "DWH.MA_Finish",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.MA_Finish.M_A.M_A.MA_Finish",
+      "hashkeyParent": "DWH.MA_Finish",
+      "star_hash": "M_A",
+      "star_Transformation_Name": "MA_Finish",
+      "star_TransformationID_hash": "M_A.MA_Finish",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

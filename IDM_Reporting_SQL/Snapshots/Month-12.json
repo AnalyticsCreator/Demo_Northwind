@@ -1,0 +1,10 @@
+{
+  "hashkey": "Month-12",
+  "snapshotID": 112,
+  "snapshot_Name": "Month-12",
+  "snapshot_Groups": [
+    "Monthly"
+  ],
+  "updatE_SQL": "CASE WHEN DAY(@ActDate) >= 18 THEN DATEADD(dd, 14, DATEADD(mm, DATEDIFF(mm, 0, @ActDate) - 11, 0) + 0.5) ELSE DATEADD(dd, 14, DATEADD(mm, DATEDIFF(mm, 0, @ActDate) - 12, 0) + 0.5) END",
+  "use_existing": 0
+}

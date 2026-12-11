@@ -1,0 +1,78 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ORGANIZATION",
+  "hashkeyParent": "IMP_OneIDM_X1",
+  "table_hash": "IMP_ONEIDM.WH_ORGANIZATION",
+  "source_hash": "OneIDM.dbo.v_WH_ORGANIZATION",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY IsInActive, XDateUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_ORGANIZATION\r\n)\r\nDELETE FROM toDelete WHERE RN > 1;\r\n\r\nWITH toDelete AS\r\n(\r\n\tSELECT ORGID, IsInActive, ROW_NUMBER() OVER (PARTITION BY ORGID ORDER BY IsInActive, XDateUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_ORGANIZATION\r\n)\r\nDELETE FROM toDelete WHERE RN > 1;\r\n\r\nWITH toDelete AS\r\n(\r\n\tSELECT ORGID, IsInActive, ROW_NUMBER() OVER (PARTITION BY TRY_CONVERT(int, REPLACE([ORGID], 'M', '-')) ORDER BY IsInActive, XDateUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_ORGANIZATION\r\n\tWHERE\r\n\t\tTRY_CONVERT(int, REPLACE([ORGID], 'M', '-')) IS NOT NULL\r\n)\r\nDELETE FROM toDelete WHERE RN > 1;\r\n",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.DEPARTMENT.DEPARTMENT",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "DEPARTMENT",
+      "table_column_name": "DEPARTMENT"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.GBKRZ.GBKRZ",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "GBKRZ",
+      "table_column_name": "GBKRZ"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.ImportSource.ImportSource",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "ImportSource",
+      "table_column_name": "ImportSource"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.IsInActive.IsInActive",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "IsInActive",
+      "table_column_name": "IsInActive"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.ORGID.ORGID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "ORGID",
+      "table_column_name": "ORGID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.PARENT_ID.PARENT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "PARENT_ID",
+      "table_column_name": "PARENT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.STKRZ.STKRZ",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "STKRZ",
+      "table_column_name": "STKRZ"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.TYPE.TYPE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "TYPE",
+      "table_column_name": "TYPE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ORGANIZATION.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_ORGANIZATION",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "hashkey": "Procedure CHECK_P_IMPORT",
+  "scriptTypeID": 2,
+  "script_Name": "Procedure CHECK_P_IMPORT",
+  "seqNr": 5,
+  "script1": "CREATE PROCEDURE CFG.CHECK_P_IMPORT AS\r\nBEGIN\r\n\tIF EXISTS \r\n\t(\t\r\n\t\tSELECT \r\n\t\t\tT.TableName\r\n\t\tFROM\r\n\t\t\t(\r\n\t\t\t\tSELECT \r\n\t\t\t\t\tTableName, StartTime = MAX(StartTime)\r\n\t\t\t\tFROM \r\n\t\t\t\t\tLOG.PACKAGE_RUN_LOG \r\n\t\t\t\tWHERE \r\n\t\t\t\t\tStartTime > CONVERT(date, GETDATE()) AND\r\n\t\t\t\t\tPackageName LIKE ('IMP_ONEIDM%')\r\n\t\t\t\tGROUP BY\r\n\t\t\t\t\tTableName\r\n\t\t\t) T\r\n\t\t\tINNER JOIN LOG.PACKAGE_RUN_LOG L ON\r\n\t\t\t\tL.TableName = T.TableName AND\r\n\t\t\t\tL.StartTime = T.StartTime AND\r\n\t\t\t\t(L.Inserted IS NULL AND L.Updated IS NULL AND L.Deleted IS NULL AND L.Status <> 'finished')\r\n\t)\r\n\t\tRAISERROR('P loading isn''t complete', 16, 1)\r\nEND",
+  "inactive": false,
+  "use_existing": 0
+}

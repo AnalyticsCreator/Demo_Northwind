@@ -1,0 +1,84 @@
+{
+  "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+  "hashkeyParent": "CMS",
+  "sourceTypeID": 2,
+  "source_Schema": "CMSWHS",
+  "source_Name": "V_SPL_MD_STAMM_MSX",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.ASSISTANT",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "ASSISTANT",
+      "typeID": 225,
+      "character_Maximum_Length": 240,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.ASSISTANT_PHONE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "ASSISTANT_PHONE",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.BEN_ID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "BEN_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.BEN_SID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "BEN_SID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.DOMAIN",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "DOMAIN",
+      "typeID": 225,
+      "character_Maximum_Length": 120,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.MSXRECIPIENTTYPDET",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "MSXRECIPIENTTYPDET",
+      "typeID": 225,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX.PID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_STAMM_MSX",
+      "column_Name": "PID",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

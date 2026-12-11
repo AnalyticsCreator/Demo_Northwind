@@ -1,0 +1,259 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+  "hashkeyParent": "RBW_CARDIO_EXTERNAL",
+  "sourceTypeID": 1,
+  "source_Schema": "RBW_CARDIO_EXTERNAL",
+  "source_Name": "MV_ROA_TO_ORG_2",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": true,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.ACCOUNT_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "ACCOUNT_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.ACCOUNT_VALID_TO",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "ACCOUNT_VALID_TO",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.DEPT_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "DEPT_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 500,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.FILTER_MASK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "FILTER_MASK",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_ADA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_ADA",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_BBM",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_BBM",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": false,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_CAA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_CAA",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_CCA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_CCA",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_CUA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_CUA",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_GROUP",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_GROUP",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_RISKY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_RISKY",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.IS_SEA",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "IS_SEA",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.LAST_ASSIGNED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "LAST_ASSIGNED",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.LAST_ORG_CHANGE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "LAST_ORG_CHANGE",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.PERS_CATEGORY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "PERS_CATEGORY",
+      "typeID": 225,
+      "character_Maximum_Length": 128,
+      "is_Nullable": false,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.ROLE_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "ROLE_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 1000,
+      "is_Nullable": false,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.ROLE_VALID_TO",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "ROLE_VALID_TO",
+      "typeID": 204,
+      "is_Nullable": false,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.SYSTEM_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "SYSTEM_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 1600,
+      "is_Nullable": false,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.USER_NAME",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "USER_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 400,
+      "is_Nullable": false,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WORKFLOW_TYPE",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WORKFLOW_TYPE",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WO_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WO_ID",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WROA_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WROA_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WRO_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WRO_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WRO_WO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WRO_WO_FK",
+      "typeID": 207,
+      "is_Nullable": false,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WTS_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WTS_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2.WU_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.MV_ROA_TO_ORG_2",
+      "column_Name": "WU_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": false,
+      "orderNr": 23,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

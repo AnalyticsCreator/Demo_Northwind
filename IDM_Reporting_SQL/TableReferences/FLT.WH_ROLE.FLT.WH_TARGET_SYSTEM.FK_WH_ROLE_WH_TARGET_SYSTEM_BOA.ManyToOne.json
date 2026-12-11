@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ROLE.FLT.WH_TARGET_SYSTEM.FK_WH_ROLE_WH_TARGET_SYSTEM_BOA.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_ROLE",
+  "table2_hash": "FLT.WH_TARGET_SYSTEM",
+  "description": "FK_WH_ROLE_WH_TARGET_SYSTEM_BOA",
+  "parentDescription": "FK_WH_ROLE_WH_TARGET_SYSTEM_BOA",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE.FLT.WH_TARGET_SYSTEM.FK_WH_ROLE_WH_TARGET_SYSTEM_BOA.BOA_TS.IDMID",
+      "hashkeyParent": "FLT.WH_ROLE.FLT.WH_TARGET_SYSTEM.FK_WH_ROLE_WH_TARGET_SYSTEM_BOA.ManyToOne",
+      "column_Name1": "BOA_TS",
+      "column_Name2": "IDMID"
+    }
+  ]
+}

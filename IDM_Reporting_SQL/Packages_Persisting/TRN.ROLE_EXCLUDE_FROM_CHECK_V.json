@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.ROLE_EXCLUDE_FROM_CHECK_V",
+  "hashkeyParent": "PERS_ROLE_EXCLUDE_FROM_CHECK",
+  "package_hash": "PERS_ROLE_EXCLUDE_FROM_CHECK",
+  "transformation_hash": "TRN.ROLE_EXCLUDE_FROM_CHECK_V",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

@@ -1,0 +1,41 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_BusinessRoleContents",
+  "hashkeyParent": "IMP_OneIDM_BR",
+  "table_hash": "IMP_ONEIDM.WH_BusinessRoleContents",
+  "source_hash": "OneIDM.dbo.v_WH_BusinessRoleContents",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleContents.AccessRightName.AccessRightName",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleContents",
+      "source_column_name": "AccessRightName",
+      "table_column_name": "AccessRightName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleContents.ApplicationName.ApplicationName",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleContents",
+      "source_column_name": "ApplicationName",
+      "table_column_name": "ApplicationName"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleContents.ApprovalOption.ApprovalOption",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleContents",
+      "source_column_name": "ApprovalOption",
+      "table_column_name": "ApprovalOption"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleContents.BusinessRoleIsCertified.BusinessRoleIsCertified",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleContents",
+      "source_column_name": "BusinessRoleIsCertified",
+      "table_column_name": "BusinessRoleIsCertified"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_BusinessRoleContents.BusinessRoleName.BusinessRoleName",
+      "hashkeyParent": "IMP_ONEIDM.WH_BusinessRoleContents",
+      "source_column_name": "BusinessRoleName",
+      "table_column_name": "BusinessRoleName"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Snapshot2Groups",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Snapshot2Groups",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Snapshot2Groups] AS\r\nSELECT\r\n\tT1.[GroupID],\r\n\tT1.[SnapshotID]\r\nFROM\r\n\t[DWH].[Snapshot2Groups] T1",
+  "table_hash": "IDMWAREHOUSE.Snapshot2Groups",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.Snapshot2Groups",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,454 @@
+{
+  "hashkey": "DWH.FACT_BR_ASSIGNMENT_U",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "FACT_BR_ASSIGNMENT_U",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[FACT_BR_ASSIGNMENT_U] AS\r\nSELECT\r\n\t[FK_ACCOUNT] = [FK_ACCOUNT],\r\n\t[FK_BR] = [FK_BR],\r\n\t[FK_RA] = [FK_RA],\r\n\t[FK_ROLE] = [FK_ROLE],\r\n\t[FK_USER] = [FK_USER],\r\n\t[hasBR] = 1,\r\n\t[isCandicate] = 0,\r\n\t[FK_MOBR] = [FK_MOBR],\r\n\t[FK_BR_CATALOG] = [FK_BR_CATALOG],\r\n\t[FK_ORGANIZATION] = [FK_ORGANIZATION],\r\n\t[hasITRole] = CASE WHEN FK_RA > 0 THEN 1 ELSE 0 END,\r\n\t[FK_TARGET_SYSTEM] = [FK_TARGET_SYSTEM],\r\n\t[is_role_excluded_from_br] = [is_role_excluded_from_br]\r\nFROM\r\n\t[DWH].[FACT_BR_ASSIGNMENT]\r\nUNION ALL SELECT\r\n\t[FK_ACCOUNT],\r\n\t[FK_BR],\r\n\t[FK_ROLE_ASSIGNMENT],\r\n\t[FK_ROLE],\r\n\t[FK_USER],\r\n\t0,\r\n\t1,\r\n\t[FK_MOBR],\r\n\t[FK_BR_CATALOG],\r\n\t[FK_ORGANISATION],\r\n\t1,\r\n\t[FK_TARGET_SYSTEM],\r\n\t0\r\nFROM\r\n\t[TRN].[BR_RA]\r\nUNION ALL SELECT\r\n\tNULL,\r\n\t[FK_BR],\r\n\tNULL,\r\n\t[FK_ROLE],\r\n\t[FK_USER],\r\n\t0,\r\n\t1,\r\n\t[FK_MOBR],\r\n\t[FK_BR_CATALOG],\r\n\t[FK_ORGANISATION],\r\n\t0,\r\n\t[FK_TARGET_SYSTEM],\r\n\t[is_role_excluded_from_br]\r\nFROM\r\n\t[DWH].[FACT_BR_NOT_ASSIGNED]",
+  "table_hash": "DWH.FACT_BR_ASSIGNMENT_U",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.FACT_BR_ASSIGNMENT",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "sequenceNumber": 2,
+      "table_hash": "TRN.BR_RA",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "sequenceNumber": 3,
+      "table_hash": "DWH.FACT_BR_NOT_ASSIGNED",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ACCOUNT.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ACCOUNT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ACCOUNT",
+      "isAggregate": false,
+      "description": "ISNULL([T7].[SATZ_ID], 0)",
+      "sequenceNumber": 1,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ACCOUNT.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ACCOUNT",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_ACCOUNT",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ACCOUNT.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ACCOUNT",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_BR.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR",
+      "isAggregate": false,
+      "description": "ISNULL([T9].[SATZ_ID], 0)",
+      "sequenceNumber": 2,
+      "friendlyName": "WH_TARGET_SYSTEM"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_BR.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_BR",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_BR.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_BR",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_BR_CATALOG.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_BR_CATALOG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR_CATALOG",
+      "isAggregate": false,
+      "description": "ISNULL([T11].[SATZ_ID], 0)",
+      "sequenceNumber": 9,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_BR_CATALOG.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_BR_CATALOG",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_BR_CATALOG",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_BR_CATALOG.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_BR_CATALOG",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_BR_CATALOG",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_MOBR.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_MOBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_MOBR",
+      "isAggregate": false,
+      "description": "ISNULL([T12].[SATZ_ID], 0)",
+      "sequenceNumber": 8,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_MOBR.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_MOBR",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_MOBR",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_MOBR.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_MOBR",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_MOBR",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ORGANIZATION.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ORGANIZATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANIZATION",
+      "isAggregate": false,
+      "description": "ISNULL([T13].[SATZ_ID], 0)",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ORGANIZATION.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ORGANIZATION",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_ORGANISATION",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ORGANIZATION.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ORGANIZATION",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_ORGANISATION",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_RA.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_RA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_RA",
+      "isAggregate": false,
+      "description": "ISNULL([T8].[SATZ_ID], 0)",
+      "sequenceNumber": 3,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_RA.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_RA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_ROLE_ASSIGNMENT",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_RA.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_RA",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ROLE.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "description": "ISNULL([T6].[SATZ_ID], 0)",
+      "sequenceNumber": 4,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ROLE.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_ROLE.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_ROLE",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_ROLE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_TARGET_SYSTEM.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "description": "ISNULL([T14].[SATZ_ID], 0)",
+      "sequenceNumber": 12,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_TARGET_SYSTEM.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_TARGET_SYSTEM.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_TARGET_SYSTEM",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_TARGET_SYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_USER.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_USER",
+      "isAggregate": false,
+      "description": "ISNULL([T10].[SATZ_ID], 0)",
+      "sequenceNumber": 5,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_USER.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_USER",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.FK_USER.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_USER",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.hasBR.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "hasBR",
+      "transTable_SequenceNumber": 1,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.hasBR.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "hasBR",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.hasBR.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "hasBR",
+      "transTable_SequenceNumber": 3,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.hasITRole.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "hasITRole",
+      "transTable_SequenceNumber": 1,
+      "statement": "CASE WHEN FK_RA > 0 THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "description": "CASE WHEN FK_RA IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 11,
+      "friendlyName": ""
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.hasITRole.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "hasITRole",
+      "transTable_SequenceNumber": 2,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "CASE WHEN FK_ROLE_ASSIGNMENT IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.hasITRole.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "hasITRole",
+      "transTable_SequenceNumber": 3,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.isCandicate.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "isCandicate",
+      "transTable_SequenceNumber": 1,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.isCandicate.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "isCandicate",
+      "transTable_SequenceNumber": 2,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.isCandicate.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "isCandicate",
+      "transTable_SequenceNumber": 3,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.is_role_excluded_from_br.1",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "is_role_excluded_from_br",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_role_excluded_from_br",
+      "isAggregate": false,
+      "description": "CASE WHEN [T15].[FK_ROLE] IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 13,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.is_role_excluded_from_br.2",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "is_role_excluded_from_br",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.is_role_excluded_from_br.3",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "columnName": "is_role_excluded_from_br",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "is_role_excluded_from_br",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.FACT_BR_ASSIGNMENT_U.IDM.IDMWAREHOUSE.FACT_BR_ASSIGNMENT",
+      "hashkeyParent": "DWH.FACT_BR_ASSIGNMENT_U",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "FACT_BR_ASSIGNMENT",
+      "star_TransformationID_hash": "IDMWAREHOUSE.FACT_BR_ASSIGNMENT",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,9 @@
+{
+  "hashkey": "PERS_ROLE_EXCLUDE_FROM_CHECK",
+  "packageName": "PERS_ROLE_EXCLUDE_FROM_CHECK",
+  "packageTypeID": 3,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": []
+}

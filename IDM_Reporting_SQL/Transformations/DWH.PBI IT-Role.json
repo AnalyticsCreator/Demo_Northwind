@@ -1,0 +1,105 @@
+{
+  "hashkey": "DWH.PBI IT-Role",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PBI IT-Role",
+  "createDummyEntry": true,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [DWH].[PBI IT-Role] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[ID] = [T1].[ID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TECHNICALNAME] = [T1].[TECHNICALNAME]\r\nFROM\r\n\t[FLT].[WH_ROLE] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[ID] = NULL,\r\n\t[SATZ_ID] = 0,\r\n\t[TECHNICALNAME] = NULL",
+  "table_hash": "DWH.PBI IT-Role",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PBI IT-Role.1",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PBI IT-Role.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_ROLE: End of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.PBI IT-Role.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_ROLE: Start of validity period",
+      "sequenceNumber": 6,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.PBI IT-Role.ID.1",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 14,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.PBI IT-Role.SATZ_ID.1",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "WH_ROLE: Surrogate key",
+      "sequenceNumber": 24,
+      "friendlyName": "WH_ROLE"
+    },
+    {
+      "hashkey": "DWH.PBI IT-Role.TECHNICALNAME.1",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PBI IT-Role.ANALYTICS.ANALYTICS.PBI IT-Role",
+      "hashkeyParent": "DWH.PBI IT-Role",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI IT-Role",
+      "star_TransformationID_hash": "ANALYTICS.PBI IT-Role",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

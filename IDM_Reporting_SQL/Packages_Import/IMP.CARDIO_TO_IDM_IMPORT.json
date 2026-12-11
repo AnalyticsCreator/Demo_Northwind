@@ -1,0 +1,17 @@
+{
+  "hashkey": "IMP.CARDIO_TO_IDM_IMPORT",
+  "hashkeyParent": "IMP_CARDIO_DATE",
+  "table_hash": "IMP.CARDIO_TO_IDM_IMPORT",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CARDIO_TO_IDM_IMPORT",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.CARDIO_TO_IDM_IMPORT.LAST_CHANGE_DATE.LAST_CHANGE_DATE",
+      "hashkeyParent": "IMP.CARDIO_TO_IDM_IMPORT",
+      "source_column_name": "LAST_CHANGE_DATE",
+      "table_column_name": "LAST_CHANGE_DATE"
+    }
+  ]
+}

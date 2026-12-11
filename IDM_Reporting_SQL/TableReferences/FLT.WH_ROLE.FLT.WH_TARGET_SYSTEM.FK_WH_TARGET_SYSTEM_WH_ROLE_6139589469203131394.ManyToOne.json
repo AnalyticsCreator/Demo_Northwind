@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ROLE.FLT.WH_TARGET_SYSTEM.FK_WH_TARGET_SYSTEM_WH_ROLE_6139589469203131394.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 1,
+  "table1_hash": "FLT.WH_ROLE",
+  "table2_hash": "FLT.WH_TARGET_SYSTEM",
+  "description": "FK_WH_TARGET_SYSTEM_WH_ROLE_6139589469203131394",
+  "parentDescription": "FK_WH_TARGET_SYSTEM_WH_ROLE_6139589469203131394",
+  "inactive": false,
+  "inheritance": 1,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE.FLT.WH_TARGET_SYSTEM.FK_WH_TARGET_SYSTEM_WH_ROLE_6139589469203131394.TARGET_SYSTEM_ID.ID",
+      "hashkeyParent": "FLT.WH_ROLE.FLT.WH_TARGET_SYSTEM.FK_WH_TARGET_SYSTEM_WH_ROLE_6139589469203131394.ManyToOne",
+      "column_Name1": "TARGET_SYSTEM_ID",
+      "column_Name2": "ID"
+    }
+  ]
+}

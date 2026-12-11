@@ -1,0 +1,9 @@
+{
+  "hashkey": "IMP_OLAP",
+  "packageName": "IMP_OLAP",
+  "packageTypeID": 1,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": []
+}

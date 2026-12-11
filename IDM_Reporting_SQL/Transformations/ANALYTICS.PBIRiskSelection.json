@@ -1,0 +1,23 @@
+{
+  "hashkey": "ANALYTICS.PBIRiskSelection",
+  "hashkeyParent": "ANALYTICS",
+  "transTypeID": 3,
+  "schema_Name": "ANALYTICS",
+  "transformation_Name": "PBIRiskSelection",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [ANALYTICS].[PBIRiskSelection] AS\r\nSELECT\r\n\tT1.[ADA],\r\n\tT1.[CAA],\r\n\tT1.[CCA],\r\n\tT1.[CUA],\r\n\tT1.[SEA]\r\nFROM\r\n\t[DWH].[PBIRiskSelection] T1",
+  "table_hash": "ANALYTICS.PBIRiskSelection",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.PBIRiskSelection",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

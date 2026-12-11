@@ -1,0 +1,30 @@
+{
+  "hashkey": "IMP.CARDIO_LAST_IMPORT",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 11,
+  "schema_Name": "IMP",
+  "table_Name": "CARDIO_LAST_IMPORT",
+  "compressionTypeID": 0,
+  "doNotExport": true,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.CARDIO_LAST_IMPORT.LAST_DATE",
+      "hashkeyParent": "IMP.CARDIO_LAST_IMPORT",
+      "column_Name": "LAST_DATE",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

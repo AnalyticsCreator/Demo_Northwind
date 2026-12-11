@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_WH_ROLE_ASSIGNMENT_ROLES_T",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_WH_ROLE_ASSIGNMENT_ROLES_T",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

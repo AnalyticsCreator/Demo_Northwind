@@ -1,0 +1,21 @@
+{
+  "hashkey": "TRN.ROLE_URL_T.PK_TRN_ROLE_URL_T",
+  "table_hash": "TRN.ROLE_URL_T",
+  "index_Name": "PK_TRN_ROLE_URL_T",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": true,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "ROLE_URL_T.PK_TRN_ROLE_URL_T.1",
+      "hashkeyParent": "TRN.ROLE_URL_T.PK_TRN_ROLE_URL_T",
+      "column_Name": "SATZ_ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    }
+  ]
+}

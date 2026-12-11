@@ -1,0 +1,9 @@
+{
+  "hashkey": "ALTER SNAPSHOTS",
+  "scriptTypeID": 2,
+  "script_Name": "ALTER SNAPSHOTS",
+  "seqNr": 3,
+  "script1": "ALTER TABLE CFG.SNAPSHOTS ADD IsNew bit NOT NULL DEFAULT(1)\r\nALTER TABLE CFG.SNAPSHOTS ADD IsActive bit NOT NULL DEFAULT(1)\r\nALTER TABLE [CFG].[SNAPSHOTS] DROP CONSTRAINT [PK_SNAPSHOTS]\r\nGO\r\n\r\nALTER VIEW DWH.DIM_Snapshot AS \r\nSELECT \r\n\t[SATZ_ID] = [SnapshotID],\r\n\t[Name] = CASE [SnapshotID] WHEN 1 THEN 'Today' ELSE CONVERT(varchar(10), [Date], 120) END,\r\n\t[Description] = [Description],\r\n\t[Date] = [Date],\r\n\t[PredecessorID] = LAG([SnapshotID], 1, 0) OVER (ORDER BY [Date]),\r\n\tIsLast = CASE WHEN [Date] = (SELECT MIN([Date]) FROM [CFG].[SNAPSHOTS]) THEN 1 ELSE 0 END,\r\n\tIsFirst = CASE WHEN [Date] = (SELECT MAX([Date]) FROM [CFG].[SNAPSHOTS]) THEN 1 ELSE 0 END,\r\n\tIsDaily = CASE WHEN DATEDIFF(dd, [Date], (SELECT MAX([Date]) FROM [CFG].[SNAPSHOTS])) < 8 THEN 1 ELSE 0 END,\r\n\tIsMonthly = CASE WHEN DAY([Date]) = 15 THEN 1 ELSE 0 END,\r\n\t[Date-1m] = DATEADD(mm, -1, [Date])\r\nFROM \r\n\t[CFG].[SNAPSHOTS]\r\nWHERE\r\n\tIsActive = 1\r\nGO\r\n\r\n\r\n",
+  "inactive": false,
+  "use_existing": 0
+}

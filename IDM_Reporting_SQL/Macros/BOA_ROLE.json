@@ -1,0 +1,7 @@
+{
+  "hashkey": "BOA_ROLE",
+  "macroName": "BOA_ROLE",
+  "languageID": 2,
+  "statement": "CONVERT(nvarchar(765), CASE CHARINDEX(':', :1) WHEN 0 THEN NULL ELSE \r\nCASE WHEN LEFT(:1, CHARINDEX(':', :1) - 1) = 'USER_ADMIN' THEN 'USER_ADMINISTRATOR' ELSE LEFT(:1, CHARINDEX(':', :1) - 1) END END)",
+  "use_existing": 0
+}

@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.ROLE_RISK_PIVOT_V.FLT.WH_ROLE_ASSIGNMENT.FK_ROLE_RISK_PIVOT_V_WH_ROLE_ASSIGNMENT_8968813833835393330.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.ROLE_RISK_PIVOT_V",
+  "table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+  "description": "FK_ROLE_RISK_PIVOT_V_WH_ROLE_ASSIGNMENT_8968813833835393330",
+  "parentDescription": "FK_ROLE_RISK_PIVOT_V_WH_ROLE_ASSIGNMENT_8968813833835393330",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.ROLE_RISK_PIVOT_V.FLT.WH_ROLE_ASSIGNMENT.FK_ROLE_RISK_PIVOT_V_WH_ROLE_ASSIGNMENT_8968813833835393330.ROLE_ASSIGNMENT_ID.ID",
+      "hashkeyParent": "FLT.ROLE_RISK_PIVOT_V.FLT.WH_ROLE_ASSIGNMENT.FK_ROLE_RISK_PIVOT_V_WH_ROLE_ASSIGNMENT_8968813833835393330.OneToMany",
+      "column_Name1": "ROLE_ASSIGNMENT_ID",
+      "column_Name2": "ID"
+    }
+  ]
+}

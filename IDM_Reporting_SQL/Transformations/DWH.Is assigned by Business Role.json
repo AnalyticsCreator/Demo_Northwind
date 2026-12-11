@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.Is assigned by Business Role",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Is assigned by Business Role",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Is assigned by Business Role] AS\r\nSELECT ID = 0, YesNo = 'No', name = 'Direct', description = 'a direct access right assignment and not via Business Role'\nUNION ALL SELECT 1, 'Yes', 'Direct & via Business Role', 'a direct access right assignment and an access right assignment via Business Role'\nUNION ALL SELECT 2, 'Yes', 'via Business Role', 'an access right assignment via Business Role'\nUNION ALL SELECT 3, 'No','Business Role itself', 'a Business Role assignment'",
+  "table_hash": "DWH.Is assigned by Business Role",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Is assigned by Business Role.IDM.IDMWAREHOUSE.Is assigned by Business Role",
+      "hashkeyParent": "DWH.Is assigned by Business Role",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is assigned by Business Role",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is assigned by Business Role",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

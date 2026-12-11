@@ -1,0 +1,148 @@
+{
+  "hashkey": "Analytic",
+  "name": "Analytic",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Analytic.ANALYTICS.GetMovers",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;12;ANALYTICS.GetMovers",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBI Organisation From",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBI Organisation From",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBI Organisation Parent From",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBI Organisation Parent From",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBI Organisation Parent To",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBI Organisation Parent To",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBI Organisation To",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBI Organisation To",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBI User",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBI User",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBIAddRemove",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBIAddRemove",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBIMORChanges",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;9;ANALYTICS.PBIMORChanges",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBIMoverRisks",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;9;ANALYTICS.PBIMoverRisks",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBIMovers",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;9;ANALYTICS.PBIMovers",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBIRiskChanges",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;9;ANALYTICS.PBIRiskChanges",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBIRiskSelection",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;ANALYTICS.PBIRiskSelection",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.ANALYTICS.PBITotalUsers",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;9;ANALYTICS.PBITotalUsers",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Analytic.IDMWAREHOUSE.Snapshot",
+      "hashkeyParent": "Analytic",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

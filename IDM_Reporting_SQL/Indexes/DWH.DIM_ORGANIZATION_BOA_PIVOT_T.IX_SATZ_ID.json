@@ -1,0 +1,45 @@
+{
+  "hashkey": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID",
+  "table_hash": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T",
+  "index_Name": "IX_SATZ_ID",
+  "isClustered": false,
+  "isUnique": false,
+  "isPK": false,
+  "isColumnstore": false,
+  "compressionTypeID": 0,
+  "use_existing": 0,
+  "iIndexColumns": [
+    {
+      "hashkey": "DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID",
+      "column_Name": "SATZ_ID",
+      "ordinal_Position": 1,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID.2",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID",
+      "column_Name": "Source",
+      "ordinal_Position": 2,
+      "isDescending": false,
+      "includeOnly": false
+    },
+    {
+      "hashkey": "DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID.3",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID",
+      "column_Name": "account_id_manager",
+      "ordinal_Position": 3,
+      "isDescending": false,
+      "includeOnly": true
+    },
+    {
+      "hashkey": "DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID.4",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T.IX_SATZ_ID",
+      "column_Name": "account_id_manager_deputy",
+      "ordinal_Position": 4,
+      "isDescending": false,
+      "includeOnly": true
+    }
+  ]
+}

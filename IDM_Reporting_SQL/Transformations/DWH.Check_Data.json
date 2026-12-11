@@ -1,0 +1,181 @@
+{
+  "hashkey": "DWH.Check_Data",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "Check_Data",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Check_Data] AS\r\nSELECT\r\n\t[Application] = [T1].[Application],\r\n\t[is_oneidm] = [T2].[is_oneidm],\r\n\t[LastSuccesfullySyncDate] = [T2].[LastSuccesfullySyncDate],\r\n\t[Indicator] = [T1].[Indicator],\r\n\t[Actual Date] = [T1].[Actual Date],\r\n\t[Day-01] = [T1].[Day-01],\r\n\t[Day-02] = [T1].[Day-02],\r\n\t[Month-01] = [T1].[Month-01],\r\n\t[Month-02] = [T1].[Month-02],\r\n\t[Month-03] = [T1].[Month-03],\r\n\t[Month-06] = [T1].[Month-06],\r\n\t[Month-09] = [T1].[Month-09],\r\n\t[IsDeleted] = [T2].[IsDeleted]\r\nFROM\r\n\t[TRN].[Check_Data_T] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[WH_TARGET_SYSTEM] [T2] (NOLOCK) ON \r\n\t\tT2.TECHNICALNAME = T1.Application AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.Check_Data",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.Check_Data.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.Check_Data_T",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Check_Data.2",
+      "hashkeyParent": "DWH.Check_Data",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T2",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.TECHNICALNAME = T1.Application",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.Check_Data.Actual Date.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Actual Date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Actual Date",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.Check_Data.Application.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Application",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Application",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.Check_Data.Day-01.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Day-01",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Day-01",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.Check_Data.Day-02.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Day-02",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Day-02",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.Check_Data.Indicator.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Indicator",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Indicator",
+      "isAggregate": false,
+      "description": "'RoleAssignments'",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.Check_Data.IsDeleted.2",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "IsDeleted",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "IsDeleted",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.Check_Data.LastSuccesfullySyncDate.2",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "LastSuccesfullySyncDate",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LastSuccesfullySyncDate",
+      "isAggregate": false,
+      "description": "NULL",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.Check_Data.Month-01.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Month-01",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Month-01",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.Check_Data.Month-02.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Month-02",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Month-02",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.Check_Data.Month-03.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Month-03",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Month-03",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.Check_Data.Month-06.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Month-06",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Month-06",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.Check_Data.Month-09.1",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "Month-09",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Month-09",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.Check_Data.is_oneidm.2",
+      "hashkeyParent": "DWH.Check_Data",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 2
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Check_Data.REPORTS.REPORTS.Check_Data",
+      "hashkeyParent": "DWH.Check_Data",
+      "star_hash": "REPORTS",
+      "star_Transformation_Name": "Check_Data",
+      "star_TransformationID_hash": "REPORTS.Check_Data",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

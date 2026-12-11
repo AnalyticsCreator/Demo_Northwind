@@ -1,0 +1,83 @@
+{
+  "hashkey": "IMP.BRM_BusinessRole",
+  "hashkeyParent": "IMP_Business Roles1",
+  "table_hash": "IMP.BRM_BusinessRole",
+  "source_hash": "Business Roles.dbo.BusinessRole",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.BRM_BusinessRole.CatalogId.CatalogId",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "CatalogId",
+      "table_column_name": "CatalogId"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.Countries.Countries",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "Countries",
+      "table_column_name": "Countries"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.CreatedUTC.CreatedUTC",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "CreatedUTC",
+      "table_column_name": "CreatedUTC"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.Description.Description",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "Description",
+      "table_column_name": "Description"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.Divisions.Divisions",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "Divisions",
+      "table_column_name": "Divisions"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.HasCertification.HasCertification",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "HasCertification",
+      "table_column_name": "HasCertification"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.Id.Id",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "Id",
+      "table_column_name": "Id"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.Locations.Locations",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "Locations",
+      "table_column_name": "Locations"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.Name.Name",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "Name",
+      "table_column_name": "Name"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.OwnerOrganization.OwnerOrganization",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "OwnerOrganization",
+      "table_column_name": "OwnerOrganization"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.UseHierarchy.UseHierarchy",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "UseHierarchy",
+      "table_column_name": "UseHierarchy"
+    },
+    {
+      "hashkey": "IMP.BRM_BusinessRole.UseInOrganizationIds.UseInOrganizationIds",
+      "hashkeyParent": "IMP.BRM_BusinessRole",
+      "source_column_name": "UseInOrganizationIds",
+      "table_column_name": "UseInOrganizationIds"
+    }
+  ]
+}

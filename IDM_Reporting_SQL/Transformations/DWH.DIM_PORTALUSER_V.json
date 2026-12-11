@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_PORTALUSER_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_PORTALUSER_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_PORTALUSER_V] AS\r\nSELECT DISTINCT\r\n\t[FK_PORTAL] = T1.SATZ_ID,\r\n\temail = T1.EMAIL,\r\n\tAccountID = T1.RBUSERID,\r\n\tPORTALUSERID = T2.value,\r\n\tACCOUNT_PORTALID = T1.RBUSERID + ISNULL(T2.value, '')\r\nFROM\r\n\t[FLT].[VIEW_CUSTOMERPORTALS] T1\r\n\tOUTER APPLY STRING_SPLIT(T1.PORTALUSERID, ',') T2\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT)\r\n",
+  "table_hash": "DWH.DIM_PORTALUSER_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_PORTALUSER_V.IDM.IDMWAREHOUSE.DIM_PORTALUSER_V",
+      "hashkeyParent": "DWH.DIM_PORTALUSER_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_PORTALUSER_V",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_PORTALUSER_V",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,200 @@
+{
+  "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V",
+  "hashkeyParent": "MONITORING",
+  "transTypeID": 1,
+  "schema_Name": "MONITORING",
+  "transformation_Name": "SSAS_QUERY_STATISTIC_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [MONITORING].[SSAS_QUERY_STATISTIC_V] AS\r\nSELECT\r\n\t[>3600] = [T1].[>3600],\r\n\t[0-5] = [T1].[0-5],\r\n\t[120-180] = [T1].[120-180],\r\n\t[1800-3600] = [T1].[1800-3600],\r\n\t[180-240] = [T1].[180-240],\r\n\t[240-300] = [T1].[240-300],\r\n\t[300-600] = [T1].[300-600],\r\n\t[30-60] = [T1].[30-60],\r\n\t[5-30] = [T1].[5-30],\r\n\t[600-1800] = [T1].[600-1800],\r\n\t[60-120] = [T1].[60-120],\r\n\t[AverageDurationSec] = [T1].[AverageDurationSec],\r\n\t[CountAborted] = [T1].[CountAborted],\r\n\t[CountQueries] = [T1].[CountQueries],\r\n\t[DateFrom] = [T1].[DateFrom],\r\n\t[DateTo] = [T1].[DateTo],\r\n\t[ReportName] = [T1].[ReportName]\r\nFROM\r\n\t[MONITORING].[SSAS_QUERY_STATISTIC] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "MONITORING.SSAS_QUERY_STATISTIC_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "sequenceNumber": 1,
+      "table_hash": "MONITORING.SSAS_QUERY_STATISTIC",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.0-5.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "0-5",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "0-5",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.120-180.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "120-180",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "120-180",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.180-240.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "180-240",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "180-240",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.1800-3600.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "1800-3600",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "1800-3600",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.240-300.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "240-300",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "240-300",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.30-60.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "30-60",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "30-60",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.300-600.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "300-600",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "300-600",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.5-30.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "5-30",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "5-30",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.60-120.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "60-120",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "60-120",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.600-1800.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "600-1800",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "600-1800",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.>3600.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": ">3600",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": ">3600",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.AverageDurationSec.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "AverageDurationSec",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AverageDurationSec",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.CountAborted.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "CountAborted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CountAborted",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.CountQueries.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "CountQueries",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CountQueries",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.DateFrom.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "DateFrom",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DateFrom",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.DateTo.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "DateTo",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DateTo",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.ReportName.1",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "columnName": "ReportName",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ReportName",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "MONITORING.SSAS_QUERY_STATISTIC_V.MONITORING.MONITORING.SSAS_Statistics",
+      "hashkeyParent": "MONITORING.SSAS_QUERY_STATISTIC_V",
+      "star_hash": "MONITORING",
+      "star_Transformation_Name": "SSAS_Statistics",
+      "star_TransformationID_hash": "MONITORING.SSAS_Statistics",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

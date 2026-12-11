@@ -1,0 +1,20 @@
+{
+  "hashkey": "IMP.BRM_BusinessRoleCatalog.IMP_ONEIDM.WH_USER.FK_BRM_BusinessRoleCatalog_WH_USER.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "IMP.BRM_BusinessRoleCatalog",
+  "table2_hash": "IMP_ONEIDM.WH_USER",
+  "description": "FK_BRM_BusinessRoleCatalog_WH_USER",
+  "parentDescription": "",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IMP.BRM_BusinessRoleCatalog.IMP_ONEIDM.WH_USER.FK_BRM_BusinessRoleCatalog_WH_USER.OwnerUserId.ACCOUNTID",
+      "hashkeyParent": "IMP.BRM_BusinessRoleCatalog.IMP_ONEIDM.WH_USER.FK_BRM_BusinessRoleCatalog_WH_USER.ManyToOne",
+      "column_Name1": "OwnerUserId",
+      "column_Name2": "ACCOUNTID"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+  "hashkeyParent": "EXPORT_CARDIO",
+  "table_hash": "CARDIO.WH_AMR",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"RBW_CARDIO_EXTERNAL\".\"WH_AMR_2\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO.CREATED.CREATED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO.DELETED.DELETED",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+      "source_column_name": "DELETED",
+      "table_column_name": "DELETED"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO.IS_DEPUTY.IS_DEPUTY",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+      "source_column_name": "IS_DEPUTY",
+      "table_column_name": "IS_DEPUTY"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO.WH_L_WO_FK.WH_L_WO_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+      "source_column_name": "WH_L_WO_FK",
+      "table_column_name": "WH_L_WO_FK"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO.WH_L_WU_FK.WH_L_WU_FK",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+      "source_column_name": "WH_L_WU_FK",
+      "table_column_name": "WH_L_WU_FK"
+    },
+    {
+      "hashkey": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO.WL_ID.WL_ID",
+      "hashkeyParent": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.WH_AMR_2.EXPORT_CARDIO",
+      "source_column_name": "WL_ID",
+      "table_column_name": "WL_ID"
+    }
+  ]
+}

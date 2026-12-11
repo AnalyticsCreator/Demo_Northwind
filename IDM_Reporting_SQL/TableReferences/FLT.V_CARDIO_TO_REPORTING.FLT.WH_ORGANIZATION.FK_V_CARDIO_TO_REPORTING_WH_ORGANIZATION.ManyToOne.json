@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.V_CARDIO_TO_REPORTING.FLT.WH_ORGANIZATION.FK_V_CARDIO_TO_REPORTING_WH_ORGANIZATION.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.V_CARDIO_TO_REPORTING",
+  "table2_hash": "FLT.WH_ORGANIZATION",
+  "description": "FK_V_CARDIO_TO_REPORTING_WH_ORGANIZATION",
+  "parentDescription": "FK_V_CARDIO_TO_REPORTING_WH_ORGANIZATION",
+  "inactive": false,
+  "inheritance": 2,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.V_CARDIO_TO_REPORTING.FLT.WH_ORGANIZATION.FK_V_CARDIO_TO_REPORTING_WH_ORGANIZATION.ORG_ID.ORGID",
+      "hashkeyParent": "FLT.V_CARDIO_TO_REPORTING.FLT.WH_ORGANIZATION.FK_V_CARDIO_TO_REPORTING_WH_ORGANIZATION.ManyToOne",
+      "column_Name1": "ORG_ID",
+      "column_Name2": "ORGID"
+    }
+  ]
+}

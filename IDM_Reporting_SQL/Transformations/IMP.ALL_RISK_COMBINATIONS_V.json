@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.ALL_RISK_COMBINATIONS_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "ALL_RISK_COMBINATIONS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[ALL_RISK_COMBINATIONS_V] AS\r\nSELECT DISTINCT ALL_RISKS, HASHCODE\r\nFROM\r\n(\r\nSELECT \r\n\tRR.ROLE_ASSIGNMENT_ID,\r\n\tALL_RISKS = STRING_AGG(R.NAME, ',') WITHIN GROUP ( ORDER BY R.NAME ),\r\n\tHASHCODE = CONVERT(varbinary(16), HASHBYTES('MD5', STRING_AGG(R.NAME, ',') WITHIN GROUP ( ORDER BY R.NAME )))\r\nFROM \r\n\tIMP.WH_ROLE_RISK_U RR\r\n\tINNER JOIN IMP_ONEIDM.WH_RISK_BCD R ON\r\n\t\tR.ID = RR.RISK_ID AND \r\n\t\tR.DELETEDSINCE IS NULL\r\nWHERE \r\n\tRR.DELETEDSINCE IS NULL\r\nGROUP BY\r\n\tRR.ROLE_ASSIGNMENT_ID\r\n) T",
+  "table_hash": "IMP.ALL_RISK_COMBINATIONS_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

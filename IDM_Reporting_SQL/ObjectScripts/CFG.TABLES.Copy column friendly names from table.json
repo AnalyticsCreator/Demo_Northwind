@@ -1,0 +1,16 @@
+{
+  "hashkey": "CFG.TABLES.Copy column friendly names from table",
+  "table": "CFG.TABLES",
+  "name": "Copy column friendly names from table",
+  "statement": "UPDATE C1 \r\nSET FriendlyName = C2.FriendlyName\r\nFROM\r\n\tCFG.COLUMNS C1\r\n\tINNER JOIN CFG.COLUMNS C2 ON\r\n\t\tC2.TableID = :2AND\r\n\t\tC2.Column_Name = C1.Column_Name\r\nWHERE\r\n\tC1.TableID = :1\r\n",
+  "iObjectScriptParams": [
+    {
+      "hashkey": "CFG.TABLES.Copy column friendly names from table.2",
+      "hashkeyParent": "CFG.TABLES.Copy column friendly names from table",
+      "seqNr": 2,
+      "parameter": "TableID",
+      "use_existing": 0
+    }
+  ],
+  "use_existing": 0
+}

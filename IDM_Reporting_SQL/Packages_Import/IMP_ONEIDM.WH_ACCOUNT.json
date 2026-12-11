@@ -1,0 +1,120 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ACCOUNT",
+  "hashkeyParent": "IMP_OneIDM_X1",
+  "table_hash": "IMP_ONEIDM.WH_ACCOUNT",
+  "source_hash": "OneIDM.dbo.v_WH_ACCOUNT",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY xDateUpdated DESC) AS RN\r\n\tFROM IMP_ONEIDM.WH_ACCOUNT\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.ACCOUNT_NAME.ACCOUNT_NAME",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "ACCOUNT_NAME",
+      "table_column_name": "ACCOUNT_NAME"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.AccountDisabled.AccountDisabled",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "AccountDisabled",
+      "table_column_name": "AccountDisabled"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.LastLogonDate.LastLogonDate",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "LastLogonDate",
+      "table_column_name": "LastLogonDate"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.Licence.Licence",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "Licence",
+      "table_column_name": "Licence"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.PasswordLastSet.PasswordLastSet",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "PasswordLastSet",
+      "table_column_name": "PasswordLastSet"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.PasswordNeverExpires.PasswordNeverExpires",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "PasswordNeverExpires",
+      "table_column_name": "PasswordNeverExpires"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.REALACCOUNT_ID.REALACCOUNT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "REALACCOUNT_ID",
+      "table_column_name": "REALACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.SYSTEMREPORTABLE.SYSTEMREPORTABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "SYSTEMREPORTABLE",
+      "table_column_name": "SYSTEMREPORTABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.USER_ID.USER_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "USER_ID",
+      "table_column_name": "USER_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.US_TYP.US_TYP",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "US_TYP",
+      "table_column_name": "US_TYP"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.VALID_FROM.VALID_FROM",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "VALID_FROM",
+      "table_column_name": "VALID_FROM"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.VALID_TO.VALID_TO",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "VALID_TO",
+      "table_column_name": "VALID_TO"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ACCOUNT.XMarkedForDeletion.XMarkedForDeletion",
+      "hashkeyParent": "IMP_ONEIDM.WH_ACCOUNT",
+      "source_column_name": "XMarkedForDeletion",
+      "table_column_name": "XMarkedForDeletion"
+    }
+  ]
+}

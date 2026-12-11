@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_RQS_ACCOUNT",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_RQS_ACCOUNT",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

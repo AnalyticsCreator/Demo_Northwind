@@ -1,0 +1,22 @@
+{
+  "hashkey": "IMP.PERSCAT_MAPPING_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "PERSCAT_MAPPING_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[PERSCAT_MAPPING_V] AS\r\nSELECT 'PersCat_01' PersCatNew, 'PersInt_a' PersCatOld\nUNION ALL SELECT 'PersCat_02', 'PersInt_g'\nUNION ALL SELECT 'PersCat_03', 'PersExt_a'\nUNION ALL SELECT 'PersCat_04', 'PersInt_a'\nUNION ALL SELECT 'PersCat_05', 'PersInt_f'\nUNION ALL SELECT 'PersCat_06', 'PersInt_c'\nUNION ALL SELECT 'PersCat_07', 'PersInt_d'\nUNION ALL SELECT 'PersCat_08', 'PersInt_d'\nUNION ALL SELECT 'PersCat_09', 'PersInt_d'\nUNION ALL SELECT 'PersCat_10', 'PersInt_h'\nUNION ALL SELECT 'PersCat_11', 'PersInt_s'\nUNION ALL SELECT 'PersCat_12', 'PersInt_i'\nUNION ALL SELECT 'PersCat_13', 'PersInt_l'\nUNION ALL SELECT 'PersCat_14', 'PersInt_e'\nUNION ALL SELECT 'PersCat_15', 'PersExt_b'\nUNION ALL SELECT 'PersCat_16', 'PersExt_c'\nUNION ALL SELECT 'PersCat_17', 'PersInt_v'\nUNION ALL SELECT 'PersCat_18', 'PersInt_z'\nUNION ALL SELECT 'PersCat_01_GID', 'PersInt_a_GID'\nUNION ALL SELECT 'PersCat_02_GID', 'PersInt_g_GID'\nUNION ALL SELECT 'PersCat_04_GID', 'PersInt_a_GID'",
+  "table_hash": "IMP.PERSCAT_MAPPING_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

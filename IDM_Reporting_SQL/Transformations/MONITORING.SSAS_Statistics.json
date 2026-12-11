@@ -1,0 +1,23 @@
+{
+  "hashkey": "MONITORING.SSAS_Statistics",
+  "hashkeyParent": "MONITORING",
+  "transTypeID": 3,
+  "schema_Name": "MONITORING",
+  "transformation_Name": "SSAS_Statistics",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [MONITORING].[SSAS_Statistics] AS\r\nSELECT\r\n\tT1.[>3600],\r\n\tT1.[0-5],\r\n\tT1.[120-180],\r\n\tT1.[1800-3600],\r\n\tT1.[180-240],\r\n\tT1.[240-300],\r\n\tT1.[300-600],\r\n\tT1.[30-60],\r\n\tT1.[5-30],\r\n\tT1.[600-1800],\r\n\tT1.[60-120],\r\n\tT1.[AverageDurationSec],\r\n\tT1.[CountAborted],\r\n\tT1.[CountQueries],\r\n\tT1.[DateFrom],\r\n\tT1.[DateTo],\r\n\tT1.[ReportName]\r\nFROM\r\n\t[MONITORING].[SSAS_QUERY_STATISTIC_V] T1",
+  "table_hash": "MONITORING.SSAS_Statistics",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "MONITORING.SSAS_QUERY_STATISTIC_V",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

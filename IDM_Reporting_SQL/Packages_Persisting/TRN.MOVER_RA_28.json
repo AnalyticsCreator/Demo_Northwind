@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.MOVER_RA_28",
+  "hashkeyParent": "PERS_MOVER_RA_28_T",
+  "package_hash": "PERS_MOVER_RA_28_T",
+  "transformation_hash": "TRN.MOVER_RA_28",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

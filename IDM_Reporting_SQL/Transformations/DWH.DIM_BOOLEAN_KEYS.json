@@ -1,0 +1,352 @@
+{
+  "hashkey": "DWH.DIM_BOOLEAN_KEYS",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_BOOLEAN_KEYS",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_BOOLEAN_KEYS] AS\r\nSELECT \r\n\tID = CONVERT(tinyint, 0), \r\n\tLanguage = 'EN', \r\n\tValidity = 'Invalid', \r\n\tBoolean = 'False', \r\n\tYesNo = 'No',\r\n\tDCA_Manager = 'Others',\r\n\tDCA_MoR = 'Others',\r\n\tDCA_AppOwner = 'Others',\r\n\tDC_Approval = 'Approval not required',\r\n\tRisky = 'No Risk',\r\n\tExtend_Approval = '',\r\n\tValidDate = 'Outdated',\r\n\tMover_Manager = 'Others',\r\n\tMover_MoR = 'Others',\r\n\tRBA_Manager = 'Others',\r\n\tRBA_MoR = 'Others',\r\n\tRBA_Mover = 'Others',\r\n\tValid_data_of_today = 'No',\r\n\tRBA_Sample = 'Others',\r\n\tflag_idm_upload = ''\r\nUNION ALL SELECT \r\n\tID = CONVERT(tinyint, 1), \r\n\t'EN', \r\n\t'Valid', \r\n\t'True', \r\n\t'Yes',\r\n\t'Manager ??? Recertification',\r\n\t'Yearly Recertification',\r\n\t'IT Owner Service ??? Risky Access Right Assignments',\r\n\t'Approval required',\r\n\t'Risky',\r\n\t'Recertification',\r\n\t'Up to Date',\r\n\t'Mover Control',\r\n\t'Access Right Owner - Mover Control',\r\n\t'Manager ??? RiBA Recertification',\r\n\t'Access Right Owner ??? RiBA Recertification',\r\n\t'RiBA Mover Control',\r\n\t'Yes',\r\n\t'Manager ??? RiBA Recertification Sample',\r\n\t'X'",
+  "table_hash": "DWH.DIM_BOOLEAN_KEYS",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Extend Approval",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Extend Approval",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Extend Approval",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Extend Approval2",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Extend Approval2",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Extend Approval2",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is ADA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is ADA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is ADA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is ADA RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is ADA RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is ADA RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Approval Simplified",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Approval Simplified",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Approval Simplified",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Business Role RA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Business Role RA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Business Role RA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is CAA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is CAA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is CAA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is CCA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is CCA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is CCA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is CCA RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is CCA RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is CCA RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is CUA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is CUA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is CUA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is CUA RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is CUA RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is CUA RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Critical MPEC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Critical MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Critical MPEC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is In IDM Catalog RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is In IDM Catalog RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is In IDM Catalog RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Risky Assignment RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Risky Assignment RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Risky Assignment RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Risky MPEC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Risky MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Risky MPEC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Role Assignment exist",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Role Assignment exist",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Role Assignment exist",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is SEA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is SEA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is SEA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Sensitive MPEC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Sensitive MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Sensitive MPEC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is Valid MPEC User",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is Valid MPEC User",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is Valid MPEC User",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is current data",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is current data",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is current data",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is in RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is in RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is in RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is in Role Catalog",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is in Role Catalog",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is in Role Catalog",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Is transferred to MoBR",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Is transferred to MoBR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Is transferred to MoBR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Missing Approval",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Missing Approval",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Missing Approval",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant Detective Controls Approval Risky",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant Detective Controls Approval Risky",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant Detective Controls Approval Risky",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant Detective Controls Approval Risky2",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant Detective Controls Approval Risky2",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant Detective Controls Approval Risky2",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant Mover Manager",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant Mover Manager",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant Mover Manager",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant Mover MoR",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant Mover MoR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant Mover MoR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant Mover RBA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant Mover RBA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant Mover RBA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant UAD Application",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant UAD Application",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant UAD Application",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant UAD Manager",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant UAD Manager",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant UAD Manager",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant UAD Manager RBA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant UAD Manager RBA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant UAD Manager RBA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant UAD MoR",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant UAD MoR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant UAD MoR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant UAD MoR RBA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant UAD MoR RBA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant UAD MoR RBA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Relevant UAD Sample Manager RBA",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Relevant UAD Sample Manager RBA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Relevant UAD Sample Manager RBA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Risk added after Approval",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk added after Approval",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk added after Approval",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.ValidDate",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "ValidDate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.ValidDate",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.Validity",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Validity",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Validity",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.YesNo",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "YesNo",
+      "star_TransformationID_hash": "IDMWAREHOUSE.YesNo",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.is CAA RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "is CAA RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.is CAA RC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_BOOLEAN_KEYS.IDM.IDMWAREHOUSE.is SEA RC",
+      "hashkeyParent": "DWH.DIM_BOOLEAN_KEYS",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "is SEA RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.is SEA RC",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

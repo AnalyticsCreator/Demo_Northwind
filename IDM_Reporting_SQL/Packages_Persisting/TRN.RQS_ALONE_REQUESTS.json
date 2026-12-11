@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.RQS_ALONE_REQUESTS",
+  "hashkeyParent": "PERS_TRN_RQS_ALONE_REQUESTS",
+  "package_hash": "PERS_TRN_RQS_ALONE_REQUESTS",
+  "transformation_hash": "TRN.RQS_ALONE_REQUESTS",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.LAST_ORG_CHANGE",
+  "hashkeyParent": "PERS_DWH_LAST_ORG_CHANGE",
+  "package_hash": "PERS_DWH_LAST_ORG_CHANGE",
+  "transformation_hash": "DWH.LAST_ORG_CHANGE",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

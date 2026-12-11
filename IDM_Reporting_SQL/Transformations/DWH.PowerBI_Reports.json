@@ -1,0 +1,210 @@
+{
+  "hashkey": "DWH.PowerBI_Reports",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "PowerBI_Reports",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[PowerBI_Reports] AS\r\nSELECT\r\n\t[SATZ_ID] = [T1].[ID],\r\n\t[report_name] = [T1].[REPORT_NAME],\r\n\t[section] = [T1].[SECTION],\r\n\t[Report_Page_Description] = [T1].[REPORT_PAGE_DESCRIPTION],\r\n\t[Area_of_search] = [T1].[AREA_OF_SEARCH],\r\n\t[release_date] = [T1].[RELEASE_DATE],\r\n\t[url_page] = [T1].[URL_PAGE],\r\n\t[Links] = [T1].[LINKS],\r\n\t[banner] = [T2].[BANNER],\r\n\t[banner_flag] = ISNULL([T2].[BANNER_FLAG],0),\r\n\t[banner_link] = [T2].[BANNER_LINK],\r\n\t[banner_link_flag] = ISNULL([T2].[BANNER_LINK_FLAG],0),\r\n\t[banner_type] = [T2].[BANNER_TYPE],\r\n\t[VALID_FROM] = [T2].[VALID_FROM],\r\n\t[VALID_TO] = [T2].[VALID_TO],\r\n\t[banner_link_text] = [T2].[BANNER_LINK_TEXT]\r\nFROM\r\n\t[IMP].[WH_REPORTS] [T1] (NOLOCK)\r\n\tLEFT JOIN [IMP].[WH_BANNER] [T2] (NOLOCK) ON \r\n\t\t[T1].[ID] = [T2].[ID]\r\n        AND ([T2].[VALID_FROM] IS NULL OR CAST(GETDATE() AS DATE) >= [T2].[VALID_FROM])\r\n        AND ([T2].[VALID_TO]   IS NULL OR CAST(GETDATE() AS DATE) <= [T2].[VALID_TO])\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.PowerBI_Reports",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.PowerBI_Reports.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.WH_REPORTS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "sequenceNumber": 2,
+      "table_hash": "IMP.WH_BANNER",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "[T1].[ID] = [T2].[ID]\r\n        AND ([T2].[VALID_FROM] IS NULL OR CAST(GETDATE() AS DATE) >= [T2].[VALID_FROM])\r\n        AND ([T2].[VALID_TO]   IS NULL OR CAST(GETDATE() AS DATE) <= [T2].[VALID_TO])",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.PowerBI_Reports.Area_of_search.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "Area_of_search",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AREA_OF_SEARCH",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.Links.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "Links",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LINKS",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.Report_Page_Description.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "Report_Page_Description",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REPORT_PAGE_DESCRIPTION",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.SATZ_ID.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.VALID_FROM.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "VALID_FROM",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "VALID_FROM",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.VALID_TO.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "VALID_TO",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "VALID_TO",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.banner.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "banner",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "BANNER",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.banner_flag.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "banner_flag",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "BANNER_FLAG",
+      "statement": "ISNULL([T2].[BANNER_FLAG],0)",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[BANNER_FLAG],0)",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.banner_link.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "banner_link",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "BANNER_LINK",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.banner_link_flag.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "banner_link_flag",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "BANNER_LINK_FLAG",
+      "statement": "ISNULL([T2].[BANNER_LINK_FLAG],0)",
+      "isAggregate": false,
+      "description": "ISNULL([T2].[BANNER_LINK_FLAG],0)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.banner_link_text.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "banner_link_text",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "BANNER_LINK_TEXT",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.banner_type.2",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "banner_type",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "BANNER_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.release_date.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "release_date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RELEASE_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.report_name.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "report_name",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REPORT_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.section.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "section",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SECTION",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.PowerBI_Reports.url_page.1",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "columnName": "url_page",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "URL_PAGE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.PowerBI_Reports.IDM.IDMWAREHOUSE.PowerBI_Reports",
+      "hashkeyParent": "DWH.PowerBI_Reports",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "PowerBI_Reports",
+      "star_TransformationID_hash": "IDMWAREHOUSE.PowerBI_Reports",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,127 @@
+{
+  "hashkey": "TRN.KPI_USER_ORG_V",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "KPI_USER_ORG_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[KPI_USER_ORG_V] AS\r\nSELECT\r\n\t[ISCCA_Rated] = SUM([T1].[ISCCA_Rated]),\r\n\t[ORGANIZATION_ORGID] = [T1].[ORGANIZATION_ORGID],\r\n\t[NUM_ADA_DIS] = SUM([T1].[NUM_ADA_DIS]),\r\n\t[NUM_CAA_DIS] = SUM([T1].[NUM_CAA_DIS]),\r\n\t[NUM_CCA_DIS] = SUM([T1].[NUM_CCA_DIS]),\r\n\t[NUM_CUA_DIS] = SUM([T1].[NUM_CUA_DIS]),\r\n\t[NUM_SEA_DIS] = SUM([T1].[NUM_SEA_DIS]),\r\n\t[NUM_USERS_WITH_RISKS] = SUM([T1].[NUM_USERS_WITH_RISKS])\r\nFROM\r\n\t[TRN].[KPI_USER_ORG_V1] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1\r\nGROUP BY\r\n\t [T1].[ORGANIZATION_ORGID]",
+  "table_hash": "TRN.KPI_USER_ORG_V",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.KPI_USER_ORG_V1",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.ISCCA_Rated.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "ISCCA_Rated",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA_Rated",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[ISCCA_Rated])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.NUM_ADA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "NUM_ADA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_ADA_DIS",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[NUM_ADA_DIS])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.NUM_CAA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "NUM_CAA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CAA_DIS",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[NUM_CAA_DIS])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.NUM_CCA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "NUM_CCA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CCA_DIS",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[NUM_CCA_DIS])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.NUM_CUA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "NUM_CUA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_CUA_DIS",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[NUM_CUA_DIS])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.NUM_SEA_DIS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "NUM_SEA_DIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_SEA_DIS",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[NUM_SEA_DIS])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.NUM_USERS_WITH_RISKS.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "NUM_USERS_WITH_RISKS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NUM_USERS_WITH_RISKS",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[NUM_USERS_WITH_RISKS])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "TRN.KPI_USER_ORG_V.ORGANIZATION_ORGID.1",
+      "hashkeyParent": "TRN.KPI_USER_ORG_V",
+      "columnName": "ORGANIZATION_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGANIZATION_ORGID",
+      "isAggregate": false,
+      "description": "ISNULL(T10.ORGID, 0)",
+      "sequenceNumber": 2,
+      "pK_Ordinal_Position": 1
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

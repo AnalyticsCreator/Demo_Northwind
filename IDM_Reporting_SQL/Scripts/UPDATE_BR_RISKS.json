@@ -1,0 +1,9 @@
+{
+  "hashkey": "UPDATE_BR_RISKS",
+  "scriptTypeID": 2,
+  "script_Name": "UPDATE_BR_RISKS",
+  "seqNr": 19,
+  "script1": "CREATE PROCEDURE IMP.UPDATE_BR_RISKS AS\r\nBEGIN\r\n\tUPDATE R\r\n\tSET\r\n\t\tISADA = BR.ISADA,\r\n\t\tISCAA = BR.ISCAA,\r\n\t\tISCCA = BR.ISCCA,\r\n\t\tISCUA = BR.ISCUA,\r\n\t\tISSEA = BR.ISSEA\r\n\tFROM \r\n\t\tTRN.BR_TO_RISK_T BR\r\n\t\tINNER JOIN STG.WH_TARGET_SYSTEM T ON\r\n\t\t\tT.TECHNICALNAME IN ('Business role', 'Business roles') AND\r\n\t\t\tT.DAT_BIS_HIST = '99991231'\r\n\t\tINNER JOIN IMP_ONEIDM.WH_ROLE R ON\r\n\t\t\tR.TARGET_SYSTEM_ID = T.ID AND\r\n\t\t\tT.TECHNICALNAME = BR.BusinessRoleId\r\nEND",
+  "inactive": false,
+  "use_existing": 0
+}

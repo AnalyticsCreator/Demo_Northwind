@@ -1,0 +1,31 @@
+{
+  "hashkey": "IMP.CARDIO_TO_IDM_IMPORT_TEST",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 11,
+  "schema_Name": "IMP",
+  "table_Name": "CARDIO_TO_IDM_IMPORT_TEST",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.CARDIO_TO_IDM_IMPORT_TEST.LAST_CHANGE_DATE",
+      "hashkeyParent": "IMP.CARDIO_TO_IDM_IMPORT_TEST",
+      "column_Name": "LAST_CHANGE_DATE",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

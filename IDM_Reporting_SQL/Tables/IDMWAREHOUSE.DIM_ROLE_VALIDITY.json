@@ -1,0 +1,93 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_ROLE_VALIDITY",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "tableTypeID": 7,
+  "schema_Name": "IDMWAREHOUSE",
+  "table_Name": "DIM_ROLE_VALIDITY",
+  "friendlyName": "IT-Role Validity RC",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ROLE_VALIDITY.ID",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ROLE_VALIDITY",
+      "column_Name": "ID",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "id",
+      "toOLAP": 1,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ROLE_VALIDITY.Invalidation_reason",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ROLE_VALIDITY",
+      "column_Name": "Invalidation_reason",
+      "typeID": 134,
+      "character_Maximum_Length": 20,
+      "is_Nullable": false,
+      "friendlyName": "invalidation_reason",
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ROLE_VALIDITY.Validity",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ROLE_VALIDITY",
+      "column_Name": "Validity",
+      "typeID": 134,
+      "character_Maximum_Length": 7,
+      "is_Nullable": false,
+      "friendlyName": "validity",
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ROLE_VALIDITY...count_rows (IT-Role Validity RC)",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ROLE_VALIDITY",
+      "name": "count_rows ({TableName})",
+      "statementTAB": "COUNTROWS('{TableName}')",
+      "olaP_DisplayFolder": "Measures",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ROLE_VALIDITY...count_rows (IT-Role Validity RC) delta",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ROLE_VALIDITY",
+      "name": "count_rows ({TableName}) delta",
+      "statementTAB": "@DeltaDAX('{TableName}'[count_rows ({TableName})])",
+      "olaP_DisplayFolder": "Measures delta",
+      "olaP_FormatString": "#,##0",
+      "isHidden": false,
+      "olaP_DataCategory": 0,
+      "use_existing": 0
+    }
+  ]
+}

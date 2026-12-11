@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_RQS.DWH.DIM_RQS_RoleOfApprover.FK_WH_RQS_DIM_RQS_RoleOfApprover.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_RQS",
+  "table2_hash": "DWH.DIM_RQS_RoleOfApprover",
+  "description": "FK_WH_RQS_DIM_RQS_RoleOfApprover",
+  "parentDescription": "FK_WH_RQS_DIM_RQS_RoleOfApprover",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_RQS.DWH.DIM_RQS_RoleOfApprover.FK_WH_RQS_DIM_RQS_RoleOfApprover.RoleOfApprover.role_of_approver_original",
+      "hashkeyParent": "FLT.WH_RQS.DWH.DIM_RQS_RoleOfApprover.FK_WH_RQS_DIM_RQS_RoleOfApprover.ManyToOne",
+      "column_Name1": "RoleOfApprover",
+      "column_Name2": "role_of_approver_original"
+    }
+  ]
+}

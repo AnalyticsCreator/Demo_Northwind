@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.ROLE_REALNAME",
+  "hashkeyParent": "PERS_TRN_ROLE_REALNAME",
+  "package_hash": "PERS_TRN_ROLE_REALNAME",
+  "transformation_hash": "TRN.ROLE_REALNAME",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

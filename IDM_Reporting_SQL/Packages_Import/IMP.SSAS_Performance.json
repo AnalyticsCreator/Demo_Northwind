@@ -1,0 +1,53 @@
+{
+  "hashkey": "IMP.SSAS_Performance",
+  "hashkeyParent": "SSAS_Performance",
+  "table_hash": "IMP.SSAS_Performance",
+  "source_hash": "OLAP.OLAP.SSAS_Performance",
+  "updateStatistics": false,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.SSAS_Performance.[DISTINCTCOUNT_of_Application___IT_Role_Assignment_facts_].DISTINCTCOUNT_of_Application",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[DISTINCTCOUNT_of_Application___IT_Role_Assignment_facts_]",
+      "table_column_name": "DISTINCTCOUNT_of_Application"
+    },
+    {
+      "hashkey": "IMP.SSAS_Performance.[DISTINCTCOUNT_of_IT_Role_Assignment___IT_Role_Assignment_facts_].DISTINCTCOUNT_of_IT_Role_Assignment",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[DISTINCTCOUNT_of_IT_Role_Assignment___IT_Role_Assignment_facts_]",
+      "table_column_name": "DISTINCTCOUNT_of_IT_Role_Assignment"
+    },
+    {
+      "hashkey": "IMP.SSAS_Performance.[DISTINCTCOUNT_of_IT_Role___IT_Role_Assignment_facts_].DISTINCTCOUNT_of_IT_Role",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[DISTINCTCOUNT_of_IT_Role___IT_Role_Assignment_facts_]",
+      "table_column_name": "DISTINCTCOUNT_of_IT_Role"
+    },
+    {
+      "hashkey": "IMP.SSAS_Performance.[DISTINCTCOUNT_of_Organization_MoR___IT_Role_Assignment_facts_].DISTINCTCOUNT_of_Organization_MoR",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[DISTINCTCOUNT_of_Organization_MoR___IT_Role_Assignment_facts_]",
+      "table_column_name": "DISTINCTCOUNT_of_Organization_MoR"
+    },
+    {
+      "hashkey": "IMP.SSAS_Performance.[DISTINCTCOUNT_of_Organization_User___IT_Role_Assignment_facts_].DISTINCTCOUNT_of_Organization_User",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[DISTINCTCOUNT_of_Organization_User___IT_Role_Assignment_facts_]",
+      "table_column_name": "DISTINCTCOUNT_of_Organization_User"
+    },
+    {
+      "hashkey": "IMP.SSAS_Performance.[DISTINCTCOUNT_of_User___IT_Role_Assignment_facts_].DISTINCTCOUNT_of_User",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[DISTINCTCOUNT_of_User___IT_Role_Assignment_facts_]",
+      "table_column_name": "DISTINCTCOUNT_of_User"
+    },
+    {
+      "hashkey": "IMP.SSAS_Performance.[SUM_of_Is_Risky_Assignment___IT_Role_Assignment_facts_].SUM_of_Is_Risky_Assignment",
+      "hashkeyParent": "IMP.SSAS_Performance",
+      "source_column_name": "[SUM_of_Is_Risky_Assignment___IT_Role_Assignment_facts_]",
+      "table_column_name": "SUM_of_Is_Risky_Assignment"
+    }
+  ]
+}

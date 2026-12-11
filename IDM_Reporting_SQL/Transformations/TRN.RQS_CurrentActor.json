@@ -1,0 +1,81 @@
+{
+  "hashkey": "TRN.RQS_CurrentActor",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "RQS_CurrentActor",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [TRN].[RQS_CurrentActor] AS\r\nSELECT\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[CurrentActor] = RTRIM(LTRIM([T1].[Approver])),\r\n\t[SinglerequestID] = RTRIM(LTRIM([T1].[SinglerequestID]))\r\nFROM\r\n\t[FLT].[WH_RQS] [T1] (NOLOCK)\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\t[T1].[Approver] IS NOT NULL AND\r\n[T1].[ApprovalDecision] IS NULL AND\r\nNOT EXISTS (SELECT 1 FROM [FLT].[WH_RQS] (NOLOCK) R1 WHERE [R1].[SinglerequestID] = [T1].[SinglerequestID] AND [R1].[WorkflowStepID] = [T1].[WorkflowStepID] AND [R1].[ApprovalDecision] IS NOT NULL AND [R1].[DAT_BIS_HIST] = '99991231') AND\r\nNOT EXISTS (SELECT 1 FROM [FLT].[WH_RQS] (NOLOCK) R2 WHERE [R2].[SinglerequestID] = [T1].[SinglerequestID] AND [R2].[WorkflowStepID] = [T1].[WorkflowStepID] AND [R2].[RequestState] <> 'OPEN' AND [R2].[DAT_BIS_HIST] = '99991231') AND\r\n\t1 = 1",
+  "table_hash": "TRN.RQS_CurrentActor",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[Approver] IS NOT NULL AND\r\n[T1].[ApprovalDecision] IS NULL AND\r\nNOT EXISTS (SELECT 1 FROM [FLT].[WH_RQS] (NOLOCK) R1 WHERE [R1].[SinglerequestID] = [T1].[SinglerequestID] AND [R1].[WorkflowStepID] = [T1].[WorkflowStepID] AND [R1].[ApprovalDecision] IS NOT NULL AND [R1].[DAT_BIS_HIST] = '99991231') AND\r\nNOT EXISTS (SELECT 1 FROM [FLT].[WH_RQS] (NOLOCK) R2 WHERE [R2].[SinglerequestID] = [T1].[SinglerequestID] AND [R2].[WorkflowStepID] = [T1].[WorkflowStepID] AND [R2].[RequestState] <> 'OPEN' AND [R2].[DAT_BIS_HIST] = '99991231')",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.RQS_CurrentActor.1",
+      "hashkeyParent": "TRN.RQS_CurrentActor",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_RQS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.RQS_CurrentActor.CurrentActor.1",
+      "hashkeyParent": "TRN.RQS_CurrentActor",
+      "columnName": "CurrentActor",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Approver",
+      "isAggregate": false,
+      "description": "CAST([T2].[Approver] AS NVARCHAR (500))",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "TRN.RQS_CurrentActor.SATZ_ID.1",
+      "hashkeyParent": "TRN.RQS_CurrentActor",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "WH_MappingOneIDM: Surrogate key",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "TRN.RQS_CurrentActor.SinglerequestID.1",
+      "hashkeyParent": "TRN.RQS_CurrentActor",
+      "columnName": "SinglerequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SinglerequestID",
+      "isAggregate": false,
+      "description": "CAST(NULLIF([T2].[SingleRequestID],'0') AS NVARCHAR (38))",
+      "sequenceNumber": 3
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "TRN.RQS_CurrentActor.Trim",
+      "hashkeyParent": "TRN.RQS_CurrentActor",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    }
+  ],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

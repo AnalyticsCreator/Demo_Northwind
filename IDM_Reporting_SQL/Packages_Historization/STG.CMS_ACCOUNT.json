@@ -1,0 +1,660 @@
+{
+  "hashkey": "STG.CMS_ACCOUNT",
+  "hashkeyParent": "HIST_CMS",
+  "table_hash": "STG.CMS_ACCOUNT",
+  "insertOnly": false,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": true,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_CMS_ACCOUNT] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_CMS_ACCOUNT', \r\n\t\t@TableName = '[STG].[CMS_ACCOUNT]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tIF EXISTS(SELECT TOP 1 1 FROM [IMP].[CMS_ACCOUNT] GROUP BY [ACCOUNT_ID] HAVING COUNT(*) > 1)\r\n\tBEGIN\r\n\t\tRAISERROR('Table [IMP].[CMS_ACCOUNT] contains duplicated data and cannot be historized', 16, 1)\r\n\t\tRETURN\r\n\tEND\r\n\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[CMS_ACCOUNT] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[CMS_ACCOUNT](\r\n\t\t\t[A_COMPANY],\r\n\t\t\t[A_COUNTRY],\r\n\t\t\t[A_COUNTRY_CODE],\r\n\t\t\t[A_LOC_DELETED],\r\n\t\t\t[A_LOCATION],\r\n\t\t\t[A_LOCATION_CODE],\r\n\t\t\t[A_LOCATION_ID],\r\n\t\t\t[A_POSTAL_CODE],\r\n\t\t\t[A_REGION],\r\n\t\t\t[A_STATE],\r\n\t\t\t[A_STREET],\r\n\t\t\t[ACCOUNT_EXPIRES],\r\n\t\t\t[ACCOUNT_ID],\r\n\t\t\t[ACCOUNTDISABLE],\r\n\t\t\t[AUTO_UPDATE],\r\n\t\t\t[BUSINESS_PHONE_NUM],\r\n\t\t\t[C_IS_IT_PARTNER],\r\n\t\t\t[C_IS_PERSON],\r\n\t\t\t[C_IS_SAP_KEYUSER],\r\n\t\t\t[C_IS_VIP],\r\n\t\t\t[C_ORGUNITNAME_VALIDITY],\r\n\t\t\t[CC_AREA],\r\n\t\t\t[CC_LEGAL_UNIT],\r\n\t\t\t[CC_TEXT],\r\n\t\t\t[CC_VALID],\r\n\t\t\t[CONT_DIVISION],\r\n\t\t\t[COST_CENTER],\r\n\t\t\t[COSTCENTER],\r\n\t\t\t[CREATE_DATE],\r\n\t\t\t[CUSTOMNOTE],\r\n\t\t\t[DELETED],\r\n\t\t\t[DELETED_DATE],\r\n\t\t\t[DISPLAY_NAME],\r\n\t\t\t[DOMAIN],\r\n\t\t\t[EMAIL],\r\n\t\t\t[EMAIL2],\r\n\t\t\t[EMAIL3],\r\n\t\t\t[EMAIL4],\r\n\t\t\t[EMPLOYEE_TYPE],\r\n\t\t\t[EXALLADRESSES],\r\n\t\t\t[EXFAXNUMMER],\r\n\t\t\t[EXFUNKTION],\r\n\t\t\t[FAX_NUM],\r\n\t\t\t[FIRST_NAME],\r\n\t\t\t[FOREIGNUSERDOMAIN],\r\n\t\t\t[FOREIGNUSERID],\r\n\t\t\t[GID],\r\n\t\t\t[HIDEFROMAB],\r\n\t\t\t[HOME_DRIVE],\r\n\t\t\t[HOME_SHARE],\r\n\t\t\t[ISMAILBOXENABLED],\r\n\t\t\t[ISMSXFAXNUMBERREQUIRED],\r\n\t\t\t[LAST_NAME],\r\n\t\t\t[LOGINSCRIPT],\r\n\t\t\t[MAILSYSTEM],\r\n\t\t\t[MOBILE_PHONE_NUM],\r\n\t\t\t[MODIFIED_DATE],\r\n\t\t\t[NTUSER],\r\n\t\t\t[O_COMPANY],\r\n\t\t\t[O_COUNTRY],\r\n\t\t\t[O_COUNTRY_CODE],\r\n\t\t\t[O_LOC_DELETED],\r\n\t\t\t[O_LOCATION],\r\n\t\t\t[O_LOCATION_CODE],\r\n\t\t\t[O_LOCATION_ID],\r\n\t\t\t[O_POSTAL_CODE],\r\n\t\t\t[O_REGION],\r\n\t\t\t[O_STATE],\r\n\t\t\t[O_STREET],\r\n\t\t\t[OFFICE],\r\n\t\t\t[OFFICE_LOCATION],\r\n\t\t\t[ORG_TYPE],\r\n\t\t\t[ORGUNITNAME],\r\n\t\t\t[OWNERPID],\r\n\t\t\t[PAGER_NUM],\r\n\t\t\t[PERSON_STATUS],\r\n\t\t\t[PERSON_STATUS_ID],\r\n\t\t\t[PHONE_NUM],\r\n\t\t\t[PID],\r\n\t\t\t[R_P_DELETED],\r\n\t\t\t[RESCATEGORY],\r\n\t\t\t[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t\t[SALUTATION],\r\n\t\t\t[SAPPNR],\r\n\t\t\t[TITLE],\r\n\t\t\t[UNIT_CODE],\r\n\t\t\t[UPN],\r\n\t\t\t[USER_CATEGORY],\r\n\t\t\t[USER_CATEGORY_NAME],\r\n\t\t\t[USER_ID],\r\n\t\t\t[USER_USAGE],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[A_COMPANY],\r\n\t\t\tI.[A_COUNTRY],\r\n\t\t\tI.[A_COUNTRY_CODE],\r\n\t\t\tI.[A_LOC_DELETED],\r\n\t\t\tI.[A_LOCATION],\r\n\t\t\tI.[A_LOCATION_CODE],\r\n\t\t\tI.[A_LOCATION_ID],\r\n\t\t\tI.[A_POSTAL_CODE],\r\n\t\t\tI.[A_REGION],\r\n\t\t\tI.[A_STATE],\r\n\t\t\tI.[A_STREET],\r\n\t\t\tI.[ACCOUNT_EXPIRES],\r\n\t\t\tI.[ACCOUNT_ID],\r\n\t\t\tI.[ACCOUNTDISABLE],\r\n\t\t\tI.[AUTO_UPDATE],\r\n\t\t\tI.[BUSINESS_PHONE_NUM],\r\n\t\t\tI.[C_IS_IT_PARTNER],\r\n\t\t\tI.[C_IS_PERSON],\r\n\t\t\tI.[C_IS_SAP_KEYUSER],\r\n\t\t\tI.[C_IS_VIP],\r\n\t\t\tI.[C_ORGUNITNAME_VALIDITY],\r\n\t\t\tI.[CC_AREA],\r\n\t\t\tI.[CC_LEGAL_UNIT],\r\n\t\t\tI.[CC_TEXT],\r\n\t\t\tI.[CC_VALID],\r\n\t\t\tI.[CONT_DIVISION],\r\n\t\t\tI.[COST_CENTER],\r\n\t\t\tI.[COSTCENTER],\r\n\t\t\tI.[CREATE_DATE],\r\n\t\t\tI.[CUSTOMNOTE],\r\n\t\t\tI.[DELETED],\r\n\t\t\tI.[DELETED_DATE],\r\n\t\t\tI.[DISPLAY_NAME],\r\n\t\t\tI.[DOMAIN],\r\n\t\t\tI.[EMAIL],\r\n\t\t\tI.[EMAIL2],\r\n\t\t\tI.[EMAIL3],\r\n\t\t\tI.[EMAIL4],\r\n\t\t\tI.[EMPLOYEE_TYPE],\r\n\t\t\tI.[EXALLADRESSES],\r\n\t\t\tI.[EXFAXNUMMER],\r\n\t\t\tI.[EXFUNKTION],\r\n\t\t\tI.[FAX_NUM],\r\n\t\t\tI.[FIRST_NAME],\r\n\t\t\tI.[FOREIGNUSERDOMAIN],\r\n\t\t\tI.[FOREIGNUSERID],\r\n\t\t\tI.[GID],\r\n\t\t\tI.[HIDEFROMAB],\r\n\t\t\tI.[HOME_DRIVE],\r\n\t\t\tI.[HOME_SHARE],\r\n\t\t\tI.[ISMAILBOXENABLED],\r\n\t\t\tI.[ISMSXFAXNUMBERREQUIRED],\r\n\t\t\tI.[LAST_NAME],\r\n\t\t\tI.[LOGINSCRIPT],\r\n\t\t\tI.[MAILSYSTEM],\r\n\t\t\tI.[MOBILE_PHONE_NUM],\r\n\t\t\tI.[MODIFIED_DATE],\r\n\t\t\tI.[NTUSER],\r\n\t\t\tI.[O_COMPANY],\r\n\t\t\tI.[O_COUNTRY],\r\n\t\t\tI.[O_COUNTRY_CODE],\r\n\t\t\tI.[O_LOC_DELETED],\r\n\t\t\tI.[O_LOCATION],\r\n\t\t\tI.[O_LOCATION_CODE],\r\n\t\t\tI.[O_LOCATION_ID],\r\n\t\t\tI.[O_POSTAL_CODE],\r\n\t\t\tI.[O_REGION],\r\n\t\t\tI.[O_STATE],\r\n\t\t\tI.[O_STREET],\r\n\t\t\tI.[OFFICE],\r\n\t\t\tI.[OFFICE_LOCATION],\r\n\t\t\tI.[ORG_TYPE],\r\n\t\t\tI.[ORGUNITNAME],\r\n\t\t\tI.[OWNERPID],\r\n\t\t\tI.[PAGER_NUM],\r\n\t\t\tI.[PERSON_STATUS],\r\n\t\t\tI.[PERSON_STATUS_ID],\r\n\t\t\tI.[PHONE_NUM],\r\n\t\t\tI.[PID],\r\n\t\t\tI.[R_P_DELETED],\r\n\t\t\tI.[RESCATEGORY],\r\n\t\t\tI.[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t\tI.[SALUTATION],\r\n\t\t\tI.[SAPPNR],\r\n\t\t\tI.[TITLE],\r\n\t\t\tI.[UNIT_CODE],\r\n\t\t\tI.[UPN],\r\n\t\t\tI.[USER_CATEGORY],\r\n\t\t\tI.[USER_CATEGORY_NAME],\r\n\t\t\tI.[USER_ID],\r\n\t\t\tI.[USER_USAGE], \r\n\t\t\t@StartDate, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t[IMP].[CMS_ACCOUNT] I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tCREATE TABLE #T \r\n\t(\r\n\t\t[A_COMPANY] nvarchar(210),\r\n\t\t[A_COUNTRY] nvarchar(765),\r\n\t\t[A_COUNTRY_CODE] nvarchar(765),\r\n\t\t[A_LOC_DELETED] int,\r\n\t\t[A_LOCATION] nvarchar(150),\r\n\t\t[A_LOCATION_CODE] nvarchar(12),\r\n\t\t[A_LOCATION_ID] int,\r\n\t\t[A_POSTAL_CODE] nvarchar(30),\r\n\t\t[A_REGION] nvarchar(120),\r\n\t\t[A_STATE] nvarchar(60),\r\n\t\t[A_STREET] nvarchar(150),\r\n\t\t[ACCOUNT_EXPIRES] datetime2,\r\n\t\t[ACCOUNT_ID] int,\r\n\t\t[ACCOUNTDISABLE] int,\r\n\t\t[AUTO_UPDATE] nvarchar(60),\r\n\t\t[BUSINESS_PHONE_NUM] nvarchar(120),\r\n\t\t[C_IS_IT_PARTNER] nvarchar(1),\r\n\t\t[C_IS_PERSON] int,\r\n\t\t[C_IS_SAP_KEYUSER] nchar(1),\r\n\t\t[C_IS_VIP] nvarchar(1),\r\n\t\t[C_ORGUNITNAME_VALIDITY] nvarchar(7),\r\n\t\t[CC_AREA] nvarchar(9),\r\n\t\t[CC_LEGAL_UNIT] nvarchar(150),\r\n\t\t[CC_TEXT] nvarchar(60),\r\n\t\t[CC_VALID] int,\r\n\t\t[CONT_DIVISION] nvarchar(150),\r\n\t\t[COST_CENTER] nvarchar(27),\r\n\t\t[COSTCENTER] nvarchar(90),\r\n\t\t[CREATE_DATE] datetime2,\r\n\t\t[CUSTOMNOTE] nvarchar(765),\r\n\t\t[DELETED] int,\r\n\t\t[DELETED_DATE] datetime2,\r\n\t\t[DISPLAY_NAME] nvarchar(765),\r\n\t\t[DOMAIN] nvarchar(120),\r\n\t\t[EMAIL] nvarchar(300),\r\n\t\t[EMAIL2] nvarchar(300),\r\n\t\t[EMAIL3] nvarchar(300),\r\n\t\t[EMAIL4] nvarchar(300),\r\n\t\t[EMPLOYEE_TYPE] nvarchar(200),\r\n\t\t[EXALLADRESSES] nvarchar(4000),\r\n\t\t[EXFAXNUMMER] nvarchar(300),\r\n\t\t[EXFUNKTION] nvarchar(120),\r\n\t\t[FAX_NUM] nvarchar(90),\r\n\t\t[FIRST_NAME] nvarchar(150),\r\n\t\t[FOREIGNUSERDOMAIN] nvarchar(96),\r\n\t\t[FOREIGNUSERID] nvarchar(60),\r\n\t\t[GID] nvarchar(24),\r\n\t\t[HIDEFROMAB] int,\r\n\t\t[HOME_DRIVE] nvarchar(6),\r\n\t\t[HOME_SHARE] nvarchar(765),\r\n\t\t[ISMAILBOXENABLED] int,\r\n\t\t[ISMSXFAXNUMBERREQUIRED] int,\r\n\t\t[LAST_NAME] nvarchar(210),\r\n\t\t[LOGINSCRIPT] nvarchar(765),\r\n\t\t[MAILSYSTEM] nvarchar(60),\r\n\t\t[MOBILE_PHONE_NUM] nvarchar(60),\r\n\t\t[MODIFIED_DATE] datetime2,\r\n\t\t[NTUSER] int,\r\n\t\t[O_COMPANY] nvarchar(210),\r\n\t\t[O_COUNTRY] nvarchar(765),\r\n\t\t[O_COUNTRY_CODE] nvarchar(765),\r\n\t\t[O_LOC_DELETED] int,\r\n\t\t[O_LOCATION] nvarchar(150),\r\n\t\t[O_LOCATION_CODE] nvarchar(12),\r\n\t\t[O_LOCATION_ID] int,\r\n\t\t[O_POSTAL_CODE] nvarchar(30),\r\n\t\t[O_REGION] nvarchar(120),\r\n\t\t[O_STATE] nvarchar(60),\r\n\t\t[O_STREET] nvarchar(150),\r\n\t\t[OFFICE] nvarchar(150),\r\n\t\t[OFFICE_LOCATION] nvarchar(90),\r\n\t\t[ORG_TYPE] nvarchar(3),\r\n\t\t[ORGUNITNAME] nvarchar(1500),\r\n\t\t[OWNERPID] int,\r\n\t\t[PAGER_NUM] nvarchar(60),\r\n\t\t[PERSON_STATUS] nvarchar(9),\r\n\t\t[PERSON_STATUS_ID] int,\r\n\t\t[PHONE_NUM] nvarchar(90),\r\n\t\t[PID] int,\r\n\t\t[R_P_DELETED] int,\r\n\t\t[RESCATEGORY] nvarchar(150),\r\n\t\t[RESOURCE_CATEGORY_DISPLAY_NAME] nvarchar(60),\r\n\t\t[SALUTATION] nvarchar(6),\r\n\t\t[SAPPNR] nvarchar(30),\r\n\t\t[TITLE] nvarchar(384),\r\n\t\t[UNIT_CODE] nvarchar(90),\r\n\t\t[UPN] nvarchar(150),\r\n\t\t[USER_CATEGORY] int,\r\n\t\t[USER_CATEGORY_NAME] nvarchar(600),\r\n\t\t[USER_ID] nvarchar(60),\r\n\t\t[USER_USAGE] nvarchar(9),\r\n\t\t[SATZ_ID] bigint, \r\n\t\t[DAT_VON_HIST] datetime,\r\n\t\tHIST_SCD_TYPE int,\r\n\t\t[DAT_BIS_HIST_PREV] datetime\r\n\t)\r\n\r\n\tCREATE CLUSTERED COLUMNSTORE INDEX CSI_T ON #T\r\n\r\n\tINSERT INTO #T([A_COMPANY],\r\n\t\t[A_COUNTRY],\r\n\t\t[A_COUNTRY_CODE],\r\n\t\t[A_LOC_DELETED],\r\n\t\t[A_LOCATION],\r\n\t\t[A_LOCATION_CODE],\r\n\t\t[A_LOCATION_ID],\r\n\t\t[A_POSTAL_CODE],\r\n\t\t[A_REGION],\r\n\t\t[A_STATE],\r\n\t\t[A_STREET],\r\n\t\t[ACCOUNT_EXPIRES],\r\n\t\t[ACCOUNT_ID],\r\n\t\t[ACCOUNTDISABLE],\r\n\t\t[AUTO_UPDATE],\r\n\t\t[BUSINESS_PHONE_NUM],\r\n\t\t[C_IS_IT_PARTNER],\r\n\t\t[C_IS_PERSON],\r\n\t\t[C_IS_SAP_KEYUSER],\r\n\t\t[C_IS_VIP],\r\n\t\t[C_ORGUNITNAME_VALIDITY],\r\n\t\t[CC_AREA],\r\n\t\t[CC_LEGAL_UNIT],\r\n\t\t[CC_TEXT],\r\n\t\t[CC_VALID],\r\n\t\t[CONT_DIVISION],\r\n\t\t[COST_CENTER],\r\n\t\t[COSTCENTER],\r\n\t\t[CREATE_DATE],\r\n\t\t[CUSTOMNOTE],\r\n\t\t[DELETED],\r\n\t\t[DELETED_DATE],\r\n\t\t[DISPLAY_NAME],\r\n\t\t[DOMAIN],\r\n\t\t[EMAIL],\r\n\t\t[EMAIL2],\r\n\t\t[EMAIL3],\r\n\t\t[EMAIL4],\r\n\t\t[EMPLOYEE_TYPE],\r\n\t\t[EXALLADRESSES],\r\n\t\t[EXFAXNUMMER],\r\n\t\t[EXFUNKTION],\r\n\t\t[FAX_NUM],\r\n\t\t[FIRST_NAME],\r\n\t\t[FOREIGNUSERDOMAIN],\r\n\t\t[FOREIGNUSERID],\r\n\t\t[GID],\r\n\t\t[HIDEFROMAB],\r\n\t\t[HOME_DRIVE],\r\n\t\t[HOME_SHARE],\r\n\t\t[ISMAILBOXENABLED],\r\n\t\t[ISMSXFAXNUMBERREQUIRED],\r\n\t\t[LAST_NAME],\r\n\t\t[LOGINSCRIPT],\r\n\t\t[MAILSYSTEM],\r\n\t\t[MOBILE_PHONE_NUM],\r\n\t\t[MODIFIED_DATE],\r\n\t\t[NTUSER],\r\n\t\t[O_COMPANY],\r\n\t\t[O_COUNTRY],\r\n\t\t[O_COUNTRY_CODE],\r\n\t\t[O_LOC_DELETED],\r\n\t\t[O_LOCATION],\r\n\t\t[O_LOCATION_CODE],\r\n\t\t[O_LOCATION_ID],\r\n\t\t[O_POSTAL_CODE],\r\n\t\t[O_REGION],\r\n\t\t[O_STATE],\r\n\t\t[O_STREET],\r\n\t\t[OFFICE],\r\n\t\t[OFFICE_LOCATION],\r\n\t\t[ORG_TYPE],\r\n\t\t[ORGUNITNAME],\r\n\t\t[OWNERPID],\r\n\t\t[PAGER_NUM],\r\n\t\t[PERSON_STATUS],\r\n\t\t[PERSON_STATUS_ID],\r\n\t\t[PHONE_NUM],\r\n\t\t[PID],\r\n\t\t[R_P_DELETED],\r\n\t\t[RESCATEGORY],\r\n\t\t[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t[SALUTATION],\r\n\t\t[SAPPNR],\r\n\t\t[TITLE],\r\n\t\t[UNIT_CODE],\r\n\t\t[UPN],\r\n\t\t[USER_CATEGORY],\r\n\t\t[USER_CATEGORY_NAME],\r\n\t\t[USER_ID],\r\n\t\t[USER_USAGE], \r\n\t\t[SATZ_ID], \r\n\t\t[DAT_VON_HIST], \r\n\t\tHIST_SCD_TYPE, \r\n\t\t[DAT_BIS_HIST_PREV])\r\n\tSELECT\r\n\t\tI.[A_COMPANY],\r\n\t\tI.[A_COUNTRY],\r\n\t\tI.[A_COUNTRY_CODE],\r\n\t\tI.[A_LOC_DELETED],\r\n\t\tI.[A_LOCATION],\r\n\t\tI.[A_LOCATION_CODE],\r\n\t\tI.[A_LOCATION_ID],\r\n\t\tI.[A_POSTAL_CODE],\r\n\t\tI.[A_REGION],\r\n\t\tI.[A_STATE],\r\n\t\tI.[A_STREET],\r\n\t\tI.[ACCOUNT_EXPIRES],\r\n\t\tI.[ACCOUNT_ID],\r\n\t\tI.[ACCOUNTDISABLE],\r\n\t\tI.[AUTO_UPDATE],\r\n\t\tI.[BUSINESS_PHONE_NUM],\r\n\t\tI.[C_IS_IT_PARTNER],\r\n\t\tI.[C_IS_PERSON],\r\n\t\tI.[C_IS_SAP_KEYUSER],\r\n\t\tI.[C_IS_VIP],\r\n\t\tI.[C_ORGUNITNAME_VALIDITY],\r\n\t\tI.[CC_AREA],\r\n\t\tI.[CC_LEGAL_UNIT],\r\n\t\tI.[CC_TEXT],\r\n\t\tI.[CC_VALID],\r\n\t\tI.[CONT_DIVISION],\r\n\t\tI.[COST_CENTER],\r\n\t\tI.[COSTCENTER],\r\n\t\tI.[CREATE_DATE],\r\n\t\tI.[CUSTOMNOTE],\r\n\t\tI.[DELETED],\r\n\t\tI.[DELETED_DATE],\r\n\t\tI.[DISPLAY_NAME],\r\n\t\tI.[DOMAIN],\r\n\t\tI.[EMAIL],\r\n\t\tI.[EMAIL2],\r\n\t\tI.[EMAIL3],\r\n\t\tI.[EMAIL4],\r\n\t\tI.[EMPLOYEE_TYPE],\r\n\t\tI.[EXALLADRESSES],\r\n\t\tI.[EXFAXNUMMER],\r\n\t\tI.[EXFUNKTION],\r\n\t\tI.[FAX_NUM],\r\n\t\tI.[FIRST_NAME],\r\n\t\tI.[FOREIGNUSERDOMAIN],\r\n\t\tI.[FOREIGNUSERID],\r\n\t\tI.[GID],\r\n\t\tI.[HIDEFROMAB],\r\n\t\tI.[HOME_DRIVE],\r\n\t\tI.[HOME_SHARE],\r\n\t\tI.[ISMAILBOXENABLED],\r\n\t\tI.[ISMSXFAXNUMBERREQUIRED],\r\n\t\tI.[LAST_NAME],\r\n\t\tI.[LOGINSCRIPT],\r\n\t\tI.[MAILSYSTEM],\r\n\t\tI.[MOBILE_PHONE_NUM],\r\n\t\tI.[MODIFIED_DATE],\r\n\t\tI.[NTUSER],\r\n\t\tI.[O_COMPANY],\r\n\t\tI.[O_COUNTRY],\r\n\t\tI.[O_COUNTRY_CODE],\r\n\t\tI.[O_LOC_DELETED],\r\n\t\tI.[O_LOCATION],\r\n\t\tI.[O_LOCATION_CODE],\r\n\t\tI.[O_LOCATION_ID],\r\n\t\tI.[O_POSTAL_CODE],\r\n\t\tI.[O_REGION],\r\n\t\tI.[O_STATE],\r\n\t\tI.[O_STREET],\r\n\t\tI.[OFFICE],\r\n\t\tI.[OFFICE_LOCATION],\r\n\t\tI.[ORG_TYPE],\r\n\t\tI.[ORGUNITNAME],\r\n\t\tI.[OWNERPID],\r\n\t\tI.[PAGER_NUM],\r\n\t\tI.[PERSON_STATUS],\r\n\t\tI.[PERSON_STATUS_ID],\r\n\t\tI.[PHONE_NUM],\r\n\t\tI.[PID],\r\n\t\tI.[R_P_DELETED],\r\n\t\tI.[RESCATEGORY],\r\n\t\tI.[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\tI.[SALUTATION],\r\n\t\tI.[SAPPNR],\r\n\t\tI.[TITLE],\r\n\t\tI.[UNIT_CODE],\r\n\t\tI.[UPN],\r\n\t\tI.[USER_CATEGORY],\r\n\t\tI.[USER_CATEGORY_NAME],\r\n\t\tI.[USER_ID],\r\n\t\tI.[USER_USAGE], \r\n\t\tS.[SATZ_ID],\r\n\t\tS.[DAT_VON_HIST],\r\n\t\t2 HIST_SCD_TYPE,\r\n\t\tNULL\r\n\tFROM\r\n\t(\r\n\t\tSELECT\r\n\t\t\t[A_COMPANY],\r\n\t\t\t[A_COUNTRY],\r\n\t\t\t[A_COUNTRY_CODE],\r\n\t\t\t[A_LOC_DELETED],\r\n\t\t\t[A_LOCATION],\r\n\t\t\t[A_LOCATION_CODE],\r\n\t\t\t[A_LOCATION_ID],\r\n\t\t\t[A_POSTAL_CODE],\r\n\t\t\t[A_REGION],\r\n\t\t\t[A_STATE],\r\n\t\t\t[A_STREET],\r\n\t\t\t[ACCOUNT_EXPIRES],\r\n\t\t\t[ACCOUNT_ID],\r\n\t\t\t[ACCOUNTDISABLE],\r\n\t\t\t[AUTO_UPDATE],\r\n\t\t\t[BUSINESS_PHONE_NUM],\r\n\t\t\t[C_IS_IT_PARTNER],\r\n\t\t\t[C_IS_PERSON],\r\n\t\t\t[C_IS_SAP_KEYUSER],\r\n\t\t\t[C_IS_VIP],\r\n\t\t\t[C_ORGUNITNAME_VALIDITY],\r\n\t\t\t[CC_AREA],\r\n\t\t\t[CC_LEGAL_UNIT],\r\n\t\t\t[CC_TEXT],\r\n\t\t\t[CC_VALID],\r\n\t\t\t[CONT_DIVISION],\r\n\t\t\t[COST_CENTER],\r\n\t\t\t[COSTCENTER],\r\n\t\t\t[CREATE_DATE],\r\n\t\t\t[CUSTOMNOTE],\r\n\t\t\t[DELETED],\r\n\t\t\t[DELETED_DATE],\r\n\t\t\t[DISPLAY_NAME],\r\n\t\t\t[DOMAIN],\r\n\t\t\t[EMAIL],\r\n\t\t\t[EMAIL2],\r\n\t\t\t[EMAIL3],\r\n\t\t\t[EMAIL4],\r\n\t\t\t[EMPLOYEE_TYPE],\r\n\t\t\t[EXALLADRESSES],\r\n\t\t\t[EXFAXNUMMER],\r\n\t\t\t[EXFUNKTION],\r\n\t\t\t[FAX_NUM],\r\n\t\t\t[FIRST_NAME],\r\n\t\t\t[FOREIGNUSERDOMAIN],\r\n\t\t\t[FOREIGNUSERID],\r\n\t\t\t[GID],\r\n\t\t\t[HIDEFROMAB],\r\n\t\t\t[HOME_DRIVE],\r\n\t\t\t[HOME_SHARE],\r\n\t\t\t[ISMAILBOXENABLED],\r\n\t\t\t[ISMSXFAXNUMBERREQUIRED],\r\n\t\t\t[LAST_NAME],\r\n\t\t\t[LOGINSCRIPT],\r\n\t\t\t[MAILSYSTEM],\r\n\t\t\t[MOBILE_PHONE_NUM],\r\n\t\t\t[MODIFIED_DATE],\r\n\t\t\t[NTUSER],\r\n\t\t\t[O_COMPANY],\r\n\t\t\t[O_COUNTRY],\r\n\t\t\t[O_COUNTRY_CODE],\r\n\t\t\t[O_LOC_DELETED],\r\n\t\t\t[O_LOCATION],\r\n\t\t\t[O_LOCATION_CODE],\r\n\t\t\t[O_LOCATION_ID],\r\n\t\t\t[O_POSTAL_CODE],\r\n\t\t\t[O_REGION],\r\n\t\t\t[O_STATE],\r\n\t\t\t[O_STREET],\r\n\t\t\t[OFFICE],\r\n\t\t\t[OFFICE_LOCATION],\r\n\t\t\t[ORG_TYPE],\r\n\t\t\t[ORGUNITNAME],\r\n\t\t\t[OWNERPID],\r\n\t\t\t[PAGER_NUM],\r\n\t\t\t[PERSON_STATUS],\r\n\t\t\t[PERSON_STATUS_ID],\r\n\t\t\t[PHONE_NUM],\r\n\t\t\t[PID],\r\n\t\t\t[R_P_DELETED],\r\n\t\t\t[RESCATEGORY],\r\n\t\t\t[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t\t[SALUTATION],\r\n\t\t\t[SAPPNR],\r\n\t\t\t[TITLE],\r\n\t\t\t[UNIT_CODE],\r\n\t\t\t[UPN],\r\n\t\t\t[USER_CATEGORY],\r\n\t\t\t[USER_CATEGORY_NAME],\r\n\t\t\t[USER_ID],\r\n\t\t\t[USER_USAGE]\r\n\t\tFROM\r\n\t\t\t[IMP].[CMS_ACCOUNT] I\r\n\t\tEXCEPT SELECT \r\n\t\t\t[A_COMPANY],\r\n\t\t\t[A_COUNTRY],\r\n\t\t\t[A_COUNTRY_CODE],\r\n\t\t\t[A_LOC_DELETED],\r\n\t\t\t[A_LOCATION],\r\n\t\t\t[A_LOCATION_CODE],\r\n\t\t\t[A_LOCATION_ID],\r\n\t\t\t[A_POSTAL_CODE],\r\n\t\t\t[A_REGION],\r\n\t\t\t[A_STATE],\r\n\t\t\t[A_STREET],\r\n\t\t\t[ACCOUNT_EXPIRES],\r\n\t\t\t[ACCOUNT_ID],\r\n\t\t\t[ACCOUNTDISABLE],\r\n\t\t\t[AUTO_UPDATE],\r\n\t\t\t[BUSINESS_PHONE_NUM],\r\n\t\t\t[C_IS_IT_PARTNER],\r\n\t\t\t[C_IS_PERSON],\r\n\t\t\t[C_IS_SAP_KEYUSER],\r\n\t\t\t[C_IS_VIP],\r\n\t\t\t[C_ORGUNITNAME_VALIDITY],\r\n\t\t\t[CC_AREA],\r\n\t\t\t[CC_LEGAL_UNIT],\r\n\t\t\t[CC_TEXT],\r\n\t\t\t[CC_VALID],\r\n\t\t\t[CONT_DIVISION],\r\n\t\t\t[COST_CENTER],\r\n\t\t\t[COSTCENTER],\r\n\t\t\t[CREATE_DATE],\r\n\t\t\t[CUSTOMNOTE],\r\n\t\t\t[DELETED],\r\n\t\t\t[DELETED_DATE],\r\n\t\t\t[DISPLAY_NAME],\r\n\t\t\t[DOMAIN],\r\n\t\t\t[EMAIL],\r\n\t\t\t[EMAIL2],\r\n\t\t\t[EMAIL3],\r\n\t\t\t[EMAIL4],\r\n\t\t\t[EMPLOYEE_TYPE],\r\n\t\t\t[EXALLADRESSES],\r\n\t\t\t[EXFAXNUMMER],\r\n\t\t\t[EXFUNKTION],\r\n\t\t\t[FAX_NUM],\r\n\t\t\t[FIRST_NAME],\r\n\t\t\t[FOREIGNUSERDOMAIN],\r\n\t\t\t[FOREIGNUSERID],\r\n\t\t\t[GID],\r\n\t\t\t[HIDEFROMAB],\r\n\t\t\t[HOME_DRIVE],\r\n\t\t\t[HOME_SHARE],\r\n\t\t\t[ISMAILBOXENABLED],\r\n\t\t\t[ISMSXFAXNUMBERREQUIRED],\r\n\t\t\t[LAST_NAME],\r\n\t\t\t[LOGINSCRIPT],\r\n\t\t\t[MAILSYSTEM],\r\n\t\t\t[MOBILE_PHONE_NUM],\r\n\t\t\t[MODIFIED_DATE],\r\n\t\t\t[NTUSER],\r\n\t\t\t[O_COMPANY],\r\n\t\t\t[O_COUNTRY],\r\n\t\t\t[O_COUNTRY_CODE],\r\n\t\t\t[O_LOC_DELETED],\r\n\t\t\t[O_LOCATION],\r\n\t\t\t[O_LOCATION_CODE],\r\n\t\t\t[O_LOCATION_ID],\r\n\t\t\t[O_POSTAL_CODE],\r\n\t\t\t[O_REGION],\r\n\t\t\t[O_STATE],\r\n\t\t\t[O_STREET],\r\n\t\t\t[OFFICE],\r\n\t\t\t[OFFICE_LOCATION],\r\n\t\t\t[ORG_TYPE],\r\n\t\t\t[ORGUNITNAME],\r\n\t\t\t[OWNERPID],\r\n\t\t\t[PAGER_NUM],\r\n\t\t\t[PERSON_STATUS],\r\n\t\t\t[PERSON_STATUS_ID],\r\n\t\t\t[PHONE_NUM],\r\n\t\t\t[PID],\r\n\t\t\t[R_P_DELETED],\r\n\t\t\t[RESCATEGORY],\r\n\t\t\t[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t\t[SALUTATION],\r\n\t\t\t[SAPPNR],\r\n\t\t\t[TITLE],\r\n\t\t\t[UNIT_CODE],\r\n\t\t\t[UPN],\r\n\t\t\t[USER_CATEGORY],\r\n\t\t\t[USER_CATEGORY_NAME],\r\n\t\t\t[USER_ID],\r\n\t\t\t[USER_USAGE]\r\n\t\tFROM\r\n\t\t\t[STG].[CMS_ACCOUNT] S (NOLOCK)\r\n\t\tWHERE \r\n\t\t\t[DAT_BIS_HIST] = '99991231'\r\n\t) I\r\n\tLEFT JOIN [STG].[CMS_ACCOUNT] S (NOLOCK) ON\r\n\t\tS.[DAT_BIS_HIST] = '99991231' AND\r\n\t\t((S.[ACCOUNT_ID] = I.[ACCOUNT_ID]) OR (S.[ACCOUNT_ID] IS NULL AND I.[ACCOUNT_ID] IS NULL))\r\n\tOPTION (HASH JOIN)\r\n\r\n\tUPDATE H\r\n\tSET [DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN [STG].[CMS_ACCOUNT] H ON\r\n\t\t\tH.[SATZ_ID] = T.[SATZ_ID]\r\n\tWHERE\r\n\t\tT.[SATZ_ID] IS NOT NULL AND\r\n\t\tT.HIST_SCD_TYPE = 2 AND\r\n\t\tT.[DAT_VON_HIST] < @StartDate\r\n\r\n\tSET @Updated = @Updated + @@ROWCOUNT\r\n\r\n\tINSERT INTO [STG].[CMS_ACCOUNT]([A_COMPANY],\r\n\t\t[A_COUNTRY],\r\n\t\t[A_COUNTRY_CODE],\r\n\t\t[A_LOC_DELETED],\r\n\t\t[A_LOCATION],\r\n\t\t[A_LOCATION_CODE],\r\n\t\t[A_LOCATION_ID],\r\n\t\t[A_POSTAL_CODE],\r\n\t\t[A_REGION],\r\n\t\t[A_STATE],\r\n\t\t[A_STREET],\r\n\t\t[ACCOUNT_EXPIRES],\r\n\t\t[ACCOUNT_ID],\r\n\t\t[ACCOUNTDISABLE],\r\n\t\t[AUTO_UPDATE],\r\n\t\t[BUSINESS_PHONE_NUM],\r\n\t\t[C_IS_IT_PARTNER],\r\n\t\t[C_IS_PERSON],\r\n\t\t[C_IS_SAP_KEYUSER],\r\n\t\t[C_IS_VIP],\r\n\t\t[C_ORGUNITNAME_VALIDITY],\r\n\t\t[CC_AREA],\r\n\t\t[CC_LEGAL_UNIT],\r\n\t\t[CC_TEXT],\r\n\t\t[CC_VALID],\r\n\t\t[CONT_DIVISION],\r\n\t\t[COST_CENTER],\r\n\t\t[COSTCENTER],\r\n\t\t[CREATE_DATE],\r\n\t\t[CUSTOMNOTE],\r\n\t\t[DELETED],\r\n\t\t[DELETED_DATE],\r\n\t\t[DISPLAY_NAME],\r\n\t\t[DOMAIN],\r\n\t\t[EMAIL],\r\n\t\t[EMAIL2],\r\n\t\t[EMAIL3],\r\n\t\t[EMAIL4],\r\n\t\t[EMPLOYEE_TYPE],\r\n\t\t[EXALLADRESSES],\r\n\t\t[EXFAXNUMMER],\r\n\t\t[EXFUNKTION],\r\n\t\t[FAX_NUM],\r\n\t\t[FIRST_NAME],\r\n\t\t[FOREIGNUSERDOMAIN],\r\n\t\t[FOREIGNUSERID],\r\n\t\t[GID],\r\n\t\t[HIDEFROMAB],\r\n\t\t[HOME_DRIVE],\r\n\t\t[HOME_SHARE],\r\n\t\t[ISMAILBOXENABLED],\r\n\t\t[ISMSXFAXNUMBERREQUIRED],\r\n\t\t[LAST_NAME],\r\n\t\t[LOGINSCRIPT],\r\n\t\t[MAILSYSTEM],\r\n\t\t[MOBILE_PHONE_NUM],\r\n\t\t[MODIFIED_DATE],\r\n\t\t[NTUSER],\r\n\t\t[O_COMPANY],\r\n\t\t[O_COUNTRY],\r\n\t\t[O_COUNTRY_CODE],\r\n\t\t[O_LOC_DELETED],\r\n\t\t[O_LOCATION],\r\n\t\t[O_LOCATION_CODE],\r\n\t\t[O_LOCATION_ID],\r\n\t\t[O_POSTAL_CODE],\r\n\t\t[O_REGION],\r\n\t\t[O_STATE],\r\n\t\t[O_STREET],\r\n\t\t[OFFICE],\r\n\t\t[OFFICE_LOCATION],\r\n\t\t[ORG_TYPE],\r\n\t\t[ORGUNITNAME],\r\n\t\t[OWNERPID],\r\n\t\t[PAGER_NUM],\r\n\t\t[PERSON_STATUS],\r\n\t\t[PERSON_STATUS_ID],\r\n\t\t[PHONE_NUM],\r\n\t\t[PID],\r\n\t\t[R_P_DELETED],\r\n\t\t[RESCATEGORY],\r\n\t\t[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t[SALUTATION],\r\n\t\t[SAPPNR],\r\n\t\t[TITLE],\r\n\t\t[UNIT_CODE],\r\n\t\t[UPN],\r\n\t\t[USER_CATEGORY],\r\n\t\t[USER_CATEGORY_NAME],\r\n\t\t[USER_ID],\r\n\t\t[USER_USAGE], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[A_COMPANY],\r\n\t\t[A_COUNTRY],\r\n\t\t[A_COUNTRY_CODE],\r\n\t\t[A_LOC_DELETED],\r\n\t\t[A_LOCATION],\r\n\t\t[A_LOCATION_CODE],\r\n\t\t[A_LOCATION_ID],\r\n\t\t[A_POSTAL_CODE],\r\n\t\t[A_REGION],\r\n\t\t[A_STATE],\r\n\t\t[A_STREET],\r\n\t\t[ACCOUNT_EXPIRES],\r\n\t\t[ACCOUNT_ID],\r\n\t\t[ACCOUNTDISABLE],\r\n\t\t[AUTO_UPDATE],\r\n\t\t[BUSINESS_PHONE_NUM],\r\n\t\t[C_IS_IT_PARTNER],\r\n\t\t[C_IS_PERSON],\r\n\t\t[C_IS_SAP_KEYUSER],\r\n\t\t[C_IS_VIP],\r\n\t\t[C_ORGUNITNAME_VALIDITY],\r\n\t\t[CC_AREA],\r\n\t\t[CC_LEGAL_UNIT],\r\n\t\t[CC_TEXT],\r\n\t\t[CC_VALID],\r\n\t\t[CONT_DIVISION],\r\n\t\t[COST_CENTER],\r\n\t\t[COSTCENTER],\r\n\t\t[CREATE_DATE],\r\n\t\t[CUSTOMNOTE],\r\n\t\t[DELETED],\r\n\t\t[DELETED_DATE],\r\n\t\t[DISPLAY_NAME],\r\n\t\t[DOMAIN],\r\n\t\t[EMAIL],\r\n\t\t[EMAIL2],\r\n\t\t[EMAIL3],\r\n\t\t[EMAIL4],\r\n\t\t[EMPLOYEE_TYPE],\r\n\t\t[EXALLADRESSES],\r\n\t\t[EXFAXNUMMER],\r\n\t\t[EXFUNKTION],\r\n\t\t[FAX_NUM],\r\n\t\t[FIRST_NAME],\r\n\t\t[FOREIGNUSERDOMAIN],\r\n\t\t[FOREIGNUSERID],\r\n\t\t[GID],\r\n\t\t[HIDEFROMAB],\r\n\t\t[HOME_DRIVE],\r\n\t\t[HOME_SHARE],\r\n\t\t[ISMAILBOXENABLED],\r\n\t\t[ISMSXFAXNUMBERREQUIRED],\r\n\t\t[LAST_NAME],\r\n\t\t[LOGINSCRIPT],\r\n\t\t[MAILSYSTEM],\r\n\t\t[MOBILE_PHONE_NUM],\r\n\t\t[MODIFIED_DATE],\r\n\t\t[NTUSER],\r\n\t\t[O_COMPANY],\r\n\t\t[O_COUNTRY],\r\n\t\t[O_COUNTRY_CODE],\r\n\t\t[O_LOC_DELETED],\r\n\t\t[O_LOCATION],\r\n\t\t[O_LOCATION_CODE],\r\n\t\t[O_LOCATION_ID],\r\n\t\t[O_POSTAL_CODE],\r\n\t\t[O_REGION],\r\n\t\t[O_STATE],\r\n\t\t[O_STREET],\r\n\t\t[OFFICE],\r\n\t\t[OFFICE_LOCATION],\r\n\t\t[ORG_TYPE],\r\n\t\t[ORGUNITNAME],\r\n\t\t[OWNERPID],\r\n\t\t[PAGER_NUM],\r\n\t\t[PERSON_STATUS],\r\n\t\t[PERSON_STATUS_ID],\r\n\t\t[PHONE_NUM],\r\n\t\t[PID],\r\n\t\t[R_P_DELETED],\r\n\t\t[RESCATEGORY],\r\n\t\t[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t\t[SALUTATION],\r\n\t\t[SAPPNR],\r\n\t\t[TITLE],\r\n\t\t[UNIT_CODE],\r\n\t\t[UPN],\r\n\t\t[USER_CATEGORY],\r\n\t\t[USER_CATEGORY_NAME],\r\n\t\t[USER_ID],\r\n\t\t[USER_USAGE], @StartDate, '99991231'\r\n\tFROM \r\n\t\t#T T\r\n\tWHERE\r\n\t\t([SATZ_ID] IS NULL OR HIST_SCD_TYPE = 2)\r\n\r\n\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\tUPDATE S\r\n\tSET \r\n\t\t[DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t[STG].[CMS_ACCOUNT] S\r\n\tWHERE\r\n\t\t[DAT_BIS_HIST] = '99991231' AND\r\n\t\t[DAT_VON_HIST] < @StartDate AND\r\n\t\tNOT EXISTS \r\n\t\t(\r\n\t\tSELECT 1 FROM\r\n\t\t\t[IMP].[CMS_ACCOUNT] I (NOLOCK)\r\n\t\tWHERE\r\n\t\t\t((S.[ACCOUNT_ID] = I.[ACCOUNT_ID]) OR (S.[ACCOUNT_ID] IS NULL AND I.[ACCOUNT_ID] IS NULL))\r\n\t\t)\r\n\r\n\tSET @Deleted = @Deleted + @@ROWCOUNT\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[CMS_ACCOUNT]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_CMS_ACCOUNT', \r\n\t\t@TableName = '[STG].[CMS_ACCOUNT]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "defaultBufferSize": 10485760,
+  "persistSource": false,
+  "exceptionIfEmptySource": 0,
+  "useHashJoin": 1,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ACCOUNTDISABLE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ACCOUNTDISABLE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ACCOUNT_EXPIRES",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ACCOUNT_EXPIRES",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ACCOUNT_ID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ACCOUNT_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.AUTO_UPDATE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "AUTO_UPDATE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_COMPANY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_COMPANY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_COUNTRY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_COUNTRY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_COUNTRY_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_COUNTRY_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_LOCATION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_LOCATION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_LOCATION_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_LOCATION_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_LOCATION_ID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_LOCATION_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_LOC_DELETED",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_LOC_DELETED",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_POSTAL_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_POSTAL_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_REGION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_REGION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_STATE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_STATE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.A_STREET",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "A_STREET",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.BUSINESS_PHONE_NUM",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "BUSINESS_PHONE_NUM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CC_AREA",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CC_AREA",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CC_LEGAL_UNIT",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CC_LEGAL_UNIT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CC_TEXT",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CC_TEXT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CC_VALID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CC_VALID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CONT_DIVISION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CONT_DIVISION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.COSTCENTER",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "COSTCENTER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.COST_CENTER",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "COST_CENTER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CREATE_DATE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CREATE_DATE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.CUSTOMNOTE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "CUSTOMNOTE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.C_IS_IT_PARTNER",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "C_IS_IT_PARTNER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.C_IS_PERSON",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "C_IS_PERSON",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.C_IS_SAP_KEYUSER",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "C_IS_SAP_KEYUSER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.C_IS_VIP",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "C_IS_VIP",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.C_ORGUNITNAME_VALIDITY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "C_ORGUNITNAME_VALIDITY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.DELETED",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "DELETED",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.DELETED_DATE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "DELETED_DATE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.DISPLAY_NAME",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "DISPLAY_NAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.DOMAIN",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "DOMAIN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EMAIL",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EMAIL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EMAIL2",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EMAIL2",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EMAIL3",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EMAIL3",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EMAIL4",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EMAIL4",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EMPLOYEE_TYPE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EMPLOYEE_TYPE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EXALLADRESSES",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EXALLADRESSES",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EXFAXNUMMER",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EXFAXNUMMER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.EXFUNKTION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "EXFUNKTION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.FAX_NUM",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "FAX_NUM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.FIRST_NAME",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "FIRST_NAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.FOREIGNUSERDOMAIN",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "FOREIGNUSERDOMAIN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.FOREIGNUSERID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "FOREIGNUSERID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.GID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "GID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.HIDEFROMAB",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "HIDEFROMAB",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.HOME_DRIVE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "HOME_DRIVE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.HOME_SHARE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "HOME_SHARE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ISMAILBOXENABLED",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ISMAILBOXENABLED",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ISMSXFAXNUMBERREQUIRED",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ISMSXFAXNUMBERREQUIRED",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.LAST_NAME",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "LAST_NAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.LOGINSCRIPT",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "LOGINSCRIPT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.MAILSYSTEM",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "MAILSYSTEM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.MOBILE_PHONE_NUM",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "MOBILE_PHONE_NUM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.MODIFIED_DATE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "MODIFIED_DATE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.NTUSER",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "NTUSER",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.OFFICE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "OFFICE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.OFFICE_LOCATION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "OFFICE_LOCATION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ORGUNITNAME",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ORGUNITNAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.ORG_TYPE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "ORG_TYPE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.OWNERPID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "OWNERPID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_COMPANY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_COMPANY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_COUNTRY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_COUNTRY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_COUNTRY_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_COUNTRY_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_LOCATION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_LOCATION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_LOCATION_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_LOCATION_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_LOCATION_ID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_LOCATION_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_LOC_DELETED",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_LOC_DELETED",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_POSTAL_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_POSTAL_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_REGION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_REGION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_STATE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_STATE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.O_STREET",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "O_STREET",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.PAGER_NUM",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "PAGER_NUM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.PERSON_STATUS",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "PERSON_STATUS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.PERSON_STATUS_ID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "PERSON_STATUS_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.PHONE_NUM",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "PHONE_NUM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.PID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "PID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.RESCATEGORY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "RESCATEGORY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.RESOURCE_CATEGORY_DISPLAY_NAME",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "RESOURCE_CATEGORY_DISPLAY_NAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.R_P_DELETED",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "R_P_DELETED",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.SALUTATION",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "SALUTATION",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.SAPPNR",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "SAPPNR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.TITLE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "TITLE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.UNIT_CODE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "UNIT_CODE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.UPN",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "UPN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.USER_CATEGORY",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "USER_CATEGORY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.USER_CATEGORY_NAME",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "USER_CATEGORY_NAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.USER_ID",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "USER_ID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.CMS_ACCOUNT.USER_USAGE",
+      "hashkeyParent": "STG.CMS_ACCOUNT",
+      "table_column_name": "USER_USAGE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

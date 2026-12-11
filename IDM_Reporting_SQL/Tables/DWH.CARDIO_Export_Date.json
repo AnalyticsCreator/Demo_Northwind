@@ -1,0 +1,44 @@
+{
+  "hashkey": "DWH.CARDIO_Export_Date",
+  "hashkeyParent": "DWH",
+  "tableTypeID": 11,
+  "schema_Name": "DWH",
+  "table_Name": "CARDIO_Export_Date",
+  "compressionTypeID": 0,
+  "doNotExport": true,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "DWH.CARDIO_Export_Date.ExportDate",
+      "hashkeyParent": "DWH.CARDIO_Export_Date",
+      "column_Name": "ExportDate",
+      "typeID": 106,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "DWH.CARDIO_Export_Date.SnapshotID",
+      "hashkeyParent": "DWH.CARDIO_Export_Date",
+      "column_Name": "SnapshotID",
+      "typeID": 115,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

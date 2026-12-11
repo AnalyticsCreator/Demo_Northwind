@@ -1,0 +1,9 @@
+{
+  "hashkey": "OLAP",
+  "connectorName": "OLAP",
+  "connectionString": "Provider=MSOLAP;Data Source=SI0BOS0088.de.bosch.com;Catalog=IDM_Reporting_P",
+  "connectorTypeID": 6,
+  "quotedIdentifier": "[",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

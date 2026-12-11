@@ -1,0 +1,122 @@
+{
+  "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "USER_NUM_DAYS_UNTIL_READY_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [TRN].[USER_NUM_DAYS_UNTIL_READY_V] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[ACCOUNTID] = ISNULL([T1].[ACCOUNTID], ''),\r\n\t[NUM_DAYS_UNTIL_READY] = MAX(CASE \r\n\tWHEN T3.CREATED IS NULL THEN DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), T2.CREATED)\r\n\tELSE DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), T3.CREATED)\r\nEND)\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_USER] [T1] (NOLOCK) ON \r\n\t\tDATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), SNAPSHOTS.Date) \r\nBETWEEN 28 AND 365 AND\r\nT1.ACCOUNTID IS NOT NULL AND \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tINNER JOIN [FLT].[WH_ACCOUNT] [T2] (NOLOCK) ON \r\n\t\t[T2].[ACCOUNT_ID] = T1.[ACCOUNTID]\r\n\tLEFT JOIN [FLT].[WH_ROLE_ASSIGNMENT] [T3] (NOLOCK) ON \r\n\t\t[T3].[ACCOUNT_ID] = T2.[ID] AND\r\n\t\t[T3].[TARGET_SYSTEM_ID] = T2.[TARGET_SYSTEM_ID] AND \r\n\t\tCONVERT(date, T3.CREATED) BETWEEN \r\nCONVERT(date, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)) AND \r\nCONVERT(date, DATEADD(wk, 4, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)))\r\nWHERE\r\n\tT1.DISABLED = 0 AND\r\n(\r\n\tT3.SATZ_ID IS NOT NULL OR \r\n\tCONVERT(date, T2.CREATED) BETWEEN CONVERT(date, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)) AND CONVERT(date, DATEADD(wk, 4, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)))\r\n) AND\r\n\tSNAPSHOTS.SnapshotID IN (1,101,102,103,104,105,106,107,108,109,110,111,112)\r\nGROUP BY\r\n\t\t[SNAPSHOTS].[SnapshotID],\r\n\tISNULL([T1].[ACCOUNTID], '')",
+  "persistTable_Name": "USER_NUM_DAYS_UNTIL_READY_T",
+  "persistPackage_Name": "PERS_USER_NUM_DAYS_UNTIL_READY",
+  "table_hash": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+  "persistTable_hash": "TRN.USER_NUM_DAYS_UNTIL_READY_T",
+  "persistPackage_hash": "PERS_USER_NUM_DAYS_UNTIL_READY",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.DISABLED = 0 AND\r\n(\r\n\tT3.SATZ_ID IS NOT NULL OR \r\n\tCONVERT(date, T2.CREATED) BETWEEN CONVERT(date, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)) AND CONVERT(date, DATEADD(wk, 4, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)))\r\n)",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.1",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_USER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "filter_Statement": "DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), SNAPSHOTS.Date) \r\nBETWEEN 28 AND 365 AND\r\nT1.ACCOUNTID IS NOT NULL",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.2",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ACCOUNT",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.3",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.WH_ROLE_ASSIGNMENT",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "filter_Statement": "CONVERT(date, T3.CREATED) BETWEEN \r\nCONVERT(date, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)) AND \r\nCONVERT(date, DATEADD(wk, 4, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED)))",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.ACCOUNTID.1",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "columnName": "ACCOUNTID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTID",
+      "statement": "ISNULL(@this, '')",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ACCOUNTID])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.NUM_DAYS_UNTIL_READY",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "columnName": "NUM_DAYS_UNTIL_READY",
+      "statement": "MAX(CASE \r\n\tWHEN T3.CREATED IS NULL THEN DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), T2.CREATED)\r\n\tELSE DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), T3.CREATED)\r\nEND)",
+      "isAggregate": true,
+      "description": "MIN(CASE \r\n\tWHEN T3.CREATED IS NULL THEN DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), T2.CREATED)\r\n\tELSE DATEDIFF(dd, ISNULL(T1.LAST_ORG_CHANGE, T1.CREATED), T3.CREATED)\r\nEND)",
+      "sequenceNumber": 2
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.2.1",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ACCOUNT",
+      "tableRef_Table2_hash": "FLT.WH_USER",
+      "tableRef_Description": "FK_WH_USER_WH_ACCOUNT_1830494836727135874"
+    },
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V.3.2",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "transTable1_SequenceNumber": 3,
+      "transTable2_SequenceNumber": 2,
+      "tableRef_Table1_hash": "FLT.WH_ROLE_ASSIGNMENT",
+      "tableRef_Table2_hash": "FLT.WH_ACCOUNT",
+      "tableRef_Description": "FK2AF028C8CEA8D966_changed"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": [
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_VActual Date",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "snapshot_hash": "Actual Date"
+    },
+    {
+      "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_VMonthly",
+      "hashkeyParent": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+      "snapshotGroup": "Monthly"
+    }
+  ]
+}

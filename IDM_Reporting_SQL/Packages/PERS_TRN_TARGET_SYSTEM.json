@@ -1,0 +1,9 @@
+{
+  "hashkey": "PERS_TRN_TARGET_SYSTEM",
+  "packageName": "PERS_TRN_TARGET_SYSTEM",
+  "packageTypeID": 3,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": []
+}

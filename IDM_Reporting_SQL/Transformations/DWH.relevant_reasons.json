@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.relevant_reasons",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "relevant_reasons",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[relevant_reasons] AS\r\nSELECT \r\n\tID = -T1.ID * 10000 - T2.ID * 100 - T3.ID, \r\n\tDescription = CASE WHEN T1.ID = 0 THEN '' ELSE \r\n\t'Mgr: ' + CASE WHEN T1.Description IS NULL OR T1.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T1.ID) + ')' ELSE T1.Description END END + \r\n\tCASE WHEN T2.ID = 0 THEN '' ELSE CASE WHEN T1.ID = 0 THEN '' ELSE '; \r\n' END + \r\n\t'MoR: ' + CASE WHEN T2.Description IS NULL OR T2.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T2.ID) + ')' ELSE T2.Description END END + \r\n\tCASE WHEN T3.ID = 0 THEN '' ELSE CASE WHEN T2.ID = 0 THEN '' ELSE '; \r\n' END + \r\n\t'Mover: ' + CASE WHEN T3.Description IS NULL OR T3.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T3.ID) + ')' ELSE T3.Description END END\r\nFROM\r\n\t(SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T1\r\n\tCROSS JOIN (SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T2\r\n\tCROSS JOIN (SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T3\r\nUNION ALL SELECT \r\n\tT1.ID * 1000000 + T2.ID * 10000 + T3.ID * 100 + T4.ID, \r\n\tCASE WHEN T1.ID = 0 THEN '' ELSE \r\n\t'Mgr: ' + CASE WHEN T1.Description IS NULL OR T1.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T1.ID) + ')' ELSE T1.Description END END + \r\n\tCASE WHEN T2.ID = 0 THEN '' ELSE CASE WHEN T1.ID = 0 THEN '' ELSE '; \r\n' END + \r\n\t'MoR: ' + CASE WHEN T2.Description IS NULL OR T2.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T2.ID) + ')' ELSE T2.Description END END + \r\n\tCASE WHEN T3.ID = 0 THEN '' ELSE CASE WHEN T2.ID = 0 THEN '' ELSE '; \r\n' END + \r\n\t'Mover Mgr: ' + CASE WHEN T3.Description IS NULL OR T3.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T3.ID) + ')' ELSE T3.Description END END +\r\n\tCASE WHEN T4.ID = 0 THEN '' ELSE CASE WHEN T3.ID = 0 THEN '' ELSE '; \r\n' END + \r\n\t'Mover MoR: ' + CASE WHEN T4.Description IS NULL OR T4.Description = '' THEN 'No description (id' + CONVERT(varchar(4), T4.ID) + ')' ELSE T4.Description END END\r\nFROM\r\n\t(SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T1\r\n\tCROSS JOIN (SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T2\r\n\tCROSS JOIN (SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T3\r\n\tCROSS JOIN (SELECT ID, Description FROM IMP.CHECK_RBA_RULES UNION ALL SELECT 0, NULL) T4\r\nWHERE NOT (T1.ID = 0 AND T2.ID = 0 AND T3.ID = 0)",
+  "table_hash": "DWH.relevant_reasons",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.relevant_reasons.IDM.IDMWAREHOUSE.relevant_reasons",
+      "hashkeyParent": "DWH.relevant_reasons",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "relevant_reasons",
+      "star_TransformationID_hash": "IDMWAREHOUSE.relevant_reasons",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

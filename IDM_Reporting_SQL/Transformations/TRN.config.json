@@ -1,0 +1,22 @@
+{
+  "hashkey": "TRN.config",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "config",
+  "createDummyEntry": true,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[config] AS\r\nSELECT KEY_NAME = CONVERT(nvarchar(50), 'UAD_MOR_EXCLUDE_PERSONALCATEGORY'), CONFIG_VALUE = CONVERT(nvarchar(50), 'PersInt_a_GID')\r\nUNION ALL SELECT 'UAD_MOR_EXCLUDE_PERSONALCATEGORY', 'PersInt_g_GID'\r\nUNION ALL SELECT 'UAD_MOR_EXCLUDE_PERSONALCATEGORY', 'PersCat_01_GID'\r\nUNION ALL SELECT 'UAD_MOR_EXCLUDE_PERSONALCATEGORY', 'PersCat_02_GID'\r\nUNION ALL SELECT 'UAD_MOR_EXCLUDE_PERSONALCATEGORY', 'PersCat_04_GID'\r\nUNION ALL SELECT 'UAD_MOR_EXCLUDE_PERSONALCATEGORY', 'PersCat_19_GID'\r\n",
+  "table_hash": "TRN.config",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

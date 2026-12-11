@@ -1,0 +1,10 @@
+{
+  "hashkey": "PERS_BR_TO_ROLE_RISK.HIST_WHDB_ROLE_RISK",
+  "package_hash": "PERS_BR_TO_ROLE_RISK",
+  "childPackage_hash": "HIST_WHDB_ROLE_RISK",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": true,
+  "use_existing": 0
+}

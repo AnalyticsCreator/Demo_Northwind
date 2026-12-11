@@ -1,0 +1,276 @@
+{
+  "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+  "hashkeyParent": "IMP_CARDIO",
+  "table_hash": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+  "source_hash": "RBW_CARDIO_EXTERNAL.RBW_CARDIO_EXTERNAL.CRO_CHECK_ROLE_ASSIGNMENTS",
+  "filter": "UPD_DATE >= TRUNC(SYSDATE) - 7",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": true,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.ACCOUNT_ID.ACCOUNT_ID",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "ACCOUNT_ID",
+      "table_column_name": "ACCOUNT_ID"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.ACCOUNT_VALID_TO.ACCOUNT_VALID_TO",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "ACCOUNT_VALID_TO",
+      "table_column_name": "ACCOUNT_VALID_TO"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_CC_FK.CCRA_CC_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_CC_FK",
+      "table_column_name": "CCRA_CC_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_CO_FK.CCRA_CO_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_CO_FK",
+      "table_column_name": "CCRA_CO_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_ID.CCRA_ID",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_ID",
+      "table_column_name": "CCRA_ID"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_PREV_CO_FK.CCRA_PREV_CO_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_PREV_CO_FK",
+      "table_column_name": "CCRA_PREV_CO_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_RO_FK.CCRA_RO_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_RO_FK",
+      "table_column_name": "CCRA_RO_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_U_FK.CCRA_U_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_U_FK",
+      "table_column_name": "CCRA_U_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_WO_FK.CCRA_WO_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_WO_FK",
+      "table_column_name": "CCRA_WO_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_WROA_FK.CCRA_WROA_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_WROA_FK",
+      "table_column_name": "CCRA_WROA_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CCRA_WTS_FK.CCRA_WTS_FK",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CCRA_WTS_FK",
+      "table_column_name": "CCRA_WTS_FK"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CHK_DATE.CHK_DATE",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CHK_DATE",
+      "table_column_name": "CHK_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CHK_IS_REJECTED.CHK_IS_REJECTED",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CHK_IS_REJECTED",
+      "table_column_name": "CHK_IS_REJECTED"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.CHK_USER.CHK_USER",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "CHK_USER",
+      "table_column_name": "CHK_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.DEPT.DEPT",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "DEPT",
+      "table_column_name": "DEPT"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.FRZ_DATE.FRZ_DATE",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "FRZ_DATE",
+      "table_column_name": "FRZ_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.FRZ_USER.FRZ_USER",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "FRZ_USER",
+      "table_column_name": "FRZ_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IDM_REQ_ID.IDM_REQ_ID",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IDM_REQ_ID",
+      "table_column_name": "IDM_REQ_ID"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.INS_DATE.INS_DATE",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "INS_DATE",
+      "table_column_name": "INS_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.INS_OS_USER.INS_OS_USER",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "INS_OS_USER",
+      "table_column_name": "INS_OS_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.INS_USER.INS_USER",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "INS_USER",
+      "table_column_name": "INS_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_ADA.IS_ADA",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_ADA",
+      "table_column_name": "IS_ADA"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_CAA.IS_CAA",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_CAA",
+      "table_column_name": "IS_CAA"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_CCA.IS_CCA",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_CCA",
+      "table_column_name": "IS_CCA"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_CUA.IS_CUA",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_CUA",
+      "table_column_name": "IS_CUA"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_GROUP.IS_GROUP",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_GROUP",
+      "table_column_name": "IS_GROUP"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_MOR.IS_MOR",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_MOR",
+      "table_column_name": "IS_MOR"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_PREV_REJECTED.IS_PREV_REJECTED",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_PREV_REJECTED",
+      "table_column_name": "IS_PREV_REJECTED"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.IS_SEA.IS_SEA",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "IS_SEA",
+      "table_column_name": "IS_SEA"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.LAST_ASSIGNED.LAST_ASSIGNED",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "LAST_ASSIGNED",
+      "table_column_name": "LAST_ASSIGNED"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.LAST_ORG_CHANGE.LAST_ORG_CHANGE",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "LAST_ORG_CHANGE",
+      "table_column_name": "LAST_ORG_CHANGE"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.MAIL_SENT_ON.MAIL_SENT_ON",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "MAIL_SENT_ON",
+      "table_column_name": "MAIL_SENT_ON"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.PERS_CATEGORY.PERS_CATEGORY",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "PERS_CATEGORY",
+      "table_column_name": "PERS_CATEGORY"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_DEPT.ROLE_DEPT",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "ROLE_DEPT",
+      "table_column_name": "ROLE_DEPT"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_NAME.ROLE_NAME",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "ROLE_NAME",
+      "table_column_name": "ROLE_NAME"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_VALID_TO.ROLE_VALID_TO",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "ROLE_VALID_TO",
+      "table_column_name": "ROLE_VALID_TO"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.ROLE_WO.ROLE_WO",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "ROLE_WO",
+      "table_column_name": "ROLE_WO"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.SYSTEM_NAME.SYSTEM_NAME",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "SYSTEM_NAME",
+      "table_column_name": "SYSTEM_NAME"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.SYSTEM_NAME_SHORT.SYSTEM_NAME_SHORT",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "SYSTEM_NAME_SHORT",
+      "table_column_name": "SYSTEM_NAME_SHORT"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.UPD_DATE.UPD_DATE",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "UPD_DATE",
+      "table_column_name": "UPD_DATE"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.UPD_OS_USER.UPD_OS_USER",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "UPD_OS_USER",
+      "table_column_name": "UPD_OS_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.UPD_USER.UPD_USER",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "UPD_USER",
+      "table_column_name": "UPD_USER"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.USER_NAME.USER_NAME",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "USER_NAME",
+      "table_column_name": "USER_NAME"
+    },
+    {
+      "hashkey": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS.VERSION.VERSION",
+      "hashkeyParent": "IMP.CRO_CHECK_ROLE_ASSIGNMENTS",
+      "source_column_name": "VERSION",
+      "table_column_name": "VERSION"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "hashkey": "TRN.TARGET_SYSTEM_USERS_NOT_IDM",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 3,
+  "description": "Zuordnung von accounts zu target systems",
+  "schema_Name": "TRN",
+  "table_Name": "TARGET_SYSTEM_USERS_NOT_IDM",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_USERS_NOT_IDM.NUM_USERS_NOT_IN_IDM",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_USERS_NOT_IDM",
+      "column_Name": "NUM_USERS_NOT_IN_IDM",
+      "description": "COUNT(*)",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "TRN.TARGET_SYSTEM_USERS_NOT_IDM.TARGET_SYSTEM_ID",
+      "hashkeyParent": "TRN.TARGET_SYSTEM_USERS_NOT_IDM",
+      "column_Name": "TARGET_SYSTEM_ID",
+      "description": "CONVERT(nvarchar(38), [T1].[TARGET_SYSTEM_ID])",
+      "typeID": 120,
+      "character_Maximum_Length": 38,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

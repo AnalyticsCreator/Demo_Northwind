@@ -1,0 +1,208 @@
+{
+  "hashkey": "Productive",
+  "name": "Productive",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Productive.DWH.NORISKS_V",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;4;DWH.NORISKS_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.DWH.RISKS_V",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;4;DWH.RISKS_V",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.DIM_TARGET_SYSTEM_APP_OWNER",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.F_CUSTOMERPORTALS_V",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_CUSTOMERPORTALS_V",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.F_KPI_ORG",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_KPI_ORG",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.F_ROLES",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_ROLES",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.F_TARGET_SYSTEM_V",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;9;IDMWAREHOUSE.F_TARGET_SYSTEM_V",
+      "updateSuccessors": false,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent Application Owner",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Application Owner",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent MoR",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent MoR KPI",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR KPI",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent MoR MPEC",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR MPEC",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent MoR RC",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent MoR RC",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent User",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent User BOA",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User BOA",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Organization Parent User MPEC",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent User MPEC",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.Snapshot2Hash",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Hash",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;8;IDMWAREHOUSE.SnapshotGroups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Productive.OLAP.Snapshots",
+      "hashkeyParent": "Productive",
+      "object_hash": "Object;1;OLAP.Snapshots",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

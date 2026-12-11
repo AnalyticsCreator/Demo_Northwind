@@ -1,0 +1,7 @@
+{
+  "hashkey": "DISTINCTCOUNT_WITHOUT_ZERO",
+  "macroName": "DISTINCTCOUNT_WITHOUT_ZERO",
+  "languageID": 4,
+  "statement": "DISTINCTCOUNT(:1) - CALCULATE(DISTINCTCOUNT(:1), :1 = 0)",
+  "use_existing": 0
+}

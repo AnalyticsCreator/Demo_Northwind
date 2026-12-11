@@ -1,0 +1,68 @@
+{
+  "hashkey": "Resource owner",
+  "name": "Resource owner",
+  "isWorkflow": false,
+  "use_existing": 0,
+  "iObjectGroups": [
+    {
+      "hashkey": "Resource owner.IDMWAREHOUSE.FACT_Resource_Owner_Assignments",
+      "hashkeyParent": "Resource owner",
+      "object_hash": "Object;9;IDMWAREHOUSE.FACT_Resource_Owner_Assignments",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Resource owner.IDMWAREHOUSE.Organization Parent Owner ResOw",
+      "hashkeyParent": "Resource owner",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Owner ResOw",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Resource owner.IDMWAREHOUSE.Organization Parent Resource ResOw",
+      "hashkeyParent": "Resource owner",
+      "object_hash": "Object;8;IDMWAREHOUSE.Organization Parent Resource ResOw",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Resource owner.IDMWAREHOUSE.Risk Type Missing Owner ResOw",
+      "hashkeyParent": "Resource owner",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Type Missing Owner ResOw",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Resource owner.IDMWAREHOUSE.Risk Type Missing Ressource ResOw",
+      "hashkeyParent": "Resource owner",
+      "object_hash": "Object;8;IDMWAREHOUSE.Risk Type Missing Ressource ResOw",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    },
+    {
+      "hashkey": "Resource owner.IDMWAREHOUSE.Snapshot2Groups",
+      "hashkeyParent": "Resource owner",
+      "object_hash": "Object;8;IDMWAREHOUSE.Snapshot2Groups",
+      "updateSuccessors": true,
+      "updatePredecessors": true,
+      "inherited": false,
+      "exclude": false,
+      "use_existing": 0
+    }
+  ]
+}

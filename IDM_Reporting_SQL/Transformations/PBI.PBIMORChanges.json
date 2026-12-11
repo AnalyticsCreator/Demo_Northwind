@@ -1,0 +1,23 @@
+{
+  "hashkey": "PBI.PBIMORChanges",
+  "hashkeyParent": "PBI",
+  "transTypeID": 2,
+  "schema_Name": "PBI",
+  "transformation_Name": "PBIMORChanges",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [PBI].[PBIMORChanges] AS\r\nSELECT DISTINCT\r\n\t[FK_ROLE] = R.[SATZ_ID],\r\n\t[FK_TARGET_SYSTEM] = TS.[SATZ_ID],\r\n\t[MOR_ID] = o.[SATZ_ID],\r\n\t[FK_ORGANIZAITON_TO] = CASE WHEN M1.[MASTER_OF_ROLE_ORGID] = 0 THEN 0 ELSE O1.SATZ_ID END,\r\n\t[FK_ORGANIZAITON_FROM] = CASE WHEN M2.[MASTER_OF_ROLE_ORGID] = 0 THEN 0 ELSE O2.SATZ_ID END,\r\n\t[DAT_VON_HIST] = M1.[DAT_VON_HIST],\r\n\t[FK_SNAPSHOT] = S.SATZ_ID,\r\n\t[Negative Count] = -1\r\nFROM \r\n\t(\r\n\t\tSELECT \r\n\t\t\t[ID], \r\n\t\t\t[MASTER_OF_ROLE_ORGID],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST],\r\n\t\t\t[ROW_Num] = ROW_NUMBER() OVER(PARTITION BY [ID] ORDER BY [DAT_BIS_HIST]),\r\n\t\t\t[IDNum] = CAST([ID] AS VARCHAR(20)) +  CAST(ROW_NUMBER() OVER(PARTITION BY [ID] ORDER BY [DAT_BIS_HIST]) AS VARCHAR(20))\r\n\t\tFROM \r\n\t\t\t[STG].[WH_ROLE_MOR]\r\n\t\tWHERE \r\n\t\t\t(\r\n\t\t\t\t[DAT_VON_HIST] >= DATEADD(DAY, -220, GETDATE()) OR \r\n\t\t\t\t[DAT_BIS_HIST] >= DATEADD(DAY, -220, GETDATE())\r\n\t\t\t)\r\n\t) AS  M1\r\n\tLEFT JOIN (\r\n\t\tSELECT \r\n\t\t\t[ID],\r\n\t\t\t[MASTER_OF_ROLE_ORGID],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST],\r\n\t\t\t[ROW_Num] = ROW_NUMBER() OVER(PARTITION BY [ID] ORDER BY [DAT_BIS_HIST]),\r\n\t\t\t[IDNum] = CAST([ID] AS VARCHAR(20)) +  CAST(ROW_NUMBER() OVER(PARTITION BY [ID] ORDER BY [DAT_BIS_HIST]) +1 AS VARCHAR(20))\r\n\t\tFROM \r\n\t\t\t[STG].[WH_ROLE_MOR]\r\n\t\tWHERE \r\n\t\t\t(\r\n\t\t\t\t[DAT_VON_HIST] >= DATEADD(DAY, -220, GETDATE()) OR \r\n\t\t\t\t[DAT_BIS_HIST] >= DATEADD(DAY, -220, GETDATE())\r\n\t\t\t)\r\n\t) AS  M2 ON \r\n\t\tM2.IDNum = M1.IDNum\r\n\tLEFT JOIN [STG].[WH_ROLE] R ON \r\n\t\tR.ID = M1.ID AND \r\n\t\tR.DELETEDSINCE IS NULL AND \r\n\t\tR.[DAT_VON_HIST] <= M1.[DAT_BIS_HIST]\r\n\t\tAND M1.[DAT_VON_HIST] <= R.[DAT_BIS_HIST]\r\n\tINNER JOIN [STG].[WH_ROLE_MOR] M ON\r\n\t\tM.ID = R.ID AND\r\n\t\tR.DAT_BIS_HIST BETWEEN M.DAT_VON_HIST AND M.DAT_BIS_HIST \r\n\tINNER JOIN [STG].[WH_ORGANIZATION] O ON\r\n\t\tM.[MASTER_OF_ROLE_ORGID] = O.[ORGID] AND\r\n\t\tM.DAT_BIS_HIST BETWEEN O.DAT_VON_HIST AND O.DAT_BIS_HIST \r\n\tINNER JOIN [STG].[WH_TARGET_SYSTEM] TS ON \r\n\t\tR.TARGET_SYSTEM_ID = TS.[ID] AND \r\n\t\tTS.DELETEDSINCE IS NULL\tAND \r\n\t\tTS.[DAT_VON_HIST] <= R.[DAT_BIS_HIST] AND \r\n\t\tR.[DAT_VON_HIST] <= TS.[DAT_BIS_HIST]\r\n\tLEFT JOIN [STG].[WH_ORGANIZATION] O1 ON \r\n\t\tO1.[ORGID] = M1.[MASTER_OF_ROLE_ORGID] AND \r\n\t\tM1.DAT_BIS_HIST BETWEEN O1.DAT_VON_HIST AND O1.DAT_BIS_HIST \r\n\tLEFT JOIN [STG].[WH_ORGANIZATION] O2 ON \r\n\t\tO2.[ORGID] = M2.[MASTER_OF_ROLE_ORGID] AND \r\n\t\tM2.DAT_BIS_HIST BETWEEN O2.DAT_VON_HIST AND O2.DAT_BIS_HIST \r\n\tLEFT JOIN [PBI].[PBICalendar] S ON \r\n\t\tS.[Name] = CONVERT(varchar(7), M1.[DAT_VON_HIST], 126) \r\nWHERE \r\n\tM1.[MASTER_OF_ROLE_ORGID] <> M2.[MASTER_OF_ROLE_ORGID]",
+  "table_hash": "PBI.PBIMORChanges",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

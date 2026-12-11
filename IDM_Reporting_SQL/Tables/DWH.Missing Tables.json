@@ -1,0 +1,48 @@
+{
+  "hashkey": "DWH.Missing Tables",
+  "hashkeyParent": "DWH",
+  "tableTypeID": 3,
+  "schema_Name": "DWH",
+  "table_Name": "Missing Tables",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "DWH.Missing Tables.LoadDate",
+      "hashkeyParent": "DWH.Missing Tables",
+      "column_Name": "LoadDate",
+      "typeID": 106,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "DWH.Missing Tables.TableName",
+      "hashkeyParent": "DWH.Missing Tables",
+      "column_Name": "TableName",
+      "typeID": 134,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

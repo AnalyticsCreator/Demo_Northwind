@@ -1,0 +1,891 @@
+{
+  "hashkey": "FLT.CMS_ACCOUNT",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "CMS_ACCOUNT",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[CMS_ACCOUNT] AS\r\nSELECT\r\n\t[A_COMPANY] = [T1].[A_COMPANY],\r\n\t[A_COUNTRY] = [T1].[A_COUNTRY],\r\n\t[A_COUNTRY_CODE] = [T1].[A_COUNTRY_CODE],\r\n\t[A_LOC_DELETED] = [T1].[A_LOC_DELETED],\r\n\t[A_LOCATION] = [T1].[A_LOCATION],\r\n\t[A_LOCATION_CODE] = [T1].[A_LOCATION_CODE],\r\n\t[A_LOCATION_ID] = [T1].[A_LOCATION_ID],\r\n\t[A_POSTAL_CODE] = [T1].[A_POSTAL_CODE],\r\n\t[A_REGION] = [T1].[A_REGION],\r\n\t[A_STATE] = [T1].[A_STATE],\r\n\t[A_STREET] = [T1].[A_STREET],\r\n\t[ACCOUNT_EXPIRES] = [T1].[ACCOUNT_EXPIRES],\r\n\t[ACCOUNT_ID] = [T1].[ACCOUNT_ID],\r\n\t[ACCOUNTDISABLE] = [T1].[ACCOUNTDISABLE],\r\n\t[AUTO_UPDATE] = [T1].[AUTO_UPDATE],\r\n\t[BUSINESS_PHONE_NUM] = [T1].[BUSINESS_PHONE_NUM],\r\n\t[C_IS_IT_PARTNER] = [T1].[C_IS_IT_PARTNER],\r\n\t[C_IS_PERSON] = [T1].[C_IS_PERSON],\r\n\t[C_IS_SAP_KEYUSER] = [T1].[C_IS_SAP_KEYUSER],\r\n\t[C_IS_VIP] = [T1].[C_IS_VIP],\r\n\t[C_ORGUNITNAME_VALIDITY] = [T1].[C_ORGUNITNAME_VALIDITY],\r\n\t[CC_AREA] = [T1].[CC_AREA],\r\n\t[CC_LEGAL_UNIT] = [T1].[CC_LEGAL_UNIT],\r\n\t[CC_TEXT] = [T1].[CC_TEXT],\r\n\t[CC_VALID] = [T1].[CC_VALID],\r\n\t[CONT_DIVISION] = [T1].[CONT_DIVISION],\r\n\t[COST_CENTER] = [T1].[COST_CENTER],\r\n\t[COSTCENTER] = [T1].[COSTCENTER],\r\n\t[CREATE_DATE] = [T1].[CREATE_DATE],\r\n\t[CUSTOMNOTE] = [T1].[CUSTOMNOTE],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DELETED] = [T1].[DELETED],\r\n\t[DELETED_DATE] = [T1].[DELETED_DATE],\r\n\t[DISPLAY_NAME] = [T1].[DISPLAY_NAME],\r\n\t[DOMAIN] = [T1].[DOMAIN],\r\n\t[EMAIL] = [T1].[EMAIL],\r\n\t[EMAIL2] = [T1].[EMAIL2],\r\n\t[EMAIL3] = [T1].[EMAIL3],\r\n\t[EMAIL4] = [T1].[EMAIL4],\r\n\t[EMPLOYEE_TYPE] = [T1].[EMPLOYEE_TYPE],\r\n\t[EXALLADRESSES] = [T1].[EXALLADRESSES],\r\n\t[EXFAXNUMMER] = [T1].[EXFAXNUMMER],\r\n\t[EXFUNKTION] = [T1].[EXFUNKTION],\r\n\t[FAX_NUM] = [T1].[FAX_NUM],\r\n\t[FIRST_NAME] = [T1].[FIRST_NAME],\r\n\t[FOREIGNUSERDOMAIN] = [T1].[FOREIGNUSERDOMAIN],\r\n\t[FOREIGNUSERID] = [T1].[FOREIGNUSERID],\r\n\t[GID] = [T1].[GID],\r\n\t[HIDEFROMAB] = [T1].[HIDEFROMAB],\r\n\t[HOME_DRIVE] = [T1].[HOME_DRIVE],\r\n\t[HOME_SHARE] = [T1].[HOME_SHARE],\r\n\t[ISMAILBOXENABLED] = [T1].[ISMAILBOXENABLED],\r\n\t[ISMSXFAXNUMBERREQUIRED] = [T1].[ISMSXFAXNUMBERREQUIRED],\r\n\t[LAST_NAME] = [T1].[LAST_NAME],\r\n\t[LOGINSCRIPT] = [T1].[LOGINSCRIPT],\r\n\t[MAILSYSTEM] = [T1].[MAILSYSTEM],\r\n\t[MOBILE_PHONE_NUM] = [T1].[MOBILE_PHONE_NUM],\r\n\t[MODIFIED_DATE] = [T1].[MODIFIED_DATE],\r\n\t[NTUSER] = [T1].[NTUSER],\r\n\t[O_COMPANY] = [T1].[O_COMPANY],\r\n\t[O_COUNTRY] = [T1].[O_COUNTRY],\r\n\t[O_COUNTRY_CODE] = [T1].[O_COUNTRY_CODE],\r\n\t[O_LOC_DELETED] = [T1].[O_LOC_DELETED],\r\n\t[O_LOCATION] = [T1].[O_LOCATION],\r\n\t[O_LOCATION_CODE] = [T1].[O_LOCATION_CODE],\r\n\t[O_LOCATION_ID] = [T1].[O_LOCATION_ID],\r\n\t[O_POSTAL_CODE] = [T1].[O_POSTAL_CODE],\r\n\t[O_REGION] = [T1].[O_REGION],\r\n\t[O_STATE] = [T1].[O_STATE],\r\n\t[O_STREET] = [T1].[O_STREET],\r\n\t[OFFICE] = [T1].[OFFICE],\r\n\t[OFFICE_LOCATION] = [T1].[OFFICE_LOCATION],\r\n\t[ORG_TYPE] = [T1].[ORG_TYPE],\r\n\t[ORGUNITNAME] = [T1].[ORGUNITNAME],\r\n\t[OWNERPID] = [T1].[OWNERPID],\r\n\t[PAGER_NUM] = [T1].[PAGER_NUM],\r\n\t[PERSON_STATUS] = [T1].[PERSON_STATUS],\r\n\t[PERSON_STATUS_ID] = [T1].[PERSON_STATUS_ID],\r\n\t[PHONE_NUM] = [T1].[PHONE_NUM],\r\n\t[PID] = [T1].[PID],\r\n\t[R_P_DELETED] = [T1].[R_P_DELETED],\r\n\t[RESCATEGORY] = [T1].[RESCATEGORY],\r\n\t[RESOURCE_CATEGORY_DISPLAY_NAME] = [T1].[RESOURCE_CATEGORY_DISPLAY_NAME],\r\n\t[SALUTATION] = [T1].[SALUTATION],\r\n\t[SAPPNR] = [T1].[SAPPNR],\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[TITLE] = [T1].[TITLE],\r\n\t[UNIT_CODE] = [T1].[UNIT_CODE],\r\n\t[UPN] = [T1].[UPN],\r\n\t[USER_CATEGORY] = [T1].[USER_CATEGORY],\r\n\t[USER_CATEGORY_NAME] = [T1].[USER_CATEGORY_NAME],\r\n\t[USER_ID] = [T1].[USER_ID],\r\n\t[USER_USAGE] = [T1].[USER_USAGE]\r\nFROM\r\n\t[STG].[CMS_ACCOUNT] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.CMS_ACCOUNT",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "sequenceNumber": 1,
+      "table_hash": "STG.CMS_ACCOUNT",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ACCOUNTDISABLE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ACCOUNTDISABLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTDISABLE",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ACCOUNT_EXPIRES.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ACCOUNT_EXPIRES",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_EXPIRES",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ACCOUNT_ID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 13,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.AUTO_UPDATE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "AUTO_UPDATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AUTO_UPDATE",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_COMPANY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_COMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_COMPANY",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_COUNTRY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_COUNTRY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_COUNTRY",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_COUNTRY_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_COUNTRY_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_COUNTRY_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_LOCATION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_LOCATION",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_LOCATION_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_LOCATION_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_LOCATION_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_LOCATION_ID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_LOCATION_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_LOCATION_ID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_LOC_DELETED.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_LOC_DELETED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_LOC_DELETED",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_POSTAL_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_POSTAL_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_POSTAL_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_REGION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_REGION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_REGION",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_STATE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_STATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_STATE",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.A_STREET.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "A_STREET",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "A_STREET",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.BUSINESS_PHONE_NUM.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "BUSINESS_PHONE_NUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BUSINESS_PHONE_NUM",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CC_AREA.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CC_AREA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CC_AREA",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CC_LEGAL_UNIT.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CC_LEGAL_UNIT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CC_LEGAL_UNIT",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CC_TEXT.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CC_TEXT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CC_TEXT",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CC_VALID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CC_VALID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CC_VALID",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CONT_DIVISION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CONT_DIVISION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONT_DIVISION",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.COSTCENTER.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "COSTCENTER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COSTCENTER",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.COST_CENTER.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "COST_CENTER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COST_CENTER",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CREATE_DATE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CREATE_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATE_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.CUSTOMNOTE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "CUSTOMNOTE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CUSTOMNOTE",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.C_IS_IT_PARTNER.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "C_IS_IT_PARTNER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "C_IS_IT_PARTNER",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.C_IS_PERSON.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "C_IS_PERSON",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "C_IS_PERSON",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.C_IS_SAP_KEYUSER.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "C_IS_SAP_KEYUSER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "C_IS_SAP_KEYUSER",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.C_IS_VIP.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "C_IS_VIP",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "C_IS_VIP",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.C_ORGUNITNAME_VALIDITY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "C_ORGUNITNAME_VALIDITY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "C_ORGUNITNAME_VALIDITY",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "CMS_ACCOUNT: End of validity period",
+      "sequenceNumber": 31,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "CMS_ACCOUNT: Start of validity period",
+      "sequenceNumber": 32,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.DELETED.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "DELETED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETED",
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.DELETED_DATE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "DELETED_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETED_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.DISPLAY_NAME.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "DISPLAY_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISPLAY_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.DOMAIN.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "DOMAIN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DOMAIN",
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EMAIL.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EMAIL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EMAIL",
+      "isAggregate": false,
+      "sequenceNumber": 37
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EMAIL2.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EMAIL2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EMAIL2",
+      "isAggregate": false,
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EMAIL3.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EMAIL3",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EMAIL3",
+      "isAggregate": false,
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EMAIL4.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EMAIL4",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EMAIL4",
+      "isAggregate": false,
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EMPLOYEE_TYPE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EMPLOYEE_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EMPLOYEE_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EXALLADRESSES.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EXALLADRESSES",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EXALLADRESSES",
+      "isAggregate": false,
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EXFAXNUMMER.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EXFAXNUMMER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EXFAXNUMMER",
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.EXFUNKTION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "EXFUNKTION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "EXFUNKTION",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.FAX_NUM.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "FAX_NUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FAX_NUM",
+      "isAggregate": false,
+      "sequenceNumber": 45
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.FIRST_NAME.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "FIRST_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FIRST_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.FOREIGNUSERDOMAIN.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "FOREIGNUSERDOMAIN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FOREIGNUSERDOMAIN",
+      "isAggregate": false,
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.FOREIGNUSERID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "FOREIGNUSERID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FOREIGNUSERID",
+      "isAggregate": false,
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.GID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "GID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GID",
+      "isAggregate": false,
+      "sequenceNumber": 49
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.HIDEFROMAB.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "HIDEFROMAB",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HIDEFROMAB",
+      "isAggregate": false,
+      "sequenceNumber": 50
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.HOME_DRIVE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "HOME_DRIVE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HOME_DRIVE",
+      "isAggregate": false,
+      "sequenceNumber": 51
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.HOME_SHARE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "HOME_SHARE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HOME_SHARE",
+      "isAggregate": false,
+      "sequenceNumber": 52
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ISMAILBOXENABLED.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ISMAILBOXENABLED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISMAILBOXENABLED",
+      "isAggregate": false,
+      "sequenceNumber": 53
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ISMSXFAXNUMBERREQUIRED.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ISMSXFAXNUMBERREQUIRED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISMSXFAXNUMBERREQUIRED",
+      "isAggregate": false,
+      "sequenceNumber": 54
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.LAST_NAME.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "LAST_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LAST_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 55
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.LOGINSCRIPT.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "LOGINSCRIPT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LOGINSCRIPT",
+      "isAggregate": false,
+      "sequenceNumber": 56
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.MAILSYSTEM.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "MAILSYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MAILSYSTEM",
+      "isAggregate": false,
+      "sequenceNumber": 57
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.MOBILE_PHONE_NUM.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "MOBILE_PHONE_NUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOBILE_PHONE_NUM",
+      "isAggregate": false,
+      "sequenceNumber": 58
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.MODIFIED_DATE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "MODIFIED_DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MODIFIED_DATE",
+      "isAggregate": false,
+      "sequenceNumber": 59
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.NTUSER.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "NTUSER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NTUSER",
+      "isAggregate": false,
+      "sequenceNumber": 60
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.OFFICE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "OFFICE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OFFICE",
+      "isAggregate": false,
+      "sequenceNumber": 72
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.OFFICE_LOCATION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "OFFICE_LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OFFICE_LOCATION",
+      "isAggregate": false,
+      "sequenceNumber": 73
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ORGUNITNAME.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ORGUNITNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGUNITNAME",
+      "isAggregate": false,
+      "sequenceNumber": 75
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.ORG_TYPE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "ORG_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORG_TYPE",
+      "isAggregate": false,
+      "sequenceNumber": 74
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.OWNERPID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "OWNERPID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "OWNERPID",
+      "isAggregate": false,
+      "sequenceNumber": 76
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_COMPANY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_COMPANY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_COMPANY",
+      "isAggregate": false,
+      "sequenceNumber": 61
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_COUNTRY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_COUNTRY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_COUNTRY",
+      "isAggregate": false,
+      "sequenceNumber": 62
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_COUNTRY_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_COUNTRY_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_COUNTRY_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 63
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_LOCATION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_LOCATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_LOCATION",
+      "isAggregate": false,
+      "sequenceNumber": 65
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_LOCATION_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_LOCATION_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_LOCATION_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 66
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_LOCATION_ID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_LOCATION_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_LOCATION_ID",
+      "isAggregate": false,
+      "sequenceNumber": 67
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_LOC_DELETED.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_LOC_DELETED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_LOC_DELETED",
+      "isAggregate": false,
+      "sequenceNumber": 64
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_POSTAL_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_POSTAL_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_POSTAL_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 68
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_REGION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_REGION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_REGION",
+      "isAggregate": false,
+      "sequenceNumber": 69
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_STATE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_STATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_STATE",
+      "isAggregate": false,
+      "sequenceNumber": 70
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.O_STREET.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "O_STREET",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "O_STREET",
+      "isAggregate": false,
+      "sequenceNumber": 71
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.PAGER_NUM.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "PAGER_NUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PAGER_NUM",
+      "isAggregate": false,
+      "sequenceNumber": 77
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.PERSON_STATUS.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "PERSON_STATUS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERSON_STATUS",
+      "isAggregate": false,
+      "sequenceNumber": 78
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.PERSON_STATUS_ID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "PERSON_STATUS_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PERSON_STATUS_ID",
+      "isAggregate": false,
+      "sequenceNumber": 79
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.PHONE_NUM.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "PHONE_NUM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PHONE_NUM",
+      "isAggregate": false,
+      "sequenceNumber": 80
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.PID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "PID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PID",
+      "isAggregate": false,
+      "sequenceNumber": 81
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.RESCATEGORY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "RESCATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RESCATEGORY",
+      "isAggregate": false,
+      "sequenceNumber": 83
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.RESOURCE_CATEGORY_DISPLAY_NAME.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "RESOURCE_CATEGORY_DISPLAY_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RESOURCE_CATEGORY_DISPLAY_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 84
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.R_P_DELETED.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "R_P_DELETED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "R_P_DELETED",
+      "isAggregate": false,
+      "sequenceNumber": 82
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.SALUTATION.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "SALUTATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SALUTATION",
+      "isAggregate": false,
+      "sequenceNumber": 85
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.SAPPNR.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "SAPPNR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SAPPNR",
+      "isAggregate": false,
+      "sequenceNumber": 86
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.SATZ_ID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "CMS_ACCOUNT: Surrogate key",
+      "sequenceNumber": 87,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.TITLE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "TITLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TITLE",
+      "isAggregate": false,
+      "sequenceNumber": 88
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.UNIT_CODE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "UNIT_CODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UNIT_CODE",
+      "isAggregate": false,
+      "sequenceNumber": 89
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.UPN.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "UPN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "UPN",
+      "isAggregate": false,
+      "sequenceNumber": 90
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.USER_CATEGORY.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "USER_CATEGORY",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_CATEGORY",
+      "isAggregate": false,
+      "sequenceNumber": 91
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.USER_CATEGORY_NAME.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "USER_CATEGORY_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_CATEGORY_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 92
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.USER_ID.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "USER_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_ID",
+      "isAggregate": false,
+      "sequenceNumber": 93
+    },
+    {
+      "hashkey": "FLT.CMS_ACCOUNT.USER_USAGE.1",
+      "hashkeyParent": "FLT.CMS_ACCOUNT",
+      "columnName": "USER_USAGE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USER_USAGE",
+      "isAggregate": false,
+      "sequenceNumber": 94
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,8 @@
+{
+  "hashkey": "TANTUM",
+  "schema_Name": "TANTUM",
+  "layer_Name": "Datamart layer",
+  "schemaTypeID": 5,
+  "description": "Interface views for Tantum",
+  "use_existing": 0
+}

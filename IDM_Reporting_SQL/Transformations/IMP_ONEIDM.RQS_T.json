@@ -1,0 +1,324 @@
+{
+  "hashkey": "IMP_ONEIDM.RQS_T",
+  "hashkeyParent": "IMP_ONEIDM",
+  "transTypeID": 1,
+  "schema_Name": "IMP_ONEIDM",
+  "transformation_Name": "RQS_T",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP_ONEIDM].[RQS_T] AS\r\nSELECT\r\n\t[Applicant] = [T1].[Applicant],\r\n\t[ApprovalComment] = [T1].[ApprovalComment],\r\n\t[ApprovalDecision] = [T1].[ApprovalDecision],\r\n\t[ApprovalReason] = [T1].[ApprovalReason],\r\n\t[Approver] = [T1].[Approver],\r\n\t[Beneficary] = [T1].[Beneficary],\r\n\t[BulkApproval] = [T1].[BulkApproval],\r\n\t[BulkID] = [T1].[BulkID],\r\n\t[CombinedrequestID] = [T1].[CombinedrequestID],\r\n\t[CustomizationVersion] = [T1].[CustomizationVersion],\r\n\t[DecisionDate] = [T1].[DecisionDate],\r\n\t[DecisionType] = [T1].[DecisionType],\r\n\t[is_oneidm] = [T1].[is_oneidm],\r\n\t[LastModified] = [T1].[LastModified],\r\n\t[ReasonForAplication] = [T1].[ReasonForAplication],\r\n\t[RequestEnd] = [T1].[RequestEnd],\r\n\t[RequestStart] = [T1].[RequestStart],\r\n\t[RequestState] = [T1].[RequestState],\r\n\t[RiskEvaluationID] = [T1].[RiskEvaluationID],\r\n\t[Rolename] = [T1].[Rolename],\r\n\t[RoleOfApprover] = [T1].[RoleOfApprover],\r\n\t[SinglerequestID] = [T1].[SinglerequestID],\r\n\t[System] = [T1].[System],\r\n\t[TargetSystemAccountID] = [T1].[TargetSystemAccountID],\r\n\t[Type] = [T1].[Type],\r\n\t[ValidFrom] = [T1].[ValidFrom],\r\n\t[ValidUntil] = [T1].[ValidUntil],\r\n\t[WORKFLOWACTORTYPE] = [T1].[WORKFLOWACTORTYPE],\r\n\t[WorkflowStepID] = [T1].[WorkflowStepID],\r\n\t[Workflowtype] = [T1].[Workflowtype]\r\nFROM\r\n\t[IMP_ONEIDM].[RQS] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP_ONEIDM.RQS_T",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "sequenceNumber": 1,
+      "table_hash": "IMP_ONEIDM.RQS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.Applicant.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "Applicant",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Applicant",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.ApprovalComment.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "ApprovalComment",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalComment",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.ApprovalDecision.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "ApprovalDecision",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalDecision",
+      "isAggregate": false,
+      "description": "CAST([T2].[ApprovalDecision] AS NVARCHAR (255))",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.ApprovalReason.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "ApprovalReason",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalReason",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.Approver.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "Approver",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Approver",
+      "isAggregate": false,
+      "description": "CAST([T2].[Approver] AS NVARCHAR (500))",
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 3
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.Beneficary.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "Beneficary",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Beneficary",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.BulkApproval.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "BulkApproval",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkApproval",
+      "isAggregate": false,
+      "description": "CAST([T2].[BulkApproval] AS INT)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.BulkID.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "BulkID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BulkID",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.CombinedrequestID.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "CombinedrequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CombinedrequestID",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.CustomizationVersion.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "CustomizationVersion",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CustomizationVersion",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.DecisionDate.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "DecisionDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DecisionDate",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.DecisionType.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "DecisionType",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DecisionType",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(16), NULL)",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.LastModified.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "LastModified",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastModified",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.ReasonForAplication.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "ReasonForAplication",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ReasonForAplication",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.RequestEnd.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "RequestEnd",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestEnd",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.RequestStart.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "RequestStart",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestStart",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.RequestState.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "RequestState",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RequestState",
+      "isAggregate": false,
+      "description": "CAST([T2].[RequestState] AS NVARCHAR (255))",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.RiskEvaluationID.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "RiskEvaluationID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RiskEvaluationID",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.RoleOfApprover.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "RoleOfApprover",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RoleOfApprover",
+      "isAggregate": false,
+      "description": "CAST([T2].[RoleOfApprover] AS NVARCHAR (255))",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.Rolename.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "Rolename",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Rolename",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.SinglerequestID.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "SinglerequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SinglerequestID",
+      "isAggregate": false,
+      "description": "CAST(NULLIF([T2].[SingleRequestID],'0') AS NVARCHAR (38))",
+      "sequenceNumber": 22,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.System.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "System",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "System",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.TargetSystemAccountID.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "TargetSystemAccountID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TargetSystemAccountID",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.Type.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "Type",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Type",
+      "isAggregate": false,
+      "description": "CAST([T2].[Type] AS NVARCHAR (255))",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.ValidFrom.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "ValidFrom",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidFrom",
+      "isAggregate": false,
+      "description": "CONVERT(date, NULL)",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.ValidUntil.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "ValidUntil",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ValidUntil",
+      "isAggregate": false,
+      "description": "CONVERT(date, NULL)",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.WORKFLOWACTORTYPE.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "WORKFLOWACTORTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWACTORTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.WorkflowStepID.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "WorkflowStepID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WorkflowStepID",
+      "isAggregate": false,
+      "description": "CAST([T2].[WorkflowStepID] AS NVARCHAR (38))",
+      "sequenceNumber": 30,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.Workflowtype.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "Workflowtype",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Workflowtype",
+      "isAggregate": false,
+      "description": "CAST([T2].[WorkflowType] AS NVARCHAR (255))",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "IMP_ONEIDM.RQS_T.is_oneidm.1",
+      "hashkeyParent": "IMP_ONEIDM.RQS_T",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 13
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

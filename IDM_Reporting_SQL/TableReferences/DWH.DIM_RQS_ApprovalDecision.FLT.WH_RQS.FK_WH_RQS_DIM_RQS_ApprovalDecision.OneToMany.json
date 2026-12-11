@@ -1,0 +1,20 @@
+{
+  "hashkey": "DWH.DIM_RQS_ApprovalDecision.FLT.WH_RQS.FK_WH_RQS_DIM_RQS_ApprovalDecision.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "DWH.DIM_RQS_ApprovalDecision",
+  "table2_hash": "FLT.WH_RQS",
+  "description": "FK_WH_RQS_DIM_RQS_ApprovalDecision",
+  "parentDescription": "FK_WH_RQS_DIM_RQS_ApprovalDecision",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "DWH.DIM_RQS_ApprovalDecision.FLT.WH_RQS.FK_WH_RQS_DIM_RQS_ApprovalDecision.approval_decision_original.ApprovalDecision",
+      "hashkeyParent": "DWH.DIM_RQS_ApprovalDecision.FLT.WH_RQS.FK_WH_RQS_DIM_RQS_ApprovalDecision.OneToMany",
+      "column_Name1": "approval_decision_original",
+      "column_Name2": "ApprovalDecision"
+    }
+  ]
+}

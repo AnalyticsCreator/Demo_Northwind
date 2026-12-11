@@ -1,0 +1,23 @@
+{
+  "hashkey": "REPORTS.C_ISP User Master Data by Organization ID",
+  "hashkeyParent": "REPORTS",
+  "transTypeID": 3,
+  "schema_Name": "REPORTS",
+  "transformation_Name": "C_ISP User Master Data by Organization ID",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [REPORTS].[C_ISP User Master Data by Organization ID] AS\r\nSELECT\r\n\tT1.[Account expires],\r\n\tT1.[Company],\r\n\tT1.[Cost Center],\r\n\tT1.[Country/Region],\r\n\tT1.[Country/Region Org],\r\n\tT1.[Domain],\r\n\tT1.[First Name],\r\n\tT1.[Full Name],\r\n\tT1.[HR Global ID],\r\n\tT1.[Identity Type],\r\n\tT1.[Last Name],\r\n\tT1.[Last Organizational Change],\r\n\tT1.[Location (of Organization)],\r\n\tT1.[Location (of User)],\r\n\tT1.[Mail Address],\r\n\tT1.[Operational Unit],\r\n\tT1.[Org Path],\r\n\tT1.[Organization],\r\n\tT1.[Organization ID],\r\n\tT1.[Root],\r\n\tT1.[Telephone],\r\n\tT1.[Top],\r\n\tT1.[User ID]\r\nFROM\r\n\t[DWH].[C_ISP User Master Data by Organization ID_T] T1",
+  "table_hash": "REPORTS.C_ISP User Master Data by Organization ID",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.C_ISP User Master Data by Organization ID",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

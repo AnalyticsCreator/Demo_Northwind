@@ -1,0 +1,928 @@
+{
+  "hashkey": "IMP.WH_ROLE_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 7,
+  "schema_Name": "IMP",
+  "transformation_Name": "WH_ROLE_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [IMP].[WH_ROLE_V] AS\r\nSELECT\r\n\t[CREATED] = CONVERT(datetime, [CREATED]),\r\n\t[DELETEDSINCE] = CONVERT(datetime, [DELETEDSINCE]),\r\n\t[DESCRIPTION_LONG_EN] = CONVERT(nvarchar(4000), [DESCRIPTION_LONG_EN]),\r\n\t[DESCRIPTION_LONG_LOCAL] = CONVERT(nvarchar(4000), [DESCRIPTION_LONG_LOCAL]),\r\n\t[DESCRIPTION_SHORT_EN] = CONVERT(nvarchar(4000), [DESCRIPTION_SHORT_EN]),\r\n\t[DESCRIPTION_SHORT_LOCAL] = CONVERT(nvarchar(4000), [DESCRIPTION_SHORT_LOCAL]),\r\n\t[ID] = CONVERT(nvarchar(55), [ID]),\r\n\t[ISADA] = ISNULL(TRY_CONVERT(bit, [ISADA]), 0),\r\n\t[ISCAA] = ISNULL(TRY_CONVERT(bit, [ISCAA]), 0),\r\n\t[ISCCA] = ISNULL(TRY_CONVERT(bit, [ISCCA]), 0),\r\n\t[ISCUA] = ISNULL(TRY_CONVERT(bit, [ISCUA]), 0),\r\n\t[ISSEA] = ISNULL(TRY_CONVERT(bit, [ISSEA]), 0),\r\n\t[LASTMODIFIED] = CONVERT(datetime, [LASTMODIFIED]),\r\n\t[TARGET_SYSTEM_ID] = CONVERT(nvarchar(38), [TARGET_SYSTEM_ID]),\r\n\t[TECHNICALNAME] = CONVERT(nvarchar(765), [TECHNICALNAME]),\r\n\t[WORKFLOWTYPE] = CONVERT(varchar(50), [WORKFLOWTYPE]),\r\n\t[is_in_idm_catalog] = [is_in_idm_catalog],\r\n\t[BOA_ORGID] = CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CASE CHARINDEX('::org=', TECHNICALNAME) WHEN 0 THEN NULL ELSE TRY_CONVERT(int,  REPLACE(RIGHT(TECHNICALNAME, LEN(TECHNICALNAME) - CHARINDEX('::org=', TECHNICALNAME) - 5), 'M', '-')) END ELSE NULL END,\r\n\t[BOA_ROLE] = CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CONVERT(nvarchar(765), CASE CHARINDEX(':', TECHNICALNAME) WHEN 0 THEN NULL ELSE \r\nCASE WHEN LEFT(TECHNICALNAME, CHARINDEX(':', TECHNICALNAME) - 1) = 'USER_ADMIN' THEN 'USER_ADMINISTRATOR' ELSE LEFT(TECHNICALNAME, CHARINDEX(':', TECHNICALNAME) - 1) END END) ELSE NULL END,\r\n\t[BOA_TS] = CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CONVERT(nvarchar(765), CASE CHARINDEX('::ts', TECHNICALNAME) WHEN 0 THEN NULL ELSE\r\n\tCASE CHARINDEX('::org', TECHNICALNAME) \r\n\tWHEN 0 THEN RIGHT(TECHNICALNAME, LEN(TECHNICALNAME) - CHARINDEX('::ts', TECHNICALNAME) - 4) \r\n\tELSE SUBSTRING(TECHNICALNAME, CHARINDEX('::ts', TECHNICALNAME) + 5, CHARINDEX('::org', TECHNICALNAME) - CHARINDEX('::ts', TECHNICALNAME) - 5)\r\n\tEND\r\nEND) ELSE NULL END,\r\n\t[WORKFLOWCODE] = TRY_CONVERT(tinyint, [WORKFLOWTYPE]),\r\n\t[is_oneidm] = [is_oneidm],\r\n\t[GroupManagedBy] = NULL,\r\n\t[DISTINGUISHNAME] = [DISTINGUISHNAME],\r\n\t[KEYWORDS] = [KEYWORDS],\r\n\t[ISORDERABLE] = [ISORDERABLE],\r\n\t[ASC] = [ASC],\r\n\t[CSC] = [CSC],\r\n\t[ISC] = [ISC]\r\nFROM\r\n\t[IMP].[WH_ROLE_T]\r\nUNION ALL SELECT\r\n\t[CREATED],\r\n\t[DELETEDSINCE],\r\n\tNULL,\r\n\tNULL,\r\n\t'(unavailable IT-Role - missing IT-Role-Catalog)',\r\n\tNULL,\r\n\t[ID],\r\n\tISNULL(CAST(0 AS bit), 0),\r\n\tISNULL(CAST(0 AS bit), 0),\r\n\tISNULL(CAST(0 AS bit), 0),\r\n\tISNULL(CAST(0 AS bit), 0),\r\n\tISNULL(CAST(0 AS bit), 0),\r\n\t[LASTMODIFIED],\r\n\t[TARGET_SYSTEM_ID],\r\n\tCASE WHEN \r\n\tROLE_REALNAME LIKE 'CN%IDM2BCD%' AND\r\n\tROLE_NAME NOT LIKE 'CN%' \r\nTHEN ROLE_REALNAME ELSE [ROLE_NAME] END,\r\n\t'(unavailable IT-Role - missing IT-Role-Catalog)',\r\n\tCAST(0 AS bit),\r\n\tCASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM')THEN CASE CHARINDEX('::org=', ROLE_NAME) WHEN 0 THEN NULL ELSE TRY_CONVERT(int,  REPLACE(RIGHT(ROLE_NAME, LEN(ROLE_NAME) - CHARINDEX('::org=', ROLE_NAME) - 5), 'M', '-')) END ELSE NULL END,\r\n\tCASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CONVERT(nvarchar(765), CASE CHARINDEX(':', ROLE_NAME) WHEN 0 THEN NULL ELSE \r\nCASE WHEN LEFT(ROLE_NAME, CHARINDEX(':', ROLE_NAME) - 1) = 'USER_ADMIN' THEN 'USER_ADMINISTRATOR' ELSE LEFT(ROLE_NAME, CHARINDEX(':', ROLE_NAME) - 1) END END) ELSE NULL END,\r\n\tCASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CONVERT(nvarchar(765), CASE CHARINDEX('::ts', ROLE_NAME) WHEN 0 THEN NULL ELSE\r\n\tCASE CHARINDEX('::org', ROLE_NAME) \r\n\tWHEN 0 THEN RIGHT(ROLE_NAME, LEN(ROLE_NAME) - CHARINDEX('::ts', ROLE_NAME) - 4) \r\n\tELSE SUBSTRING(ROLE_NAME, CHARINDEX('::ts', ROLE_NAME) + 5, CHARINDEX('::org', ROLE_NAME) - CHARINDEX('::ts', ROLE_NAME) - 5)\r\n\tEND\r\nEND) ELSE NULL END,\r\n\tNULL,\r\n\t[is_oneidm],\r\n\t[GroupManagedBy],\r\n\t[ROLE_REALNAME],\r\n\tNULL,\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0\r\nFROM\r\n\t[IMP].[ROLES_NOT_IN_IDM_V1]\r\nUNION ALL SELECT\r\n\tCONVERT(datetime, [CREATED]),\r\n\tCONVERT(datetime, [DELETEDSINCE]),\r\n\tCONVERT(nvarchar(4000), [DESCRIPTION_LONG_EN]),\r\n\tCONVERT(nvarchar(4000), [DESCRIPTION_LONG_LOCAL]),\r\n\tCONVERT(nvarchar(4000), [DESCRIPTION_SHORT_EN]),\r\n\tCONVERT(nvarchar(4000), [DESCRIPTION_SHORT_LOCAL]),\r\n\t[ID],\r\n\tISNULL(TRY_CONVERT(bit, [ISADA]), 0),\r\n\tISNULL(TRY_CONVERT(bit, [ISCAA]), 0),\r\n\tISNULL(TRY_CONVERT(bit, [ISCCA]), 0),\r\n\tISNULL(TRY_CONVERT(bit, [ISCUA]), 0),\r\n\tISNULL(TRY_CONVERT(bit, [ISSEA]), 0),\r\n\tCONVERT(datetime, [LASTMODIFIED]),\r\n\t[TARGET_SYSTEM_ID],\r\n\tCONVERT(nvarchar(765), CASE WHEN \r\nDISTINGUISHNAME LIKE 'CN%IDM2BCD%' AND\r\n[TECHNICALNAME] NOT LIKE 'CN%' \r\nTHEN DISTINGUISHNAME ELSE [TECHNICALNAME] END),\r\n\t[WORKFLOWTYPE],\r\n\tCAST(0 AS bit),\r\n\tCASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CASE CHARINDEX('::org=', TECHNICALNAME) WHEN 0 THEN NULL ELSE TRY_CONVERT(int,  REPLACE(RIGHT(TECHNICALNAME, LEN(TECHNICALNAME) - CHARINDEX('::org=', TECHNICALNAME) - 5), 'M', '-')) END ELSE NULL END,\r\n\tCASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CONVERT(nvarchar(765), CASE CHARINDEX(':', TECHNICALNAME) WHEN 0 THEN NULL ELSE \r\nCASE WHEN LEFT(TECHNICALNAME, CHARINDEX(':', TECHNICALNAME) - 1) = 'USER_ADMIN' THEN 'USER_ADMINISTRATOR' ELSE LEFT(TECHNICALNAME, CHARINDEX(':', TECHNICALNAME) - 1) END END) ELSE NULL END,\r\n\tCASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN CONVERT(nvarchar(765), CASE CHARINDEX('::ts', TECHNICALNAME) WHEN 0 THEN NULL ELSE\r\n\tCASE CHARINDEX('::org', TECHNICALNAME) \r\n\tWHEN 0 THEN RIGHT(TECHNICALNAME, LEN(TECHNICALNAME) - CHARINDEX('::ts', TECHNICALNAME) - 4) \r\n\tELSE SUBSTRING(TECHNICALNAME, CHARINDEX('::ts', TECHNICALNAME) + 5, CHARINDEX('::org', TECHNICALNAME) - CHARINDEX('::ts', TECHNICALNAME) - 5)\r\n\tEND\r\nEND) ELSE NULL END,\r\n\tTRY_CONVERT(tinyint, [WORKFLOWTYPE]),\r\n\t[is_oneidm],\r\n\t[GroupManagedBy],\r\n\t[DISTINGUISHNAME],\r\n\t[KEYWORDS],\r\n\t0,\r\n\t0,\r\n\t0,\r\n\t0\r\nFROM\r\n\t[IMP].[ROLES_NOT_IN_IDM_V2]",
+  "table_hash": "IMP.WH_ROLE_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.WH_ROLE_V.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.WH_ROLE_T",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "sequenceNumber": 2,
+      "table_hash": "IMP.ROLES_NOT_IN_IDM_V1",
+      "tableAlias": "T3",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "sequenceNumber": 3,
+      "table_hash": "IMP.ROLES_NOT_IN_IDM_V2",
+      "tableAlias": "T3",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.WH_ROLE_V.ASC.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASC",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ASC.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ASC.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ASC",
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 48
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_ORGID.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_ORGID",
+      "transTable_SequenceNumber": 1,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_ORGID(TECHNICALNAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_ORGID(TECHNICALNAME) ELSE NULL END",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_ORGID.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_ORGID",
+      "transTable_SequenceNumber": 2,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM')THEN @BOA_ORGID(ROLE_NAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_ORGID(ROLE_NAME) ELSE NULL END",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_ORGID.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_ORGID",
+      "transTable_SequenceNumber": 3,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_ORGID(TECHNICALNAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_ORGID(TECHNICALNAME) ELSE NULL END",
+      "sequenceNumber": 38
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_ROLE.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_ROLE",
+      "transTable_SequenceNumber": 1,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_ROLE(TECHNICALNAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_ROLE(TECHNICALNAME) ELSE NULL END",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_ROLE.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_ROLE",
+      "transTable_SequenceNumber": 2,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_ROLE(ROLE_NAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_ROLE(ROLE_NAME) ELSE NULL END",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_ROLE.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_ROLE",
+      "transTable_SequenceNumber": 3,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_ROLE(TECHNICALNAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_ROLE(TECHNICALNAME) ELSE NULL END",
+      "sequenceNumber": 39
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_TS.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_TS",
+      "transTable_SequenceNumber": 1,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_TS(TECHNICALNAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_TS(TECHNICALNAME) ELSE NULL END",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_TS.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_TS",
+      "transTable_SequenceNumber": 2,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_TS(ROLE_NAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_TS(ROLE_NAME) ELSE NULL END",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.BOA_TS.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "BOA_TS",
+      "transTable_SequenceNumber": 3,
+      "statement": "CASE WHEN TARGET_SYSTEM_ID IN (SELECT ID FROM IMP_ONEIDM.WH_TARGET_SYSTEM WHERE TECHNICALNAME = 'OneIDM') THEN @BOA_TS(TECHNICALNAME) ELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE TARGET_SYSTEM_ID WHEN 201 THEN @BOA_TS(TECHNICALNAME) ELSE NULL END",
+      "sequenceNumber": 40
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.CREATED.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.CREATED.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.CREATED.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "CREATED",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T3].[CREATED])",
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.CSC.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CSC",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 49
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.CSC.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 49
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.CSC.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "CSC",
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 49
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DELETEDSINCE.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DELETEDSINCE.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "DELETEDSINCE",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DELETEDSINCE.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DELETEDSINCE",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T3].[DELETEDSINCE])",
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_LONG_EN.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_EN",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_LONG_EN.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_LONG_EN.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_EN",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DESCRIPTION_LONG_EN",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T3].[DESCRIPTION_LONG_EN])",
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_LONG_LOCAL.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_LONG_LOCAL",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_LONG_LOCAL.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_LONG_LOCAL.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_LONG_LOCAL",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DESCRIPTION_LONG_LOCAL",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T3].[DESCRIPTION_LONG_LOCAL])",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_SHORT_EN.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 2,
+      "statement": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "isAggregate": false,
+      "description": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_SHORT_EN.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T3].[DESCRIPTION_SHORT_EN])",
+      "sequenceNumber": 23
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_SHORT_LOCAL.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DESCRIPTION_SHORT_LOCAL.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(4000), [T3].[DESCRIPTION_SHORT_LOCAL])",
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DISTINGUISHNAME.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DISTINGUISHNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISTINGUISHNAME",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DISTINGUISHNAME.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DISTINGUISHNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ROLE_REALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.DISTINGUISHNAME.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "DISTINGUISHNAME",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "DISTINGUISHNAME",
+      "isAggregate": false,
+      "sequenceNumber": 44
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.GroupManagedBy.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "GroupManagedBy",
+      "transTable_SequenceNumber": 1,
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.GroupManagedBy.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "GroupManagedBy",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "GroupManagedBy",
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.GroupManagedBy.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "GroupManagedBy",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "GroupManagedBy",
+      "isAggregate": false,
+      "sequenceNumber": 43
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ID.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "CONVERT(nvarchar(55), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 25,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ID.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ID.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISADA.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISADA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISADA.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 2,
+      "statement": "ISNULL(CAST(0 AS bit), 0)",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISADA.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ISADA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(bit, [T3].[ISADA])",
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISC.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISC",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 50
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISC.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 50
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISC.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ISC",
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 50
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCAA.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCAA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCAA.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 2,
+      "statement": "ISNULL(CAST(0 AS bit), 0)",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCAA.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ISCAA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(bit, [T3].[ISCAA])",
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCCA.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCCA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCCA.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 2,
+      "statement": "ISNULL(CAST(0 AS bit), 0)",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCCA.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ISCCA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(bit, [T3].[ISCCA])",
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCUA.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISCUA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCUA.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 2,
+      "statement": "ISNULL(CAST(0 AS bit), 0)",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISCUA.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ISCUA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(bit, [T3].[ISCUA])",
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISORDERABLE.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISORDERABLE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISORDERABLE",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISORDERABLE.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISORDERABLE",
+      "transTable_SequenceNumber": 2,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISORDERABLE.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISORDERABLE",
+      "transTable_SequenceNumber": 3,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 47
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISSEA.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISSEA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISSEA.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 2,
+      "statement": "ISNULL(CAST(0 AS bit), 0)",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.ISSEA.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "ISSEA",
+      "statement": "ISNULL(TRY_CONVERT(bit, @this), 0)",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(bit, [T3].[ISSEA])",
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.KEYWORDS.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "KEYWORDS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KEYWORDS",
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.KEYWORDS.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "KEYWORDS",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.KEYWORDS.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "KEYWORDS",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "KEYWORDS",
+      "isAggregate": false,
+      "sequenceNumber": 46
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.LASTMODIFIED.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.LASTMODIFIED.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.LASTMODIFIED.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "LASTMODIFIED",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T3].[LASTMODIFIED])",
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.TARGET_SYSTEM_ID.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "statement": "CONVERT(nvarchar(38), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.TARGET_SYSTEM_ID.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.TARGET_SYSTEM_ID.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "TARGET_SYSTEM_ID",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "TARGET_SYSTEM_ID",
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.TECHNICALNAME.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "statement": "CONVERT(nvarchar(765), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.TECHNICALNAME.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ROLE_NAME",
+      "statement": "CASE WHEN \r\n\tROLE_REALNAME LIKE 'CN%IDM2BCD%' AND\r\n\tROLE_NAME NOT LIKE 'CN%' \r\nTHEN ROLE_REALNAME ELSE @this END",
+      "isAggregate": false,
+      "description": "CASE WHEN \r\n\tROLE_REALNAME LIKE 'CN%IDM2BCD%' AND\r\n\tROLE_NAME NOT LIKE 'CN%' \r\nTHEN ROLE_REALNAME ELSE [T3].[ROLE_NAME] END",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.TECHNICALNAME.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "TECHNICALNAME",
+      "statement": "CONVERT(nvarchar(765), CASE WHEN \r\nDISTINGUISHNAME LIKE 'CN%IDM2BCD%' AND\r\n@this NOT LIKE 'CN%' \r\nTHEN DISTINGUISHNAME ELSE @this END)",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(765), [T3].[TECHNICALNAME])",
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.WORKFLOWCODE.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "WORKFLOWCODE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "statement": "TRY_CONVERT(tinyint, @this)",
+      "isAggregate": false,
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.WORKFLOWCODE.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "WORKFLOWCODE",
+      "transTable_SequenceNumber": 2,
+      "statement": "",
+      "isAggregate": false,
+      "description": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.WORKFLOWCODE.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "WORKFLOWCODE",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "statement": "TRY_CONVERT(tinyint, @this)",
+      "isAggregate": false,
+      "description": "TRY_CONVERT(tinyint, [T3].[WORKFLOWTYPE])",
+      "sequenceNumber": 41
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.WORKFLOWTYPE.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "statement": "CONVERT(varchar(50), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.WORKFLOWTYPE.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 2,
+      "statement": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "isAggregate": false,
+      "description": "'(unavailable IT-Role - missing IT-Role-Catalog)'",
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.WORKFLOWTYPE.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "WORKFLOWTYPE",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "WORKFLOWTYPE",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.is_in_idm_catalog.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_in_idm_catalog",
+      "statement": "",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.is_in_idm_catalog.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 2,
+      "statement": "CAST(0 AS bit)",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.is_in_idm_catalog.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "is_in_idm_catalog",
+      "transTable_SequenceNumber": 3,
+      "statement": "CAST(0 AS bit)",
+      "isAggregate": false,
+      "description": "CASE WHEN CREATED IS NULL THEN 0 ELSE 1 END",
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.is_oneidm.1",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.is_oneidm.2",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "is_oneidm",
+      "isAggregate": false,
+      "sequenceNumber": 42
+    },
+    {
+      "hashkey": "IMP.WH_ROLE_V.is_oneidm.3",
+      "hashkeyParent": "IMP.WH_ROLE_V",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "is_oneidm",
+      "statement": "",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 42
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

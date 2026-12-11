@@ -1,0 +1,18 @@
+{
+  "hashkey": "IMP_CARDIO",
+  "packageName": "IMP_CARDIO",
+  "packageTypeID": 1,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": [
+    {
+      "hashkey": "IMP_CARDIO.UPD_DATE",
+      "hashkeyParent": "IMP_CARDIO",
+      "package_hash": "IMP_CARDIO",
+      "varName": "UPD_DATE",
+      "varType": 1,
+      "expression": "\"1900-01-01\""
+    }
+  ]
+}

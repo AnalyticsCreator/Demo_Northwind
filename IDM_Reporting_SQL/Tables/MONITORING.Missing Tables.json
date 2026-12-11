@@ -1,0 +1,50 @@
+{
+  "hashkey": "MONITORING.Missing Tables",
+  "hashkeyParent": "MONITORING",
+  "tableTypeID": 9,
+  "schema_Name": "MONITORING",
+  "table_Name": "Missing Tables",
+  "friendlyName": "Monitoring Missing Tables",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "perspective": "Monitoring",
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "MONITORING.Missing Tables.LoadDate",
+      "hashkeyParent": "MONITORING.Missing Tables",
+      "column_Name": "LoadDate",
+      "typeID": 106,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "MONITORING.Missing Tables.TableName",
+      "hashkeyParent": "MONITORING.Missing Tables",
+      "column_Name": "TableName",
+      "typeID": 134,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

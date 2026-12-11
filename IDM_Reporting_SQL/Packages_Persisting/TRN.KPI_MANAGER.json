@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.KPI_MANAGER",
+  "hashkeyParent": "PERS_KPI_MANAGER",
+  "package_hash": "PERS_KPI_MANAGER",
+  "transformation_hash": "TRN.KPI_MANAGER",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

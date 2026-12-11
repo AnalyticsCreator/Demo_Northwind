@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.ANALYTICS_GetMovers",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "ANALYTICS_GetMovers",
+  "noBreakOnError": true,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

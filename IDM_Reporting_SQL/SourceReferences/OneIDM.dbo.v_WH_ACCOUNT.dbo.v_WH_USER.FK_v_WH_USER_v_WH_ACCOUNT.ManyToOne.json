@@ -1,0 +1,20 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_ACCOUNT.dbo.v_WH_USER.FK_v_WH_USER_v_WH_ACCOUNT.ManyToOne",
+  "hashkeyParent": "OneIDM",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 3,
+  "source_Schema1": "dbo",
+  "source_Name1": "v_WH_ACCOUNT",
+  "source_Schema2": "dbo",
+  "source_Name2": "v_WH_USER",
+  "description": "FK_v_WH_USER_v_WH_ACCOUNT",
+  "inheritance": 0,
+  "iSourceReferenceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_ACCOUNT.dbo.v_WH_USER.FK_v_WH_USER_v_WH_ACCOUNT.ACCOUNT_ID.ACCOUNTID",
+      "column_Name1": "ACCOUNT_ID",
+      "column_Name2": "ACCOUNTID"
+    }
+  ],
+  "use_existing": 0
+}

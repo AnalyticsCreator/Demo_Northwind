@@ -1,0 +1,904 @@
+{
+  "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+  "hashkeyParent": "CMS",
+  "sourceTypeID": 2,
+  "source_Schema": "CMSWHS",
+  "source_Name": "V_SPL_MD_ACC_X",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ACCOUNTDISABLE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ACCOUNTDISABLE",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ACCOUNT_EXPIRES",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ACCOUNT_EXPIRES",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ACCOUNT_ID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ACCOUNT_ID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.AUTO_UPDATE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "AUTO_UPDATE",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 89,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_COMPANY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_COMPANY",
+      "typeID": 225,
+      "character_Maximum_Length": 210,
+      "is_Nullable": true,
+      "orderNr": 67,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_COUNTRY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_COUNTRY",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 71,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_COUNTRY_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_COUNTRY_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 64,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_LOCATION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_LOCATION",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 66,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_LOCATION_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_LOCATION_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 63,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_LOCATION_ID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_LOCATION_ID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 88,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_LOC_DELETED",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_LOC_DELETED",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 72,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_POSTAL_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_POSTAL_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 68,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_REGION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_REGION",
+      "typeID": 225,
+      "character_Maximum_Length": 120,
+      "is_Nullable": true,
+      "orderNr": 65,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_STATE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_STATE",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 70,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.A_STREET",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "A_STREET",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 69,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.BUSINESS_PHONE_NUM",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "BUSINESS_PHONE_NUM",
+      "typeID": 225,
+      "character_Maximum_Length": 120,
+      "is_Nullable": true,
+      "orderNr": 34,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CC_AREA",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CC_AREA",
+      "typeID": 225,
+      "character_Maximum_Length": 9,
+      "is_Nullable": true,
+      "orderNr": 46,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CC_LEGAL_UNIT",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CC_LEGAL_UNIT",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 50,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CC_TEXT",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CC_TEXT",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 48,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CC_VALID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CC_VALID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 49,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CONT_DIVISION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CONT_DIVISION",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 51,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.COSTCENTER",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "COSTCENTER",
+      "typeID": 225,
+      "character_Maximum_Length": 90,
+      "is_Nullable": true,
+      "orderNr": 52,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.COST_CENTER",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "COST_CENTER",
+      "typeID": 225,
+      "character_Maximum_Length": 27,
+      "is_Nullable": true,
+      "orderNr": 47,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CREATE_DATE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CREATE_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.CUSTOMNOTE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "CUSTOMNOTE",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 77,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.C_IS_IT_PARTNER",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "C_IS_IT_PARTNER",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 39,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.C_IS_PERSON",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "C_IS_PERSON",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 37,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.C_IS_SAP_KEYUSER",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "C_IS_SAP_KEYUSER",
+      "typeID": 202,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 38,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.C_IS_VIP",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "C_IS_VIP",
+      "typeID": 225,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 40,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.C_ORGUNITNAME_VALIDITY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "C_ORGUNITNAME_VALIDITY",
+      "typeID": 225,
+      "character_Maximum_Length": 7,
+      "is_Nullable": true,
+      "orderNr": 45,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.DELETED",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "DELETED",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.DELETED_DATE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "DELETED_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.DISPLAY_NAME",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "DISPLAY_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.DOMAIN",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "DOMAIN",
+      "typeID": 225,
+      "character_Maximum_Length": 120,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EMAIL",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EMAIL",
+      "typeID": 225,
+      "character_Maximum_Length": 300,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EMAIL2",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EMAIL2",
+      "typeID": 225,
+      "character_Maximum_Length": 300,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EMAIL3",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EMAIL3",
+      "typeID": 225,
+      "character_Maximum_Length": 300,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EMAIL4",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EMAIL4",
+      "typeID": 225,
+      "character_Maximum_Length": 300,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EMPLOYEE_TYPE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EMPLOYEE_TYPE",
+      "typeID": 225,
+      "character_Maximum_Length": 200,
+      "is_Nullable": true,
+      "orderNr": 91,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EXALLADRESSES",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EXALLADRESSES",
+      "typeID": 225,
+      "character_Maximum_Length": 4000,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EXFAXNUMMER",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EXFAXNUMMER",
+      "typeID": 225,
+      "character_Maximum_Length": 300,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.EXFUNKTION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "EXFUNKTION",
+      "typeID": 225,
+      "character_Maximum_Length": 120,
+      "is_Nullable": true,
+      "orderNr": 32,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.FAX_NUM",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "FAX_NUM",
+      "typeID": 225,
+      "character_Maximum_Length": 90,
+      "is_Nullable": true,
+      "orderNr": 86,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.FIRST_NAME",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "FIRST_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.FOREIGNUSERDOMAIN",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "FOREIGNUSERDOMAIN",
+      "typeID": 225,
+      "character_Maximum_Length": 96,
+      "is_Nullable": true,
+      "orderNr": 78,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.FOREIGNUSERID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "FOREIGNUSERID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 79,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.GID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "GID",
+      "typeID": 225,
+      "character_Maximum_Length": 24,
+      "is_Nullable": true,
+      "orderNr": 83,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.HIDEFROMAB",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "HIDEFROMAB",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 90,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.HOME_DRIVE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "HOME_DRIVE",
+      "typeID": 225,
+      "character_Maximum_Length": 6,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.HOME_SHARE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "HOME_SHARE",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ISMAILBOXENABLED",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ISMAILBOXENABLED",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ISMSXFAXNUMBERREQUIRED",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ISMSXFAXNUMBERREQUIRED",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.LAST_NAME",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "LAST_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 210,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.LOGINSCRIPT",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "LOGINSCRIPT",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.MAILSYSTEM",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "MAILSYSTEM",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.MOBILE_PHONE_NUM",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "MOBILE_PHONE_NUM",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 35,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.MODIFIED_DATE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "MODIFIED_DATE",
+      "typeID": 204,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.NTUSER",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "NTUSER",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.OFFICE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "OFFICE",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.OFFICE_LOCATION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "OFFICE_LOCATION",
+      "typeID": 225,
+      "character_Maximum_Length": 90,
+      "is_Nullable": true,
+      "orderNr": 36,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ORGUNITNAME",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ORGUNITNAME",
+      "typeID": 225,
+      "character_Maximum_Length": 1500,
+      "is_Nullable": true,
+      "orderNr": 44,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.ORG_TYPE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "ORG_TYPE",
+      "typeID": 225,
+      "character_Maximum_Length": 3,
+      "is_Nullable": true,
+      "orderNr": 43,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.OWNERPID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "OWNERPID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 84,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_COMPANY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_COMPANY",
+      "typeID": 225,
+      "character_Maximum_Length": 210,
+      "is_Nullable": true,
+      "orderNr": 57,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_COUNTRY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_COUNTRY",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 61,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_COUNTRY_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_COUNTRY_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 765,
+      "is_Nullable": true,
+      "orderNr": 54,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_LOCATION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_LOCATION",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 56,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_LOCATION_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_LOCATION_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 53,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_LOCATION_ID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_LOCATION_ID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 87,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_LOC_DELETED",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_LOC_DELETED",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 62,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_POSTAL_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_POSTAL_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 58,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_REGION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_REGION",
+      "typeID": 225,
+      "character_Maximum_Length": 120,
+      "is_Nullable": true,
+      "orderNr": 55,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_STATE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_STATE",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 60,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.O_STREET",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "O_STREET",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 59,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.PAGER_NUM",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "PAGER_NUM",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 85,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.PERSON_STATUS",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "PERSON_STATUS",
+      "typeID": 225,
+      "character_Maximum_Length": 9,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.PERSON_STATUS_ID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "PERSON_STATUS_ID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 80,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.PHONE_NUM",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "PHONE_NUM",
+      "typeID": 225,
+      "character_Maximum_Length": 90,
+      "is_Nullable": true,
+      "orderNr": 33,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.PID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "PID",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.RESCATEGORY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "RESCATEGORY",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 75,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.RESOURCE_CATEGORY_DISPLAY_NAME",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "RESOURCE_CATEGORY_DISPLAY_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 76,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.R_P_DELETED",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "R_P_DELETED",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 42,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.SALUTATION",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "SALUTATION",
+      "typeID": 225,
+      "character_Maximum_Length": 6,
+      "is_Nullable": true,
+      "orderNr": 82,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.SAPPNR",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "SAPPNR",
+      "typeID": 225,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.TITLE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "TITLE",
+      "typeID": 225,
+      "character_Maximum_Length": 384,
+      "is_Nullable": true,
+      "orderNr": 81,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.UNIT_CODE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "UNIT_CODE",
+      "typeID": 225,
+      "character_Maximum_Length": 90,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.UPN",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "UPN",
+      "typeID": 225,
+      "character_Maximum_Length": 150,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.USER_CATEGORY",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "USER_CATEGORY",
+      "typeID": 207,
+      "is_Nullable": true,
+      "orderNr": 73,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.USER_CATEGORY_NAME",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "USER_CATEGORY_NAME",
+      "typeID": 225,
+      "character_Maximum_Length": 600,
+      "is_Nullable": true,
+      "orderNr": 74,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.USER_ID",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "USER_ID",
+      "typeID": 225,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "CMS.CMSWHS.V_SPL_MD_ACC_X.USER_USAGE",
+      "hashkeyParent": "CMS.CMSWHS.V_SPL_MD_ACC_X",
+      "column_Name": "USER_USAGE",
+      "typeID": 225,
+      "character_Maximum_Length": 9,
+      "is_Nullable": true,
+      "orderNr": 41,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

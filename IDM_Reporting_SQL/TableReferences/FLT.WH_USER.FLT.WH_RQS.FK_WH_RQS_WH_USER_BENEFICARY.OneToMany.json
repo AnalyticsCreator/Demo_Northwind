@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_USER.FLT.WH_RQS.FK_WH_RQS_WH_USER_BENEFICARY.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_USER",
+  "table2_hash": "FLT.WH_RQS",
+  "description": "FK_WH_RQS_WH_USER_BENEFICARY",
+  "parentDescription": "FK_WH_RQS_WH_USER_BENEFICARY",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_USER.FLT.WH_RQS.FK_WH_RQS_WH_USER_BENEFICARY.ACCOUNTID.Beneficary",
+      "hashkeyParent": "FLT.WH_USER.FLT.WH_RQS.FK_WH_RQS_WH_USER_BENEFICARY.OneToMany",
+      "column_Name1": "ACCOUNTID",
+      "column_Name2": "Beneficary"
+    }
+  ]
+}

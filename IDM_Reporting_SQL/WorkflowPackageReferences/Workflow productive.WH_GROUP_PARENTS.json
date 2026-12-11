@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.WH_GROUP_PARENTS",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "WH_GROUP_PARENTS",
+  "noBreakOnError": false,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

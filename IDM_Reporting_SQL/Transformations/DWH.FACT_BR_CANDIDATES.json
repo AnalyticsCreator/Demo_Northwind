@@ -1,0 +1,119 @@
+{
+  "hashkey": "DWH.FACT_BR_CANDIDATES",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "FACT_BR_CANDIDATES",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[FACT_BR_CANDIDATES] AS\r\nSELECT\r\n\t[COUNT_BR] = [T1].[COUNT_BR],\r\n\t[COUNT_RA] = [T1].[COUNT_RA],\r\n\t[COUNT_USER] = [T1].[COUNT_USER],\r\n\t[FK_BR] = [T1].[FK_BR],\r\n\t[FK_USER] = [T1].[FK_USER],\r\n\t[FK_BR_CATALOG] = [T1].[FK_BR_CATALOG],\r\n\t[FK_MOBR] = [T1].[FK_MOBR],\r\n\t[FK_ORGANISATION] = [T1].[FK_ORGANISATION]\r\nFROM\r\n\t[TRN].[BR_USER] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "DWH.FACT_BR_CANDIDATES",
+  "isCreated": true,
+  "isFact": true,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.BR_USER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.COUNT_BR.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "COUNT_BR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNT_BR",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.COUNT_RA.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "COUNT_RA",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNT_RA",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.COUNT_USER.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "COUNT_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "COUNT_USER",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.FK_BR.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "FK_BR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.FK_BR_CATALOG.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "FK_BR_CATALOG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_BR_CATALOG",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.FK_MOBR.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "FK_MOBR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_MOBR",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.FK_ORGANISATION.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "FK_ORGANISATION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_ORGANISATION",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.FK_USER.1",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "columnName": "FK_USER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_USER",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.FACT_BR_CANDIDATES.IDM.IDMWAREHOUSE.FACT_BR_CANDIDATES",
+      "hashkeyParent": "DWH.FACT_BR_CANDIDATES",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "FACT_BR_CANDIDATES",
+      "star_TransformationID_hash": "IDMWAREHOUSE.FACT_BR_CANDIDATES",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

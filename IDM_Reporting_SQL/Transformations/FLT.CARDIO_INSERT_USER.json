@@ -1,0 +1,117 @@
+{
+  "hashkey": "FLT.CARDIO_INSERT_USER",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "CARDIO_INSERT_USER",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[CARDIO_INSERT_USER] AS\r\nSELECT\r\n\t[ACCOUNT_ID] = [T1].[ACCOUNT_ID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[DATE] = [T1].[DATE],\r\n\t[MGR] = [T1].[MGR],\r\n\t[MOR] = [T1].[MOR],\r\n\t[MOR_ORGID] = [T1].[MOR_ORGID],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[CARDIO_INSERT_USER] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.CARDIO_INSERT_USER",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "sequenceNumber": 1,
+      "table_hash": "STG.CARDIO_INSERT_USER",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.ACCOUNT_ID.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.DATE.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "DATE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DATE",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "CARDIO_INSERT_USER: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "CARDIO_INSERT_USER: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.MGR.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "MGR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MGR",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.MOR.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "MOR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOR",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.MOR_ORGID.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "MOR_ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "MOR_ORGID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.CARDIO_INSERT_USER.SATZ_ID.1",
+      "hashkeyParent": "FLT.CARDIO_INSERT_USER",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "CARDIO_INSERT_USER: Surrogate key",
+      "sequenceNumber": 8,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,128 @@
+{
+  "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+  "table_hash": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY",
+  "name": "Organization Hierarchy",
+  "use_existing": 0,
+  "iHierarchyColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.1",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 1,
+      "name": "level01",
+      "column_Name": "Level1",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.10",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 10,
+      "name": "level10",
+      "column_Name": "Level10",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.11",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 11,
+      "name": "level11",
+      "column_Name": "Level11",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.12",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 12,
+      "name": "level12",
+      "column_Name": "Level12",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.13",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 13,
+      "name": "level13",
+      "column_Name": "Level13",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.14",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 14,
+      "name": "level14",
+      "column_Name": "Level14",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.15",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 15,
+      "name": "level15",
+      "column_Name": "Level15",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.2",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 2,
+      "name": "level02",
+      "column_Name": "Level2",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.3",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 3,
+      "name": "level03",
+      "column_Name": "Level3",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.4",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 4,
+      "name": "level04",
+      "column_Name": "Level4",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.5",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 5,
+      "name": "level05",
+      "column_Name": "Level5",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.6",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 6,
+      "name": "level06",
+      "column_Name": "Level6",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.7",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 7,
+      "name": "level07",
+      "column_Name": "Level7",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.8",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 8,
+      "name": "level08",
+      "column_Name": "Level8",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy.9",
+      "hashkeyParent": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY.Organization Hierarchy",
+      "seqNr": 9,
+      "name": "level09",
+      "column_Name": "Level9",
+      "use_existing": 0
+    }
+  ]
+}

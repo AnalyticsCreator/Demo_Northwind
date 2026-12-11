@@ -1,0 +1,107 @@
+{
+  "hashkey": "STG.OLAP_COMMANDS",
+  "hashkeyParent": "HIST_OLAP_STATISTICS",
+  "table_hash": "STG.OLAP_COMMANDS",
+  "insertOnly": false,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": true,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_OLAP_COMMANDS] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_OLAP_COMMANDS', \r\n\t\t@TableName = '[STG].[OLAP_COMMANDS]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tIF EXISTS(SELECT TOP 1 1 FROM [IMP].[OLAP_COMMANDS_V] GROUP BY [SESSION_SPID] HAVING COUNT(*) > 1)\r\n\tBEGIN\r\n\t\tRAISERROR('Table [IMP].[OLAP_COMMANDS_V] contains duplicated data and cannot be historized', 16, 1)\r\n\t\tRETURN\r\n\tEND\r\n\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[OLAP_COMMANDS] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[OLAP_COMMANDS](\r\n\t\t\t[COMMAND_CPU_TIME_MS],\r\n\t\t\t[COMMAND_ELAPSED_TIME_MS],\r\n\t\t\t[COMMAND_END_TIME],\r\n\t\t\t[COMMAND_READ_KB],\r\n\t\t\t[COMMAND_READS],\r\n\t\t\t[COMMAND_START_TIME],\r\n\t\t\t[COMMAND_TEXT],\r\n\t\t\t[COMMAND_WRITE_KB],\r\n\t\t\t[COMMAND_WRITES],\r\n\t\t\t[REPORT_NAME],\r\n\t\t\t[SESSION_COMMAND_COUNT],\r\n\t\t\t[SESSION_SPID],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[COMMAND_CPU_TIME_MS],\r\n\t\t\tI.[COMMAND_ELAPSED_TIME_MS],\r\n\t\t\tI.[COMMAND_END_TIME],\r\n\t\t\tI.[COMMAND_READ_KB],\r\n\t\t\tI.[COMMAND_READS],\r\n\t\t\tI.[COMMAND_START_TIME],\r\n\t\t\tI.[COMMAND_TEXT],\r\n\t\t\tI.[COMMAND_WRITE_KB],\r\n\t\t\tI.[COMMAND_WRITES],\r\n\t\t\tI.[REPORT_NAME],\r\n\t\t\tI.[SESSION_COMMAND_COUNT],\r\n\t\t\tI.[SESSION_SPID], \r\n\t\t\t@StartDate, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t[IMP].[OLAP_COMMANDS_V] I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tCREATE TABLE #T \r\n\t(\r\n\t\t[COMMAND_CPU_TIME_MS] bigint,\r\n\t\t[COMMAND_ELAPSED_TIME_MS] bigint,\r\n\t\t[COMMAND_END_TIME] datetime,\r\n\t\t[COMMAND_READ_KB] bigint,\r\n\t\t[COMMAND_READS] bigint,\r\n\t\t[COMMAND_START_TIME] datetime,\r\n\t\t[COMMAND_TEXT] nvarchar(4000),\r\n\t\t[COMMAND_WRITE_KB] bigint,\r\n\t\t[COMMAND_WRITES] bigint,\r\n\t\t[REPORT_NAME] varchar(126),\r\n\t\t[SESSION_COMMAND_COUNT] int,\r\n\t\t[SESSION_SPID] int,\r\n\t\t[SATZ_ID] bigint, \r\n\t\t[DAT_VON_HIST] datetime,\r\n\t\tHIST_SCD_TYPE int,\r\n\t\t[DAT_BIS_HIST_PREV] datetime\r\n\t)\r\n\r\n\tCREATE CLUSTERED COLUMNSTORE INDEX CSI_T ON #T\r\n\r\n\tINSERT INTO #T([COMMAND_CPU_TIME_MS],\r\n\t\t[COMMAND_ELAPSED_TIME_MS],\r\n\t\t[COMMAND_END_TIME],\r\n\t\t[COMMAND_READ_KB],\r\n\t\t[COMMAND_READS],\r\n\t\t[COMMAND_START_TIME],\r\n\t\t[COMMAND_TEXT],\r\n\t\t[COMMAND_WRITE_KB],\r\n\t\t[COMMAND_WRITES],\r\n\t\t[REPORT_NAME],\r\n\t\t[SESSION_COMMAND_COUNT],\r\n\t\t[SESSION_SPID], \r\n\t\t[SATZ_ID], \r\n\t\t[DAT_VON_HIST], \r\n\t\tHIST_SCD_TYPE, \r\n\t\t[DAT_BIS_HIST_PREV])\r\n\tSELECT\r\n\t\tI.[COMMAND_CPU_TIME_MS],\r\n\t\tI.[COMMAND_ELAPSED_TIME_MS],\r\n\t\tI.[COMMAND_END_TIME],\r\n\t\tI.[COMMAND_READ_KB],\r\n\t\tI.[COMMAND_READS],\r\n\t\tI.[COMMAND_START_TIME],\r\n\t\tI.[COMMAND_TEXT],\r\n\t\tI.[COMMAND_WRITE_KB],\r\n\t\tI.[COMMAND_WRITES],\r\n\t\tI.[REPORT_NAME],\r\n\t\tI.[SESSION_COMMAND_COUNT],\r\n\t\tI.[SESSION_SPID], \r\n\t\tS.[SATZ_ID],\r\n\t\tS.[DAT_VON_HIST],\r\n\t\tCASE WHEN \r\n\t\t\t(S.[COMMAND_TEXT] <> I.[COMMAND_TEXT]) OR (S.[COMMAND_TEXT] IS NOT NULL AND I.[COMMAND_TEXT] IS NULL) OR (S.[COMMAND_TEXT] IS NULL AND I.[COMMAND_TEXT] IS NOT NULL) OR\r\n\t\t\t(S.[REPORT_NAME] <> I.[REPORT_NAME]) OR (S.[REPORT_NAME] IS NOT NULL AND I.[REPORT_NAME] IS NULL) OR (S.[REPORT_NAME] IS NULL AND I.[REPORT_NAME] IS NOT NULL) OR\r\n\t\t\t(S.[SESSION_SPID] <> I.[SESSION_SPID]) OR (S.[SESSION_SPID] IS NOT NULL AND I.[SESSION_SPID] IS NULL) OR (S.[SESSION_SPID] IS NULL AND I.[SESSION_SPID] IS NOT NULL) THEN 2 \r\n\t\tWHEN\r\n\t\t\t(S.[COMMAND_CPU_TIME_MS] <> I.[COMMAND_CPU_TIME_MS]) OR (S.[COMMAND_CPU_TIME_MS] IS NOT NULL AND I.[COMMAND_CPU_TIME_MS] IS NULL) OR (S.[COMMAND_CPU_TIME_MS] IS NULL AND I.[COMMAND_CPU_TIME_MS] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_ELAPSED_TIME_MS] <> I.[COMMAND_ELAPSED_TIME_MS]) OR (S.[COMMAND_ELAPSED_TIME_MS] IS NOT NULL AND I.[COMMAND_ELAPSED_TIME_MS] IS NULL) OR (S.[COMMAND_ELAPSED_TIME_MS] IS NULL AND I.[COMMAND_ELAPSED_TIME_MS] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_END_TIME] <> I.[COMMAND_END_TIME]) OR (S.[COMMAND_END_TIME] IS NOT NULL AND I.[COMMAND_END_TIME] IS NULL) OR (S.[COMMAND_END_TIME] IS NULL AND I.[COMMAND_END_TIME] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_READ_KB] <> I.[COMMAND_READ_KB]) OR (S.[COMMAND_READ_KB] IS NOT NULL AND I.[COMMAND_READ_KB] IS NULL) OR (S.[COMMAND_READ_KB] IS NULL AND I.[COMMAND_READ_KB] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_READS] <> I.[COMMAND_READS]) OR (S.[COMMAND_READS] IS NOT NULL AND I.[COMMAND_READS] IS NULL) OR (S.[COMMAND_READS] IS NULL AND I.[COMMAND_READS] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_START_TIME] <> I.[COMMAND_START_TIME]) OR (S.[COMMAND_START_TIME] IS NOT NULL AND I.[COMMAND_START_TIME] IS NULL) OR (S.[COMMAND_START_TIME] IS NULL AND I.[COMMAND_START_TIME] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_WRITE_KB] <> I.[COMMAND_WRITE_KB]) OR (S.[COMMAND_WRITE_KB] IS NOT NULL AND I.[COMMAND_WRITE_KB] IS NULL) OR (S.[COMMAND_WRITE_KB] IS NULL AND I.[COMMAND_WRITE_KB] IS NOT NULL) OR\r\n\t\t\t(S.[COMMAND_WRITES] <> I.[COMMAND_WRITES]) OR (S.[COMMAND_WRITES] IS NOT NULL AND I.[COMMAND_WRITES] IS NULL) OR (S.[COMMAND_WRITES] IS NULL AND I.[COMMAND_WRITES] IS NOT NULL) OR\r\n\t\t\t(S.[SESSION_COMMAND_COUNT] <> I.[SESSION_COMMAND_COUNT]) OR (S.[SESSION_COMMAND_COUNT] IS NOT NULL AND I.[SESSION_COMMAND_COUNT] IS NULL) OR (S.[SESSION_COMMAND_COUNT] IS NULL AND I.[SESSION_COMMAND_COUNT] IS NOT NULL) THEN 1\r\n\t\tELSE 0 END HIST_SCD_TYPE,\r\n\t\tNULL\r\n\tFROM\r\n\t(\r\n\t\tSELECT\r\n\t\t\t[COMMAND_CPU_TIME_MS],\r\n\t\t\t[COMMAND_ELAPSED_TIME_MS],\r\n\t\t\t[COMMAND_END_TIME],\r\n\t\t\t[COMMAND_READ_KB],\r\n\t\t\t[COMMAND_READS],\r\n\t\t\t[COMMAND_START_TIME],\r\n\t\t\t[COMMAND_TEXT],\r\n\t\t\t[COMMAND_WRITE_KB],\r\n\t\t\t[COMMAND_WRITES],\r\n\t\t\t[REPORT_NAME],\r\n\t\t\t[SESSION_COMMAND_COUNT],\r\n\t\t\t[SESSION_SPID]\r\n\t\tFROM\r\n\t\t\t[IMP].[OLAP_COMMANDS_V] I\r\n\t\tEXCEPT SELECT \r\n\t\t\t[COMMAND_CPU_TIME_MS],\r\n\t\t\t[COMMAND_ELAPSED_TIME_MS],\r\n\t\t\t[COMMAND_END_TIME],\r\n\t\t\t[COMMAND_READ_KB],\r\n\t\t\t[COMMAND_READS],\r\n\t\t\t[COMMAND_START_TIME],\r\n\t\t\t[COMMAND_TEXT],\r\n\t\t\t[COMMAND_WRITE_KB],\r\n\t\t\t[COMMAND_WRITES],\r\n\t\t\t[REPORT_NAME],\r\n\t\t\t[SESSION_COMMAND_COUNT],\r\n\t\t\t[SESSION_SPID]\r\n\t\tFROM\r\n\t\t\t[STG].[OLAP_COMMANDS] S (NOLOCK)\r\n\t\tWHERE \r\n\t\t\t[DAT_BIS_HIST] = '99991231'\r\n\t) I\r\n\tLEFT JOIN [STG].[OLAP_COMMANDS] S (NOLOCK) ON\r\n\t\tS.[DAT_BIS_HIST] = '99991231' AND\r\n\t\t((S.[SESSION_SPID] = I.[SESSION_SPID]) OR (S.[SESSION_SPID] IS NULL AND I.[SESSION_SPID] IS NULL))\r\n\r\n\tUPDATE H\r\n\tSET [DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN [STG].[OLAP_COMMANDS] H ON\r\n\t\t\tH.[SATZ_ID] = T.[SATZ_ID]\r\n\tWHERE\r\n\t\tT.[SATZ_ID] IS NOT NULL AND\r\n\t\tT.HIST_SCD_TYPE = 2 AND\r\n\t\tT.[DAT_VON_HIST] < @StartDate\r\n\r\n\tSET @Updated = @Updated + @@ROWCOUNT\r\n\r\n\tUPDATE H\r\n\tSET \r\n\t\t[COMMAND_CPU_TIME_MS] = T.[COMMAND_CPU_TIME_MS],\r\n\t\t[COMMAND_ELAPSED_TIME_MS] = T.[COMMAND_ELAPSED_TIME_MS],\r\n\t\t[COMMAND_END_TIME] = T.[COMMAND_END_TIME],\r\n\t\t[COMMAND_READ_KB] = T.[COMMAND_READ_KB],\r\n\t\t[COMMAND_READS] = T.[COMMAND_READS],\r\n\t\t[COMMAND_START_TIME] = T.[COMMAND_START_TIME],\r\n\t\t[COMMAND_WRITE_KB] = T.[COMMAND_WRITE_KB],\r\n\t\t[COMMAND_WRITES] = T.[COMMAND_WRITES],\r\n\t\t[SESSION_COMMAND_COUNT] = T.[SESSION_COMMAND_COUNT]\r\n\tFROM\r\n\t\t#T T\r\n\t\tINNER JOIN [STG].[OLAP_COMMANDS] H ON\r\n\t\t\tH.[SATZ_ID] = T.[SATZ_ID]\r\n\tWHERE\r\n\t\tT.[SATZ_ID] IS NOT NULL AND\r\n\t\tT.HIST_SCD_TYPE = 1 AND\r\n\t\tT.[DAT_VON_HIST] < @StartDate\r\n\r\n\tSET @Updated = @Updated + @@ROWCOUNT\r\n\r\n\tINSERT INTO [STG].[OLAP_COMMANDS]([COMMAND_CPU_TIME_MS],\r\n\t\t[COMMAND_ELAPSED_TIME_MS],\r\n\t\t[COMMAND_END_TIME],\r\n\t\t[COMMAND_READ_KB],\r\n\t\t[COMMAND_READS],\r\n\t\t[COMMAND_START_TIME],\r\n\t\t[COMMAND_TEXT],\r\n\t\t[COMMAND_WRITE_KB],\r\n\t\t[COMMAND_WRITES],\r\n\t\t[REPORT_NAME],\r\n\t\t[SESSION_COMMAND_COUNT],\r\n\t\t[SESSION_SPID], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[COMMAND_CPU_TIME_MS],\r\n\t\t[COMMAND_ELAPSED_TIME_MS],\r\n\t\t[COMMAND_END_TIME],\r\n\t\t[COMMAND_READ_KB],\r\n\t\t[COMMAND_READS],\r\n\t\t[COMMAND_START_TIME],\r\n\t\t[COMMAND_TEXT],\r\n\t\t[COMMAND_WRITE_KB],\r\n\t\t[COMMAND_WRITES],\r\n\t\t[REPORT_NAME],\r\n\t\t[SESSION_COMMAND_COUNT],\r\n\t\t[SESSION_SPID], @StartDate, '99991231'\r\n\tFROM \r\n\t\t#T T\r\n\tWHERE\r\n\t\t([SATZ_ID] IS NULL OR HIST_SCD_TYPE = 2)\r\n\r\n\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\tUPDATE S\r\n\tSET \r\n\t\t[DAT_BIS_HIST] = @CloseDate\r\n\tFROM\r\n\t\t[STG].[OLAP_COMMANDS] S\r\n\tWHERE\r\n\t\t[DAT_BIS_HIST] = '99991231' AND\r\n\t\t[DAT_VON_HIST] < @StartDate AND\r\n\t\tNOT EXISTS \r\n\t\t(\r\n\t\tSELECT 1 FROM\r\n\t\t\t[IMP].[OLAP_COMMANDS_V] I (NOLOCK)\r\n\t\tWHERE\r\n\t\t\t((S.[SESSION_SPID] = I.[SESSION_SPID]) OR (S.[SESSION_SPID] IS NULL AND I.[SESSION_SPID] IS NULL))\r\n\t\t)\r\n\r\n\tSET @Deleted = @Deleted + @@ROWCOUNT\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[OLAP_COMMANDS]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_OLAP_COMMANDS', \r\n\t\t@TableName = '[STG].[OLAP_COMMANDS]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "defaultBufferSize": 10485760,
+  "persistSource": false,
+  "exceptionIfEmptySource": 0,
+  "useHashJoin": 1,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_CPU_TIME_MS",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_CPU_TIME_MS",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_ELAPSED_TIME_MS",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_ELAPSED_TIME_MS",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_END_TIME",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_END_TIME",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_READS",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_READS",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_READ_KB",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_READ_KB",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_START_TIME",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_START_TIME",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_TEXT",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_TEXT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_WRITES",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_WRITES",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.COMMAND_WRITE_KB",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "COMMAND_WRITE_KB",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.REPORT_NAME",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "REPORT_NAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.SESSION_COMMAND_COUNT",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "SESSION_COMMAND_COUNT",
+      "scD_Type": 1,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.OLAP_COMMANDS.SESSION_SPID",
+      "hashkeyParent": "STG.OLAP_COMMANDS",
+      "table_column_name": "SESSION_SPID",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

@@ -1,0 +1,288 @@
+{
+  "hashkey": "DWH.Redundant_Assignments",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "Redundant_Assignments",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Redundant_Assignments] AS\r\nSELECT\r\n\t[APPLICATION] = [T3].[TECHNICALNAME],\r\n\t[ACCOUNT_ID] = [T4].[ACCOUNT_ID],\r\n\t[SHARE_NAME] = ISNULL(T5.TECHNICALNAME, T2.ROLE_NAME),\r\n\t[MOR] = [T7].[DEPARTMENT],\r\n\t[MOR_ORGID] = [T7].[ORGID],\r\n\t[MOR_DIVISION] = [T7].[GBKRZ],\r\n\t[SATZ_ID] = [T2].[SATZ_ID],\r\n\t[ORGANIZATION_PATH] = CASE T8.Level\r\nWHEN 1 THEN '| ' + T8.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |'\r\nWHEN 16 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |'\r\nWHEN 17 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |' + T8.Level17 + ' |'\r\nWHEN 18 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |' + T8.Level17 + ' |' + T8.Level18 + ' |'\r\nELSE NULL END,\r\n\t[AMR] = [T9].[account_id_amr]\r\nFROM\r\n\t[TRN].[RA_FILESHARE_CLEAN_T] [T1] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_ROLE_ASSIGNMENT] [T2] (NOLOCK) ON \r\n\t\tT2.SATZ_ID = T1.FK_ROLE_ASSIGNMENT\r\n\tINNER JOIN [FLT].[WH_TARGET_SYSTEM] [T3] (NOLOCK) ON \r\n\t\t[T3].[ID] = T2.[TARGET_SYSTEM_ID] AND \r\n\t\t[T3].[DAT_BIS_HIST] = '99991231'\r\n\tINNER JOIN [FLT].[WH_ACCOUNT] [T4] (NOLOCK) ON \r\n\t\t[T4].[ID] = T2.[ACCOUNT_ID] AND \r\n\t\t[T4].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [FLT].[WH_ROLE] [T5] (NOLOCK) ON \r\n\t\t[T5].[ID] = T2.[ROLE_ID] AND \r\n\t\t[T5].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [FLT].[WH_ROLE_MOR] [T6] (NOLOCK) ON \r\n\t\t[T6].[ID] = T5.[ID] AND \r\n\t\t[T6].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [FLT].[WH_ORGANIZATION] [T7] (NOLOCK) ON \r\n\t\t[T7].[ORGID] = T6.[MASTER_OF_ROLE_ORGID] AND \r\n\t\t[T7].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [FLT].[ORGANIZATION_HIERARCHY] [T8] (NOLOCK) ON \r\n\t\t[T8].[ID] = T7.[ID] AND \r\n\t\t[T8].[DAT_BIS_HIST] = '99991231'\r\n\tLEFT JOIN [DWH].[DIM_ORGANIZATION_BOA_PIVOT_T] [T9] (NOLOCK) ON \r\n\t\tT9.SATZ_ID = T7.SATZ_ID AND\r\nT9.DAT_BIS_HIST = '99991231'\r\nWHERE\r\n\tT1.FK_SNAPSHOT = 1 AND\r\n\t1 = 1",
+  "table_hash": "DWH.Redundant_Assignments",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.FK_SNAPSHOT = 1",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.Redundant_Assignments.1",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 1,
+      "table_hash": "TRN.RA_FILESHARE_CLEAN_T",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.2",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ROLE_ASSIGNMENT",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "reference_Statement": "T2.SATZ_ID = T1.FK_ROLE_ASSIGNMENT",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.3",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 3,
+      "table_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableAlias": "T3",
+      "joinHistTypeID": 2,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.4",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.WH_ACCOUNT",
+      "tableAlias": "T4",
+      "joinHistTypeID": 2,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.5",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 5,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T5",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.6",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 6,
+      "table_hash": "FLT.WH_ROLE_MOR",
+      "tableAlias": "T6",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.7",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 7,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T7",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.8",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 8,
+      "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T8",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.9",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "sequenceNumber": 9,
+      "table_hash": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T",
+      "tableAlias": "T9",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T9.SATZ_ID = T7.SATZ_ID AND\r\nT9.DAT_BIS_HIST = '99991231'",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.Redundant_Assignments.ACCOUNT_ID.4",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "ACCOUNT_ID",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ACCOUNT_ID",
+      "isAggregate": false,
+      "description": "@NormalizeAccountID([T1].[ACCOUNT_ID])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.AMR.9",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "AMR",
+      "transTable_SequenceNumber": 9,
+      "column_ColumnName": "account_id_amr",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.APPLICATION.3",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "APPLICATION",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "TECHNICALNAME",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.MOR.7",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "MOR",
+      "transTable_SequenceNumber": 7,
+      "column_ColumnName": "DEPARTMENT",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.MOR_DIVISION.7",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "MOR_DIVISION",
+      "transTable_SequenceNumber": 7,
+      "column_ColumnName": "GBKRZ",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.MOR_ORGID.7",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "MOR_ORGID",
+      "transTable_SequenceNumber": 7,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.ORGANIZATION_PATH",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "ORGANIZATION_PATH",
+      "statement": "CASE T8.Level\r\nWHEN 1 THEN '| ' + T8.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |'\r\nWHEN 16 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |'\r\nWHEN 17 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |' + T8.Level17 + ' |'\r\nWHEN 18 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |' + T8.Level17 + ' |' + T8.Level18 + ' |'\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE T8.Level\r\nWHEN 1 THEN '| ' + T8.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |'\r\nWHEN 16 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |'\r\nWHEN 17 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |' + T8.Level17 + ' |'\r\nWHEN 18 THEN '| ' + T8.Level1 + ' | ' + T8.Level2 + ' | ' + T8.Level3 + ' | ' + T8.Level4 + ' | ' + T8.Level5 + ' | ' + T8.Level6 + ' | ' + T8.Level7 + ' | ' + T8.Level8 + ' | ' + T8.Level9 + ' | ' + T8.Level10 + ' | ' + T8.Level11 + ' | ' + T8.Level12 + ' | ' + T8.Level13 + ' | ' + T8.Level14 + ' | ' + T8.Level15 + ' |' + T8.Level16 + ' |' + T8.Level17 + ' |' + T8.Level18 + ' |'\r\nELSE NULL END",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.SATZ_ID.2",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ROLE_ASSIGNMENT: Surrogate key",
+      "sequenceNumber": 7,
+      "pK_Ordinal_Position": 1,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.SHARE_NAME",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "columnName": "SHARE_NAME",
+      "statement": "ISNULL(T5.TECHNICALNAME, T2.ROLE_NAME)",
+      "isAggregate": false,
+      "description": "ISNULL(T5.TECHNICALNAME, T2.ROLE_NAME)",
+      "sequenceNumber": 3
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.Redundant_Assignments.3.2",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "transTable1_SequenceNumber": 3,
+      "transTable2_SequenceNumber": 2,
+      "tableRef_Table1_hash": "FLT.WH_TARGET_SYSTEM",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+      "tableRef_Description": "FK_WH_TARGET_SYSTEM_WH_ROLE_ASSIGNMENT_6723420542335344233"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.4.2",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "transTable1_SequenceNumber": 4,
+      "transTable2_SequenceNumber": 2,
+      "tableRef_Table1_hash": "FLT.WH_ACCOUNT",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+      "tableRef_Description": "FK_WH_ACCOUNT_WH_ROLE_ASSIGNMENT"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.5.2",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "transTable1_SequenceNumber": 5,
+      "transTable2_SequenceNumber": 2,
+      "tableRef_Table1_hash": "FLT.WH_ROLE",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_ASSIGNMENT",
+      "tableRef_Description": "FK_WH_ROLE_WH_ROLE_ASSIGNMENT_1125532211555967456"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.6.5",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "transTable1_SequenceNumber": 6,
+      "transTable2_SequenceNumber": 5,
+      "tableRef_Table1_hash": "FLT.WH_ROLE_MOR",
+      "tableRef_Table2_hash": "FLT.WH_ROLE",
+      "tableRef_Description": "FK_WH_ROLE_WH_ROLE_MOR_1507011988856652234"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.7.6",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "transTable1_SequenceNumber": 7,
+      "transTable2_SequenceNumber": 6,
+      "tableRef_Table1_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Table2_hash": "FLT.WH_ROLE_MOR",
+      "tableRef_Description": "FK_WH_ROLE_MOR_WH_ORGANIZATION_838869721843286199"
+    },
+    {
+      "hashkey": "DWH.Redundant_Assignments.8.7",
+      "hashkeyParent": "DWH.Redundant_Assignments",
+      "transTable1_SequenceNumber": 8,
+      "transTable2_SequenceNumber": 7,
+      "tableRef_Table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

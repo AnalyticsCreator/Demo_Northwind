@@ -1,0 +1,31 @@
+{
+  "hashkey": "DWH.SnapshotGroups",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "SnapshotGroups",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[SnapshotGroups] AS\r\nSELECT ID = 1, [snapshot_group] = 'daily'\r\nUNION ALL SELECT 2, 'monthly'",
+  "table_hash": "DWH.SnapshotGroups",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.SnapshotGroups.IDM.IDMWAREHOUSE.SnapshotGroups",
+      "hashkeyParent": "DWH.SnapshotGroups",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "SnapshotGroups",
+      "star_TransformationID_hash": "IDMWAREHOUSE.SnapshotGroups",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

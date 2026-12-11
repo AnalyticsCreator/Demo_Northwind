@@ -1,0 +1,36 @@
+{
+  "hashkey": "DWH.LAST_ORG_CHANGE",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "LAST_ORG_CHANGE",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[LAST_ORG_CHANGE] AS\r\nSELECT\r\n\tORG_ID = ISNULL(MGR.ORG_ID, MOR.ORG_ID),\r\n\tMGR.LAST_ORG_CHANGE_MGR_28, \r\n\tMGR.LAST_ORG_CHANGE_MGR,\r\n\tMOR.LAST_ORG_CHANGE_MOR_28,\r\n\tMOR.LAST_ORG_CHANGE_MOR\r\nFROM\r\n\t(\r\n\t\tSELECT \r\n\t\t\tORG_ID = WO_ID,\r\n\t\t\tLAST_ORG_CHANGE_MGR_28 = MAX(\r\n\t\t\t\tCASE \r\n\t\t\t\t\tWHEN DATEDIFF(dd, LAST_ORG_CHANGE, GETDATE()) <= 28 THEN NULL\r\n\t\t\t\t\tELSE LAST_ORG_CHANGE\r\n\t\t\t\tEND),\r\n\t\t\tLAST_ORG_CHANGE_MGR = MAX(LAST_ORG_CHANGE)\r\n\t\tFROM\r\n\t\t\tDWH.MV_ROA_TO_ORG_T F (NOLOCK)\r\n\t\tWHERE\r\n\t\t\tIS_GROUP = 0 AND\r\n\t\t\tLAST_ORG_CHANGE IS NOT NULL AND\r\n\t\t\tLAST_ORG_CHANGE <> '99991231' AND\r\n\t\t\t(\r\n--\t\t\t\t(IS_BBM = 'Y' AND relevant_mover_rba > 0) OR\r\n--\t\t\t\t(IS_BBM = 'N' AND relevant_mover_mgr > 0)\r\n\t\t\t\t(IS_BBM = 'Y' AND (FILTER_MASK & 64 = 64)) OR\r\n\t\t\t\t(IS_BBM = 'N' AND (FILTER_MASK & 4 = 4))\r\n\t\t\t)\r\n\t\tGROUP BY\r\n\t\t\tWO_ID\r\n\t) MGR\r\n\tFULL JOIN \r\n\t(\r\n\t\tSELECT \r\n\t\t\tORG_ID = WRO_WO_FK,\r\n\t\t\tLAST_ORG_CHANGE_MOR_28 = MAX(\r\n\t\t\t\tCASE \r\n\t\t\t\t\tWHEN DATEDIFF(dd, LAST_ORG_CHANGE, GETDATE()) <= 28 THEN NULL\r\n\t\t\t\t\tELSE LAST_ORG_CHANGE\r\n\t\t\t\tEND),\r\n\t\t\tLAST_ORG_CHANGE_MOR = MAX(LAST_ORG_CHANGE)\r\n\t\tFROM\r\n\t\t\tDWH.MV_ROA_TO_ORG_T F (NOLOCK)\r\n\t\tWHERE\r\n\t\t\tIS_GROUP = 0 AND\r\n\t\t\tLAST_ORG_CHANGE IS NOT NULL AND\r\n\t\t\tLAST_ORG_CHANGE <> '99991231' AND\r\n\t\t\tIS_MOR_BBM = 'N' AND \r\n--\t\t\trelevant_mover_mor > 0\r\n\t\t\t(FILTER_MASK & 8 = 8)\r\n\t\tGROUP BY\r\n\t\t\tWRO_WO_FK\r\n\t) MOR ON\r\n\t\tMOR.ORG_ID = MGR.ORG_ID\r\n",
+  "persistTable_Name": "LAST_ORG_CHANGE_T",
+  "persistPackage_Name": "PERS_DWH_LAST_ORG_CHANGE",
+  "table_hash": "DWH.LAST_ORG_CHANGE",
+  "persistTable_hash": "DWH.LAST_ORG_CHANGE_T",
+  "persistPackage_hash": "PERS_DWH_LAST_ORG_CHANGE",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.LAST_ORG_CHANGE.CARDIO.CARDIO.LAST_ORG_CHANGE",
+      "hashkeyParent": "DWH.LAST_ORG_CHANGE",
+      "star_hash": "CARDIO",
+      "star_Transformation_Name": "LAST_ORG_CHANGE",
+      "star_TransformationID_hash": "CARDIO.LAST_ORG_CHANGE",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

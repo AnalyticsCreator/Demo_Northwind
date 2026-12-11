@@ -1,0 +1,20 @@
+{
+  "hashkey": "IDMWAREHOUSE.Risk added after Approval.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.FK_Risk added after Approval_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "IDMWAREHOUSE.Risk added after Approval",
+  "table2_hash": "IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+  "description": "FK_Risk added after Approval_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB",
+  "parentDescription": "",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "IDMWAREHOUSE.Risk added after Approval.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.FK_Risk added after Approval_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.ID.is_risk_after_approval",
+      "hashkeyParent": "IDMWAREHOUSE.Risk added after Approval.IDMWAREHOUSE.F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.FK_Risk added after Approval_F_ALL_ROLE_ASSIGNMENTS_WITH_RISK_PB.ManyToOne",
+      "column_Name1": "ID",
+      "column_Name2": "is_risk_after_approval"
+    }
+  ]
+}

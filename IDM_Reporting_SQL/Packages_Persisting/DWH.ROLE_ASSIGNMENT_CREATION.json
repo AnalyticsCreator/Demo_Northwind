@@ -1,0 +1,13 @@
+{
+  "hashkey": "DWH.ROLE_ASSIGNMENT_CREATION",
+  "hashkeyParent": "PERS_ROLE_ASSIGNMENT_CREATION",
+  "package_hash": "PERS_ROLE_ASSIGNMENT_CREATION",
+  "transformation_hash": "DWH.ROLE_ASSIGNMENT_CREATION",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

@@ -1,0 +1,49 @@
+{
+  "hashkey": "TRN.ROLE_REALNAME",
+  "hashkeyParent": "TRN",
+  "tableTypeID": 3,
+  "schema_Name": "TRN",
+  "table_Name": "ROLE_REALNAME",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "TRN.ROLE_REALNAME.ROLE_ID",
+      "hashkeyParent": "TRN.ROLE_REALNAME",
+      "column_Name": "ROLE_ID",
+      "typeID": 120,
+      "character_Maximum_Length": 55,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "TRN.ROLE_REALNAME.ROLE_REALNAME",
+      "hashkeyParent": "TRN.ROLE_REALNAME",
+      "column_Name": "ROLE_REALNAME",
+      "description": "MAX([T2].[ROLE_REALNAME])",
+      "typeID": 120,
+      "character_Maximum_Length": 300,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

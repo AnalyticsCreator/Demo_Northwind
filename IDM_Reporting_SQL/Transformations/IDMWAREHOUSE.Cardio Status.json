@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Cardio Status",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Cardio Status",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Cardio Status] AS\r\nSELECT\r\n\tT1.[color],\r\n\tT1.[Consolidated name],\r\n\tT1.[consolidated_priority],\r\n\tT1.[Description],\r\n\tT1.[Name],\r\n\tT1.[SATZ_ID],\r\n\tT1.[status]\r\nFROM\r\n\t[DWH].[DIM_CARDIO_STATUS] T1",
+  "table_hash": "IDMWAREHOUSE.Cardio Status",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_CARDIO_STATUS",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

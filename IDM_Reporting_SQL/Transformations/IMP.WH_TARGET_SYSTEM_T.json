@@ -1,0 +1,384 @@
+{
+  "hashkey": "IMP.WH_TARGET_SYSTEM_T",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "WH_TARGET_SYSTEM_T",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[WH_TARGET_SYSTEM_T] AS\r\nSELECT\r\n\t[ACCOUNTWORKFLOWTYPE] = NULLIF(CAST([T1].[ACCOUNTWORKFLOWTYPE] AS nvarchar (255)), 0),\r\n\t[APP_OWNERS] = (SELECT CONVERT(varchar(8000), DEPARTMENT) FROM IMP_ONEIDM.WH_ORGANIZATION WHERE ID = APPLICATION_OWNER_ID),\r\n\t[BOA_LINK] = CAST(NULL AS bit),\r\n\t[CONNECTEDTOIDM] = NULLIF([T1].[CONNECTEDTOIDM], 0),\r\n\t[CREATED] = NULLIF([T1].[CREATED], 0),\r\n\t[DELETEDSINCE] = CAST(NULL as datetime),\r\n\t[DESCRIPTION_SHORT_EN] = CONVERT(nvarchar(4000), [T1].[DESCRIPTION_SHORT_EN]),\r\n\t[DESCRIPTION_SHORT_LOCAL] = CONVERT(nvarchar(4000), [T1].[DESCRIPTION_SHORT_LOCAL]),\r\n\t[DISPLAYNAME] = CONVERT(nvarchar(200), [T1].[DISPLAYNAME]),\r\n\t[ID] = NULLIF([T1].[ID], '0'),\r\n\t[IDMID] = CONVERT(nvarchar(200), [T1].[IDMID]),\r\n\t[IS_SAP] = CONVERT(bit, CASE WHEN TARGET_SYSTEM_TYPE = 'SAP' THEN 1 ELSE 0 END),\r\n\t[LAST_RISK_RUN] = CONVERT(datetime, [T1].[LASTMODRISKRUN]),\r\n\t[LASTMODIFIED] = CONVERT(datetime, [T1].[XDateUpdated]),\r\n\t[NEEDSAPPROVAL] = [T1].[NEEDSAPPROVAL],\r\n\t[NEEDSNONDISCLOSUREAGREEMENT] = [T1].[NEEDSNONDISCLOSUREAGREEMENT],\r\n\t[QSYSTEM] = NULLIF([T1].[QSYSTEM], 0),\r\n\t[RBAIS_VERSION] = CONVERT(nvarchar(20), [T1].[RBAIS_VERSION]),\r\n\t[TARGET_SYSTEM_TYPE] = CONVERT(nvarchar(31), [T1].[TARGET_SYSTEM_TYPE]),\r\n\t[TECHNICALNAME] = CAST([T1].[TECHNICALNAME] as nvarchar (765)),\r\n\t[USING_RBAIS] = CAST([T1].[USING_RBAIS] AS bit),\r\n\t[USING_ROLE_CAT] = CAST(NULL AS bit),\r\n\t[is_oneidm] = 1,\r\n\t[LastSuccesfullySyncDate] = [T1].[LastSuccesfullySyncDate],\r\n\t[PROVIDER] = [T1].[PROVIDER],\r\n\t[IsSyncDisabled] = [T1].[IsSyncDisabled],\r\n\t[AutoAccountCreation] = [T1].[AutoAccountCreation],\r\n\t[IsDeleted] = [T1].[IsDeleted],\r\n\t[CUSTOMERPORTAL] = CAST([T1].[CUSTOMERPORTAL] AS int),\r\n\t[ISA315Classification] = [T1].[ISA315Classification],\r\n\t[CSC] = [T1].[CSC],\r\n\t[ISC] = [T1].[ISC],\r\n\t[ASC] = [T1].[ASC],\r\n\t[CriticalityClassification] = [T1].[CriticalityClassification],\r\n\t[LeanIX_ID] = [T1].[LeanIX_ID],\r\n\t[IntegrationFinished] = [T1].[IntegrationFinished]\r\nFROM\r\n\t[IMP_ONEIDM].[WH_TARGET_SYSTEM_BCD] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "IMP.WH_TARGET_SYSTEM_T",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "sequenceNumber": 1,
+      "table_hash": "IMP_ONEIDM.WH_TARGET_SYSTEM_BCD",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.ACCOUNTWORKFLOWTYPE.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "ACCOUNTWORKFLOWTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ACCOUNTWORKFLOWTYPE",
+      "statement": "NULLIF(CAST(@this AS nvarchar (255)), 0)",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.APP_OWNERS.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "APP_OWNERS",
+      "transTable_SequenceNumber": 1,
+      "statement": "(SELECT CONVERT(varchar(8000), DEPARTMENT) FROM IMP_ONEIDM.WH_ORGANIZATION WHERE ID = APPLICATION_OWNER_ID)",
+      "isAggregate": false,
+      "description": "(SELECT DEPARTMENT FROM IMP:ONEIDM.WH_ORGANIZATIONS WHERE ID = APPLICATION_OWNER_ID)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.ASC.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "ASC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ASC",
+      "isAggregate": false,
+      "sequenceNumber": 33
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.AutoAccountCreation.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "AutoAccountCreation",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "AutoAccountCreation",
+      "isAggregate": false,
+      "sequenceNumber": 27
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.BOA_LINK.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "BOA_LINK",
+      "transTable_SequenceNumber": 1,
+      "statement": "CAST(NULL AS bit)",
+      "isAggregate": false,
+      "description": "CAST(NULL AS bit)",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.CONNECTEDTOIDM.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "CONNECTEDTOIDM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CONNECTEDTOIDM",
+      "statement": "NULLIF(@this, 0)",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.CREATED.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "statement": "NULLIF(@this, 0)",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.CSC.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "CSC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CSC",
+      "isAggregate": false,
+      "sequenceNumber": 31
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.CUSTOMERPORTAL.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "CUSTOMERPORTAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CUSTOMERPORTAL",
+      "statement": "CAST(@this AS int)",
+      "isAggregate": false,
+      "sequenceNumber": 29
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.CriticalityClassification.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "CriticalityClassification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CriticalityClassification",
+      "isAggregate": false,
+      "sequenceNumber": 34
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.DELETEDSINCE.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "statement": "CAST(NULL as datetime)",
+      "isAggregate": false,
+      "description": "CAST(NULL as datetime)",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.DESCRIPTION_SHORT_EN.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "DESCRIPTION_SHORT_EN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_EN",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.DESCRIPTION_SHORT_LOCAL.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "DESCRIPTION_SHORT_LOCAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DESCRIPTION_SHORT_LOCAL",
+      "statement": "CONVERT(nvarchar(4000), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.DISPLAYNAME.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "DISPLAYNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DISPLAYNAME",
+      "statement": "CONVERT(nvarchar(200), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.ID.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "statement": "NULLIF(@this, '0')",
+      "isAggregate": false,
+      "sequenceNumber": 10,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.IDMID.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "IDMID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IDMID",
+      "statement": "CONVERT(nvarchar(200), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.ISA315Classification.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "ISA315Classification",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISA315Classification",
+      "isAggregate": false,
+      "sequenceNumber": 30
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.ISC.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "ISC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ISC",
+      "isAggregate": false,
+      "sequenceNumber": 32
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.IS_SAP.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "IS_SAP",
+      "transTable_SequenceNumber": 1,
+      "statement": "CONVERT(bit, CASE WHEN TARGET_SYSTEM_TYPE = 'SAP' THEN 1 ELSE 0 END)",
+      "isAggregate": false,
+      "description": "CASE WHEN TARGET_SYSTEM_TYPE = 'SAP' THEN 1 ELSE 0 END",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.IntegrationFinished.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "IntegrationFinished",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IntegrationFinished",
+      "isAggregate": false,
+      "sequenceNumber": 36
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.IsDeleted.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "IsDeleted",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsDeleted",
+      "isAggregate": false,
+      "sequenceNumber": 28
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.IsSyncDisabled.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "IsSyncDisabled",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "IsSyncDisabled",
+      "isAggregate": false,
+      "sequenceNumber": 26
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.LASTMODIFIED.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "XDateUpdated",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.LAST_RISK_RUN.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "LAST_RISK_RUN",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODRISKRUN",
+      "statement": "CONVERT(datetime, @this)",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.LastSuccesfullySyncDate.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "LastSuccesfullySyncDate",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LastSuccesfullySyncDate",
+      "isAggregate": false,
+      "sequenceNumber": 24
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.LeanIX_ID.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "LeanIX_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LeanIX_ID",
+      "isAggregate": false,
+      "sequenceNumber": 35
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.NEEDSAPPROVAL.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "NEEDSAPPROVAL",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NEEDSAPPROVAL",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.NEEDSNONDISCLOSUREAGREEMENT.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "NEEDSNONDISCLOSUREAGREEMENT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "NEEDSNONDISCLOSUREAGREEMENT",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.PROVIDER.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "PROVIDER",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PROVIDER",
+      "isAggregate": false,
+      "sequenceNumber": 25
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.QSYSTEM.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "QSYSTEM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "QSYSTEM",
+      "statement": "NULLIF(@this, 0)",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.RBAIS_VERSION.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "RBAIS_VERSION",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RBAIS_VERSION",
+      "statement": "CONVERT(nvarchar(20), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.TARGET_SYSTEM_TYPE.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "TARGET_SYSTEM_TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TARGET_SYSTEM_TYPE",
+      "statement": "CONVERT(nvarchar(31), @this)",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.TECHNICALNAME.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "TECHNICALNAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TECHNICALNAME",
+      "statement": "CAST(@this as nvarchar (765))",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.USING_RBAIS.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "USING_RBAIS",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "USING_RBAIS",
+      "statement": "CAST(@this AS bit)",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.USING_ROLE_CAT.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "USING_ROLE_CAT",
+      "transTable_SequenceNumber": 1,
+      "statement": "CAST(NULL AS bit)",
+      "isAggregate": false,
+      "description": "CAST(NULL AS bit)",
+      "sequenceNumber": 22
+    },
+    {
+      "hashkey": "IMP.WH_TARGET_SYSTEM_T.is_oneidm.1",
+      "hashkeyParent": "IMP.WH_TARGET_SYSTEM_T",
+      "columnName": "is_oneidm",
+      "transTable_SequenceNumber": 1,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 23
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

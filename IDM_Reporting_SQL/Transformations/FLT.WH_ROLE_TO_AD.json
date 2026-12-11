@@ -1,0 +1,141 @@
+{
+  "hashkey": "FLT.WH_ROLE_TO_AD",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_ROLE_TO_AD",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_ROLE_TO_AD] AS\r\nSELECT\r\n\t[Application] = [T1].[Application],\r\n\t[ApprovalRequestID] = [T1].[ApprovalRequestID],\r\n\t[Approver] = [T1].[Approver],\r\n\t[CREATED] = [T1].[CREATED],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[GroupManagedBy] = [T1].[GroupManagedBy],\r\n\t[ROLE_ID_AD] = [T1].[ROLE_ID_AD],\r\n\t[ROLE_ID_FILESHARE] = [T1].[ROLE_ID_FILESHARE],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[WH_ROLE_TO_AD] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.WH_ROLE_TO_AD",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_ROLE_TO_AD",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.Application.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "Application",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Application",
+      "isAggregate": false,
+      "description": "MAX([T4].[TECHNICALNAME])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.ApprovalRequestID.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "ApprovalRequestID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ApprovalRequestID",
+      "isAggregate": false,
+      "description": "MAX([T1].[ApprovalRequestID])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.Approver.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "Approver",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Approver",
+      "isAggregate": false,
+      "description": "CASE WHEN CHARINDEX('CN=', [T1].[Approver]) > 0 THEN\r\n\tCASE WHEN CHARINDEX(',', [T1].[Approver], CHARINDEX('CN=', [T1].[Approver])) > 0 THEN\r\n\t\tSUBSTRING([T1].[Approver], CHARINDEX('CN=', [T1].[Approver]) + 4, CHARINDEX(',', [T1].[Approver], CHARINDEX('CN=', [T1].[Approver])) - CHARINDEX('CN=', [T1].[Approver]) - 4)\r\n\tELSE NULL END\r\nELSE NULL END",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.CREATED.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "description": "MAX([T1].[CREATED])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_ROLE_TO_AD: End of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_ROLE_TO_AD: Start of validity period",
+      "sequenceNumber": 6,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.GroupManagedBy.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "GroupManagedBy",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GroupManagedBy",
+      "isAggregate": false,
+      "description": "MAX([T1].[GroupManagedBy])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.ROLE_ID_AD.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "ROLE_ID_AD",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ID_AD",
+      "isAggregate": false,
+      "sequenceNumber": 8,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.ROLE_ID_FILESHARE.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "ROLE_ID_FILESHARE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ROLE_ID_FILESHARE",
+      "isAggregate": false,
+      "sequenceNumber": 9,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.WH_ROLE_TO_AD.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_ROLE_TO_AD",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ROLE_TO_AD: Surrogate key",
+      "sequenceNumber": 10,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

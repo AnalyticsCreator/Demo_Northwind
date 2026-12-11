@@ -1,0 +1,23 @@
+{
+  "hashkey": "MONITORING.Response Stat",
+  "hashkeyParent": "MONITORING",
+  "transTypeID": 3,
+  "schema_Name": "MONITORING",
+  "transformation_Name": "Response Stat",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [MONITORING].[Response Stat] AS\r\nSELECT\r\n\tT1.[Date],\r\n\tT1.[Datepart_Day],\r\n\tT1.[DateTime],\r\n\tT1.[Duration],\r\n\tT1.[Error],\r\n\tT1.[Hour],\r\n\tT1.[Status]\r\nFROM\r\n\t[DWH].[Response Stat] T1",
+  "table_hash": "MONITORING.Response Stat",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.Response Stat",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

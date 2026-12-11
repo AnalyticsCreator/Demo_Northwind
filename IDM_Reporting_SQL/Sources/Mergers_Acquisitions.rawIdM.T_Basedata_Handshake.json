@@ -1,0 +1,40 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake",
+  "hashkeyParent": "Mergers_Acquisitions",
+  "sourceTypeID": 1,
+  "source_Schema": "rawIdM",
+  "source_Name": "T_Basedata_Handshake",
+  "oDataType": 1,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.Date",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake",
+      "column_Name": "Date",
+      "typeID": 106,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.ID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake",
+      "column_Name": "ID",
+      "typeID": 115,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake.Status",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_Handshake",
+      "column_Name": "Status",
+      "typeID": 103,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

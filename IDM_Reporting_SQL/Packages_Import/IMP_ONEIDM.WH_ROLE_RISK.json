@@ -1,0 +1,60 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_ROLE_RISK",
+  "hashkeyParent": "IMP_OneIDM_X2",
+  "table_hash": "IMP_ONEIDM.WH_ROLE_RISK",
+  "source_hash": "OneIDM.dbo.v_WH_ROLE_RISK",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ID, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY XDateUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_ROLE_RISK\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.ID.ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "ID",
+      "table_column_name": "ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.ISREPORTABLE.ISREPORTABLE",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "ISREPORTABLE",
+      "table_column_name": "ISREPORTABLE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.RISK_ID.RISK_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "RISK_ID",
+      "table_column_name": "RISK_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.ROLE_ASSIGNMENT_ID.ROLE_ASSIGNMENT_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "ROLE_ASSIGNMENT_ID",
+      "table_column_name": "ROLE_ASSIGNMENT_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_ROLE_RISK.XMarkedForDeletion.XMarkedForDeletion",
+      "hashkeyParent": "IMP_ONEIDM.WH_ROLE_RISK",
+      "source_column_name": "XMarkedForDeletion",
+      "table_column_name": "XMarkedForDeletion"
+    }
+  ]
+}

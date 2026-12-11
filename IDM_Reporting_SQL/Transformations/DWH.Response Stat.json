@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.Response Stat",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Response Stat",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Response Stat] AS\r\nSELECT  \r\n\t[DateTime] = StartTime,  \r\n\t[Date] = CONVERT(date, StartTime), \r\n\t[Hour] = CONVERT(datetime,  LEFT(CONVERT(varchar(20), StartTime, 121), 13) + ':00'), \r\n\tDuration, \r\n\tStatus, \r\n\tError = CASE WHEN Status = 'finished' THEN 0 ELSE 60 END,\r\n\tDatepart_Day = Day(StartTime)\r\nFROM  \r\n\tLOG.PACKAGE_RUN_LOG \r\nWHERE  \r\n\tPackageName = 'SSAS_Performance'",
+  "table_hash": "DWH.Response Stat",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Response Stat.MONITORING.MONITORING.Response Stat",
+      "hashkeyParent": "DWH.Response Stat",
+      "star_hash": "MONITORING",
+      "star_Transformation_Name": "Response Stat",
+      "star_TransformationID_hash": "MONITORING.Response Stat",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,298 @@
+{
+  "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ORGANIZATION_HIERARCHY",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ORGANIZATION_HIERARCHY] AS\r\nSELECT\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[ID] = [T1].[ID],\r\n\t[Level] = [T1].[Level],\r\n\t[Level1] = [T1].[Level1],\r\n\t[Level10] = [T1].[Level10],\r\n\t[Level11] = [T1].[Level11],\r\n\t[Level12] = [T1].[Level12],\r\n\t[Level13] = [T1].[Level13],\r\n\t[Level14] = [T1].[Level14],\r\n\t[Level15] = [T1].[Level15],\r\n\t[Level2] = [T1].[Level2],\r\n\t[Level3] = [T1].[Level3],\r\n\t[Level4] = [T1].[Level4],\r\n\t[Level5] = [T1].[Level5],\r\n\t[Level6] = [T1].[Level6],\r\n\t[Level7] = [T1].[Level7],\r\n\t[Level8] = [T1].[Level8],\r\n\t[Level9] = [T1].[Level9],\r\n\t[PARENT_ID] = [T1].[PARENT_ID],\r\n\t[SATZ_ID] = ISNULL([T1].[SATZ_ID], 0)\r\nFROM\r\n\t[FLT].[ORGANIZATION_HIERARCHY] [T1] (NOLOCK)\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[ID] = NULL,\r\n\t[Level] = NULL,\r\n\t[Level1] = NULL,\r\n\t[Level10] = NULL,\r\n\t[Level11] = NULL,\r\n\t[Level12] = NULL,\r\n\t[Level13] = NULL,\r\n\t[Level14] = NULL,\r\n\t[Level15] = NULL,\r\n\t[Level2] = NULL,\r\n\t[Level3] = NULL,\r\n\t[Level4] = NULL,\r\n\t[Level5] = NULL,\r\n\t[Level6] = NULL,\r\n\t[Level7] = NULL,\r\n\t[Level8] = NULL,\r\n\t[Level9] = NULL,\r\n\t[PARENT_ID] = NULL,\r\n\t[SATZ_ID] = 0",
+  "table_hash": "DWH.DIM_ORGANIZATION_HIERARCHY",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "ORGANIZATION_HIERARCHY: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "ORGANIZATION_HIERARCHY: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "sequenceNumber": 4,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level1.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level1",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level1",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level10.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level10",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level10",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level11.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level11",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level11",
+      "isAggregate": false,
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level12.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level12",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level12",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level13.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level13",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level13",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level14.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level14",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level14",
+      "isAggregate": false,
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level15.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level15",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level15",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level2.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level2",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level2",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level3.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level3",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level3",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level4.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level4",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level4",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level5.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level5",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level5",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level6.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level6",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level6",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level7.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level7",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level7",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level8.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level8",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level8",
+      "isAggregate": false,
+      "sequenceNumber": 19
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.Level9.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "Level9",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level9",
+      "isAggregate": false,
+      "sequenceNumber": 20
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.PARENT_ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "PARENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PARENT_ID",
+      "isAggregate": false,
+      "sequenceNumber": 21
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL([T1].[SATZ_ID], 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T1].[SATZ_ID], 0)",
+      "sequenceNumber": 22,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.IDM.IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_ORGANIZATION_HIERARCHY",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_ORGANIZATION_HIERARCHY",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.IDM.IDMWAREHOUSE.Organization Hierarchy BOA",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Hierarchy BOA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Hierarchy BOA",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.IDM.IDMWAREHOUSE.Organization Hierarchy CARDIO",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Hierarchy CARDIO",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Hierarchy CARDIO",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.IDM.IDMWAREHOUSE.Organization Hierarchy MPEC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Hierarchy MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Hierarchy MPEC",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.IDM.IDMWAREHOUSE.Organization Hierarchy Manager KPI",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Hierarchy Manager KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Hierarchy Manager KPI",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_HIERARCHY.IDM.IDMWAREHOUSE.Organization Hierarchy MoR KPI",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_HIERARCHY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Hierarchy MoR KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Hierarchy MoR KPI",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

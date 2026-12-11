@@ -1,0 +1,18 @@
+{
+  "hashkey": "IMP_OneIDM_X2",
+  "packageName": "IMP_OneIDM_X2",
+  "packageTypeID": 1,
+  "isHandmade": false,
+  "doNotRun": false,
+  "use_existing": 0,
+  "iPackageVariables": [
+    {
+      "hashkey": "IMP_OneIDM_X2.xDateUpdated",
+      "hashkeyParent": "IMP_OneIDM_X2",
+      "package_hash": "IMP_OneIDM_X2",
+      "varName": "xDateUpdated",
+      "varType": 1,
+      "expression": "\"1900-01-01\""
+    }
+  ]
+}

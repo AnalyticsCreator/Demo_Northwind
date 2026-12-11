@@ -1,0 +1,17 @@
+{
+  "hashkey": "IMP.SET_RBA_RULES",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 16,
+  "description": "Automatically created transformation table",
+  "schema_Name": "IMP",
+  "table_Name": "SET_RBA_RULES",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [],
+  "iMeasures": []
+}

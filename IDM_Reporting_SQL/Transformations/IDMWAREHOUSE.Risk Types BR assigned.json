@@ -1,0 +1,23 @@
+{
+  "hashkey": "IDMWAREHOUSE.Risk Types BR assigned",
+  "hashkeyParent": "IDMWAREHOUSE",
+  "transTypeID": 3,
+  "schema_Name": "IDMWAREHOUSE",
+  "transformation_Name": "Risk Types BR assigned",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IDMWAREHOUSE].[Risk Types BR assigned] AS\r\nSELECT\r\n\tT1.[ID],\r\n\tT1.[NORISKS],\r\n\tT1.[RISKS]\r\nFROM\r\n\t[DWH].[ALL_RISKS_V] T1",
+  "table_hash": "IDMWAREHOUSE.Risk Types BR assigned",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.ALL_RISKS_V",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

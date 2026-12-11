@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.USER_ACCOUNT",
+  "hashkeyParent": "PERS_USER_ACCOUNT",
+  "package_hash": "PERS_USER_ACCOUNT",
+  "transformation_hash": "TRN.USER_ACCOUNT",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

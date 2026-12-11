@@ -1,0 +1,7 @@
+{
+  "hashkey": "IS_VALID",
+  "macroName": "IS_VALID",
+  "languageID": 2,
+  "statement": "CASE WHEN :1 > :3 OR :2 < :3 THEN @2BIT(0) ELSE @2BIT(1) END",
+  "use_existing": 0
+}

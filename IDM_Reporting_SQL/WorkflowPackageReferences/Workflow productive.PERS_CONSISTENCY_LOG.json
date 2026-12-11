@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_CONSISTENCY_LOG",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_CONSISTENCY_LOG",
+  "noBreakOnError": true,
+  "numAttempts": 3,
+  "retryIntervalMin": 3,
+  "exclude": false,
+  "use_existing": 0
+}

@@ -1,0 +1,7 @@
+{
+  "hashkey": "2BIT",
+  "macroName": "2BIT",
+  "languageID": 2,
+  "statement": "CAST(:1 AS tinyint)",
+  "use_existing": 0
+}

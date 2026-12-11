@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.DIM_BR_COUNTRY",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_BR_COUNTRY",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_BR_COUNTRY] AS\r\nSELECT DISTINCT\r\n\tFK_BR = B.SATZ_ID,\r\n\tcountry = TRIM(S.value),\r\n\tB.DAT_BIS_HIST\r\nFROM \r\n\t[FLT].[BRM_BusinessRole] B\r\n\tCROSS APPLY STRING_SPLIT(B.Countries, ',') S\r\nWHERE\r\n\t[B].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE SNAPSHOTS.Date BETWEEN [B].[DAT_VON_HIST] AND [B].[DAT_BIS_HIST]) \r\n",
+  "table_hash": "DWH.DIM_BR_COUNTRY",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_BR_COUNTRY.IDM.IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "hashkeyParent": "DWH.DIM_BR_COUNTRY",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "DIM_BR_COUNTRY",
+      "star_TransformationID_hash": "IDMWAREHOUSE.DIM_BR_COUNTRY",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

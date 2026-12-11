@@ -1,0 +1,193 @@
+{
+  "hashkey": "IMP_ONEIDM.ONEIDM_RQS",
+  "hashkeyParent": "IMP_OneIDM_RQS",
+  "table_hash": "IMP_ONEIDM.ONEIDM_RQS",
+  "source_hash": "OneIDM.dbo.v_ONEIDM_RQS",
+  "filter": "LastModified > @LastModified OR\r\nRequestState NOT IN ('Aborted by system deletion', 'Error', 'Finally rejected', 'Provisioned', 'Recertified', 'Success', 'Warning', 'Withdrawn')",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT SinglerequestID, WorkflowStepID, Approver, ROW_NUMBER() OVER (PARTITION BY SinglerequestID, WorkflowStepID, Approver ORDER BY LastModified DESC) AS RN\r\n\tFROM IMP_ONEIDM.ONEIDM_RQS\r\n)\r\nDELETE FROM toDelete WHERE RN > 1\r\n\r\nEXEC [IMP].[UPDATE_MISSING_SYSTEM_RQS]",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.Applicant.Applicant",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "Applicant",
+      "table_column_name": "Applicant"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.ApprovalComment.ApprovalComment",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "ApprovalComment",
+      "table_column_name": "ApprovalComment"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.ApprovalDecision.ApprovalDecision",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "ApprovalDecision",
+      "table_column_name": "ApprovalDecision"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.ApprovalReason.ApprovalReason",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "ApprovalReason",
+      "table_column_name": "ApprovalReason"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.Approver.Approver",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "Approver",
+      "table_column_name": "Approver"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.Beneficary.Beneficary",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "Beneficary",
+      "table_column_name": "Beneficary"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.BulkApproval.BulkApproval",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "BulkApproval",
+      "table_column_name": "BulkApproval"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.BulkID.BulkID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "BulkID",
+      "table_column_name": "BulkID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.CombinedRequestID.CombinedRequestID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "CombinedRequestID",
+      "table_column_name": "CombinedRequestID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.CustomizationVersion.CustomizationVersion",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "CustomizationVersion",
+      "table_column_name": "CustomizationVersion"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.DecisionDate.DecisionDate",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "DecisionDate",
+      "table_column_name": "DecisionDate"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.DecisionType.DecisionType",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "DecisionType",
+      "table_column_name": "DecisionType"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.LastModified.LastModified",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "LastModified",
+      "table_column_name": "LastModified"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.ReasonForAplication.ReasonForAplication",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "ReasonForAplication",
+      "table_column_name": "ReasonForAplication"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.RequestEnd.RequestEnd",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "RequestEnd",
+      "table_column_name": "RequestEnd"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.RequestStart.RequestStart",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "RequestStart",
+      "table_column_name": "RequestStart"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.RequestState.RequestState",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "RequestState",
+      "table_column_name": "RequestState"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.RiskEvaluationID.RiskEvaluationID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "RiskEvaluationID",
+      "table_column_name": "RiskEvaluationID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.RoleOfApprover.RoleOfApprover",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "RoleOfApprover",
+      "table_column_name": "RoleOfApprover"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.Rolename.Rolename",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "Rolename",
+      "table_column_name": "Rolename"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.SingleRequestID.SingleRequestID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "SingleRequestID",
+      "table_column_name": "SingleRequestID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.System.System",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "System",
+      "table_column_name": "System"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.SystemID.SystemID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "SystemID",
+      "table_column_name": "SystemID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.TargetSystemAccountID.TargetSystemAccountID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "TargetSystemAccountID",
+      "table_column_name": "TargetSystemAccountID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.Type.Type",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "Type",
+      "table_column_name": "Type"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.ValidFrom.ValidFrom",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "ValidFrom",
+      "table_column_name": "ValidFrom"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.ValidUntil.ValidUntil",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "ValidUntil",
+      "table_column_name": "ValidUntil"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.WORKFLOWACTORTYPE.WORKFLOWACTORTYPE",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "WORKFLOWACTORTYPE",
+      "table_column_name": "WORKFLOWACTORTYPE"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.WorkflowStepID.WorkflowStepID",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "WorkflowStepID",
+      "table_column_name": "WorkflowStepID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.ONEIDM_RQS.WorkflowType.WorkflowType",
+      "hashkeyParent": "IMP_ONEIDM.ONEIDM_RQS",
+      "source_column_name": "WorkflowType",
+      "table_column_name": "WorkflowType"
+    }
+  ]
+}

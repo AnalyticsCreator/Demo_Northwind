@@ -1,0 +1,20 @@
+{
+  "hashkey": "OneIDM.dbo.v_WH_GROUP.dbo.v_WH_GROUP_HAS_ROLE.FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID.OneToMany",
+  "hashkeyParent": "OneIDM",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "source_Schema1": "dbo",
+  "source_Name1": "v_WH_GROUP",
+  "source_Schema2": "dbo",
+  "source_Name2": "v_WH_GROUP_HAS_ROLE",
+  "description": "FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID",
+  "inheritance": 0,
+  "iSourceReferenceColumns": [
+    {
+      "hashkey": "OneIDM.dbo.v_WH_GROUP.dbo.v_WH_GROUP_HAS_ROLE.FK_v_WH_GROUP_HAS_ROLE_v_WH_GROUP_ADSGroupID.ID.ADSGroup_ID",
+      "column_Name1": "ID",
+      "column_Name2": "ADSGroup_ID"
+    }
+  ],
+  "use_existing": 0
+}

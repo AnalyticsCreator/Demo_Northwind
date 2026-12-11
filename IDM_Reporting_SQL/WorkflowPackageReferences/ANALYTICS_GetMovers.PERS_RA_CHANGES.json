@@ -1,0 +1,10 @@
+{
+  "hashkey": "ANALYTICS_GetMovers.PERS_RA_CHANGES",
+  "package_hash": "ANALYTICS_GetMovers",
+  "childPackage_hash": "PERS_RA_CHANGES",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": false,
+  "use_existing": 0
+}

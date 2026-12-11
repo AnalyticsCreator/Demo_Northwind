@@ -1,0 +1,10 @@
+{
+  "hashkey": "DELETE_OLD_HISTORY",
+  "scriptTypeID": 2,
+  "script_Name": "DELETE_OLD_HISTORY",
+  "seqNr": 2,
+  "description": "Procedure DELETE_OLD_HISTORY",
+  "script1": "CREATE PROCEDURE [CFG].[DELETE_OLD_HISTORY] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\r\n\tDECLARE @T TABLE(ID int NOT NULL IDENTITY(1,1), cmd nvarchar(max), PRIMARY KEY CLUSTERED(ID))\r\n\tDECLARE \r\n\t\t@ID int = -1, \r\n\t\t@cmd nvarchar(max),\r\n\t\t@batchsize int = 1000000,\r\n\t\t@years int = CASE WHEN @@SERVERNAME = 'SI0VSQL92' THEN 1 ELSE 10 END --1 year on test server otherwise 10 years\r\n\r\n\tINSERT INTO @T(cmd)\r\n\tSELECT \r\n\t'DECLARE @dt datetime = GETDATE(), @rows int, @rowstotal int = 0\r\nWHILE 1=1\r\nBEGIN\r\n\tDELETE TOP (' + CONVERT(varchar(20), @batchsize) + ') FROM [' + T.TABLE_SCHEMA + '].[' + TABLE_NAME + '] WHERE DAT_BIS_HIST < DATEADD(yy, -' + CONVERT(varchar(20), @years) + ', GETDATE())\r\n\tSET @rows = @@ROWCOUNT\r\n\tIF @rows = 0 BREAK\r\n\tSET @rowstotal = @rowstotal + @rows\r\nEND\r\nINSERT INTO LOG.PACKAGE_RUN_LOG(PackageName, TableName, StarID, StartTime, Duration, Inserted, Updated, Deleted, Status, PackageTime)\r\nVALUES(''DELETE_OLD_HISTORY'', ''[' + T.TABLE_SCHEMA + '].[' + TABLE_NAME + ']'', 0, @dt, DATEDIFF(ms, @dt, GETDATE()), 0, 0, @rowstotal, ''finished'', CONVERT(varchar(25), GETDATE(), 121 ))'\r\n\tFROM \r\n\t\tINFORMATION_SCHEMA.TABLES T\r\n\tWHERE\r\n\t\tT.TABLE_SCHEMA IN ('STG', 'STG_ONEIDM') AND\r\n\t\tEXISTS \r\n\t\t(\r\n\t\t\tSELECT 1 \r\n\t\t\tFROM \r\n\t\t\t\tINFORMATION_SCHEMA.COLUMNS C \r\n\t\t\tWHERE \r\n\t\t\t\tC.TABLE_SCHEMA = T.TABLE_SCHEMA AND\r\n\t\t\t\tC.TABLE_NAME = T.TABLE_NAME AND\r\n\t\t\t\tC.COLUMN_NAME = 'DAT_BIS_HIST'\r\n\t\t)\r\n\tORDER BY\r\n\t\tT.TABLE_SCHEMA,\r\n\t\tT.TABLE_NAME\r\n\r\n\tWHILE 1=1\r\n\tBEGIN\r\n\t\tSELECT TOP 1\r\n\t\t\t@ID = ID,\r\n\t\t\t@cmd = cmd\r\n\t\tFROM\r\n\t\t\t@T\r\n\t\tWHERE\r\n\t\t\tID > @ID\r\n\t\tORDER BY\r\n\t\t\tID\r\n\t\t\r\n\t\tIF @@ROWCOUNT = 0 BREAK\r\n\r\n\t\tEXEC(@cmd)\r\n\tEND\r\nEND\r\nGO",
+  "inactive": false,
+  "use_existing": 0
+}

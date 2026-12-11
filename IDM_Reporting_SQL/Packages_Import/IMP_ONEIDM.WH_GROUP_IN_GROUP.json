@@ -1,0 +1,54 @@
+{
+  "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+  "hashkeyParent": "IMP_OneIDM_X3",
+  "table_hash": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+  "source_hash": "OneIDM.dbo.v_WH_GROUP_IN_GROUP",
+  "updateStatistics": true,
+  "useLogging": true,
+  "postSQL": "WITH toDelete AS\r\n(\r\n\tSELECT ADSGroupParent_ID, ADSGroupChild_ID, ROW_NUMBER() OVER (PARTITION BY ADSGroupParent_ID, ADSGroupChild_ID ORDER BY XDAteUpdated) AS RN\r\n\tFROM IMP_ONEIDM.WH_GROUP_IN_GROUP\r\n)\r\nDELETE FROM toDelete WHERE RN > 1",
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.ADSGroupChild_ID.ADSGroupChild_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "ADSGroupChild_ID",
+      "table_column_name": "ADSGroupChild_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.ADSGroupParent_ID.ADSGroupParent_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "ADSGroupParent_ID",
+      "table_column_name": "ADSGroupParent_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.CREATED.CREATED",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "CREATED",
+      "table_column_name": "CREATED"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.TARGET_SYSTEM_ID.TARGET_SYSTEM_ID",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "TARGET_SYSTEM_ID",
+      "table_column_name": "TARGET_SYSTEM_ID"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.XDateUpdated.XDateUpdated",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "XDateUpdated",
+      "table_column_name": "XDateUpdated"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.XMarkedForDeletion.XMarkedForDeletion",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "XMarkedForDeletion",
+      "table_column_name": "XMarkedForDeletion"
+    },
+    {
+      "hashkey": "IMP_ONEIDM.WH_GROUP_IN_GROUP.XObjectKey.XObjectKey",
+      "hashkeyParent": "IMP_ONEIDM.WH_GROUP_IN_GROUP",
+      "source_column_name": "XObjectKey",
+      "table_column_name": "XObjectKey"
+    }
+  ]
+}

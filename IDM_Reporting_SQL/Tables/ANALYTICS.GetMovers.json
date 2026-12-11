@@ -1,0 +1,18 @@
+{
+  "hashkey": "ANALYTICS.GetMovers",
+  "hashkeyParent": "ANALYTICS",
+  "tableTypeID": 16,
+  "description": "Filter transformation",
+  "schema_Name": "ANALYTICS",
+  "table_Name": "GetMovers",
+  "friendlyName": "GetMovers",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [],
+  "iMeasures": []
+}

@@ -1,0 +1,133 @@
+{
+  "hashkey": "TRN.BR_TO_RISK",
+  "hashkeyParent": "TRN",
+  "transTypeID": 1,
+  "schema_Name": "TRN",
+  "transformation_Name": "BR_TO_RISK",
+  "createDummyEntry": false,
+  "transHistTypeID": 4,
+  "viewDefinition": "CREATE VIEW [TRN].[BR_TO_RISK] AS\r\nSELECT\r\n\t[BusinessRoleId] = [T1].[BusinessRoleId],\r\n\t[ISADA] = CONVERT(bit, MAX(CONVERT(int, [T2].[ISADA]))),\r\n\t[ISCAA] = CONVERT(bit, MAX(CONVERT(int, [T2].[ISCAA]))),\r\n\t[ISCCA] = CONVERT(bit, MAX(CONVERT(int, [T2].[ISCCA]))),\r\n\t[ISCUA] = CONVERT(bit, MAX(CONVERT(int, [T2].[ISCUA]))),\r\n\t[ISSEA] = CONVERT(bit, MAX(CONVERT(int, [T2].[ISSEA])))\r\nFROM\r\n\t[FLT].[BRM_BusinessRoles_to_Roles] [T1] (NOLOCK)\r\n\tINNER JOIN [FLT].[WH_ROLE] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ROLE_ID] AND \r\n\t\t[T2].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\t[T1].[DAT_BIS_HIST] = '99991231' AND\r\n\tT1.ApprovedByUserId IS NOT NULL AND\r\n\t1 = 1\r\nGROUP BY\r\n\t [T1].[BusinessRoleId]",
+  "persistTable_Name": "BR_TO_RISK_T",
+  "persistPackage_Name": "PERS_BR_TO_RISK",
+  "table_hash": "TRN.BR_TO_RISK",
+  "persistTable_hash": "TRN.BR_TO_RISK_T",
+  "persistPackage_hash": "PERS_BR_TO_RISK",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "T1.ApprovedByUserId IS NOT NULL",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "TRN.BR_TO_RISK.1",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.BRM_BusinessRoles_to_Roles",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "TRN.BR_TO_RISK.2",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.WH_ROLE",
+      "tableAlias": "T2",
+      "joinHistTypeID": 4,
+      "joinTypeID": 1,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "TRN.BR_TO_RISK.BusinessRoleId.1",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "columnName": "BusinessRoleId",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "BusinessRoleId",
+      "isAggregate": false,
+      "description": "CONVERT(varchar(38), [T1].[BusinessRoleId])",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "TRN.BR_TO_RISK.ISADA.2",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "columnName": "ISADA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ISADA",
+      "statement": "CONVERT(bit, MAX(CONVERT(int, @this)))",
+      "isAggregate": true,
+      "description": "CONVERT(bit, MAX(CONVERT(int, [T2].[ISADA])))",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "TRN.BR_TO_RISK.ISCAA.2",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "columnName": "ISCAA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ISCAA",
+      "statement": "CONVERT(bit, MAX(CONVERT(int, @this)))",
+      "isAggregate": true,
+      "description": "CONVERT(bit, MAX(CONVERT(int, [T2].[ISCAA])))",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "TRN.BR_TO_RISK.ISCCA.2",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "columnName": "ISCCA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ISCCA",
+      "statement": "CONVERT(bit, MAX(CONVERT(int, @this)))",
+      "isAggregate": true,
+      "description": "CONVERT(bit, MAX(CONVERT(int, [T2].[ISCCA])))",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "TRN.BR_TO_RISK.ISCUA.2",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "columnName": "ISCUA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ISCUA",
+      "statement": "CONVERT(bit, MAX(CONVERT(int, @this)))",
+      "isAggregate": true,
+      "description": "CONVERT(bit, MAX(CONVERT(int, [T2].[ISCUA])))",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "TRN.BR_TO_RISK.ISSEA.2",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "columnName": "ISSEA",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "ISSEA",
+      "statement": "CONVERT(bit, MAX(CONVERT(int, @this)))",
+      "isAggregate": true,
+      "description": "CONVERT(bit, MAX(CONVERT(int, [T2].[ISSEA])))",
+      "sequenceNumber": 6
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "TRN.BR_TO_RISK.2.1",
+      "hashkeyParent": "TRN.BR_TO_RISK",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.WH_ROLE",
+      "tableRef_Table2_hash": "FLT.BRM_BusinessRoles_to_Roles",
+      "tableRef_Description": "FK_WH_ROLE_BRM_BusinessRoles_to_Roles_6488724112853261130"
+    }
+  ],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

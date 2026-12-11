@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ROLE.FLT.WH_RQS.FK_WH_RQS_WH_ROLE.OneToMany",
+  "cardinalityTypeID": 3,
+  "joinTypeID": 3,
+  "table1_hash": "FLT.WH_ROLE",
+  "table2_hash": "FLT.WH_RQS",
+  "description": "FK_WH_RQS_WH_ROLE",
+  "parentDescription": "FK_WH_RQS_WH_ROLE",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ROLE.FLT.WH_RQS.FK_WH_RQS_WH_ROLE.TECHNICALNAME.Rolename",
+      "hashkeyParent": "FLT.WH_ROLE.FLT.WH_RQS.FK_WH_RQS_WH_ROLE.OneToMany",
+      "column_Name1": "TECHNICALNAME",
+      "column_Name2": "Rolename"
+    }
+  ]
+}

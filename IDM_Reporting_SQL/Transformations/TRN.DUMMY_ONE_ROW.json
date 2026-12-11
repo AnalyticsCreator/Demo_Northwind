@@ -1,0 +1,22 @@
+{
+  "hashkey": "TRN.DUMMY_ONE_ROW",
+  "hashkeyParent": "TRN",
+  "transTypeID": 2,
+  "schema_Name": "TRN",
+  "transformation_Name": "DUMMY_ONE_ROW",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [TRN].[DUMMY_ONE_ROW] AS\r\nSELECT\r\n\tID = 1\r\n",
+  "table_hash": "TRN.DUMMY_ONE_ROW",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

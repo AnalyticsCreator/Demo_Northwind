@@ -1,0 +1,20 @@
+{
+  "hashkey": "FLT.WH_ORGANIZATION.FLT.LOCATIONS.FK_WH_ORGANIZATION_LOCATIONS_1874449065537686030.ManyToOne",
+  "cardinalityTypeID": 4,
+  "joinTypeID": 2,
+  "table1_hash": "FLT.WH_ORGANIZATION",
+  "table2_hash": "FLT.LOCATIONS",
+  "description": "FK_WH_ORGANIZATION_LOCATIONS_1874449065537686030",
+  "parentDescription": "FK_WH_ORGANIZATION_LOCATIONS_1874449065537686030",
+  "inactive": false,
+  "inheritance": 0,
+  "use_existing": 0,
+  "iTableReferenceColumns": [
+    {
+      "hashkey": "FLT.WH_ORGANIZATION.FLT.LOCATIONS.FK_WH_ORGANIZATION_LOCATIONS_1874449065537686030.STKRZ.Location code",
+      "hashkeyParent": "FLT.WH_ORGANIZATION.FLT.LOCATIONS.FK_WH_ORGANIZATION_LOCATIONS_1874449065537686030.ManyToOne",
+      "column_Name1": "STKRZ",
+      "column_Name2": "Location code"
+    }
+  ]
+}

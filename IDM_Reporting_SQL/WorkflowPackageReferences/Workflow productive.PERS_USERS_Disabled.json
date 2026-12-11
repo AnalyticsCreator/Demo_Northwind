@@ -1,0 +1,10 @@
+{
+  "hashkey": "Workflow productive.PERS_USERS_Disabled",
+  "package_hash": "Workflow productive",
+  "childPackage_hash": "PERS_USERS_Disabled",
+  "noBreakOnError": false,
+  "numAttempts": 1,
+  "retryIntervalMin": 0,
+  "exclude": false,
+  "use_existing": 0
+}

@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+  "hashkeyParent": "PERS_USER_NUM_DAYS_UNTIL_READY",
+  "package_hash": "PERS_USER_NUM_DAYS_UNTIL_READY",
+  "transformation_hash": "TRN.USER_NUM_DAYS_UNTIL_READY_V",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

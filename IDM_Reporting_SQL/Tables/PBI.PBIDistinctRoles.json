@@ -1,0 +1,33 @@
+{
+  "hashkey": "PBI.PBIDistinctRoles",
+  "hashkeyParent": "PBI",
+  "tableTypeID": 3,
+  "schema_Name": "PBI",
+  "table_Name": "PBIDistinctRoles",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "PBI.PBIDistinctRoles.ID",
+      "hashkeyParent": "PBI.PBIDistinctRoles",
+      "column_Name": "ID",
+      "typeID": 120,
+      "character_Maximum_Length": 55,
+      "is_Nullable": true,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

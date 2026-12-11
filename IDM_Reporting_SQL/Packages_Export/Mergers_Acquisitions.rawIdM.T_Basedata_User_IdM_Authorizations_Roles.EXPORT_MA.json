@@ -1,0 +1,100 @@
+{
+  "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+  "hashkeyParent": "EXPORT_MA",
+  "table_hash": "M_A.Roles",
+  "source_hash": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles",
+  "doTruncate": true,
+  "truncateStatement": "TRUNCATE TABLE \"rawIdM\".\"T_Basedata_User_IdM_Authorizations_Roles\"",
+  "iExpColumnReferences": [
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.ApplicationID.ApplicationID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "ApplicationID",
+      "table_column_name": "ApplicationID"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Is in IdM Catalog.Is in IdM Catalog",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Is in IdM Catalog",
+      "table_column_name": "Is in IdM Catalog"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Master of Role.Master of Role",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Master of Role",
+      "table_column_name": "Master of Role"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role Risks ADA.Role Risks ADA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role Risks ADA",
+      "table_column_name": "Role Risks ADA"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role Risks CAA.Role Risks CAA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role Risks CAA",
+      "table_column_name": "Role Risks CAA"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role Risks CCA.Role Risks CCA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role Risks CCA",
+      "table_column_name": "Role Risks CCA"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role Risks CUA.Role Risks CUA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role Risks CUA",
+      "table_column_name": "Role Risks CUA"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role Risks SEA.Role Risks SEA",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role Risks SEA",
+      "table_column_name": "Role Risks SEA"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role long description DE.Role long description DE",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role long description DE",
+      "table_column_name": "Role long description DE"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role long description EN.Role long description EN",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role long description EN",
+      "table_column_name": "Role long description EN"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role name.Role name",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role name",
+      "table_column_name": "Role name"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role short description DE.Role short description DE",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role short description DE",
+      "table_column_name": "Role short description DE"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.Role short description EN.Role short description EN",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "Role short description EN",
+      "table_column_name": "Role short description EN"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.RoleID.RoleID",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "RoleID",
+      "table_column_name": "RoleID"
+    },
+    {
+      "hashkey": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA.WF type.WF type",
+      "hashkeyParent": "Mergers_Acquisitions.rawIdM.T_Basedata_User_IdM_Authorizations_Roles.EXPORT_MA",
+      "source_column_name": "WF type",
+      "table_column_name": "WF type"
+    }
+  ]
+}

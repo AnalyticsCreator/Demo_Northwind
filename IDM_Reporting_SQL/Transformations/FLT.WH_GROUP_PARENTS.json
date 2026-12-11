@@ -1,0 +1,109 @@
+{
+  "hashkey": "FLT.WH_GROUP_PARENTS",
+  "hashkeyParent": "FLT",
+  "transTypeID": 1,
+  "schema_Name": "FLT",
+  "transformation_Name": "WH_GROUP_PARENTS",
+  "createDummyEntry": false,
+  "transHistTypeID": 1,
+  "viewDefinition": "CREATE VIEW [FLT].[WH_GROUP_PARENTS] AS\r\nSELECT\r\n\t[ChildID] = [T1].[ChildID],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[Level] = [T1].[Level],\r\n\t[ParentID] = [T1].[ParentID],\r\n\t[Path] = [T1].[Path],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[WH_GROUP_PARENTS] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1",
+  "table_hash": "FLT.WH_GROUP_PARENTS",
+  "isCreated": true,
+  "isFact": false,
+  "description": "Automatically created transformation table",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "sequenceNumber": 1,
+      "table_hash": "STG.WH_GROUP_PARENTS",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.ChildID.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "ChildID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ChildID",
+      "isAggregate": false,
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.DAT_BIS_HIST.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "WH_GROUP_PARENTS: End of validity period",
+      "sequenceNumber": 2,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.DAT_VON_HIST.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "WH_GROUP_PARENTS: Start of validity period",
+      "sequenceNumber": 3,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.Level.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "Level",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Level",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.ParentID.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "ParentID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ParentID",
+      "isAggregate": false,
+      "sequenceNumber": 5,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.Path.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "Path",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Path",
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "FLT.WH_GROUP_PARENTS.SATZ_ID.1",
+      "hashkeyParent": "FLT.WH_GROUP_PARENTS",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_GROUP_PARENTS: Surrogate key",
+      "sequenceNumber": 7,
+      "friendlyName": "key"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

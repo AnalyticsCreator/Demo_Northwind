@@ -1,0 +1,72 @@
+{
+  "hashkey": "DWH.NORISKS_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "NORISKS_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[NORISKS_V] AS\r\nSELECT 1 ID, 0 RiskTypeID, 'ADA' RISK\r\nUNION ALL SELECT 2, 0, 'CAA'\r\nUNION ALL SELECT 3, 0, 'CCA'\r\nUNION ALL SELECT 4, 0, 'CUA'\r\nUNION ALL SELECT 5, 0, 'SEA'\r\nUNION ALL SELECT 6, 1, 'ADA'\r\nUNION ALL SELECT 7, 1, 'CAA'\r\nUNION ALL SELECT 8, 1, 'CCA'\r\nUNION ALL SELECT 9, 1, 'CUA'\r\nUNION ALL SELECT 10, 2, 'ADA'\r\nUNION ALL SELECT 11, 2, 'CAA'\r\nUNION ALL SELECT 12, 2, 'CCA'\r\nUNION ALL SELECT 13, 2, 'SEA'\r\nUNION ALL SELECT 14, 3, 'ADA'\r\nUNION ALL SELECT 15, 3, 'CAA'\r\nUNION ALL SELECT 16, 3, 'CCA'\r\nUNION ALL SELECT 17, 4, 'ADA'\r\nUNION ALL SELECT 18, 4, 'CAA'\r\nUNION ALL SELECT 19, 4, 'CUA'\r\nUNION ALL SELECT 20, 4, 'SEA'\r\nUNION ALL SELECT 21, 5, 'ADA'\r\nUNION ALL SELECT 22, 5, 'CAA'\r\nUNION ALL SELECT 23, 5, 'CUA'\r\nUNION ALL SELECT 24, 6, 'ADA'\r\nUNION ALL SELECT 25, 6, 'CAA'\r\nUNION ALL SELECT 26, 6, 'SEA'\r\nUNION ALL SELECT 27, 7, 'ADA'\r\nUNION ALL SELECT 28, 7, 'CAA'\r\nUNION ALL SELECT 29, 8, 'ADA'\r\nUNION ALL SELECT 30, 8, 'CCA'\r\nUNION ALL SELECT 31, 8, 'CUA'\r\nUNION ALL SELECT 32, 8, 'SEA'\r\nUNION ALL SELECT 33, 9, 'ADA'\r\nUNION ALL SELECT 34, 9, 'CCA'\r\nUNION ALL SELECT 35, 9, 'CUA'\r\nUNION ALL SELECT 36, 10, 'ADA'\r\nUNION ALL SELECT 37, 10, 'CCA'\r\nUNION ALL SELECT 38, 10, 'SEA'\r\nUNION ALL SELECT 39, 11, 'ADA'\r\nUNION ALL SELECT 40, 11, 'CCA'\r\nUNION ALL SELECT 41, 12, 'ADA'\r\nUNION ALL SELECT 42, 12, 'CUA'\r\nUNION ALL SELECT 43, 12, 'SEA'\r\nUNION ALL SELECT 44, 13, 'ADA'\r\nUNION ALL SELECT 45, 13, 'CUA'\r\nUNION ALL SELECT 46, 14, 'ADA'\r\nUNION ALL SELECT 47, 14, 'SEA'\r\nUNION ALL SELECT 48, 15, 'ADA'\r\nUNION ALL SELECT 49, 16, 'CAA'\r\nUNION ALL SELECT 50, 16, 'CCA'\r\nUNION ALL SELECT 51, 16, 'CUA'\r\nUNION ALL SELECT 52, 16, 'SEA'\r\nUNION ALL SELECT 53, 17, 'CAA'\r\nUNION ALL SELECT 54, 17, 'CCA'\r\nUNION ALL SELECT 55, 17, 'CUA'\r\nUNION ALL SELECT 56, 18, 'CAA'\r\nUNION ALL SELECT 57, 18, 'CCA'\r\nUNION ALL SELECT 58, 18, 'SEA'\r\nUNION ALL SELECT 59, 19, 'CAA'\r\nUNION ALL SELECT 60, 19, 'CCA'\r\nUNION ALL SELECT 61, 20, 'CAA'\r\nUNION ALL SELECT 62, 20, 'CUA'\r\nUNION ALL SELECT 63, 20, 'SEA'\r\nUNION ALL SELECT 64, 21, 'CAA'\r\nUNION ALL SELECT 65, 21, 'CUA'\r\nUNION ALL SELECT 66, 22, 'CAA'\r\nUNION ALL SELECT 67, 22, 'SEA'\r\nUNION ALL SELECT 68, 23, 'CAA'\r\nUNION ALL SELECT 69, 24, 'CCA'\r\nUNION ALL SELECT 70, 24, 'CUA'\r\nUNION ALL SELECT 71, 24, 'SEA'\r\nUNION ALL SELECT 72, 25, 'CCA'\r\nUNION ALL SELECT 73, 25, 'CUA'\r\nUNION ALL SELECT 74, 26, 'CCA'\r\nUNION ALL SELECT 75, 26, 'SEA'\r\nUNION ALL SELECT 76, 27, 'CCA'\r\nUNION ALL SELECT 77, 28, 'CUA'\r\nUNION ALL SELECT 78, 28, 'SEA'\r\nUNION ALL SELECT 79, 29, 'CUA'\r\nUNION ALL SELECT 80, 30, 'SEA'\r\nUNION ALL SELECT 81, 31, 'no missing Risk'",
+  "table_hash": "DWH.NORISKS_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.NORISKS_V.IDM.IDMWAREHOUSE.NORISKS_V",
+      "hashkeyParent": "DWH.NORISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "NORISKS_V",
+      "star_TransformationID_hash": "IDMWAREHOUSE.NORISKS_V",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.NORISKS_V.IDM.IDMWAREHOUSE.Risk Type Missing BR",
+      "hashkeyParent": "DWH.NORISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Missing BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Missing BR",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.NORISKS_V.IDM.IDMWAREHOUSE.Risk Type Missing BR assigned",
+      "hashkeyParent": "DWH.NORISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Missing BR assigned",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Missing BR assigned",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.NORISKS_V.IDM.IDMWAREHOUSE.Risk Type Missing IDM",
+      "hashkeyParent": "DWH.NORISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Missing IDM",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Missing IDM",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.NORISKS_V.IDM.IDMWAREHOUSE.Risk Type Missing Owner ResOw",
+      "hashkeyParent": "DWH.NORISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Missing Owner ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Missing Owner ResOw",
+      "isFact": false
+    },
+    {
+      "hashkey": "DWH.NORISKS_V.IDM.IDMWAREHOUSE.Risk Type Missing Ressource ResOw",
+      "hashkeyParent": "DWH.NORISKS_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Risk Type Missing Ressource ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Risk Type Missing Ressource ResOw",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,10 @@
+{
+  "hashkey": "Day-04",
+  "snapshotID": 5,
+  "snapshot_Name": "Day-04",
+  "snapshot_Groups": [
+    "Daily"
+  ],
+  "updatE_SQL": "DATEADD(hh, 12, CONVERT(datetime, DATEADD(dd, -4, CONVERT(date, @ActDate))))",
+  "use_existing": 0
+}

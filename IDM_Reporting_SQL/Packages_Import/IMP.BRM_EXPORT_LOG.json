@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.BRM_EXPORT_LOG",
+  "hashkeyParent": "IMP_Business Roles1",
+  "table_hash": "IMP.BRM_EXPORT_LOG",
+  "source_hash": "Business Roles.dbo.BRM_EXPORT_LOG",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.BRM_EXPORT_LOG.Date.Date",
+      "hashkeyParent": "IMP.BRM_EXPORT_LOG",
+      "source_column_name": "Date",
+      "table_column_name": "Date"
+    },
+    {
+      "hashkey": "IMP.BRM_EXPORT_LOG.Status.Status",
+      "hashkeyParent": "IMP.BRM_EXPORT_LOG",
+      "source_column_name": "Status",
+      "table_column_name": "Status"
+    }
+  ]
+}

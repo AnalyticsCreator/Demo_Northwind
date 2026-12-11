@@ -1,0 +1,13 @@
+{
+  "hashkey": "TRN.KPI_ORG_V2",
+  "hashkeyParent": "PERS_TRN_KPI_ORG_V2",
+  "package_hash": "PERS_TRN_KPI_ORG_V2",
+  "transformation_hash": "TRN.KPI_ORG_V2",
+  "updateSnapshots": false,
+  "mode": 1,
+  "usePartSwitch": 2,
+  "updateStatistics": true,
+  "useLogging": true,
+  "removeDuplicates": false,
+  "useTransaction": 1
+}

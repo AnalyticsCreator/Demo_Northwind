@@ -1,0 +1,841 @@
+{
+  "hashkey": "DWH.DIM_ORGANIZATION_V",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "DIM_ORGANIZATION_V",
+  "createDummyEntry": true,
+  "transHistTypeID": 2,
+  "viewDefinition": "CREATE VIEW [DWH].[DIM_ORGANIZATION_V] AS\r\nSELECT\r\n\t[CREATED] = CONVERT(date, [T1].[CREATED]),\r\n\t[DELETEDSINCE] = CONVERT(date, [T1].[DELETEDSINCE]),\r\n\t[LASTMODIFIED] = CONVERT(date, [T1].[LASTMODIFIED]),\r\n\t[DEPARTMENT] = CONVERT(nvarchar(500), ISNULL(T7.DEPARTMENT_NEW, TRIM(T1.DEPARTMENT))),\r\n\t[GBKRZ] = RTRIM(LTRIM(ISNULL([T1].[GBKRZ], ''))),\r\n\t[ORGID] = ISNULL([T1].[ORGID], 0),\r\n\t[REALTYPE] = RTRIM(LTRIM(ISNULL([T1].[REALTYPE], ''))),\r\n\t[STKRZ] = RTRIM(LTRIM(ISNULL([T1].[STKRZ], ''))),\r\n\t[TYPE] = RTRIM(LTRIM(ISNULL([T1].[TYPE], ''))),\r\n\t[PARENT_ID] = RTRIM(LTRIM(ISNULL([T1].[PARENT_ID], ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL([T1].[ID], ''))),\r\n\t[DAT_BIS_HIST] = CONVERT(date, [T1].[DAT_BIS_HIST]),\r\n\t[DAT_VON_HIST] = CONVERT(date, [T1].[DAT_VON_HIST]),\r\n\t[SATZ_ID] = [T1].[SATZ_ID],\r\n\t[IS_APP_OWNER] = CASE WHEN EXISTS\r\n(\r\n\tSELECT 1\r\n\tFROM \r\n\t\t[DWH].[DIM_TARGET_SYSTEM_APP_OWNER_V] V\r\n\tWHERE\r\n\t\tV.FK_APPLICATION_OWNER = T1.SATZ_ID\r\n) THEN 1 ELSE 0 END,\r\n\t[ORGANIZATION_PATH] = CASE T2.Level\r\nWHEN 1 THEN '| ' + T2.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |'\r\nWHEN 16 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |' + T2.Level16 + ' |'\r\nWHEN 17 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |' + T2.Level16 + ' |' + T2.Level17 + ' |'\r\nWHEN 18 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |' + T2.Level16 + ' |' + T2.Level17 + ' |' + T2.Level18 + ' |'\r\nELSE NULL END,\r\n\t[url_org_chart] = 'http://fe0vmc1134.de.bosch.com/org.manager.server_P/index.html?goto=OrgUnit,(STEXTD,10,' + [T1].[DEPARTMENT] + ')&perspective=1',\r\n\t[risk_based_approach] = CASE WHEN [T1].[RISK_BASED_APPROACH] = 'BBM' THEN 'Risk Based Approach' ELSE 'Standard Approach' END,\r\n\t[country_iso_code] = RTRIM(LTRIM(ISNULL([T4].[ISO-Code], ''))),\r\n\t[br_count] = ISNULL(T6.cnt, 0),\r\n\t[br_status] = CASE WHEN T5.id IS NOT NULL THEN 'Available' ELSE 'Not available' END,\r\n\t[ImportSource] = RTRIM(LTRIM(ISNULL([T1].[ImportSource], ''))),\r\n\t[account_id_amr] = RTRIM(LTRIM(ISNULL([T8].[account_id_amr], ''))),\r\n\t[account_id_amr_deputy] = RTRIM(LTRIM(ISNULL([T8].[account_id_amr_deputy], ''))),\r\n\t[account_id_manager] = RTRIM(LTRIM(ISNULL([T8].[account_id_manager], ''))),\r\n\t[account_id_manager_deputy] = RTRIM(LTRIM(ISNULL([T8].[account_id_manager_deputy], '')))\r\nFROM\r\n\t[FLT].[WH_ORGANIZATION] [T1] (NOLOCK)\r\n\tLEFT JOIN [FLT].[ORGANIZATION_HIERARCHY] [T2] (NOLOCK) ON \r\n\t\t[T2].[ID] = T1.[ID] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T2].[DAT_VON_HIST] AND [T2].[DAT_BIS_HIST]\r\n\tLEFT JOIN [FLT].[LOCATIONS] [T4] (NOLOCK) ON \r\n\t\t[T4].[Location code] = T1.[STKRZ] AND \r\n\t\t[T1].[DAT_BIS_HIST] BETWEEN [T4].[DAT_VON_HIST] AND [T4].[DAT_BIS_HIST]\r\n\tLEFT JOIN (SELECT DISTINCT\r\n\tP.id\r\nFROM\r\n\tDWH.DIM_ORGANIZATION_TOP_T P \r\n\tINNER JOIN [FLT].[WH_ORGANIZATION] O ON \r\n\t\tO.SATZ_ID = P.parent_id AND\r\n\t\tO.DELETEDSINCE IS NULL\r\n\tLEFT JOIN [FLT].[BRM_BusinessRole] BR ON \t\t\r\n\t\tBR.OWNER_ORG_ID = O.ORGID AND\r\n\t\tO.DAT_BIS_HIST BETWEEN BR.DAT_VON_HIST AND BR.DAT_BIS_HIST \r\n\tLEFT JOIN [FLT].[BRM_BusinessRoleCatalog] U ON \t\t\r\n\t\tU.OWNER_ORG_ID = O.ORGID AND\r\n\t\tO.DAT_BIS_HIST BETWEEN U.DAT_VON_HIST AND U.DAT_BIS_HIST \r\nWHERE\r\n\tBR.OWNER_ORG_ID IS NOT NULL OR\r\n\tU.OWNER_ORG_ID IS NOT NULL) [T5] ON \r\n\t\tT5.id = T1.SATZ_ID\r\n\tLEFT JOIN (SELECT \r\n\tORGID = ISNULL(BR.OWNER_ORG_ID, U.OWNER_ORG_ID),\r\n\tcnt = COUNT(*) \r\nFROM \r\n\t[FLT].[BRM_BusinessRole] BR \r\n\tLEFT JOIN [FLT].[BRM_BusinessRoleCatalog] U ON\r\n\t\tU.OWNER_ORG_ID = BR.OWNER_ORG_ID AND\r\n\t\tU.DAT_BIS_HIST = '99991231'\r\nWHERE \r\n\tBR.DAT_BIS_HIST = '99991231' AND\r\n\t(\r\n\t\tBR.OWNER_ORG_ID IS NOT NULL OR \r\n\t\tU.OWNER_ORG_ID IS NOT NULL\r\n\t)\r\nGROUP BY\r\n\tISNULL(BR.OWNER_ORG_ID, U.OWNER_ORG_ID)) [T6] ON \r\n\t\tT6.ORGID = T1.ORGID\r\n\tLEFT JOIN (SELECT \r\n\tDEPARTMENT, \r\n\tORGID, \r\n\tDEPARTMENT_NEW = MIN(DEPARTMENT_NEW)\r\nFROM\r\n(\r\n\tSELECT \r\n\t\tO1.DEPARTMENT, O1.ORGID, DEPARTMENT_NEW = CONCAT(TRIM(O1.DEPARTMENT), ' (' , O1.ORGID, ')')\r\n\tFROM\r\n\t\tCFG.SNAPSHOTS S\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O1 ON\r\n\t\t\tS.Date BETWEEN O1.DAT_VON_HIST AND O1.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O2 ON\r\n\t\t\tO1.DEPARTMENT = O2.DEPARTMENT AND\r\n\t\t\tO1.SATZ_ID > O2.SATZ_ID AND\r\n\t\t\tS.Date BETWEEN O2.DAT_VON_HIST AND O2.DAT_BIS_HIST\r\n\tUNION ALL SELECT \r\n\t\tO1.DEPARTMENT, O2.ORGID, CONCAT(TRIM(O1.DEPARTMENT), ' (' , O2.ORGID, ')')\r\n\tFROM\r\n\t\tCFG.SNAPSHOTS S\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O1 ON\r\n\t\t\tS.Date BETWEEN O1.DAT_VON_HIST AND O1.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O2 ON\r\n\t\t\tO1.DEPARTMENT = O2.DEPARTMENT AND\r\n\t\t\tO1.SATZ_ID > O2.SATZ_ID AND\r\n\t\t\tS.Date BETWEEN O2.DAT_VON_HIST AND O2.DAT_BIS_HIST\r\n) T\r\nGROUP BY\r\n\tDEPARTMENT, \r\n\tORGID) [T7] ON \r\n\t\tT7.DEPARTMENT = T1.DEPARTMENT AND\r\nT7.ORGID = T1.ORGID\r\n\tLEFT JOIN [DWH].[DIM_ORGANIZATION_BOA_PIVOT_T] [T8] (NOLOCK) ON \r\n\t\tT8.SATZ_ID = T1.SATZ_ID AND \r\n\t\t[T8].[DAT_BIS_HIST] = '99991231'\r\nWHERE\r\n\tEXISTS (SELECT 1 FROM [CFG].[SNAPSHOTS] SNAPSHOTS (NOLOCK) WHERE [SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]) AND\r\n\t[T1].[DAT_BIS_HIST] > (SELECT TOP 1 [date] FROM TRN.FIRST_SNAPSHOT) AND\r\n\t1 = 1\r\nUNION ALL SELECT \r\n\t[CREATED] = CONVERT(date, NULL),\r\n\t[DELETEDSINCE] = NULL,\r\n\t[LASTMODIFIED] = CONVERT(date, NULL),\r\n\t[DEPARTMENT] = '(not available)',\r\n\t[GBKRZ] = RTRIM(LTRIM(ISNULL('(not available)', ''))),\r\n\t[ORGID] = ISNULL(NULL, 0),\r\n\t[REALTYPE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[STKRZ] = RTRIM(LTRIM(ISNULL('(not available)', ''))),\r\n\t[TYPE] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[PARENT_ID] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[ID] = RTRIM(LTRIM(ISNULL(0, ''))),\r\n\t[DAT_BIS_HIST] = '99991231',\r\n\t[DAT_VON_HIST] = '19000101',\r\n\t[SATZ_ID] = 0,\r\n\t[IS_APP_OWNER] = 1,\r\n\t[ORGANIZATION_PATH] = NULL,\r\n\t[url_org_chart] = NULL,\r\n\t[risk_based_approach] = NULL,\r\n\t[country_iso_code] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[br_count] = 0,\r\n\t[br_status] = 'Not available',\r\n\t[ImportSource] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[account_id_amr] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[account_id_amr_deputy] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[account_id_manager] = RTRIM(LTRIM(ISNULL(NULL, ''))),\r\n\t[account_id_manager_deputy] = RTRIM(LTRIM(ISNULL(NULL, '')))",
+  "persistTable_Name": "DIM_ORGANIZATION_T",
+  "persistPackage_Name": "PERS_DWH_ORG",
+  "table_hash": "DWH.DIM_ORGANIZATION_V",
+  "persistTable_hash": "DWH.DIM_ORGANIZATION_T",
+  "persistPackage_hash": "PERS_DWH_ORG",
+  "isCreated": true,
+  "isFact": false,
+  "filter": "[T1].[DAT_BIS_HIST] > @FIRST_SNAPSHOT()",
+  "description": "Filter transformation",
+  "createResultTable": false,
+  "isDistinct": false,
+  "bgColor": -1644806,
+  "fgColor": -16777216,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 1,
+      "table_hash": "FLT.WH_ORGANIZATION",
+      "tableAlias": "T1",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.2",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 2,
+      "table_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableAlias": "T2",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.4",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 4,
+      "table_hash": "FLT.LOCATIONS",
+      "tableAlias": "T4",
+      "joinHistTypeID": 5,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.5",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 5,
+      "table_hash": "FLT.LOCATIONS",
+      "tableAlias": "T5",
+      "subselect": "SELECT DISTINCT\r\n\tP.id\r\nFROM\r\n\tDWH.DIM_ORGANIZATION_TOP_T P \r\n\tINNER JOIN [FLT].[WH_ORGANIZATION] O ON \r\n\t\tO.SATZ_ID = P.parent_id AND\r\n\t\tO.DELETEDSINCE IS NULL\r\n\tLEFT JOIN [FLT].[BRM_BusinessRole] BR ON \t\t\r\n\t\tBR.OWNER_ORG_ID = O.ORGID AND\r\n\t\tO.DAT_BIS_HIST BETWEEN BR.DAT_VON_HIST AND BR.DAT_BIS_HIST \r\n\tLEFT JOIN [FLT].[BRM_BusinessRoleCatalog] U ON \t\t\r\n\t\tU.OWNER_ORG_ID = O.ORGID AND\r\n\t\tO.DAT_BIS_HIST BETWEEN U.DAT_VON_HIST AND U.DAT_BIS_HIST \r\nWHERE\r\n\tBR.OWNER_ORG_ID IS NOT NULL OR\r\n\tU.OWNER_ORG_ID IS NOT NULL",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T5.id = T1.SATZ_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.6",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 6,
+      "table_hash": "FLT.LOCATIONS",
+      "tableAlias": "T6",
+      "subselect": "SELECT \r\n\tORGID = ISNULL(BR.OWNER_ORG_ID, U.OWNER_ORG_ID),\r\n\tcnt = COUNT(*) \r\nFROM \r\n\t[FLT].[BRM_BusinessRole] BR \r\n\tLEFT JOIN [FLT].[BRM_BusinessRoleCatalog] U ON\r\n\t\tU.OWNER_ORG_ID = BR.OWNER_ORG_ID AND\r\n\t\tU.DAT_BIS_HIST = '99991231'\r\nWHERE \r\n\tBR.DAT_BIS_HIST = '99991231' AND\r\n\t(\r\n\t\tBR.OWNER_ORG_ID IS NOT NULL OR \r\n\t\tU.OWNER_ORG_ID IS NOT NULL\r\n\t)\r\nGROUP BY\r\n\tISNULL(BR.OWNER_ORG_ID, U.OWNER_ORG_ID)",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T6.ORGID = T1.ORGID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.7",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 7,
+      "tableAlias": "T7",
+      "subselect": "SELECT \r\n\tDEPARTMENT, \r\n\tORGID, \r\n\tDEPARTMENT_NEW = MIN(DEPARTMENT_NEW)\r\nFROM\r\n(\r\n\tSELECT \r\n\t\tO1.DEPARTMENT, O1.ORGID, DEPARTMENT_NEW = CONCAT(TRIM(O1.DEPARTMENT), ' (' , O1.ORGID, ')')\r\n\tFROM\r\n\t\tCFG.SNAPSHOTS S\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O1 ON\r\n\t\t\tS.Date BETWEEN O1.DAT_VON_HIST AND O1.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O2 ON\r\n\t\t\tO1.DEPARTMENT = O2.DEPARTMENT AND\r\n\t\t\tO1.SATZ_ID > O2.SATZ_ID AND\r\n\t\t\tS.Date BETWEEN O2.DAT_VON_HIST AND O2.DAT_BIS_HIST\r\n\tUNION ALL SELECT \r\n\t\tO1.DEPARTMENT, O2.ORGID, CONCAT(TRIM(O1.DEPARTMENT), ' (' , O2.ORGID, ')')\r\n\tFROM\r\n\t\tCFG.SNAPSHOTS S\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O1 ON\r\n\t\t\tS.Date BETWEEN O1.DAT_VON_HIST AND O1.DAT_BIS_HIST\r\n\t\tINNER JOIN [FLT].[WH_ORGANIZATION] O2 ON\r\n\t\t\tO1.DEPARTMENT = O2.DEPARTMENT AND\r\n\t\t\tO1.SATZ_ID > O2.SATZ_ID AND\r\n\t\t\tS.Date BETWEEN O2.DAT_VON_HIST AND O2.DAT_BIS_HIST\r\n) T\r\nGROUP BY\r\n\tDEPARTMENT, \r\n\tORGID",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T7.DEPARTMENT = T1.DEPARTMENT AND\r\nT7.ORGID = T1.ORGID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.8",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "sequenceNumber": 8,
+      "table_hash": "DWH.DIM_ORGANIZATION_BOA_PIVOT_T",
+      "tableAlias": "T8",
+      "joinHistTypeID": 2,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T8.SATZ_ID = T1.SATZ_ID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.CREATED.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "CREATED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CREATED",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'99991231'",
+      "description": "WH_ORGANIZATION: End of validity period",
+      "sequenceNumber": 12,
+      "friendlyName": "valid_to"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "defaultValue": "'19000101'",
+      "description": "WH_ORGANIZATION: Start of validity period",
+      "sequenceNumber": 13,
+      "friendlyName": "valid_from"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.DELETEDSINCE.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "DELETEDSINCE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DELETEDSINCE",
+      "statement": "CONVERT(date, @this)",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, NULL)",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.DEPARTMENT.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "DEPARTMENT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPARTMENT",
+      "statement": "CONVERT(nvarchar(500), ISNULL(T7.DEPARTMENT_NEW, TRIM(T1.DEPARTMENT)))",
+      "isAggregate": false,
+      "defaultValue": "'(not available)'",
+      "description": "CONVERT(nvarchar(500), [T1].[DEPARTMENT])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.GBKRZ.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "GBKRZ",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "GBKRZ",
+      "isAggregate": false,
+      "defaultValue": "'(not available)'",
+      "description": "CONVERT(nvarchar(24), [T1].[GBKRZ])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ID",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "sequenceNumber": 11,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IS_APP_OWNER",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "IS_APP_OWNER",
+      "statement": "CASE WHEN EXISTS\r\n(\r\n\tSELECT 1\r\n\tFROM \r\n\t\t[DWH].[DIM_TARGET_SYSTEM_APP_OWNER_V] V\r\n\tWHERE\r\n\t\tV.FK_APPLICATION_OWNER = T1.SATZ_ID\r\n) THEN 1 ELSE 0 END",
+      "isAggregate": false,
+      "defaultValue": "1",
+      "description": "CASE WHEN EXISTS\r\n(\r\n\tSELECT 1\r\n\tFROM \r\n\t\t[DWH].[DIM_TARGET_SYSTEM_APP_OWNER_V] V\r\n\tWHERE\r\n\t\tV.FK_APPLICATION_OWNER = T1.SATZ_ID\r\n) THEN 1 ELSE 0 END",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ImportSource.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "ImportSource",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ImportSource",
+      "isAggregate": false,
+      "sequenceNumber": 55
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.LASTMODIFIED.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "LASTMODIFIED",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "LASTMODIFIED",
+      "isAggregate": false,
+      "description": "CONVERT(datetime, [T1].[XDateUpdated])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ORGANIZATION_PATH",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "ORGANIZATION_PATH",
+      "statement": "CASE T2.Level\r\nWHEN 1 THEN '| ' + T2.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |'\r\nWHEN 16 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |' + T2.Level16 + ' |'\r\nWHEN 17 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |' + T2.Level16 + ' |' + T2.Level17 + ' |'\r\nWHEN 18 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |' + T2.Level16 + ' |' + T2.Level17 + ' |' + T2.Level18 + ' |'\r\nELSE NULL END",
+      "isAggregate": false,
+      "description": "CASE T2.Level\r\nWHEN 1 THEN '| ' + T2.Level1 + ' |'\r\nWHEN 2 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' |'\r\nWHEN 3 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' |'\r\nWHEN 4 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' |'\r\nWHEN 5 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' |'\r\nWHEN 6 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' |'\r\nWHEN 7 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' |'\r\nWHEN 8 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' |'\r\nWHEN 9 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' |'\r\nWHEN 10 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' |'\r\nWHEN 11 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' |'\r\nWHEN 12 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' |'\r\nWHEN 13 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' |'\r\nWHEN 14 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' |'\r\nWHEN 15 THEN '| ' + T2.Level1 + ' | ' + T2.Level2 + ' | ' + T2.Level3 + ' | ' + T2.Level4 + ' | ' + T2.Level5 + ' | ' + T2.Level6 + ' | ' + T2.Level7 + ' | ' + T2.Level8 + ' | ' + T2.Level9 + ' | ' + T2.Level10 + ' | ' + T2.Level11 + ' | ' + T2.Level12 + ' | ' + T2.Level13 + ' | ' + T2.Level14 + ' | ' + T2.Level15 + ' |'\r\nELSE NULL END",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ORGID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "ORGID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "ORGID",
+      "isAggregate": false,
+      "description": "CONVERT(int, REPLACE([T1].[ORGID], 'M', '-'))",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.PARENT_ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "PARENT_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "PARENT_ID",
+      "statement": "",
+      "isAggregate": false,
+      "description": "T1.PARENT_ID",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.REALTYPE.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "REALTYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "REALTYPE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), @this)",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.SATZ_ID.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "WH_ORGANIZATION: Surrogate key",
+      "sequenceNumber": 14,
+      "friendlyName": "key"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.STKRZ.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "STKRZ",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "STKRZ",
+      "statement": "",
+      "isAggregate": false,
+      "defaultValue": "'(not available)'",
+      "description": "T1.STKRZ",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.TYPE.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "TYPE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "TYPE",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(30), [T1].[TYPE])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.account_id_amr.8",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "account_id_amr",
+      "transTable_SequenceNumber": 8,
+      "column_ColumnName": "account_id_amr",
+      "isAggregate": false,
+      "sequenceNumber": 56
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.account_id_amr_deputy.8",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "account_id_amr_deputy",
+      "transTable_SequenceNumber": 8,
+      "column_ColumnName": "account_id_amr_deputy",
+      "isAggregate": false,
+      "sequenceNumber": 57
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.account_id_manager.8",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "account_id_manager",
+      "transTable_SequenceNumber": 8,
+      "column_ColumnName": "account_id_manager",
+      "isAggregate": false,
+      "sequenceNumber": 58
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.account_id_manager_deputy.8",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "account_id_manager_deputy",
+      "transTable_SequenceNumber": 8,
+      "column_ColumnName": "account_id_manager_deputy",
+      "isAggregate": false,
+      "sequenceNumber": 59
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.br_count",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "br_count",
+      "statement": "ISNULL(T6.cnt, 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T5].[COUNT_BR], 0)",
+      "sequenceNumber": 53
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.br_status",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "br_status",
+      "statement": "CASE WHEN T5.id IS NOT NULL THEN 'Available' ELSE 'Not available' END",
+      "isAggregate": false,
+      "defaultValue": "'Not available'",
+      "description": "CASE WHEN EXISTS (SELECT 1 FROM DWH.DIM_ORGANIZATION_TOP_T P INNER JOIN TRN.BR_ORG_STAT S ON S.FK_MOR = P.parent_id WHERE P.id = T1.SATZ_ID AND P.parent_id <> P.id) THEN 1 ELSE 0 END",
+      "sequenceNumber": 54
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.country_iso_code.4",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "country_iso_code",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "ISO-Code",
+      "isAggregate": false,
+      "description": "CONVERT(nvarchar(50), [T1].[ISO_Code])",
+      "sequenceNumber": 52
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.risk_based_approach.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "risk_based_approach",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "RISK_BASED_APPROACH",
+      "statement": "CASE WHEN @this = 'BBM' THEN 'Risk Based Approach' ELSE 'Standard Approach' END",
+      "isAggregate": false,
+      "description": "CASE WHEN [T2].[isAIMBBMScope] = 1 THEN 'BBM' ELSE NULL END",
+      "sequenceNumber": 51
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.url_org_chart.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "columnName": "url_org_chart",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DEPARTMENT",
+      "statement": "'http://fe0vmc1134.de.bosch.com/org.manager.server_P/index.html?goto=OrgUnit,(STEXTD,10,' + @this + ')&perspective=1'",
+      "isAggregate": false,
+      "description": "'http://fe0vmc1134.de.bosch.com/org.manager.server_P/index.html?goto=OrgUnit,(STEXTD,10,' + [T1].[DEPARTMENT] + ')&perspective=1'",
+      "sequenceNumber": 23
+    }
+  ],
+  "iTransformationReferences": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.2.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "transTable1_SequenceNumber": 2,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.ORGANIZATION_HIERARCHY",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_ORGANIZATION_HIERARCHY_WH_ORGANIZATION"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.4.1",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "transTable1_SequenceNumber": 4,
+      "transTable2_SequenceNumber": 1,
+      "tableRef_Table1_hash": "FLT.LOCATIONS",
+      "tableRef_Table2_hash": "FLT.WH_ORGANIZATION",
+      "tableRef_Description": "FK_WH_ORGANIZATION_LOCATIONS_1874449065537686030"
+    }
+  ],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.Anonymization",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.BinaryToStr",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.DatetimeToDate",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "DatetimeToDate"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.HierarchyToString",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.NumberNULLToZero",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.StringMaxTo8000",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.StringNULLToNA",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.TimeToDatetime",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.Trim",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.XmlToString",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "useWithVault": false,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ANALYTICS.ANALYTICS.PBI Organisation From",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI Organisation From",
+      "star_TransformationID_hash": "ANALYTICS.PBI Organisation From",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ANALYTICS.ANALYTICS.PBI Organisation MoR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI Organisation MoR",
+      "star_TransformationID_hash": "ANALYTICS.PBI Organisation MoR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.ANALYTICS.ANALYTICS.PBI Organisation To",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "ANALYTICS",
+      "star_Transformation_Name": "PBI Organisation To",
+      "star_TransformationID_hash": "ANALYTICS.PBI Organisation To",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation Applicant",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Applicant",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Applicant",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation Approver",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Approver",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Approver",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation BR Catalog Admin",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation BR Catalog Admin",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation BR Catalog Admin",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation BR Catalog Owner",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation BR Catalog Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation BR Catalog Owner",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation Beneficiary",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Beneficiary",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Beneficiary",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation Find BR Catalog Owner",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Find BR Catalog Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Find BR Catalog Owner",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation MoBR Assignment",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation MoBR Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation MoBR Assignment",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation MoBR Candidate",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation MoBR Candidate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation MoBR Candidate",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation MoR BR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation MoR BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation MoR BR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation MoR Fileshare",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation MoR Fileshare",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation MoR Fileshare",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation MoR ITSPManagedGroups",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation MoR ITSPManagedGroups",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation MoR ITSPManagedGroups",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation MoR RQS",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation MoR RQS",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation MoR RQS",
+      "isFact": false,
+      "filter_Statement": "DAT_BIS_HIST = '99991231'"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation User BR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation User BR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation User BR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation User BR Assignment",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation User BR Assignment",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation User BR Assignment",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation User BR Candidate",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation User BR Candidate",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation User BR Candidate",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organisation Within BR Catalog Owner",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organisation Within BR Catalog Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organisation Within BR Catalog Owner",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization Application Owner",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Application Owner",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Application Owner",
+      "isFact": false,
+      "filter_Statement": "IS_APP_OWNER = 1 AND @Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization BOA",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization BOA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization BOA",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization BOA GE",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization BOA GE",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization BOA GE",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization BOA Plant",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization BOA Plant",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization BOA Plant",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization CARDIO",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization CARDIO",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization CARDIO",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization CARDIO check",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization CARDIO check",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization CARDIO check",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization Manager KPI",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Manager KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Manager KPI",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoBR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoBR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoBR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoBR RA",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoBR RA",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoBR RA",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoR",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoR",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoR",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoR KPI",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoR KPI",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoR KPI",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoR MPEC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoR MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoR MPEC",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoR RC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoR RC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoR RC",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization MoR Role",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization MoR Role",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization MoR Role",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization Owner ResOw",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Owner ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Owner ResOw",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization Resource ResOw",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization Resource ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization Resource ResOw",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization User",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization User",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization User",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization User Acc",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization User Acc",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization User Acc",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization User MPEC",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization User MPEC",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization User MPEC",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization User Org",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization User Org",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization User Org",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    },
+    {
+      "hashkey": "DWH.DIM_ORGANIZATION_V.IDM.IDMWAREHOUSE.Organization User Usr",
+      "hashkeyParent": "DWH.DIM_ORGANIZATION_V",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Organization User Usr",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Organization User Usr",
+      "isFact": false,
+      "filter_Statement": "@Check_DAT_BIS_HIST(DAT_BIS_HIST)"
+    }
+  ],
+  "iTransformationSnapshots": []
+}

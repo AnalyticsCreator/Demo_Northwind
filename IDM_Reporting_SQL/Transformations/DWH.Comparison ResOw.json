@@ -1,0 +1,32 @@
+{
+  "hashkey": "DWH.Comparison ResOw",
+  "hashkeyParent": "DWH",
+  "transTypeID": 2,
+  "schema_Name": "DWH",
+  "transformation_Name": "Comparison ResOw",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Comparison ResOw] AS\r\nSELECT 0 SATZ_ID, 'Identical' text\r\nUNION ALL SELECT 1, 'Only Owner'\r\nUNION ALL SELECT 2, 'Only Resource'",
+  "table_hash": "DWH.Comparison ResOw",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Comparison ResOw.IDM.IDMWAREHOUSE.Comparison ResOw",
+      "hashkeyParent": "DWH.Comparison ResOw",
+      "star_hash": "IDM",
+      "star_Transformation_Name": "Comparison ResOw",
+      "star_TransformationID_hash": "IDMWAREHOUSE.Comparison ResOw",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}
