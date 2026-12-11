@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_FilteredMonth",
+  "macroName": "DAX_FilteredMonth",
+  "languageID": 4,
+  "statement": "VAR SelectedMonth = MAX('Calendar'[Month])\r\nVAR SelectedYear  = MAX('Calendar'[Year])\r\n\r\nRETURN\r\nCALCULATE(\r\n    :1,\r\n    'Calendar'[Month] = SelectedMonth,\r\n    'Calendar'[Year]  = SelectedYear\r\n)\r\n",
+  "use_existing": 0
+}

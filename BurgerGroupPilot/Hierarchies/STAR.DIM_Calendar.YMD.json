@@ -1,0 +1,29 @@
+{
+  "hashkey": "STAR.DIM_Calendar.YMD",
+  "table_hash": "STAR.DIM_Calendar",
+  "name": "YMD",
+  "use_existing": 0,
+  "iHierarchyColumns": [
+    {
+      "hashkey": "STAR.DIM_Calendar.YMD.1",
+      "hashkeyParent": "STAR.DIM_Calendar.YMD",
+      "seqNr": 1,
+      "column_Name": "Year",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "STAR.DIM_Calendar.YMD.2",
+      "hashkeyParent": "STAR.DIM_Calendar.YMD",
+      "seqNr": 2,
+      "column_Name": "Month",
+      "use_existing": 0
+    },
+    {
+      "hashkey": "STAR.DIM_Calendar.YMD.3",
+      "hashkeyParent": "STAR.DIM_Calendar.YMD",
+      "seqNr": 3,
+      "column_Name": "Day",
+      "use_existing": 0
+    }
+  ]
+}

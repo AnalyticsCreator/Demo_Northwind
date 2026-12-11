@@ -1,0 +1,332 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "Alle_BU_Umsatz",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.ABC",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "ABC",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.AENDNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "AENDNR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.AUF_BEST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "AUF_BEST",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.DATAEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "DATAEN",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.DATLAB",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "DATLAB",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.DATNEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "DATNEU",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.GEPL_MENGE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "GEPL_MENGE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.IDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "IDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 22,
+      "is_Nullable": false,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.JAHR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "JAHR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 3,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.KEY_IDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "KEY_IDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 110,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 2,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.KEY_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "KEY_KONTO",
+      "typeID": 134,
+      "character_Maximum_Length": 130,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "KONTO",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.KURZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "KURZ",
+      "typeID": 134,
+      "character_Maximum_Length": 255,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.MENGELJ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "MENGELJ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.MENGEVJ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "MENGEVJ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.PEVK",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "PEVK",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.PEVKVJ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "PEVKVJ",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.PEVKVQ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "PEVKVQ",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.QUARTAL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "QUARTAL",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 4,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.UMSATZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "UMSATZ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.UMSATZFJ1",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "UMSATZFJ1",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.UMSATZFJ2",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "UMSATZFJ2",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.UMSATZFJ3",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "UMSATZFJ3",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.UMSATZLJ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "UMSATZLJ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.UMSATZVJ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "UMSATZVJ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.USERAEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "USERAEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.USERNEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "USERNEU",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.VKPREIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "VKPREIS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.VKPREISVJ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "VKPREISVJ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.VKPREISVQ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "VKPREISVQ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz.WAE_KURZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+      "column_Name": "WAE_KURZ",
+      "typeID": 134,
+      "character_Maximum_Length": 3,
+      "is_Nullable": true,
+      "orderNr": 32,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

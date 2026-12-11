@@ -1,0 +1,83 @@
+{
+  "hashkey": "IMP.All_Companies_Varial",
+  "hashkeyParent": "IMP_MSSQL-BG_BI1",
+  "table_hash": "IMP.All_Companies_Varial",
+  "source_hash": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.All_Companies_Varial.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.KEY_JAHRMONAT.KEY_JAHRMONAT",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "KEY_JAHRMONAT",
+      "table_column_name": "KEY_JAHRMONAT"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_EBIT.VA_EBIT",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_EBIT",
+      "table_column_name": "VA_EBIT"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_EBIT_WAE.VA_EBIT_WAE",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_EBIT_WAE",
+      "table_column_name": "VA_EBIT_WAE"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_FI_NR.VA_FI_NR",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_FI_NR",
+      "table_column_name": "VA_FI_NR"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_GESAMTLEISTUNG.VA_GESAMTLEISTUNG",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_GESAMTLEISTUNG",
+      "table_column_name": "VA_GESAMTLEISTUNG"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_GESAMTLEISTUNG_WAE.VA_GESAMTLEISTUNG_WAE",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_GESAMTLEISTUNG_WAE",
+      "table_column_name": "VA_GESAMTLEISTUNG_WAE"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_IC_UMSATZ.VA_IC_UMSATZ",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_IC_UMSATZ",
+      "table_column_name": "VA_IC_UMSATZ"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_IC_UMSATZ_WAE.VA_IC_UMSATZ_WAE",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_IC_UMSATZ_WAE",
+      "table_column_name": "VA_IC_UMSATZ_WAE"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_JAHRMONAT.VA_JAHRMONAT",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_JAHRMONAT",
+      "table_column_name": "VA_JAHRMONAT"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_NETTOUMSATZ.VA_NETTOUMSATZ",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_NETTOUMSATZ",
+      "table_column_name": "VA_NETTOUMSATZ"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial.VA_NETTOUMSATZ_WAE.VA_NETTOUMSATZ_WAE",
+      "hashkeyParent": "IMP.All_Companies_Varial",
+      "source_column_name": "VA_NETTOUMSATZ_WAE",
+      "table_column_name": "VA_NETTOUMSATZ_WAE"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "hashkey": "IMP.Alle_UmsatzB7",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_UmsatzB7",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_UmsatzB7",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.KEY_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "KEY_ARTIKEL",
+      "table_column_name": "KEY_ARTIKEL"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.KEY_DATUM.KEY_DATUM",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "KEY_DATUM",
+      "table_column_name": "KEY_DATUM"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.KEY_KONTO.KEY_KONTO",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "KEY_KONTO",
+      "table_column_name": "KEY_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_ART.UMS_ART",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_ART",
+      "table_column_name": "UMS_ART"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_AUFNR.UMS_AUFNR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_AUFNR",
+      "table_column_name": "UMS_AUFNR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_AUFPOS.UMS_AUFPOS",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_AUFPOS",
+      "table_column_name": "UMS_AUFPOS"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_AUF_ART.UMS_AUF_ART",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_AUF_ART",
+      "table_column_name": "UMS_AUF_ART"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_FI_NR.UMS_FI_NR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_FI_NR",
+      "table_column_name": "UMS_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_IDENTNR.UMS_IDENTNR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_IDENTNR",
+      "table_column_name": "UMS_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_INNOVATIV.UMS_INNOVATIV",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_INNOVATIV",
+      "table_column_name": "UMS_INNOVATIV"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_KDIDENTNR.UMS_KDIDENTNR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_KDIDENTNR",
+      "table_column_name": "UMS_KDIDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_KONTO.UMS_KONTO",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_KONTO",
+      "table_column_name": "UMS_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_KONTOWV.UMS_KONTOWV",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_KONTOWV",
+      "table_column_name": "UMS_KONTOWV"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_KONTOWV_BEN.UMS_KONTOWV_BEN",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_KONTOWV_BEN",
+      "table_column_name": "UMS_KONTOWV_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_LGNR.UMS_LGNR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_LGNR",
+      "table_column_name": "UMS_LGNR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_LS_NR.UMS_LS_NR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_LS_NR",
+      "table_column_name": "UMS_LS_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_MENGE.UMS_MENGE",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_MENGE",
+      "table_column_name": "UMS_MENGE"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_PROJBEZ.UMS_PROJBEZ",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_PROJBEZ",
+      "table_column_name": "UMS_PROJBEZ"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_PROJEKT_ID.UMS_PROJEKT_ID",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_PROJEKT_ID",
+      "table_column_name": "UMS_PROJEKT_ID"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_PROJKST.UMS_PROJKST",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_PROJKST",
+      "table_column_name": "UMS_PROJKST"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_RG_DAT.UMS_RG_DAT",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_RG_DAT",
+      "table_column_name": "UMS_RG_DAT"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_RG_NR.UMS_RG_NR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_RG_NR",
+      "table_column_name": "UMS_RG_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_SATZART.UMS_SATZART",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_SATZART",
+      "table_column_name": "UMS_SATZART"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_VAR.UMS_VAR",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_VAR",
+      "table_column_name": "UMS_VAR"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_VKPREIS.UMS_VKPREIS",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_VKPREIS",
+      "table_column_name": "UMS_VKPREIS"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_VKPREIS_WAE.UMS_VKPREIS_WAE",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_VKPREIS_WAE",
+      "table_column_name": "UMS_VKPREIS_WAE"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_VPREIS.UMS_VPREIS",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_VPREIS",
+      "table_column_name": "UMS_VPREIS"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_WAE_KURS.UMS_WAE_KURS",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_WAE_KURS",
+      "table_column_name": "UMS_WAE_KURS"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_WAE_KURZ.UMS_WAE_KURZ",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_WAE_KURZ",
+      "table_column_name": "UMS_WAE_KURZ"
+    },
+    {
+      "hashkey": "IMP.Alle_UmsatzB7.UMS_WERT.UMS_WERT",
+      "hashkeyParent": "IMP.Alle_UmsatzB7",
+      "source_column_name": "UMS_WERT",
+      "table_column_name": "UMS_WERT"
+    }
+  ]
+}

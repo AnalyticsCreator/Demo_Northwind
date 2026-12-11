@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_Year_filtered",
+  "macroName": "DAX_Year_filtered",
+  "languageID": 2,
+  "statement": "VAR IsKPI =\n    SELECTEDVALUE ( :1, 0 )\n\nVAR _Year =\n    SELECTEDVALUE ( 'Calendar'[Year] )\n\nVAR _Result =\n    CALCULATE (\n        :2,\n        REMOVEFILTERS ( 'Calendar' ),\n        'Calendar'[Year] = _Year\n    )\n\nRETURN\n    IF (\n        IsKPI = 1,\n        _Result,\n        BLANK()\n    )",
+  "use_existing": 0
+}

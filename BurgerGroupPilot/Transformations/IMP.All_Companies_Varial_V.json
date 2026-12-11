@@ -1,0 +1,224 @@
+{
+  "hashkey": "IMP.All_Companies_Varial_V",
+  "hashkeyParent": "IMP",
+  "transTypeID": 1,
+  "schema_Name": "IMP",
+  "transformation_Name": "All_Companies_Varial_V",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[All_Companies_Varial_V] AS\r\nSELECT\r\n\t[KEY_FI_NR] = MIN([T1].[KEY_FI_NR]),\r\n\t[KEY_JAHRMONAT] = RTRIM(LTRIM(ISNULL([T1].[KEY_JAHRMONAT], 'N.A.'))),\r\n\t[VA_EBIT] = SUM([T1].[VA_EBIT]),\r\n\t[VA_EBIT_WAE] = SUM([T1].[VA_EBIT_WAE]),\r\n\t[VA_FI_NR] = MIN([T1].[VA_FI_NR]),\r\n\t[VA_GESAMTLEISTUNG] = SUM([T1].[VA_GESAMTLEISTUNG]),\r\n\t[VA_GESAMTLEISTUNG_WAE] = SUM([T1].[VA_GESAMTLEISTUNG_WAE]),\r\n\t[VA_IC_UMSATZ] = SUM([T1].[VA_IC_UMSATZ]),\r\n\t[VA_IC_UMSATZ_WAE] = SUM([T1].[VA_IC_UMSATZ_WAE]),\r\n\t[VA_JAHRMONAT] = MIN([T1].[VA_JAHRMONAT]),\r\n\t[VA_NETTOUMSATZ] = SUM([T1].[VA_NETTOUMSATZ]),\r\n\t[VA_NETTOUMSATZ_WAE] = SUM([T1].[VA_NETTOUMSATZ_WAE])\r\nFROM\r\n\t[IMP].[All_Companies_Varial] [T1] (NOLOCK)\r\nWHERE\r\n\t1 = 1\r\nGROUP BY\r\n\t RTRIM(LTRIM(ISNULL([T1].[KEY_JAHRMONAT], 'N.A.')))",
+  "table_hash": "IMP.All_Companies_Varial_V",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "sequenceNumber": 1,
+      "table_hash": "IMP.All_Companies_Varial",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.KEY_FI_NR.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "KEY_FI_NR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KEY_FI_NR",
+      "statement": "MIN(@this)",
+      "isAggregate": true,
+      "description": "MIN([T1].[KEY_FI_NR])",
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.KEY_JAHRMONAT.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "KEY_JAHRMONAT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KEY_JAHRMONAT",
+      "isAggregate": false,
+      "sequenceNumber": 2,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_EBIT.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_EBIT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_EBIT",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_EBIT])",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_EBIT_WAE.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_EBIT_WAE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_EBIT_WAE",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_EBIT_WAE])",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_FI_NR.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_FI_NR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_FI_NR",
+      "statement": "MIN(@this)",
+      "isAggregate": true,
+      "description": "MIN([T1].[VA_FI_NR])",
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_GESAMTLEISTUNG.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_GESAMTLEISTUNG",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_GESAMTLEISTUNG",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_GESAMTLEISTUNG])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_GESAMTLEISTUNG_WAE.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_GESAMTLEISTUNG_WAE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_GESAMTLEISTUNG_WAE",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_GESAMTLEISTUNG_WAE])",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_IC_UMSATZ.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_IC_UMSATZ",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_IC_UMSATZ",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_IC_UMSATZ])",
+      "sequenceNumber": 8
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_IC_UMSATZ_WAE.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_IC_UMSATZ_WAE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_IC_UMSATZ_WAE",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_IC_UMSATZ_WAE])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_JAHRMONAT.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_JAHRMONAT",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_JAHRMONAT",
+      "statement": "MIN(@this)",
+      "isAggregate": true,
+      "description": "MIN([T1].[VA_JAHRMONAT])",
+      "sequenceNumber": 10
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_NETTOUMSATZ.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_NETTOUMSATZ",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_NETTOUMSATZ",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_NETTOUMSATZ])",
+      "sequenceNumber": 11
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.VA_NETTOUMSATZ_WAE.1",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "columnName": "VA_NETTOUMSATZ_WAE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "VA_NETTOUMSATZ_WAE",
+      "statement": "SUM(@this)",
+      "isAggregate": true,
+      "description": "SUM([T1].[VA_NETTOUMSATZ_WAE])",
+      "sequenceNumber": 12
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.Anonymization",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.BinaryToStr",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.HierarchyToString",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.NumberNULLToZero",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.StringMaxTo8000",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.StringNULLToNA",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.TimeToDatetime",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.Trim",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "IMP.All_Companies_Varial_V.XmlToString",
+      "hashkeyParent": "IMP.All_Companies_Varial_V",
+      "useWithVault": true,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

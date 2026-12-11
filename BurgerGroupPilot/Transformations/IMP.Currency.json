@@ -1,0 +1,32 @@
+{
+  "hashkey": "IMP.Currency",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "Currency",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[Currency] AS\r\nSELECT WE = 'EUR' , HWE = 1\r\nUNION ALL SELECT 'CAD', 0\r\nUNION ALL SELECT 'CHF', 0\r\nUNION ALL SELECT 'CZK', 0\r\nUNION ALL SELECT 'USD', 0",
+  "table_hash": "IMP.Currency",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "IMP.Currency.Star.STAR.DIM_Currency",
+      "hashkeyParent": "IMP.Currency",
+      "star_hash": "Star",
+      "star_Transformation_Name": "DIM_Currency",
+      "star_TransformationID_hash": "STAR.DIM_Currency",
+      "isFact": false
+    }
+  ],
+  "iTransformationSnapshots": []
+}

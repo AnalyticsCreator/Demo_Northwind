@@ -1,0 +1,121 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "KBSST_KPI",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_ABWWERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_ABWWERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_AB_WERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_AB_WERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_AE_WERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_AE_WERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_FI_NR",
+      "typeID": 109,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_JAHRMONAT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_JAHRMONAT",
+      "typeID": 134,
+      "character_Maximum_Length": 6,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_LAWERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_LAWERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_LIEFERTREUE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_LIEFERTREUE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_UMSCHLAGC",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_UMSCHLAGC",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.B7_VERBRWERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "B7_VERBRWERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 109,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.KBSST_KPI.KEY_JAHRMONAT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.KBSST_KPI",
+      "column_Name": "KEY_JAHRMONAT",
+      "typeID": 134,
+      "character_Maximum_Length": 47,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_Y",
+  "macroName": "DAX_Y",
+  "languageID": 4,
+  "statement": "CALCULATE(:1, DATEADD('Calendar'[Date], :2, YEAR))",
+  "use_existing": 0
+}

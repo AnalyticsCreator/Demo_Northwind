@@ -1,0 +1,89 @@
+{
+  "hashkey": "IMP.BudgetUmsatz",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.BudgetUmsatz",
+  "source_hash": "MSSQL-BG_BI.dbo.BudgetUmsatz",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.BudgetUmsatz.KEY_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "KEY_ARTIKEL",
+      "table_column_name": "KEY_ARTIKEL"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.KEY_DATUM.KEY_DATUM",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "KEY_DATUM",
+      "table_column_name": "KEY_DATUM"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.KEY_KONTO.KEY_KONTO",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "KEY_KONTO",
+      "table_column_name": "KEY_KONTO"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_ABC.UMP_ABC",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_ABC",
+      "table_column_name": "UMP_ABC"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_DATUM.UMP_DATUM",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_DATUM",
+      "table_column_name": "UMP_DATUM"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_FI_NR.UMP_FI_NR",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_FI_NR",
+      "table_column_name": "UMP_FI_NR"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_IDENTNR.UMP_IDENTNR",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_IDENTNR",
+      "table_column_name": "UMP_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_KDIDENTNR.UMP_KDIDENTNR",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_KDIDENTNR",
+      "table_column_name": "UMP_KDIDENTNR"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_KONTO.UMP_KONTO",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_KONTO",
+      "table_column_name": "UMP_KONTO"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_TEXT.UMP_TEXT",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_TEXT",
+      "table_column_name": "UMP_TEXT"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_WAEHRUNG.UMP_WAEHRUNG",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_WAEHRUNG",
+      "table_column_name": "UMP_WAEHRUNG"
+    },
+    {
+      "hashkey": "IMP.BudgetUmsatz.UMP_WERT.UMP_WERT",
+      "hashkeyParent": "IMP.BudgetUmsatz",
+      "source_column_name": "UMP_WERT",
+      "table_column_name": "UMP_WERT"
+    }
+  ]
+}

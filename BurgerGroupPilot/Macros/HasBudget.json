@@ -1,0 +1,7 @@
+{
+  "hashkey": "HasBudget",
+  "macroName": "HasBudget",
+  "languageID": 4,
+  "statement": "SWITCH (\r\n    TRUE(),\r\n    :1 = 1,  TRUE(),\r\n    :1 = 2,  TRUE(),\r\n    :1 = 3,  TRUE(),\r\n    :1 = 4,  TRUE(),\r\n    :1 = 5,  FALSE(),\r\n    :1 = 6,  FALSE(),\r\n    :1 = 7,  TRUE(),\r\n    :1 = 8,  TRUE(),\r\n    :1 = 9,  TRUE(),\r\n    :1 = 10, TRUE(),\r\n    :1 = 11, TRUE(),\r\n    :1 = 12, TRUE(),\r\n    :1 = 13, TRUE(),\r\n    :1 = 14, TRUE(),\r\n    :1 = 15, TRUE(),\r\n    :1 = 16, TRUE(),\r\n    :1 = 17, TRUE(),\r\n    :1 = 18, TRUE(),\r\n    :1 = 19, TRUE(),\r\n    :1 = 20, TRUE(),\r\n    :1 = 28, TRUE(),\r\n    :1 = 29, TRUE(),\r\n    :1 = 30, TRUE(),\r\n    :1 = 31, TRUE(),\r\n    FALSE()\r\n)",
+  "use_existing": 0
+}

@@ -1,0 +1,198 @@
+{
+  "hashkey": "DWH.FACT_Budget",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "FACT_Budget",
+  "createDummyEntry": false,
+  "transHistTypeID": 3,
+  "viewDefinition": "CREATE VIEW [DWH].[FACT_Budget] AS\r\nSELECT\r\n\t[FK_SNAPSHOT] = [SNAPSHOTS].[SnapshotID],\r\n\t[Actual_EUR] = ISNULL([T1].[Actual_EUR], 0),\r\n\t[Actual_LC] = ISNULL([T1].[Actual_LC], 0),\r\n\t[CompanyID] = [T1].[CompanyID],\r\n\t[FK_Date] = CASE\r\n    WHEN [T1].[Date] < '19800101' THEN 0 \r\n    WHEN [T1].[Date] > '20401231' THEN CONVERT(bigint, DATEDIFF(DD, '19800101',  '20401231') + 1)\r\n    ELSE CONVERT(bigint, ISNULL(DATEDIFF(DD, '19800101', CONVERT(date, [T1].[Date])) + 1, 0))\r\nEND,\r\n\t[KPIID] = [T1].[KPIID],\r\n\t[FK_Budget] = ISNULL([T1].[SATZ_ID], 0),\r\n\t[Target_EUR] = ISNULL([T1].[Target_EUR], 0),\r\n\t[Target_LC] = ISNULL([T1].[Target_LC], 0),\r\n\t[FK_Company] = [T2].[SATZ_ID]\r\nFROM\r\n\t[CFG].[SNAPSHOTS] [SNAPSHOTS] (NOLOCK)\r\n\tLEFT JOIN [STG].[Budget] [T1] (NOLOCK) ON \r\n\t\t[SNAPSHOTS].[Date] BETWEEN [T1].[DAT_VON_HIST] AND [T1].[DAT_BIS_HIST]\r\n\tLEFT JOIN [STG].[Company] [T2] (NOLOCK) ON \r\n\t\tT2.KEY_FI_NR = T1.CompanyID",
+  "table_hash": "DWH.FACT_Budget",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.FACT_Budget.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "sequenceNumber": 1,
+      "table_hash": "STG.Budget",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.2",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "sequenceNumber": 2,
+      "table_hash": "STG.Company",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "reference_Statement": "T2.KEY_FI_NR = T1.CompanyID",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.FACT_Budget.Actual_EUR.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "Actual_EUR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Actual_EUR",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.Actual_LC.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "Actual_LC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Actual_LC",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.CompanyID.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "CompanyID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "CompanyID",
+      "isAggregate": false,
+      "sequenceNumber": 3,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.FK_Budget.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "FK_Budget",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "statement": "ISNULL(@this, 0)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "ISNULL([T1].[SATZ_ID], 0)",
+      "sequenceNumber": 8,
+      "friendlyName": "Budget"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.FK_Company.2",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "Company: Surrogate key",
+      "sequenceNumber": 11,
+      "friendlyName": "Company"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.FK_Date.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Date",
+      "statement": "@Date2ID(@this)",
+      "isAggregate": false,
+      "description": "@Date2ID([T1].[Date])",
+      "sequenceNumber": 6,
+      "pK_Ordinal_Position": 2
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.KPIID.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "KPIID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KPIID",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.Target_EUR.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "Target_EUR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Target_EUR",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.Target_LC.1",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "columnName": "Target_LC",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Target_LC",
+      "isAggregate": false,
+      "sequenceNumber": 10
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [
+    {
+      "hashkey": "DWH.FACT_Budget.Anonymization",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "Anonymization"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.BinaryToStr",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "BinaryToStr"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.HierarchyToString",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "HierarchyToString"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.NumberNULLToZero",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "NumberNULLToZero"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.StringMaxTo8000",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "StringMaxTo8000"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.StringNULLToNA",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "StringNULLToNA"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.TimeToDatetime",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "TimeToDatetime"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.Trim",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "Trim"
+    },
+    {
+      "hashkey": "DWH.FACT_Budget.XmlToString",
+      "hashkeyParent": "DWH.FACT_Budget",
+      "useWithVault": true,
+      "preTrans_hash": "XmlToString"
+    }
+  ],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

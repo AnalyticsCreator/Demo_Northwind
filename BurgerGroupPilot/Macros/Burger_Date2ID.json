@@ -1,0 +1,8 @@
+{
+  "hashkey": "Burger_Date2ID",
+  "macroName": "Burger_Date2ID",
+  "languageID": 2,
+  "statement": "@Date2ID(TRY_CONVERT(date, TRY_CONVERT(varchar(6), :1 )+ '01'))",
+  "table_hash": "DWH.DIM_Calendar",
+  "use_existing": 0
+}

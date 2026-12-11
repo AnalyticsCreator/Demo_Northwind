@@ -1,0 +1,203 @@
+{
+  "hashkey": "IMP.Alle_BU_Umsatz",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_BU_Umsatz",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_BU_Umsatz",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.ABC.ABC",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "ABC",
+      "table_column_name": "ABC"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.AENDNR.AENDNR",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "AENDNR",
+      "table_column_name": "AENDNR"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.AUF_BEST.AUF_BEST",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "AUF_BEST",
+      "table_column_name": "AUF_BEST"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.DATAEN.DATAEN",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "DATAEN",
+      "table_column_name": "DATAEN"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.DATLAB.DATLAB",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "DATLAB",
+      "table_column_name": "DATLAB"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.DATNEU.DATNEU",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "DATNEU",
+      "table_column_name": "DATNEU"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.FI_NR.FI_NR",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "FI_NR",
+      "table_column_name": "FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.GEPL_MENGE.GEPL_MENGE",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "GEPL_MENGE",
+      "table_column_name": "GEPL_MENGE"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.IDENTNR.IDENTNR",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "IDENTNR",
+      "table_column_name": "IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.JAHR.JAHR",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "JAHR",
+      "table_column_name": "JAHR"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.KEY_IDENTNR.KEY_IDENTNR",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "KEY_IDENTNR",
+      "table_column_name": "KEY_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.KEY_KONTO.KEY_KONTO",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "KEY_KONTO",
+      "table_column_name": "KEY_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.KONTO.KONTO",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "KONTO",
+      "table_column_name": "KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.KURZ.KURZ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "KURZ",
+      "table_column_name": "KURZ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.MENGELJ.MENGELJ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "MENGELJ",
+      "table_column_name": "MENGELJ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.MENGEVJ.MENGEVJ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "MENGEVJ",
+      "table_column_name": "MENGEVJ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.PEVK.PEVK",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "PEVK",
+      "table_column_name": "PEVK"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.PEVKVJ.PEVKVJ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "PEVKVJ",
+      "table_column_name": "PEVKVJ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.PEVKVQ.PEVKVQ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "PEVKVQ",
+      "table_column_name": "PEVKVQ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.QUARTAL.QUARTAL",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "QUARTAL",
+      "table_column_name": "QUARTAL"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.UMSATZ.UMSATZ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "UMSATZ",
+      "table_column_name": "UMSATZ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.UMSATZFJ1.UMSATZFJ1",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "UMSATZFJ1",
+      "table_column_name": "UMSATZFJ1"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.UMSATZFJ2.UMSATZFJ2",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "UMSATZFJ2",
+      "table_column_name": "UMSATZFJ2"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.UMSATZFJ3.UMSATZFJ3",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "UMSATZFJ3",
+      "table_column_name": "UMSATZFJ3"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.UMSATZLJ.UMSATZLJ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "UMSATZLJ",
+      "table_column_name": "UMSATZLJ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.UMSATZVJ.UMSATZVJ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "UMSATZVJ",
+      "table_column_name": "UMSATZVJ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.USERAEN.USERAEN",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "USERAEN",
+      "table_column_name": "USERAEN"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.USERNEU.USERNEU",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "USERNEU",
+      "table_column_name": "USERNEU"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.VKPREIS.VKPREIS",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "VKPREIS",
+      "table_column_name": "VKPREIS"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.VKPREISVJ.VKPREISVJ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "VKPREISVJ",
+      "table_column_name": "VKPREISVJ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.VKPREISVQ.VKPREISVQ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "VKPREISVQ",
+      "table_column_name": "VKPREISVQ"
+    },
+    {
+      "hashkey": "IMP.Alle_BU_Umsatz.WAE_KURZ.WAE_KURZ",
+      "hashkeyParent": "IMP.Alle_BU_Umsatz",
+      "source_column_name": "WAE_KURZ",
+      "table_column_name": "WAE_KURZ"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "hashkey": "IMP.Alle_KPI",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_KPI",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_KPI",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_KPI.B7_ABWWERT.B7_ABWWERT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_ABWWERT",
+      "table_column_name": "B7_ABWWERT"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_AB_WERT.B7_AB_WERT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_AB_WERT",
+      "table_column_name": "B7_AB_WERT"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_AE_WERT.B7_AE_WERT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_AE_WERT",
+      "table_column_name": "B7_AE_WERT"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_FI_NR.B7_FI_NR",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_FI_NR",
+      "table_column_name": "B7_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_JAHRMONAT.B7_JAHRMONAT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_JAHRMONAT",
+      "table_column_name": "B7_JAHRMONAT"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_LAWERT.B7_LAWERT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_LAWERT",
+      "table_column_name": "B7_LAWERT"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_LIEFERTREUE.B7_LIEFERTREUE",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_LIEFERTREUE",
+      "table_column_name": "B7_LIEFERTREUE"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_UMSCHLAGC.B7_UMSCHLAGC",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_UMSCHLAGC",
+      "table_column_name": "B7_UMSCHLAGC"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.B7_VERBRWERT.B7_VERBRWERT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "B7_VERBRWERT",
+      "table_column_name": "B7_VERBRWERT"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_KPI.KEY_JAHRMONAT.KEY_JAHRMONAT",
+      "hashkeyParent": "IMP.Alle_KPI",
+      "source_column_name": "KEY_JAHRMONAT",
+      "table_column_name": "KEY_JAHRMONAT"
+    }
+  ]
+}

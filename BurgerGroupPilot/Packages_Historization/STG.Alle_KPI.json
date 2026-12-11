@@ -1,0 +1,99 @@
+{
+  "hashkey": "STG.Alle_KPI",
+  "hashkeyParent": "HIST_BG",
+  "table_hash": "STG.Alle_KPI",
+  "insertOnly": true,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": false,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_Alle_KPI] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_Alle_KPI', \r\n\t\t@TableName = '[STG].[Alle_KPI]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[Alle_KPI] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[Alle_KPI](\r\n\t\t\t[B7_AB_WERT],\r\n\t\t\t[B7_ABWWERT],\r\n\t\t\t[B7_AE_WERT],\r\n\t\t\t[B7_FI_NR],\r\n\t\t\t[B7_JAHRMONAT],\r\n\t\t\t[B7_LAWERT],\r\n\t\t\t[B7_LIEFERTREUE],\r\n\t\t\t[B7_UMSCHLAGC],\r\n\t\t\t[B7_VERBRWERT],\r\n\t\t\t[KEY_FI_NR],\r\n\t\t\t[KEY_JAHRMONAT],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[B7_AB_WERT],\r\n\t\t\tI.[B7_ABWWERT],\r\n\t\t\tI.[B7_AE_WERT],\r\n\t\t\tI.[B7_FI_NR],\r\n\t\t\tI.[B7_JAHRMONAT],\r\n\t\t\tI.[B7_LAWERT],\r\n\t\t\tI.[B7_LIEFERTREUE],\r\n\t\t\tI.[B7_UMSCHLAGC],\r\n\t\t\tI.[B7_VERBRWERT],\r\n\t\t\tI.[KEY_FI_NR],\r\n\t\t\tI.[KEY_JAHRMONAT], \r\n\t\t\t@StartDate, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t[IMP].[Alle_KPI] I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tINSERT INTO [STG].[Alle_KPI](\r\n\t\t[B7_AB_WERT],\r\n\t\t[B7_ABWWERT],\r\n\t\t[B7_AE_WERT],\r\n\t\t[B7_FI_NR],\r\n\t\t[B7_JAHRMONAT],\r\n\t\t[B7_LAWERT],\r\n\t\t[B7_LIEFERTREUE],\r\n\t\t[B7_UMSCHLAGC],\r\n\t\t[B7_VERBRWERT],\r\n\t\t[KEY_FI_NR],\r\n\t\t[KEY_JAHRMONAT], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[B7_AB_WERT],\r\n\t\t[B7_ABWWERT],\r\n\t\t[B7_AE_WERT],\r\n\t\t[B7_FI_NR],\r\n\t\t[B7_JAHRMONAT],\r\n\t\t[B7_LAWERT],\r\n\t\t[B7_LIEFERTREUE],\r\n\t\t[B7_UMSCHLAGC],\r\n\t\t[B7_VERBRWERT],\r\n\t\t[KEY_FI_NR],\r\n\t\t[KEY_JAHRMONAT], @StartDate, '99991231'\r\n\tFROM \r\n\t\t[IMP].[Alle_KPI] I\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[Alle_KPI]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_Alle_KPI', \r\n\t\t@TableName = '[STG].[Alle_KPI]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "persistSource": false,
+  "exceptionIfEmptySource": 0,
+  "useHashJoin": 0,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.Alle_KPI.B7_ABWWERT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_ABWWERT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_AB_WERT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_AB_WERT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_AE_WERT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_AE_WERT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_FI_NR",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_FI_NR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_JAHRMONAT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_JAHRMONAT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_LAWERT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_LAWERT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_LIEFERTREUE",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_LIEFERTREUE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_UMSCHLAGC",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_UMSCHLAGC",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.B7_VERBRWERT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "B7_VERBRWERT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.KEY_FI_NR",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "KEY_FI_NR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Alle_KPI.KEY_JAHRMONAT",
+      "hashkeyParent": "STG.Alle_KPI",
+      "table_column_name": "KEY_JAHRMONAT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

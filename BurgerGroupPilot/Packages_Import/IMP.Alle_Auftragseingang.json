@@ -1,0 +1,143 @@
+{
+  "hashkey": "IMP.Alle_Auftragseingang",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_Auftragseingang",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_Auftragseingang",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_ART.AE_ART",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_ART",
+      "table_column_name": "AE_ART"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_AUFNR.AE_AUFNR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_AUFNR",
+      "table_column_name": "AE_AUFNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_AUFPOS.AE_AUFPOS",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_AUFPOS",
+      "table_column_name": "AE_AUFPOS"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_DATNEU.AE_DATNEU",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_DATNEU",
+      "table_column_name": "AE_DATNEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_FAKTOR.AE_FAKTOR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_FAKTOR",
+      "table_column_name": "AE_FAKTOR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_FI_NR.AE_FI_NR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_FI_NR",
+      "table_column_name": "AE_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_HK_PLAN.AE_HK_PLAN",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_HK_PLAN",
+      "table_column_name": "AE_HK_PLAN"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_IDENTNR.AE_IDENTNR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_IDENTNR",
+      "table_column_name": "AE_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_KDIDENTNR.AE_KDIDENTNR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_KDIDENTNR",
+      "table_column_name": "AE_KDIDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_KONTO.AE_KONTO",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_KONTO",
+      "table_column_name": "AE_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_MENGE.AE_MENGE",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_MENGE",
+      "table_column_name": "AE_MENGE"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_NAME_NEU.AE_NAME_NEU",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_NAME_NEU",
+      "table_column_name": "AE_NAME_NEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_PROJBEZ.AE_PROJBEZ",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_PROJBEZ",
+      "table_column_name": "AE_PROJBEZ"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_PROJEKT_ID.AE_PROJEKT_ID",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_PROJEKT_ID",
+      "table_column_name": "AE_PROJEKT_ID"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_SATZART.AE_SATZART",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_SATZART",
+      "table_column_name": "AE_SATZART"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_VAR.AE_VAR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_VAR",
+      "table_column_name": "AE_VAR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_WERT.AE_WERT",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_WERT",
+      "table_column_name": "AE_WERT"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.AE_WERT_FAKT.AE_WERT_FAKT",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "AE_WERT_FAKT",
+      "table_column_name": "AE_WERT_FAKT"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.KEY_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "KEY_ARTIKEL",
+      "table_column_name": "KEY_ARTIKEL"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.KEY_DATUM.KEY_DATUM",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "KEY_DATUM",
+      "table_column_name": "KEY_DATUM"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragseingang.KEY_KONTO.KEY_KONTO",
+      "hashkeyParent": "IMP.Alle_Auftragseingang",
+      "source_column_name": "KEY_KONTO",
+      "table_column_name": "KEY_KONTO"
+    }
+  ]
+}

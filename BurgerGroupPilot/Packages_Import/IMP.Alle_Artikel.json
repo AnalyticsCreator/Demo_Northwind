@@ -1,0 +1,371 @@
+{
+  "hashkey": "IMP.Alle_Artikel",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_Artikel",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_Artikel",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_Artikel.KEY_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "KEY_ARTIKEL",
+      "table_column_name": "KEY_ARTIKEL"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.KEY_ARTIKEL_PK.KEY_ARTIKEL_PK",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "KEY_ARTIKEL_PK",
+      "table_column_name": "KEY_ARTIKEL_PK"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_ABC.TS_ABC",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_ABC",
+      "table_column_name": "TS_ABC"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_ABTEILUNG.TS_ABTEILUNG",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_ABTEILUNG",
+      "table_column_name": "TS_ABTEILUNG"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_AGR.TS_AGR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_AGR",
+      "table_column_name": "TS_AGR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_AGR_BEN.TS_AGR_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_AGR_BEN",
+      "table_column_name": "TS_AGR_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_BEN.TS_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_BEN",
+      "table_column_name": "TS_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_BRANCHE.TS_BRANCHE",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_BRANCHE",
+      "table_column_name": "TS_BRANCHE"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_BS.TS_BS",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_BS",
+      "table_column_name": "TS_BS"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_BS_BEN.TS_BS_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_BS_BEN",
+      "table_column_name": "TS_BS_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_CH.TS_CH",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_CH",
+      "table_column_name": "TS_CH"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_CH_BEN.TS_CH_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_CH_BEN",
+      "table_column_name": "TS_CH_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_DATNEU.TS_DATNEU",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_DATNEU",
+      "table_column_name": "TS_DATNEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_DISPN.TS_DISPN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_DISPN",
+      "table_column_name": "TS_DISPN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_DISPN_NAME.TS_DISPN_NAME",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_DISPN_NAME",
+      "table_column_name": "TS_DISPN_NAME"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_EGURSPR.TS_EGURSPR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_EGURSPR",
+      "table_column_name": "TS_EGURSPR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_EKGRP.TS_EKGRP",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_EKGRP",
+      "table_column_name": "TS_EKGRP"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_EKGRP_BEN.TS_EKGRP_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_EKGRP_BEN",
+      "table_column_name": "TS_EKGRP_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_FI_NR.TS_FI_NR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_FI_NR",
+      "table_column_name": "TS_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_GEGRP.TS_GEGRP",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_GEGRP",
+      "table_column_name": "TS_GEGRP"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_GEGRP_BEN.TS_GEGRP_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_GEGRP_BEN",
+      "table_column_name": "TS_GEGRP_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_GEWICHT.TS_GEWICHT",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_GEWICHT",
+      "table_column_name": "TS_GEWICHT"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_IDENTNR.TS_IDENTNR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_IDENTNR",
+      "table_column_name": "TS_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_INTERCOMPANY.TS_INTERCOMPANY",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_INTERCOMPANY",
+      "table_column_name": "TS_INTERCOMPANY"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_KDIDENTNR.TS_KDIDENTNR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_KDIDENTNR",
+      "table_column_name": "TS_KDIDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_KDZEICHNR.TS_KDZEICHNR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_KDZEICHNR",
+      "table_column_name": "TS_KDZEICHNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_KEINJAHRALT.TS_KEINJAHRALT",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_KEINJAHRALT",
+      "table_column_name": "TS_KEINJAHRALT"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_KONTO.TS_KONTO",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_KONTO",
+      "table_column_name": "TS_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LAENDERCODE.TS_LAENDERCODE",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LAENDERCODE",
+      "table_column_name": "TS_LAENDERCODE"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LGBER.TS_LGBER",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LGBER",
+      "table_column_name": "TS_LGBER"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LGBER_BEZ.TS_LGBER_BEZ",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LGBER_BEZ",
+      "table_column_name": "TS_LGBER_BEZ"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LGFACH.TS_LGFACH",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LGFACH",
+      "table_column_name": "TS_LGFACH"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LGNR.TS_LGNR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LGNR",
+      "table_column_name": "TS_LGNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LIEFAUSW.TS_LIEFAUSW",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LIEFAUSW",
+      "table_column_name": "TS_LIEFAUSW"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_LIEFERANT.TS_LIEFERANT",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_LIEFERANT",
+      "table_column_name": "TS_LIEFERANT"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_MATART.TS_MATART",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_MATART",
+      "table_column_name": "TS_MATART"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_MAXBEST.TS_MAXBEST",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_MAXBEST",
+      "table_column_name": "TS_MAXBEST"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_ME.TS_ME",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_ME",
+      "table_column_name": "TS_ME"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_MEG.TS_MEG",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_MEG",
+      "table_column_name": "TS_MEG"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_MINAUFL.TS_MINAUFL",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_MINAUFL",
+      "table_column_name": "TS_MINAUFL"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_MINBEST.TS_MINBEST",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_MINBEST",
+      "table_column_name": "TS_MINBEST"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_NAME_BM.TS_NAME_BM",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_NAME_BM",
+      "table_column_name": "TS_NAME_BM"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_NAME_EK.TS_NAME_EK",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_NAME_EK",
+      "table_column_name": "TS_NAME_EK"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_NAME_NEU.TS_NAME_NEU",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_NAME_NEU",
+      "table_column_name": "TS_NAME_NEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_NAME_PM.TS_NAME_PM",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_NAME_PM",
+      "table_column_name": "TS_NAME_PM"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_NAME_VT.TS_NAME_VT",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_NAME_VT",
+      "table_column_name": "TS_NAME_VT"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_PRODGR.TS_PRODGR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_PRODGR",
+      "table_column_name": "TS_PRODGR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_PRODGR_BEN.TS_PRODGR_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_PRODGR_BEN",
+      "table_column_name": "TS_PRODGR_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_RAHMENTEIL.TS_RAHMENTEIL",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_RAHMENTEIL",
+      "table_column_name": "TS_RAHMENTEIL"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_TS.TS_TS",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_TS",
+      "table_column_name": "TS_TS"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_TS_BEN.TS_TS_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_TS_BEN",
+      "table_column_name": "TS_TS_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_URSPR.TS_URSPR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_URSPR",
+      "table_column_name": "TS_URSPR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_VAR.TS_VAR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_VAR",
+      "table_column_name": "TS_VAR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_VPREIS_AKT.TS_VPREIS_AKT",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_VPREIS_AKT",
+      "table_column_name": "TS_VPREIS_AKT"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_WARENNR.TS_WARENNR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_WARENNR",
+      "table_column_name": "TS_WARENNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_WERKSTOFF.TS_WERKSTOFF",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_WERKSTOFF",
+      "table_column_name": "TS_WERKSTOFF"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_WGR.TS_WGR",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_WGR",
+      "table_column_name": "TS_WGR"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_WGR_BEN.TS_WGR_BEN",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_WGR_BEN",
+      "table_column_name": "TS_WGR_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Artikel.TS_WIZEIT.TS_WIZEIT",
+      "hashkeyParent": "IMP.Alle_Artikel",
+      "source_column_name": "TS_WIZEIT",
+      "table_column_name": "TS_WIZEIT"
+    }
+  ]
+}

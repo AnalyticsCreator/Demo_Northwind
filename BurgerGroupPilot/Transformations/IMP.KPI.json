@@ -1,0 +1,23 @@
+{
+  "hashkey": "IMP.KPI",
+  "hashkeyParent": "IMP",
+  "transTypeID": 2,
+  "schema_Name": "IMP",
+  "transformation_Name": "KPI",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [IMP].[KPI] AS\r\nSELECT ID = 1, Name_DE = 'Netto Umsatz', Name_EN = 'Net Sales', Format = '#,##0', Sort = 1, YTD = 1, Budget = 1, Estimated = 1\r\nUNION ALL SELECT 2, 'Netto Umsatz IC', 'Net Sales IC', '#,##0', 2, 1, 1, 1\r\nUNION ALL SELECT 3, 'EBIT in %', 'EBIT %', '#,##0.0 %', 4, 1, 1, 1\r\nUNION ALL SELECT 4, 'EBIT', 'EBIT',  '#,##0', 3, 1, 1, 1\r\nUNION ALL SELECT 5, 'Auft. Eingang', 'Ord. entry', '#,##0', 5, 1, 1, 0\r\nUNION ALL SELECT 6, 'Auft. Bestand', 'Ord. on hand', '#,##0', 6, 1, 1, 0\r\nUNION ALL SELECT 7, 'Lag. Brutto w/o WIP', 'Inv. gross w/o WIP', '#,##0', 7, 0, 1, 0\r\nUNION ALL SELECT 8, 'Lag. Abwert', 'Inv. reserve',  '#,##0', 8, 0, 1, 0\r\nUNION ALL SELECT 9, 'Lag. Umschlag', 'Inv. turn',  '#,##0', 9, 0, 1, 0\r\nUNION ALL SELECT 10, 'OTD', 'OTD',  '#,##0', 10, 0, 1, 0\r\nUNION ALL SELECT 11, 'Offene Posten (ohne IC)', 'Accounts payables (without IC)',  '#,##0', 11, 0, 1, 0\r\nUNION ALL SELECT 12, 'Davon Überfällig (ohne IC)', 'Due accounts payables (without IC)',  '#,##0', 12, 0, 1, 0\r\nUNION ALL SELECT 13, 'Days Sales Outstanding (DSO)', 'DaysSales Outstanding (DSO)',  '#,##0', 13, 0, 1, 0\r\nUNION ALL SELECT 14, 'Days Payables Outstanding (DPO)', 'Days Payables Outstanding (DPO)',  '#,##0', 14, 0, 1, 0\r\nUNION ALL SELECT 15, 'IC & externe Darlehen', 'IC & external loans',  '#,##0', 15, 0, 1, 0\r\nUNION ALL SELECT 16, 'Overall Equipment Effectiveness (OEE)', 'Overall Equipment Effectiveness (OEE)',  '#,##0', 16, 0, 1, 0\r\nUNION ALL SELECT 17, 'Produktivität', 'Productivity',  '#,##0', 17, 0, 1, 0\r\nUNION ALL SELECT 18, 'Ausschuss/Schrott', 'Scrap',  '#,##0', 18, 0, 1, 0\r\nUNION ALL SELECT 19, 'Flukuationquote/Fluktuation Rate', 'Retention rate',  '#,##0', 19, 0, 1, 0\r\nUNION ALL SELECT 20, 'Full-Time Equivalents FTE', 'Full-Time Equivalents FTE',  '#,##0', 20, 0, 1, 0\r\nUNION ALL SELECT 21, 'FTE Leiharbeit', 'FTE temporary workers',  '#,##0', 21, 0, 1, 0\r\nUNION ALL SELECT 22, 'Offene Abweichungen Audits', 'Open audit findings',  '#,##0', 22, 0, 1, 0\r\nUNION ALL SELECT 23, 'Total Cost of Quality', 'Total Cost of Quality',  '#,##0', 23, 0, 1, 0\r\nUNION ALL SELECT 24, 'Liefertreue', 'Liefertreue',  '#,##0', 24, 0, 1, 0\r\nUNION ALL SELECT 25, 'Verbrauch', 'Verbrauch',  '#,##0', 25, 0, 1, 0\r\nUNION ALL SELECT 26, 'Auft. Bestand Währung', 'Ord. on hand LC',  '#,##0', 26, 0, 1, 0\r\nUNION ALL SELECT 27, 'Netto Umsatz  Währung', 'Net Sales LC',  '#,##0', 27, 0, 1, 0\r\nUNION ALL SELECT 28, 'IC Umsatz Währung', 'Net Sales IC LC',  '#,##0', 28, 1, 1, 1\r\nUNION ALL SELECT 29, 'EBIT Währung', 'EBIT LC',  '#,##0', 29, 1, 1, 1\r\nUNION ALL SELECT 30, 'Ges. Leistung', 'Performance',  '#,##0', 30, 1, 1, 1\r\nUNION ALL SELECT 31, 'Ges. Leistung Währung', 'Performance LC',  '#,##0', 31, 1, 1, 1\r\nUNION ALL SELECT 32, 'BU Umsatz', 'BU Umsatz',  '#,##0', 32, 1, 1, 1",
+  "table_hash": "IMP.KPI",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

@@ -1,0 +1,51 @@
+{
+  "hashkey": "IMP.Currency",
+  "hashkeyParent": "IMP",
+  "tableTypeID": 3,
+  "schema_Name": "IMP",
+  "table_Name": "Currency",
+  "compressionTypeID": 0,
+  "doNotExport": false,
+  "isInMemory": false,
+  "olaP_IsHidden": false,
+  "olaP_DataCategory": 0,
+  "dontInheritPK": false,
+  "use_existing": 0,
+  "iColumns": [
+    {
+      "hashkey": "IMP.Currency.HWE",
+      "hashkeyParent": "IMP.Currency",
+      "column_Name": "HWE",
+      "typeID": 115,
+      "numeric_Scale": 0,
+      "numeric_Precision": 10,
+      "is_Nullable": false,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    },
+    {
+      "hashkey": "IMP.Currency.WE",
+      "hashkeyParent": "IMP.Currency",
+      "column_Name": "WE",
+      "typeID": 134,
+      "character_Maximum_Length": 3,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "toOLAP": 0,
+      "isCalculated": false,
+      "isPersisted": false,
+      "isIdentity": false,
+      "anonymize": 0,
+      "olaP_DataCategory": 0,
+      "isAdditional": false,
+      "olapDoubleSided": false
+    }
+  ],
+  "iMeasures": []
+}

@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_YTDLM",
+  "macroName": "DAX_YTDLM",
+  "languageID": 4,
+  "statement": "\r\nVAR Heute =\r\n    TODAY()\r\n\r\nVAR EndDate =\r\n    EOMONTH(Heute, -1)\r\n\r\nVAR StartDate =\r\n    DATE(YEAR(EndDate), 1, 1)\r\n\r\nRETURN\r\nCALCULATE(\r\n    :1,\r\n    DATESBETWEEN(\r\n        'Calendar'[Date],\r\n        StartDate,\r\n        EndDate\r\n    )\r\n)\r\n",
+  "use_existing": 0
+}

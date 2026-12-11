@@ -1,0 +1,23 @@
+{
+  "hashkey": "STAR.DIM_Konten",
+  "hashkeyParent": "STAR",
+  "transTypeID": 3,
+  "schema_Name": "STAR",
+  "transformation_Name": "DIM_Konten",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [STAR].[DIM_Konten] AS\r\nSELECT\r\n\tT1.[KEY_FI_NR],\r\n\tT1.[KEY_KONTO],\r\n\tT1.[KT_KONTENART],\r\n\tT1.[KT_FI_NR],\r\n\tT1.[KT_SATZART],\r\n\tT1.[KT_KONTO],\r\n\tT1.[KT_NAME_1],\r\n\tT1.[KT_NAME_2],\r\n\tT1.[KT_STRASSE],\r\n\tT1.[KT_PLZ_STR],\r\n\tT1.[KT_ORT],\r\n\tT1.[KT_LAND],\r\n\tT1.[KT_EMAIL],\r\n\tT1.[KT_LANDNAME],\r\n\tT1.[KT_UST_IDENTNR],\r\n\tT1.[KT_AKTIV],\r\n\tT1.[KT_ABC],\r\n\tT1.[KT_INTERCOMPANY],\r\n\tT1.[KT_KD_GRP],\r\n\tT1.[KT_KD_GRP_BEN],\r\n\tT1.[KT_BRANCHE],\r\n\tT1.[KT_BRANCHE_BEN],\r\n\tT1.[KT_ABTEILUNG],\r\n\tT1.[KT_LIEF_GRP],\r\n\tT1.[KT_LIEF_GRP_BEN],\r\n\tT1.[KT_LB],\r\n\tT1.[KT_LB_BEN],\r\n\tT1.[KT_ZB],\r\n\tT1.[KT_ZB_BEN],\r\n\tT1.[KT_IN_AUS_EU],\r\n\tT1.[KT_DATNEU],\r\n\tT1.[KT_NAME_NEU],\r\n\tT1.[KT_NAME_VT],\r\n\tT1.[KT_IATF],\r\n\tT1.[KT_IATF_BIS],\r\n\tT1.[KT_ISO9001],\r\n\tT1.[KT_ISO9001_BIS],\r\n\tT1.[KT_ISO14001],\r\n\tT1.[KT_ISO14001_BIS],\r\n\tT1.[KT_ISO50001],\r\n\tT1.[KT_ISO50001_BIS],\r\n\tT1.[KT_GEHEIM],\r\n\tT1.[KT_GEHEIM_BIS],\r\n\tT1.[KT_LEITFADEN],\r\n\tT1.[KT_LEITFADEN_BIS],\r\n\tT1.[KT_LEITFADEN_ST],\r\n\tT1.[KT_NACHHALTIG],\r\n\tT1.[KT_NACHHALTIG_BIS],\r\n\tT1.[KT_NACHHALTIG_ST],\r\n\tT1.[KT_POTENTIAL],\r\n\tT1.[KT_POTENTIAL_BIS],\r\n\tT1.[KT_RISIKO],\r\n\tT1.[KT_RISIKO_BIS],\r\n\tT1.[KT_SELBST],\r\n\tT1.[KT_SELBST_BIS],\r\n\tT1.[KT_RISIKOBW],\r\n\tT1.[KT_BEDEUTUNG],\r\n\tT1.[KT_ENTW_STATUS],\r\n\tT1.[KT_ENTW_ZIEL],\r\n\tT1.[KT_DAT_AKTIV],\r\n\tT1.[KT_NAME_BM],\r\n\tT1.[KT_EUROZONE],\r\n\tT1.[SATZ_ID],\r\n\tT1.[DAT_VON_HIST],\r\n\tT1.[DAT_BIS_HIST]\r\nFROM\r\n\t[DWH].[DIM_Konten] T1",
+  "table_hash": "STAR.DIM_Konten",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_Konten",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

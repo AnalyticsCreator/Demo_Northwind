@@ -1,0 +1,35 @@
+{
+  "hashkey": "IMP.Company",
+  "hashkeyParent": "IMP_MSSQL-BG_BI1",
+  "table_hash": "IMP.Company",
+  "source_hash": "MSSQL-BG_BI.dbo.Company",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Company.FI_CURRENCY.FI_CURRENCY",
+      "hashkeyParent": "IMP.Company",
+      "source_column_name": "FI_CURRENCY",
+      "table_column_name": "FI_CURRENCY"
+    },
+    {
+      "hashkey": "IMP.Company.FI_FORM.FI_FORM",
+      "hashkeyParent": "IMP.Company",
+      "source_column_name": "FI_FORM",
+      "table_column_name": "FI_FORM"
+    },
+    {
+      "hashkey": "IMP.Company.FI_NAME.FI_NAME",
+      "hashkeyParent": "IMP.Company",
+      "source_column_name": "FI_NAME",
+      "table_column_name": "FI_NAME"
+    },
+    {
+      "hashkey": "IMP.Company.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Company",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    }
+  ]
+}

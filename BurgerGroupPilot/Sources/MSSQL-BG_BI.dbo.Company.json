@@ -1,0 +1,57 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.Company",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "Company",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Company.FI_CURRENCY",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Company",
+      "column_Name": "FI_CURRENCY",
+      "typeID": 120,
+      "character_Maximum_Length": 5,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Company.FI_FORM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Company",
+      "column_Name": "FI_FORM",
+      "typeID": 120,
+      "character_Maximum_Length": 20,
+      "is_Nullable": false,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Company.FI_NAME",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Company",
+      "column_Name": "FI_NAME",
+      "typeID": 120,
+      "character_Maximum_Length": 50,
+      "is_Nullable": false,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Company.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Company",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 120,
+      "character_Maximum_Length": 4,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

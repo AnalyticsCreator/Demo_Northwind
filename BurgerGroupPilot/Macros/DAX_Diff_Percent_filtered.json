@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_Diff_Percent_filtered",
+  "macroName": "DAX_Diff_Percent_filtered",
+  "languageID": 2,
+  "statement": "IF(\n    SELECTEDVALUE(:1, 0) = 1,\n    DIVIDE(\n        :2,\n        :3,\n        0\n    ),\n    BLANK()\n)",
+  "use_existing": 0
+}

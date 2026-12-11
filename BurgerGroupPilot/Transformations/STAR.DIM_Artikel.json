@@ -1,0 +1,23 @@
+{
+  "hashkey": "STAR.DIM_Artikel",
+  "hashkeyParent": "STAR",
+  "transTypeID": 3,
+  "schema_Name": "STAR",
+  "transformation_Name": "DIM_Artikel",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [STAR].[DIM_Artikel] AS\r\nSELECT\r\n\tT1.[KEY_FI_NR],\r\n\tT1.[KEY_ARTIKEL],\r\n\tT1.[KEY_ARTIKEL_PK],\r\n\tT1.[TS_FI_NR],\r\n\tT1.[TS_IDENTNR],\r\n\tT1.[TS_VAR],\r\n\tT1.[TS_LGNR],\r\n\tT1.[TS_TS],\r\n\tT1.[TS_TS_BEN],\r\n\tT1.[TS_CH],\r\n\tT1.[TS_CH_BEN],\r\n\tT1.[TS_LGBER],\r\n\tT1.[TS_LGBER_BEZ],\r\n\tT1.[TS_LGFACH],\r\n\tT1.[TS_BEN],\r\n\tT1.[TS_WERKSTOFF],\r\n\tT1.[TS_KDZEICHNR],\r\n\tT1.[TS_ABC],\r\n\tT1.[TS_WGR],\r\n\tT1.[TS_WGR_BEN],\r\n\tT1.[TS_MATART],\r\n\tT1.[TS_ABTEILUNG],\r\n\tT1.[TS_BRANCHE],\r\n\tT1.[TS_PRODGR],\r\n\tT1.[TS_PRODGR_BEN],\r\n\tT1.[TS_EKGRP],\r\n\tT1.[TS_EKGRP_BEN],\r\n\tT1.[TS_RAHMENTEIL],\r\n\tT1.[TS_LIEFAUSW],\r\n\tT1.[TS_BS],\r\n\tT1.[TS_BS_BEN],\r\n\tT1.[TS_GEGRP],\r\n\tT1.[TS_GEGRP_BEN],\r\n\tT1.[TS_URSPR],\r\n\tT1.[TS_LAENDERCODE],\r\n\tT1.[TS_EGURSPR],\r\n\tT1.[TS_WARENNR],\r\n\tT1.[TS_VPREIS_AKT],\r\n\tT1.[TS_KEINJAHRALT],\r\n\tT1.[TS_DATNEU],\r\n\tT1.[TS_NAME_NEU],\r\n\tT1.[TS_DISPN],\r\n\tT1.[TS_DISPN_NAME],\r\n\tT1.[TS_NAME_VT],\r\n\tT1.[TS_NAME_BM],\r\n\tT1.[TS_NAME_PM],\r\n\tT1.[TS_NAME_EK],\r\n\tT1.[TS_INTERCOMPANY],\r\n\tT1.[TS_GEWICHT],\r\n\tT1.[TS_MEG],\r\n\tT1.[TS_ME],\r\n\tT1.[TS_AGR],\r\n\tT1.[TS_AGR_BEN],\r\n\tT1.[TS_MINBEST],\r\n\tT1.[TS_MAXBEST],\r\n\tT1.[TS_MINAUFL],\r\n\tT1.[TS_WIZEIT],\r\n\tT1.[TS_KONTO],\r\n\tT1.[TS_LIEFERANT],\r\n\tT1.[TS_KDIDENTNR],\r\n\tT1.[SATZ_ID],\r\n\tT1.[DAT_VON_HIST],\r\n\tT1.[DAT_BIS_HIST]\r\nFROM\r\n\t[DWH].[DIM_Artikel] T1",
+  "table_hash": "STAR.DIM_Artikel",
+  "isCreated": true,
+  "isFact": false,
+  "parentTrans_hash": "DWH.DIM_Artikel",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

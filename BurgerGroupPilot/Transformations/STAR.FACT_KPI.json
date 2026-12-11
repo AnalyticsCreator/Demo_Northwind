@@ -1,0 +1,23 @@
+{
+  "hashkey": "STAR.FACT_KPI",
+  "hashkeyParent": "STAR",
+  "transTypeID": 3,
+  "schema_Name": "STAR",
+  "transformation_Name": "FACT_KPI",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [STAR].[FACT_KPI] AS\r\nSELECT\r\n\tT1.[FK_Date],\r\n\tT1.[Value],\r\n\tT1.[FK_KPI],\r\n\tT1.[FK_Company],\r\n\tT1.[Budget],\r\n\tT1.[FK_Snapshot]\r\nFROM\r\n\t[DWH].[FACT_KPI_PL] T1",
+  "table_hash": "STAR.FACT_KPI",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.FACT_KPI_PL",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

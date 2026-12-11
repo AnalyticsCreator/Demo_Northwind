@@ -1,0 +1,8 @@
+{
+  "hashkey": "DAX_YTDLMEXT",
+  "macroName": "DAX_YTDLMEXT",
+  "languageID": 4,
+  "statement": "VAR EndDate =\r\n    MAX ( 'Calendar'[Date] )\r\n\r\nVAR YearStart =\r\n    DATE ( YEAR ( EndDate ), 1, 1 )\r\n\r\nVAR YTDValue =\r\n    CALCULATE (\r\n        :1,\r\n        DATESBETWEEN (\r\n            'Calendar'[Date],\r\n            YearStart,\r\n            EndDate\r\n        )\r\n    )\r\n\r\nVAR MonthsCompleted =\r\n    MONTH ( EndDate )\r\n\r\nRETURN\r\nDIVIDE (\r\n    YTDValue * 12,\r\n    MonthsCompleted\r\n)",
+  "description": "Berechnet eine lineare Hochrechnung",
+  "use_existing": 0
+}

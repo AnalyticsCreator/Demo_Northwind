@@ -1,0 +1,645 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "Alle_Konten",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KEY_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KEY_KONTO",
+      "typeID": 134,
+      "character_Maximum_Length": 130,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ABC",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ABC",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ABTEILUNG",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ABTEILUNG",
+      "typeID": 134,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_AKTIV",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_AKTIV",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_BEDEUTUNG",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_BEDEUTUNG",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 57,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_BRANCHE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_BRANCHE",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_BRANCHE_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_BRANCHE_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_DATNEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_DATNEU",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_DAT_AKTIV",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_DAT_AKTIV",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 60,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_EMAIL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_EMAIL",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ENTW_STATUS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ENTW_STATUS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 58,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ENTW_ZIEL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ENTW_ZIEL",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 59,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_EUROZONE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_EUROZONE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 62,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_GEHEIM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_GEHEIM",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 42,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_GEHEIM_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_GEHEIM_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 43,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_IATF",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_IATF",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 34,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_IATF_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_IATF_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 35,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_INTERCOMPANY",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_INTERCOMPANY",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_IN_AUS_EU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_IN_AUS_EU",
+      "typeID": 134,
+      "character_Maximum_Length": 20,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ISO14001",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ISO14001",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 38,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ISO14001_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ISO14001_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 39,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ISO50001",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ISO50001",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 40,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ISO50001_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ISO50001_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 41,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ISO9001",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ISO9001",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 36,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ISO9001_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ISO9001_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 37,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_KD_GRP",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_KD_GRP",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_KD_GRP_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_KD_GRP_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_KONTENART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_KONTENART",
+      "typeID": 134,
+      "character_Maximum_Length": 11,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_KONTO",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LAND",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LAND",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LANDNAME",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LANDNAME",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LB",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LB",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LB_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LB_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LEITFADEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LEITFADEN",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 44,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LEITFADEN_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LEITFADEN_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 45,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LEITFADEN_ST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LEITFADEN_ST",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 46,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LIEF_GRP",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LIEF_GRP",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_LIEF_GRP_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_LIEF_GRP_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NACHHALTIG",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NACHHALTIG",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 47,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NACHHALTIG_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NACHHALTIG_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 48,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NACHHALTIG_ST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NACHHALTIG_ST",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 49,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NAME_1",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NAME_1",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NAME_2",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NAME_2",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NAME_BM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NAME_BM",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 61,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NAME_NEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NAME_NEU",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 32,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_NAME_VT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_NAME_VT",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 33,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ORT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ORT",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_PLZ_STR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_PLZ_STR",
+      "typeID": 134,
+      "character_Maximum_Length": 11,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_POTENTIAL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_POTENTIAL",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 50,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_POTENTIAL_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_POTENTIAL_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 51,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_RISIKO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_RISIKO",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 52,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_RISIKOBW",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_RISIKOBW",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 56,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_RISIKO_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_RISIKO_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 53,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_SATZART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_SATZART",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_SELBST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_SELBST",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 54,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_SELBST_BIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_SELBST_BIS",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 55,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_STRASSE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_STRASSE",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_UST_IDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_UST_IDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ZB",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ZB",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Konten.KT_ZB_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Konten",
+      "column_Name": "KT_ZB_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

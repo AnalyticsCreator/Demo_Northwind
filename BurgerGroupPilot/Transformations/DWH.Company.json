@@ -1,0 +1,114 @@
+{
+  "hashkey": "DWH.Company",
+  "hashkeyParent": "DWH",
+  "transTypeID": 1,
+  "schema_Name": "DWH",
+  "transformation_Name": "Company",
+  "createDummyEntry": true,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[Company] AS\r\nSELECT\r\n\t[KEY_FI_NR] = CONVERT(int, [T1].[KEY_FI_NR]),\r\n\t[FI_NAME] = [T1].[FI_NAME],\r\n\t[FI_FORM] = [T1].[FI_FORM],\r\n\t[DAT_BIS_HIST] = [T1].[DAT_BIS_HIST],\r\n\t[DAT_VON_HIST] = [T1].[DAT_VON_HIST],\r\n\t[SATZ_ID] = [T1].[SATZ_ID]\r\nFROM\r\n\t[STG].[Company] [T1] (NOLOCK)\r\nWHERE\r\n\t\r\n\t\tT1.FI_FORM = 'Operational'\t\t\r\nUNION ALL SELECT \r\n\t[KEY_FI_NR] = 0,\r\n\t[FI_NAME] = NULL,\r\n\t[FI_FORM] = 'Operational',\r\n\t[DAT_BIS_HIST] = CONVERT(datetime, '99991231'),\r\n\t[DAT_VON_HIST] = CONVERT(datetime, '19000101'),\r\n\t[SATZ_ID] = 0",
+  "table_hash": "DWH.Company",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.Company.1",
+      "hashkeyParent": "DWH.Company",
+      "sequenceNumber": 1,
+      "table_hash": "STG.Company",
+      "tableAlias": "T1",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "filter_Statement": "T1.FI_FORM = 'Operational'\t\t",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": false
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.Company.DAT_BIS_HIST.1",
+      "hashkeyParent": "DWH.Company",
+      "columnName": "DAT_BIS_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_BIS_HIST",
+      "isAggregate": false,
+      "description": "Company: End of validity period",
+      "sequenceNumber": 4,
+      "friendlyName": "Company_ValidTo"
+    },
+    {
+      "hashkey": "DWH.Company.DAT_VON_HIST.1",
+      "hashkeyParent": "DWH.Company",
+      "columnName": "DAT_VON_HIST",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "DAT_VON_HIST",
+      "isAggregate": false,
+      "description": "Company: Start of validity period",
+      "sequenceNumber": 5,
+      "friendlyName": "Company_ValidFrom"
+    },
+    {
+      "hashkey": "DWH.Company.FI_FORM.1",
+      "hashkeyParent": "DWH.Company",
+      "columnName": "FI_FORM",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FI_FORM",
+      "isAggregate": false,
+      "defaultValue": "'Operational'",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.Company.FI_NAME.1",
+      "hashkeyParent": "DWH.Company",
+      "columnName": "FI_NAME",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FI_NAME",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.Company.KEY_FI_NR.1",
+      "hashkeyParent": "DWH.Company",
+      "columnName": "KEY_FI_NR",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "KEY_FI_NR",
+      "statement": "CONVERT(int, @this)",
+      "isAggregate": false,
+      "defaultValue": "0",
+      "description": "CONVERT(int, [T1].[KEY_FI_NR])",
+      "sequenceNumber": 1,
+      "pK_Ordinal_Position": 1
+    },
+    {
+      "hashkey": "DWH.Company.SATZ_ID.1",
+      "hashkeyParent": "DWH.Company",
+      "columnName": "SATZ_ID",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "SATZ_ID",
+      "isAggregate": false,
+      "description": "Company: Surrogate key",
+      "sequenceNumber": 6,
+      "friendlyName": "Company"
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.Company.Star.STAR.DIM_Company",
+      "hashkeyParent": "DWH.Company",
+      "star_hash": "Star",
+      "star_Transformation_Name": "DIM_Company",
+      "star_TransformationID_hash": "STAR.DIM_Company",
+      "isFact": false,
+      "filter_Statement": ""
+    }
+  ],
+  "iTransformationSnapshots": []
+}

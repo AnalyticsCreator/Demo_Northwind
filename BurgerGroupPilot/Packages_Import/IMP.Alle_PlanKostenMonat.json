@@ -1,0 +1,179 @@
+{
+  "hashkey": "IMP.Alle_PlanKostenMonat",
+  "hashkeyParent": "IMP_MSSQL-BG_BI1",
+  "table_hash": "IMP.Alle_PlanKostenMonat",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_PLANKOSTENMONAT",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.KEY_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "KEY_ARTIKEL",
+      "table_column_name": "KEY_ARTIKEL"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.KEY_ARTIKEL_DATUM.KEY_ARTIKEL_DATUM",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "KEY_ARTIKEL_DATUM",
+      "table_column_name": "KEY_ARTIKEL_DATUM"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.KEY_DATUM.KEY_DATUM",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "KEY_DATUM",
+      "table_column_name": "KEY_DATUM"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_BETRMFIX.PKM_BETRMFIX",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_BETRMFIX",
+      "table_column_name": "PKM_BETRMFIX"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_BETRMVAR.PKM_BETRMVAR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_BETRMVAR",
+      "table_column_name": "PKM_BETRMVAR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_DATUM.PKM_DATUM",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_DATUM",
+      "table_column_name": "PKM_DATUM"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_FERTGES.PKM_FERTGES",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_FERTGES",
+      "table_column_name": "PKM_FERTGES"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_FI_NR.PKM_FI_NR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_FI_NR",
+      "table_column_name": "PKM_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_FREMD.PKM_FREMD",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_FREMD",
+      "table_column_name": "PKM_FREMD"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_FREMDGES.PKM_FREMDGES",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_FREMDGES",
+      "table_column_name": "PKM_FREMDGES"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_FREMDRUE.PKM_FREMDRUE",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_FREMDRUE",
+      "table_column_name": "PKM_FREMDRUE"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_IDENTNR.PKM_IDENTNR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_IDENTNR",
+      "table_column_name": "PKM_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_KOSTGES.PKM_KOSTGES",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_KOSTGES",
+      "table_column_name": "PKM_KOSTGES"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_LGNR.PKM_LGNR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_LGNR",
+      "table_column_name": "PKM_LGNR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_MASCHFIX.PKM_MASCHFIX",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_MASCHFIX",
+      "table_column_name": "PKM_MASCHFIX"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_MASCHGES.PKM_MASCHGES",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_MASCHGES",
+      "table_column_name": "PKM_MASCHGES"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_MASCHVAR.PKM_MASCHVAR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_MASCHVAR",
+      "table_column_name": "PKM_MASCHVAR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_MATERIAL.PKM_MATERIAL",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_MATERIAL",
+      "table_column_name": "PKM_MATERIAL"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_MATGEMEIN.PKM_MATGEMEIN",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_MATGEMEIN",
+      "table_column_name": "PKM_MATGEMEIN"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_MATGES.PKM_MATGES",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_MATGES",
+      "table_column_name": "PKM_MATGES"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_PERSFIX.PKM_PERSFIX",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_PERSFIX",
+      "table_column_name": "PKM_PERSFIX"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_PERSGES.PKM_PERSGES",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_PERSGES",
+      "table_column_name": "PKM_PERSGES"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_PERSVAR.PKM_PERSVAR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_PERSVAR",
+      "table_column_name": "PKM_PERSVAR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_RUESTFIX.PKM_RUESTFIX",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_RUESTFIX",
+      "table_column_name": "PKM_RUESTFIX"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_RUESTVAR.PKM_RUESTVAR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_RUESTVAR",
+      "table_column_name": "PKM_RUESTVAR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_VAR.PKM_VAR",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_VAR",
+      "table_column_name": "PKM_VAR"
+    },
+    {
+      "hashkey": "IMP.Alle_PlanKostenMonat.PKM_WAE_KURZ.PKM_WAE_KURZ",
+      "hashkeyParent": "IMP.Alle_PlanKostenMonat",
+      "source_column_name": "PKM_WAE_KURZ",
+      "table_column_name": "PKM_WAE_KURZ"
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "Alle_Auftragsbestand",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_ART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_ART",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_AUFNAHME",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_AUFNAHME",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_AUFNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_AUFNR",
+      "typeID": 134,
+      "character_Maximum_Length": 12,
+      "is_Nullable": false,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_AUFPOS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_AUFPOS",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_AUF_ART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_AUF_ART",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_BEST_DAT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_BEST_DAT",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_BEST_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_BEST_NR",
+      "typeID": 134,
+      "character_Maximum_Length": 30,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_DATNEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_DATNEU",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_IDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_IDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 22,
+      "is_Nullable": false,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_KDIDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_KDIDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 33,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_KONTO",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_LGNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_LGNR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_LIEF_TERM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_LIEF_TERM",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_MENGE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_MENGE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_NAME_NEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_NAME_NEU",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_PROJBEZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_PROJBEZ",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_PROJEKT_ID",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_PROJEKT_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 18,
+      "is_Nullable": false,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_RUECKST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_RUECKST",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_SATZART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_SATZART",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_VAR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_VAR",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": false,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_VKPREIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_VKPREIS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_VKPREIS_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_VKPREIS_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_WAE_KURS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_WAE_KURS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_WAE_KURZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_WAE_KURZ",
+      "typeID": 134,
+      "character_Maximum_Length": 3,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_WERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_WERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_WERT_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_WERT_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AB_WUNSCH_TERM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AB_WUNSCH_TERM",
+      "typeID": 105,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.AUF_MENGE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "AUF_MENGE",
+      "typeID": 110,
+      "is_Nullable": false,
+      "orderNr": 32,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.KEY_ARTIKEL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "KEY_ARTIKEL",
+      "typeID": 134,
+      "character_Maximum_Length": 109,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.KEY_DATUM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "KEY_DATUM",
+      "typeID": 134,
+      "character_Maximum_Length": 127,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": false,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand.KEY_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+      "column_Name": "KEY_KONTO",
+      "typeID": 134,
+      "character_Maximum_Length": 122,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

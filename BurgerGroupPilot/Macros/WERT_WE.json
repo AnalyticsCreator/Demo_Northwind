@@ -1,0 +1,7 @@
+{
+  "hashkey": "WERT_WE",
+  "macroName": "WERT_WE",
+  "languageID": 2,
+  "statement": "CASE \r\n\tWHEN :1 = 'EUR' THEN :2\r\n\tELSE :2/:3\r\nEND",
+  "use_existing": 0
+}

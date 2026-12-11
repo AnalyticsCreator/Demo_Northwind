@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_YTD",
+  "macroName": "DAX_YTD",
+  "languageID": 4,
+  "statement": "CALCULATE(\r\n    :1,\r\n    DATESBETWEEN(\r\n        'Calendar'[Date],\r\n        DATE(YEAR(TODAY()), 1, 1),\r\n        TODAY()\r\n    )\r\n)\r\n",
+  "use_existing": 0
+}

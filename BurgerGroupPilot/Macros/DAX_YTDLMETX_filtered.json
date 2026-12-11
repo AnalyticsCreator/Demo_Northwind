@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_YTDLMETX_filtered",
+  "macroName": "DAX_YTDLMETX_filtered",
+  "languageID": 2,
+  "statement": "VAR IsKPI =\n    SELECTEDVALUE ( :1, 0 )\n\nVAR _SelectedYear =\n    SELECTEDVALUE (\n        'Calendar'[Year],\n        YEAR ( TODAY() )\n    )\n\nVAR _CurrentYear =\n    YEAR ( TODAY() )\n\nVAR _ClosedMonths =\n    MONTH ( TODAY() ) - 1\n\nVAR _YearStart =\n    DATE ( _SelectedYear, 1, 1 )\n\nVAR _YearEnd =\n    DATE ( _SelectedYear, 12, 31 )\n\nVAR _LastClosedMonthEnd =\n    EOMONTH ( TODAY(), -1 )\n\nVAR _FullYearValue =\n    CALCULATE (\n        :2,\n        REMOVEFILTERS ( 'Calendar' ),\n        DATESBETWEEN (\n            'Calendar'[Date],\n            _YearStart,\n            _YearEnd\n        )\n    )\n\nVAR _ClosedMonthsValue =\n    IF (\n        _ClosedMonths > 0,\n        CALCULATE (\n            :2,\n            REMOVEFILTERS ( 'Calendar' ),\n            DATESBETWEEN (\n                'Calendar'[Date],\n                DATE ( _CurrentYear, 1, 1 ),\n                _LastClosedMonthEnd\n            )\n        ),\n        0\n    )\n\nVAR _Forecast =\n    IF (\n        _ClosedMonths > 0,\n        DIVIDE (\n            _ClosedMonthsValue,\n            _ClosedMonths\n        ) * 12,\n        0\n    )\n\nVAR _Result =\n    SWITCH (\n        TRUE(),\n        _SelectedYear < _CurrentYear, _FullYearValue,\n        _SelectedYear = _CurrentYear, _Forecast,\n        _SelectedYear > _CurrentYear, 0\n    )\n\nRETURN\n    IF (\n        IsKPI = 1,\n        _Result,\n        BLANK()\n    )",
+  "use_existing": 0
+}

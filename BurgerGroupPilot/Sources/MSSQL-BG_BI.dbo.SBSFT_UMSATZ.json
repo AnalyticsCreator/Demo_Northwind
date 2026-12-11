@@ -1,0 +1,327 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "SBSFT_UMSATZ",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.KEY_ARTIKEL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "KEY_ARTIKEL",
+      "typeID": 134,
+      "character_Maximum_Length": 130,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.KEY_DATUM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "KEY_DATUM",
+      "typeID": 134,
+      "character_Maximum_Length": 60,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.KEY_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "KEY_KONTO",
+      "typeID": 134,
+      "character_Maximum_Length": 130,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_ART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_ART",
+      "typeID": 134,
+      "character_Maximum_Length": 7,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_AUFNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_AUFNR",
+      "typeID": 134,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_AUFPOS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_AUFPOS",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_AUF_ART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_AUF_ART",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_IDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_IDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 22,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_INNOVATIV",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_INNOVATIV",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_KDIDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_KDIDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_KONTO",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_KONTOWV",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_KONTOWV",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_KONTOWV_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_KONTOWV_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 80,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_LGNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_LGNR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_LS_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_LS_NR",
+      "typeID": 134,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_MENGE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_MENGE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_PROJBEZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_PROJBEZ",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_PROJEKT_ID",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_PROJEKT_ID",
+      "typeID": 134,
+      "character_Maximum_Length": 18,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_PROJKST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_PROJKST",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_RG_DAT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_RG_DAT",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_RG_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_RG_NR",
+      "typeID": 134,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_SATZART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_SATZART",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_VAR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_VAR",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_VKPREIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_VKPREIS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_VKPREIS_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_VKPREIS_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_VPREIS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_VPREIS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_WAE_KURS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_WAE_KURS",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_WAE_KURZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_WAE_KURZ",
+      "typeID": 134,
+      "character_Maximum_Length": 3,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ.UMS_WERT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_UMSATZ",
+      "column_Name": "UMS_WERT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

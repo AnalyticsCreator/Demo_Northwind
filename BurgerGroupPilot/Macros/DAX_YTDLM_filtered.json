@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_YTDLM_filtered",
+  "macroName": "DAX_YTDLM_filtered",
+  "languageID": 2,
+  "statement": "VAR IsYTDKPI =\n    SELECTEDVALUE(:1, 0)\n\nVAR SelectedDate =\n    MAX('Calendar'[Date])\n\nVAR SelectedMonthEnd =\n    EOMONTH(SelectedDate, 0)\n\nVAR LastCompletedMonthEnd =\n    EOMONTH(TODAY(), -1)\n\nVAR YTDEndDate =\n    MIN(SelectedMonthEnd, LastCompletedMonthEnd)\n\nVAR YTDStartDate =\n    DATE(YEAR(YTDEndDate), 1, 1)\n\nRETURN\n    IF(\n        IsYTDKPI = 1,\n        CALCULATE(\n            :2,\n            REMOVEFILTERS('Calendar'),\n            DATESBETWEEN(\n                'Calendar'[Date],\n                YTDStartDate,\n                YTDEndDate\n            )\n        ),\n        BLANK()\n    )",
+  "use_existing": 0
+}

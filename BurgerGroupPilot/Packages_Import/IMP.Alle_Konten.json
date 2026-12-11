@@ -1,0 +1,383 @@
+{
+  "hashkey": "IMP.Alle_Konten",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_Konten",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_Konten",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_Konten.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KEY_KONTO.KEY_KONTO",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KEY_KONTO",
+      "table_column_name": "KEY_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ABC.KT_ABC",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ABC",
+      "table_column_name": "KT_ABC"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ABTEILUNG.KT_ABTEILUNG",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ABTEILUNG",
+      "table_column_name": "KT_ABTEILUNG"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_AKTIV.KT_AKTIV",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_AKTIV",
+      "table_column_name": "KT_AKTIV"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_BEDEUTUNG.KT_BEDEUTUNG",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_BEDEUTUNG",
+      "table_column_name": "KT_BEDEUTUNG"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_BRANCHE.KT_BRANCHE",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_BRANCHE",
+      "table_column_name": "KT_BRANCHE"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_BRANCHE_BEN.KT_BRANCHE_BEN",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_BRANCHE_BEN",
+      "table_column_name": "KT_BRANCHE_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_DATNEU.KT_DATNEU",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_DATNEU",
+      "table_column_name": "KT_DATNEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_DAT_AKTIV.KT_DAT_AKTIV",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_DAT_AKTIV",
+      "table_column_name": "KT_DAT_AKTIV"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_EMAIL.KT_EMAIL",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_EMAIL",
+      "table_column_name": "KT_EMAIL"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ENTW_STATUS.KT_ENTW_STATUS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ENTW_STATUS",
+      "table_column_name": "KT_ENTW_STATUS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ENTW_ZIEL.KT_ENTW_ZIEL",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ENTW_ZIEL",
+      "table_column_name": "KT_ENTW_ZIEL"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_EUROZONE.KT_EUROZONE",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_EUROZONE",
+      "table_column_name": "KT_EUROZONE"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_FI_NR.KT_FI_NR",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_FI_NR",
+      "table_column_name": "KT_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_GEHEIM.KT_GEHEIM",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_GEHEIM",
+      "table_column_name": "KT_GEHEIM"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_GEHEIM_BIS.KT_GEHEIM_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_GEHEIM_BIS",
+      "table_column_name": "KT_GEHEIM_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_IATF.KT_IATF",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_IATF",
+      "table_column_name": "KT_IATF"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_IATF_BIS.KT_IATF_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_IATF_BIS",
+      "table_column_name": "KT_IATF_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_INTERCOMPANY.KT_INTERCOMPANY",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_INTERCOMPANY",
+      "table_column_name": "KT_INTERCOMPANY"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_IN_AUS_EU.KT_IN_AUS_EU",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_IN_AUS_EU",
+      "table_column_name": "KT_IN_AUS_EU"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ISO14001.KT_ISO14001",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ISO14001",
+      "table_column_name": "KT_ISO14001"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ISO14001_BIS.KT_ISO14001_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ISO14001_BIS",
+      "table_column_name": "KT_ISO14001_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ISO50001.KT_ISO50001",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ISO50001",
+      "table_column_name": "KT_ISO50001"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ISO50001_BIS.KT_ISO50001_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ISO50001_BIS",
+      "table_column_name": "KT_ISO50001_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ISO9001.KT_ISO9001",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ISO9001",
+      "table_column_name": "KT_ISO9001"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ISO9001_BIS.KT_ISO9001_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ISO9001_BIS",
+      "table_column_name": "KT_ISO9001_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_KD_GRP.KT_KD_GRP",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_KD_GRP",
+      "table_column_name": "KT_KD_GRP"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_KD_GRP_BEN.KT_KD_GRP_BEN",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_KD_GRP_BEN",
+      "table_column_name": "KT_KD_GRP_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_KONTENART.KT_KONTENART",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_KONTENART",
+      "table_column_name": "KT_KONTENART"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_KONTO.KT_KONTO",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_KONTO",
+      "table_column_name": "KT_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LAND.KT_LAND",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LAND",
+      "table_column_name": "KT_LAND"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LANDNAME.KT_LANDNAME",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LANDNAME",
+      "table_column_name": "KT_LANDNAME"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LB.KT_LB",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LB",
+      "table_column_name": "KT_LB"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LB_BEN.KT_LB_BEN",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LB_BEN",
+      "table_column_name": "KT_LB_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LEITFADEN.KT_LEITFADEN",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LEITFADEN",
+      "table_column_name": "KT_LEITFADEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LEITFADEN_BIS.KT_LEITFADEN_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LEITFADEN_BIS",
+      "table_column_name": "KT_LEITFADEN_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LEITFADEN_ST.KT_LEITFADEN_ST",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LEITFADEN_ST",
+      "table_column_name": "KT_LEITFADEN_ST"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LIEF_GRP.KT_LIEF_GRP",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LIEF_GRP",
+      "table_column_name": "KT_LIEF_GRP"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_LIEF_GRP_BEN.KT_LIEF_GRP_BEN",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_LIEF_GRP_BEN",
+      "table_column_name": "KT_LIEF_GRP_BEN"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NACHHALTIG.KT_NACHHALTIG",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NACHHALTIG",
+      "table_column_name": "KT_NACHHALTIG"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NACHHALTIG_BIS.KT_NACHHALTIG_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NACHHALTIG_BIS",
+      "table_column_name": "KT_NACHHALTIG_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NACHHALTIG_ST.KT_NACHHALTIG_ST",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NACHHALTIG_ST",
+      "table_column_name": "KT_NACHHALTIG_ST"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NAME_1.KT_NAME_1",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NAME_1",
+      "table_column_name": "KT_NAME_1"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NAME_2.KT_NAME_2",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NAME_2",
+      "table_column_name": "KT_NAME_2"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NAME_BM.KT_NAME_BM",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NAME_BM",
+      "table_column_name": "KT_NAME_BM"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NAME_NEU.KT_NAME_NEU",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NAME_NEU",
+      "table_column_name": "KT_NAME_NEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_NAME_VT.KT_NAME_VT",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_NAME_VT",
+      "table_column_name": "KT_NAME_VT"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ORT.KT_ORT",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ORT",
+      "table_column_name": "KT_ORT"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_PLZ_STR.KT_PLZ_STR",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_PLZ_STR",
+      "table_column_name": "KT_PLZ_STR"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_POTENTIAL.KT_POTENTIAL",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_POTENTIAL",
+      "table_column_name": "KT_POTENTIAL"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_POTENTIAL_BIS.KT_POTENTIAL_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_POTENTIAL_BIS",
+      "table_column_name": "KT_POTENTIAL_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_RISIKO.KT_RISIKO",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_RISIKO",
+      "table_column_name": "KT_RISIKO"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_RISIKOBW.KT_RISIKOBW",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_RISIKOBW",
+      "table_column_name": "KT_RISIKOBW"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_RISIKO_BIS.KT_RISIKO_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_RISIKO_BIS",
+      "table_column_name": "KT_RISIKO_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_SATZART.KT_SATZART",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_SATZART",
+      "table_column_name": "KT_SATZART"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_SELBST.KT_SELBST",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_SELBST",
+      "table_column_name": "KT_SELBST"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_SELBST_BIS.KT_SELBST_BIS",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_SELBST_BIS",
+      "table_column_name": "KT_SELBST_BIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_STRASSE.KT_STRASSE",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_STRASSE",
+      "table_column_name": "KT_STRASSE"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_UST_IDENTNR.KT_UST_IDENTNR",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_UST_IDENTNR",
+      "table_column_name": "KT_UST_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ZB.KT_ZB",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ZB",
+      "table_column_name": "KT_ZB"
+    },
+    {
+      "hashkey": "IMP.Alle_Konten.KT_ZB_BEN.KT_ZB_BEN",
+      "hashkeyParent": "IMP.Alle_Konten",
+      "source_column_name": "KT_ZB_BEN",
+      "table_column_name": "KT_ZB_BEN"
+    }
+  ]
+}

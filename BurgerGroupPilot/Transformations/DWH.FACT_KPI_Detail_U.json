@@ -1,0 +1,921 @@
+{
+  "hashkey": "DWH.FACT_KPI_Detail_U",
+  "hashkeyParent": "DWH",
+  "transTypeID": 7,
+  "schema_Name": "DWH",
+  "transformation_Name": "FACT_KPI_Detail_U",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [DWH].[FACT_KPI_Detail_U] AS\r\nSELECT\r\n\t[FK_Company] = [FK_Company],\r\n\t[FK_Date] = [FK_Date],\r\n\t[FK_Artikel] = [FK_Artikel],\r\n\t[FK_Konten] = [FK_Konten],\r\n\t[FK_Snapshot] = [FK_SNAPSHOT],\r\n\t[Menge] = [Menge],\r\n\t[WE] = [WE],\r\n\t[Wert] = [Wert],\r\n\t[FK_KPI] = 1,\r\n\t[Budget_Wert] = NULL,\r\n\t[Material_Total] = [Material_Total],\r\n\t[FertKost_Total] = [FertKost_Total],\r\n\t[FertKost_Var] = [FertKost_Var],\r\n\t[FertKost_Fix] = [FertKost_Fix],\r\n\t[HerKost_Total] = [HK_Total]\r\nFROM\r\n\t[DWH].[FACT_Umsatz]\r\nUNION ALL SELECT\r\n\t[FK_Company],\r\n\t[FK_Date],\r\n\t[FK_Artikel],\r\n\t[FK_Konten],\r\n\t[FK_SNAPSHOT],\r\n\tNULL,\r\n\t[WE],\r\n\t[Wert],\r\n\t1,\r\n\t[Wert],\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL\r\nFROM\r\n\t[DWH].[FACT_BudgetUmsatz]\r\nUNION ALL SELECT\r\n\t[FK_Company],\r\n\t[FK_Date],\r\n\t0,\r\n\t0,\r\n\t[FK_Snapshot],\r\n\tNULL,\r\n\t'EUR',\r\n\t[Value],\r\n\t[FK_KPI],\r\n\t[Budget],\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL\r\nFROM\r\n\t[DWH].[FACT_KPI_PL]\r\nWHERE\r\n\tFK_KPI NOT IN (1,5,6,32)\r\nUNION ALL SELECT\r\n\t[FK_Company],\r\n\t[FK_Date],\r\n\t[FK_Artikel],\r\n\t[FK_Konten],\r\n\t[FK_SNAPSHOT],\r\n\tNULL,\r\n\t[WE],\r\n\t[Wert],\r\n\t32,\r\n\t[Wert],\r\n\t[Material_Total],\r\n\t[FertKost_Total],\r\n\t[FertKost_Var],\r\n\t[FertKost_Fix],\r\n\t[HK_Total]\r\nFROM\r\n\t[DWH].[FACT_BU_Umsatz]\r\nUNION ALL SELECT\r\n\t[FK_Company],\r\n\t[FK_Date],\r\n\t[FK_Artikel],\r\n\t[FK_Konten],\r\n\t[FK_SNAPSHOT],\r\n\tNULL,\r\n\t'EUR',\r\n\t[AE_WERT_FAKT],\r\n\t5,\r\n\t[AE_WERT],\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL\r\nFROM\r\n\t[DWH].[FACT_Auftragseingang_V]\r\nUNION ALL SELECT\r\n\t[FK_Company],\r\n\t[FK_Date],\r\n\t[FK_Artikel],\r\n\t[FK_Konten],\r\n\t[FK_SNAPSHOT],\r\n\tNULL,\r\n\t[WE],\r\n\t[Wert],\r\n\t6,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL,\r\n\tNULL\r\nFROM\r\n\t[DWH].[FACT_Auftragsbestand_V]",
+  "table_hash": "DWH.FACT_KPI_Detail_U",
+  "isCreated": true,
+  "isFact": false,
+  "createResultTable": false,
+  "isDistinct": false,
+  "scriptTran_NoDependencies": false,
+  "use_existing": 0,
+  "iTransformationTables": [
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "sequenceNumber": 1,
+      "table_hash": "DWH.FACT_Umsatz",
+      "joinHistTypeID": 4,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "sequenceNumber": 2,
+      "table_hash": "DWH.FACT_BudgetUmsatz",
+      "tableAlias": "T2",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "sequenceNumber": 3,
+      "table_hash": "DWH.FACT_KPI_PL",
+      "tableAlias": "T3",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "filter_Statement": "FK_KPI NOT IN (1,5,6,32)",
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "sequenceNumber": 4,
+      "table_hash": "DWH.FACT_BU_Umsatz",
+      "tableAlias": "T4",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "sequenceNumber": 5,
+      "table_hash": "DWH.FACT_Auftragseingang_V",
+      "tableAlias": "T5",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "sequenceNumber": 6,
+      "table_hash": "DWH.FACT_Auftragsbestand_V",
+      "tableAlias": "T6",
+      "joinHistTypeID": 1,
+      "joinTypeID": 2,
+      "forceJoin": 0,
+      "distinct": false,
+      "isOutput": false,
+      "unionAll": true
+    }
+  ],
+  "iTransformationColumns": [
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Budget_Wert.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Budget_Wert",
+      "transTable_SequenceNumber": 1,
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Budget_Wert.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Budget_Wert",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Wert",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Budget_Wert.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Budget_Wert",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "Budget",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Budget_Wert.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Budget_Wert",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "Wert",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Budget_Wert.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Budget_Wert",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "AE_WERT",
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Budget_Wert.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Budget_Wert",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 13
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Artikel.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Artikel",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_Artikel",
+      "isAggregate": false,
+      "description": "SBSFT_ARTIKEL: Surrogate key",
+      "sequenceNumber": 3,
+      "friendlyName": "SBSFT_ARTIKEL"
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Artikel.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Artikel",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_Artikel",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Artikel.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Artikel",
+      "transTable_SequenceNumber": 3,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Artikel.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Artikel",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FK_Artikel",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Artikel.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Artikel",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "FK_Artikel",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Artikel.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Artikel",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "FK_Artikel",
+      "isAggregate": false,
+      "sequenceNumber": 3
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Company.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_Company",
+      "isAggregate": false,
+      "description": "Company: Surrogate key",
+      "sequenceNumber": 1,
+      "friendlyName": "Company"
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Company.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_Company",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Company.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_Company",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Company.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FK_Company",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Company.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "FK_Company",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Company.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Company",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "FK_Company",
+      "isAggregate": false,
+      "sequenceNumber": 1
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Date.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_Date",
+      "isAggregate": false,
+      "description": "@Date2ID([T1].[UMS_RG_DAT])",
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Date.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_Date",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Date.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_Date",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Date.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FK_Date",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Date.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "FK_Date",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Date.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Date",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "FK_Date",
+      "isAggregate": false,
+      "sequenceNumber": 2
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_KPI.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_KPI",
+      "transTable_SequenceNumber": 1,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_KPI.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_KPI",
+      "transTable_SequenceNumber": 2,
+      "statement": "1",
+      "isAggregate": false,
+      "description": "1",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_KPI.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_KPI",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_KPI",
+      "isAggregate": false,
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_KPI.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_KPI",
+      "transTable_SequenceNumber": 4,
+      "statement": "32",
+      "isAggregate": false,
+      "description": "32",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_KPI.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_KPI",
+      "transTable_SequenceNumber": 5,
+      "statement": "5",
+      "isAggregate": false,
+      "description": "5",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_KPI.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_KPI",
+      "transTable_SequenceNumber": 6,
+      "statement": "6",
+      "isAggregate": false,
+      "description": "6",
+      "sequenceNumber": 12
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Konten.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Konten",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_Konten",
+      "isAggregate": false,
+      "description": "SBSFT_KONTEN: Surrogate key",
+      "sequenceNumber": 4,
+      "friendlyName": "SBSFT_KONTEN"
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Konten.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Konten",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_Konten",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Konten.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Konten",
+      "transTable_SequenceNumber": 3,
+      "statement": "0",
+      "isAggregate": false,
+      "description": "0",
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Konten.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Konten",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FK_Konten",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Konten.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Konten",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "FK_Konten",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Konten.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Konten",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "FK_Konten",
+      "isAggregate": false,
+      "sequenceNumber": 4
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Snapshot.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Snapshot",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "description": "Snapshot ID",
+      "sequenceNumber": 5,
+      "friendlyName": "Snapshot"
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Snapshot.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Snapshot",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Snapshot.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Snapshot",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "FK_Snapshot",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Snapshot.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Snapshot",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Snapshot.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Snapshot",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FK_Snapshot.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FK_Snapshot",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "FK_SNAPSHOT",
+      "isAggregate": false,
+      "sequenceNumber": 5
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Fix.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Fix",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FertKost_Fix",
+      "isAggregate": false,
+      "description": "(T6.PKM_MASCHFIX + T6.PKM_RUESTFIX + T6.PKM_PERSFIX + T6.PKM_BETRMFIX) * T1.UMS_MENGE",
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Fix.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Fix",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Fix.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Fix",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Fix.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Fix",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FertKost_Fix",
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Fix.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Fix",
+      "transTable_SequenceNumber": 5,
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Fix.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Fix",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 17
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Total.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Total",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FertKost_Total",
+      "isAggregate": false,
+      "description": "(T6.PKM_MASCHFIX + T6.PKM_MASCHVAR + T6.PKM_RUESTFIX + T6.PKM_RUESTVAR + T6.PKM_PERSFIX + T6.PKM_PERSVAR + T6.PKM_BETRMFIX + T6.PKM_BETRMVAR) * T1.UMS_MENGE",
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Total.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Total",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Total.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Total",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Total.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Total",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FertKost_Total",
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Total.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Total",
+      "transTable_SequenceNumber": 5,
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Total.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Total",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 15
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Var.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Var",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "FertKost_Var",
+      "isAggregate": false,
+      "description": "(T6.PKM_MASCHVAR + T6.PKM_RUESTVAR + T6.PKM_PERSVAR + T6.PKM_BETRMVAR) * T1.UMS_MENGE",
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Var.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Var",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Var.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Var",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Var.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Var",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "FertKost_Var",
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Var.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Var",
+      "transTable_SequenceNumber": 5,
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.FertKost_Var.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "FertKost_Var",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 16
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.HerKost_Total.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "HerKost_Total",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "HK_Total",
+      "isAggregate": false,
+      "description": "(T6.PKM_MATERIAL + T6.PKM_MATGEMEIN + T6.PKM_FREMD + T6.PKM_FREMDRUE + T6.PKM_MASCHFIX + T6.PKM_MASCHVAR + T6.PKM_RUESTFIX + T6.PKM_RUESTVAR + T6.PKM_PERSFIX + T6.PKM_PERSVAR + T6.PKM_BETRMFIX + T6.PKM_BETRMVAR) * T1.UMS_MENGE",
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.HerKost_Total.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "HerKost_Total",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.HerKost_Total.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "HerKost_Total",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.HerKost_Total.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "HerKost_Total",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "HK_Total",
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.HerKost_Total.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "HerKost_Total",
+      "transTable_SequenceNumber": 5,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.HerKost_Total.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "HerKost_Total",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 18
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Material_Total.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Material_Total",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Material_Total",
+      "isAggregate": false,
+      "description": "(T6.PKM_MATERIAL + T6.PKM_MATGEMEIN + T6.PKM_FREMD + T6.PKM_FREMDRUE) * T1.UMS_MENGE",
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Material_Total.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Material_Total",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Material_Total.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Material_Total",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Material_Total.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Material_Total",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "Material_Total",
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Material_Total.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Material_Total",
+      "transTable_SequenceNumber": 5,
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Material_Total.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Material_Total",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 14
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Menge.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Menge",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Menge",
+      "isAggregate": false,
+      "description": "SUM([T1].[UMS_MENGE])",
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Menge.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Menge",
+      "transTable_SequenceNumber": 2,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Menge.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Menge",
+      "transTable_SequenceNumber": 3,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Menge.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Menge",
+      "transTable_SequenceNumber": 4,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Menge.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Menge",
+      "transTable_SequenceNumber": 5,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Menge.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Menge",
+      "transTable_SequenceNumber": 6,
+      "isAggregate": false,
+      "sequenceNumber": 6
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.WE.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "WE",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "WE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.WE.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "WE",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "WE",
+      "statement": "",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.WE.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "WE",
+      "transTable_SequenceNumber": 3,
+      "statement": "'EUR'",
+      "isAggregate": false,
+      "description": "'EUR'",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.WE.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "WE",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "WE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.WE.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "WE",
+      "transTable_SequenceNumber": 5,
+      "statement": "'EUR'",
+      "isAggregate": false,
+      "description": "'EUR'",
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.WE.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "WE",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "WE",
+      "isAggregate": false,
+      "sequenceNumber": 7
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Wert.1",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Wert",
+      "transTable_SequenceNumber": 1,
+      "column_ColumnName": "Wert",
+      "isAggregate": false,
+      "description": "SUM([T1].[UMS_WERT])",
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Wert.2",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Wert",
+      "transTable_SequenceNumber": 2,
+      "column_ColumnName": "Wert",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Wert.3",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Wert",
+      "transTable_SequenceNumber": 3,
+      "column_ColumnName": "Value",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Wert.4",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Wert",
+      "transTable_SequenceNumber": 4,
+      "column_ColumnName": "Wert",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Wert.5",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Wert",
+      "transTable_SequenceNumber": 5,
+      "column_ColumnName": "AE_WERT_FAKT",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    },
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Wert.6",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "columnName": "Wert",
+      "transTable_SequenceNumber": 6,
+      "column_ColumnName": "Wert",
+      "isAggregate": false,
+      "sequenceNumber": 9
+    }
+  ],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [
+    {
+      "hashkey": "DWH.FACT_KPI_Detail_U.Star.STAR.FACT_KPI_Detail",
+      "hashkeyParent": "DWH.FACT_KPI_Detail_U",
+      "star_hash": "Star",
+      "star_Transformation_Name": "FACT_KPI_Detail",
+      "star_TransformationID_hash": "STAR.FACT_KPI_Detail",
+      "isFact": true
+    }
+  ],
+  "iTransformationSnapshots": []
+}

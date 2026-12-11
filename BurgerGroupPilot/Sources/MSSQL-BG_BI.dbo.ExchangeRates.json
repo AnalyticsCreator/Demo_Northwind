@@ -1,0 +1,89 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "ExchangeRates",
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.CurType",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "CurType",
+      "typeID": 120,
+      "character_Maximum_Length": 10,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 2,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.ExchangeDate",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "ExchangeDate",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.From-Currency",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "From-Currency",
+      "typeID": 120,
+      "character_Maximum_Length": 3,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 4,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.Rate",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "Rate",
+      "typeID": 109,
+      "numeric_Scale": 8,
+      "numeric_Precision": 18,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 5,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.RateValidFrom",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "RateValidFrom",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 6,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.RateValidTo",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "RateValidTo",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": false,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.ExchangeRates.To-Currency",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.ExchangeRates",
+      "column_Name": "To-Currency",
+      "typeID": 120,
+      "character_Maximum_Length": 3,
+      "is_Nullable": false,
+      "pK_Ordinal_Position": 3,
+      "orderNr": 3,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

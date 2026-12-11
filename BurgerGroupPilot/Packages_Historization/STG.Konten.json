@@ -1,0 +1,456 @@
+{
+  "hashkey": "STG.Konten",
+  "hashkeyParent": "HIST_BG",
+  "table_hash": "STG.Konten",
+  "insertOnly": false,
+  "do_not_close": 0,
+  "deleteFutureHist": false,
+  "checkSrcDuplicates": false,
+  "updateStatistics": true,
+  "truncate": false,
+  "useLogging": true,
+  "histType": 1,
+  "procedure": "CREATE PROCEDURE [CFG].[HIST_STG_Konten] AS\r\nBEGIN\r\n\tSET NOCOUNT ON\r\n\t\r\n\tDECLARE @StartDate datetime = GETDATE()\r\n\tDECLARE\t\r\n\t\t@StartDateStr varchar(30) = CONVERT(varchar(30), @StartDate, 121),\r\n\t\t@CloseDate datetime = DATEADD(ms, -2, @StartDate),\r\n\t\t@Inserted int = 0, \r\n\t\t@Deleted int = 0, \r\n\t\t@Updated int = 0\r\n\t\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_Konten', \r\n\t\t@TableName = '[STG].[Konten]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = NULL, \r\n\t\t@Updated = NULL, \r\n\t\t@Deleted = NULL\r\n\r\n\tIF NOT EXISTS (SELECT 1 FROM [STG].[Konten] WHERE [DAT_BIS_HIST] = '99991231')\r\n\tBEGIN\r\n\t\tINSERT INTO [STG].[Konten](\r\n\t\t\t[KEY_FI_NR],\r\n\t\t\t[KEY_KONTO],\r\n\t\t\t[KT_ABC],\r\n\t\t\t[KT_ABTEILUNG],\r\n\t\t\t[KT_AKTIV],\r\n\t\t\t[KT_BEDEUTUNG],\r\n\t\t\t[KT_BRANCHE],\r\n\t\t\t[KT_BRANCHE_BEN],\r\n\t\t\t[KT_DAT_AKTIV],\r\n\t\t\t[KT_DATNEU],\r\n\t\t\t[KT_EMAIL],\r\n\t\t\t[KT_ENTW_STATUS],\r\n\t\t\t[KT_ENTW_ZIEL],\r\n\t\t\t[KT_EUROZONE],\r\n\t\t\t[KT_FI_NR],\r\n\t\t\t[KT_GEHEIM],\r\n\t\t\t[KT_GEHEIM_BIS],\r\n\t\t\t[KT_IATF],\r\n\t\t\t[KT_IATF_BIS],\r\n\t\t\t[KT_IN_AUS_EU],\r\n\t\t\t[KT_INTERCOMPANY],\r\n\t\t\t[KT_ISO14001],\r\n\t\t\t[KT_ISO14001_BIS],\r\n\t\t\t[KT_ISO50001],\r\n\t\t\t[KT_ISO50001_BIS],\r\n\t\t\t[KT_ISO9001],\r\n\t\t\t[KT_ISO9001_BIS],\r\n\t\t\t[KT_KD_GRP],\r\n\t\t\t[KT_KD_GRP_BEN],\r\n\t\t\t[KT_KONTENART],\r\n\t\t\t[KT_KONTO],\r\n\t\t\t[KT_LAND],\r\n\t\t\t[KT_LANDNAME],\r\n\t\t\t[KT_LB],\r\n\t\t\t[KT_LB_BEN],\r\n\t\t\t[KT_LEITFADEN],\r\n\t\t\t[KT_LEITFADEN_BIS],\r\n\t\t\t[KT_LEITFADEN_ST],\r\n\t\t\t[KT_LIEF_GRP],\r\n\t\t\t[KT_LIEF_GRP_BEN],\r\n\t\t\t[KT_NACHHALTIG],\r\n\t\t\t[KT_NACHHALTIG_BIS],\r\n\t\t\t[KT_NACHHALTIG_ST],\r\n\t\t\t[KT_NAME_1],\r\n\t\t\t[KT_NAME_2],\r\n\t\t\t[KT_NAME_BM],\r\n\t\t\t[KT_NAME_NEU],\r\n\t\t\t[KT_NAME_VT],\r\n\t\t\t[KT_ORT],\r\n\t\t\t[KT_PLZ_STR],\r\n\t\t\t[KT_POTENTIAL],\r\n\t\t\t[KT_POTENTIAL_BIS],\r\n\t\t\t[KT_RISIKO],\r\n\t\t\t[KT_RISIKO_BIS],\r\n\t\t\t[KT_RISIKOBW],\r\n\t\t\t[KT_SATZART],\r\n\t\t\t[KT_SELBST],\r\n\t\t\t[KT_SELBST_BIS],\r\n\t\t\t[KT_STRASSE],\r\n\t\t\t[KT_UST_IDENTNR],\r\n\t\t\t[KT_ZB],\r\n\t\t\t[KT_ZB_BEN],\r\n\t\t\t[DAT_VON_HIST],\r\n\t\t\t[DAT_BIS_HIST])\r\n\t\tSELECT \r\n\t\t\tI.[KEY_FI_NR],\r\n\t\t\tI.[KEY_KONTO],\r\n\t\t\tI.[KT_ABC],\r\n\t\t\tI.[KT_ABTEILUNG],\r\n\t\t\tI.[KT_AKTIV],\r\n\t\t\tI.[KT_BEDEUTUNG],\r\n\t\t\tI.[KT_BRANCHE],\r\n\t\t\tI.[KT_BRANCHE_BEN],\r\n\t\t\tI.[KT_DAT_AKTIV],\r\n\t\t\tI.[KT_DATNEU],\r\n\t\t\tI.[KT_EMAIL],\r\n\t\t\tI.[KT_ENTW_STATUS],\r\n\t\t\tI.[KT_ENTW_ZIEL],\r\n\t\t\tI.[KT_EUROZONE],\r\n\t\t\tI.[KT_FI_NR],\r\n\t\t\tI.[KT_GEHEIM],\r\n\t\t\tI.[KT_GEHEIM_BIS],\r\n\t\t\tI.[KT_IATF],\r\n\t\t\tI.[KT_IATF_BIS],\r\n\t\t\tI.[KT_IN_AUS_EU],\r\n\t\t\tI.[KT_INTERCOMPANY],\r\n\t\t\tI.[KT_ISO14001],\r\n\t\t\tI.[KT_ISO14001_BIS],\r\n\t\t\tI.[KT_ISO50001],\r\n\t\t\tI.[KT_ISO50001_BIS],\r\n\t\t\tI.[KT_ISO9001],\r\n\t\t\tI.[KT_ISO9001_BIS],\r\n\t\t\tI.[KT_KD_GRP],\r\n\t\t\tI.[KT_KD_GRP_BEN],\r\n\t\t\tI.[KT_KONTENART],\r\n\t\t\tI.[KT_KONTO],\r\n\t\t\tI.[KT_LAND],\r\n\t\t\tI.[KT_LANDNAME],\r\n\t\t\tI.[KT_LB],\r\n\t\t\tI.[KT_LB_BEN],\r\n\t\t\tI.[KT_LEITFADEN],\r\n\t\t\tI.[KT_LEITFADEN_BIS],\r\n\t\t\tI.[KT_LEITFADEN_ST],\r\n\t\t\tI.[KT_LIEF_GRP],\r\n\t\t\tI.[KT_LIEF_GRP_BEN],\r\n\t\t\tI.[KT_NACHHALTIG],\r\n\t\t\tI.[KT_NACHHALTIG_BIS],\r\n\t\t\tI.[KT_NACHHALTIG_ST],\r\n\t\t\tI.[KT_NAME_1],\r\n\t\t\tI.[KT_NAME_2],\r\n\t\t\tI.[KT_NAME_BM],\r\n\t\t\tI.[KT_NAME_NEU],\r\n\t\t\tI.[KT_NAME_VT],\r\n\t\t\tI.[KT_ORT],\r\n\t\t\tI.[KT_PLZ_STR],\r\n\t\t\tI.[KT_POTENTIAL],\r\n\t\t\tI.[KT_POTENTIAL_BIS],\r\n\t\t\tI.[KT_RISIKO],\r\n\t\t\tI.[KT_RISIKO_BIS],\r\n\t\t\tI.[KT_RISIKOBW],\r\n\t\t\tI.[KT_SATZART],\r\n\t\t\tI.[KT_SELBST],\r\n\t\t\tI.[KT_SELBST_BIS],\r\n\t\t\tI.[KT_STRASSE],\r\n\t\t\tI.[KT_UST_IDENTNR],\r\n\t\t\tI.[KT_ZB],\r\n\t\t\tI.[KT_ZB_BEN], \r\n\t\t\t@StartDate, \r\n\t\t\t'99991231'\r\n\t\tFROM \r\n\t\t\t[IMP].[Alle_Konten] I\r\n\r\n\t\tSET @Inserted = @Inserted + @@ROWCOUNT\r\n\r\n\t\tGOTO FINISH\r\n\tEND\r\n\r\n\tINSERT INTO [STG].[Konten](\r\n\t\t[KEY_FI_NR],\r\n\t\t[KEY_KONTO],\r\n\t\t[KT_ABC],\r\n\t\t[KT_ABTEILUNG],\r\n\t\t[KT_AKTIV],\r\n\t\t[KT_BEDEUTUNG],\r\n\t\t[KT_BRANCHE],\r\n\t\t[KT_BRANCHE_BEN],\r\n\t\t[KT_DAT_AKTIV],\r\n\t\t[KT_DATNEU],\r\n\t\t[KT_EMAIL],\r\n\t\t[KT_ENTW_STATUS],\r\n\t\t[KT_ENTW_ZIEL],\r\n\t\t[KT_EUROZONE],\r\n\t\t[KT_FI_NR],\r\n\t\t[KT_GEHEIM],\r\n\t\t[KT_GEHEIM_BIS],\r\n\t\t[KT_IATF],\r\n\t\t[KT_IATF_BIS],\r\n\t\t[KT_IN_AUS_EU],\r\n\t\t[KT_INTERCOMPANY],\r\n\t\t[KT_ISO14001],\r\n\t\t[KT_ISO14001_BIS],\r\n\t\t[KT_ISO50001],\r\n\t\t[KT_ISO50001_BIS],\r\n\t\t[KT_ISO9001],\r\n\t\t[KT_ISO9001_BIS],\r\n\t\t[KT_KD_GRP],\r\n\t\t[KT_KD_GRP_BEN],\r\n\t\t[KT_KONTENART],\r\n\t\t[KT_KONTO],\r\n\t\t[KT_LAND],\r\n\t\t[KT_LANDNAME],\r\n\t\t[KT_LB],\r\n\t\t[KT_LB_BEN],\r\n\t\t[KT_LEITFADEN],\r\n\t\t[KT_LEITFADEN_BIS],\r\n\t\t[KT_LEITFADEN_ST],\r\n\t\t[KT_LIEF_GRP],\r\n\t\t[KT_LIEF_GRP_BEN],\r\n\t\t[KT_NACHHALTIG],\r\n\t\t[KT_NACHHALTIG_BIS],\r\n\t\t[KT_NACHHALTIG_ST],\r\n\t\t[KT_NAME_1],\r\n\t\t[KT_NAME_2],\r\n\t\t[KT_NAME_BM],\r\n\t\t[KT_NAME_NEU],\r\n\t\t[KT_NAME_VT],\r\n\t\t[KT_ORT],\r\n\t\t[KT_PLZ_STR],\r\n\t\t[KT_POTENTIAL],\r\n\t\t[KT_POTENTIAL_BIS],\r\n\t\t[KT_RISIKO],\r\n\t\t[KT_RISIKO_BIS],\r\n\t\t[KT_RISIKOBW],\r\n\t\t[KT_SATZART],\r\n\t\t[KT_SELBST],\r\n\t\t[KT_SELBST_BIS],\r\n\t\t[KT_STRASSE],\r\n\t\t[KT_UST_IDENTNR],\r\n\t\t[KT_ZB],\r\n\t\t[KT_ZB_BEN], [DAT_VON_HIST], [DAT_BIS_HIST])\r\n\tSELECT \r\n\t\t[KEY_FI_NR],\r\n\t\t[KEY_KONTO],\r\n\t\t[KT_ABC],\r\n\t\t[KT_ABTEILUNG],\r\n\t\t[KT_AKTIV],\r\n\t\t[KT_BEDEUTUNG],\r\n\t\t[KT_BRANCHE],\r\n\t\t[KT_BRANCHE_BEN],\r\n\t\t[KT_DAT_AKTIV],\r\n\t\t[KT_DATNEU],\r\n\t\t[KT_EMAIL],\r\n\t\t[KT_ENTW_STATUS],\r\n\t\t[KT_ENTW_ZIEL],\r\n\t\t[KT_EUROZONE],\r\n\t\t[KT_FI_NR],\r\n\t\t[KT_GEHEIM],\r\n\t\t[KT_GEHEIM_BIS],\r\n\t\t[KT_IATF],\r\n\t\t[KT_IATF_BIS],\r\n\t\t[KT_IN_AUS_EU],\r\n\t\t[KT_INTERCOMPANY],\r\n\t\t[KT_ISO14001],\r\n\t\t[KT_ISO14001_BIS],\r\n\t\t[KT_ISO50001],\r\n\t\t[KT_ISO50001_BIS],\r\n\t\t[KT_ISO9001],\r\n\t\t[KT_ISO9001_BIS],\r\n\t\t[KT_KD_GRP],\r\n\t\t[KT_KD_GRP_BEN],\r\n\t\t[KT_KONTENART],\r\n\t\t[KT_KONTO],\r\n\t\t[KT_LAND],\r\n\t\t[KT_LANDNAME],\r\n\t\t[KT_LB],\r\n\t\t[KT_LB_BEN],\r\n\t\t[KT_LEITFADEN],\r\n\t\t[KT_LEITFADEN_BIS],\r\n\t\t[KT_LEITFADEN_ST],\r\n\t\t[KT_LIEF_GRP],\r\n\t\t[KT_LIEF_GRP_BEN],\r\n\t\t[KT_NACHHALTIG],\r\n\t\t[KT_NACHHALTIG_BIS],\r\n\t\t[KT_NACHHALTIG_ST],\r\n\t\t[KT_NAME_1],\r\n\t\t[KT_NAME_2],\r\n\t\t[KT_NAME_BM],\r\n\t\t[KT_NAME_NEU],\r\n\t\t[KT_NAME_VT],\r\n\t\t[KT_ORT],\r\n\t\t[KT_PLZ_STR],\r\n\t\t[KT_POTENTIAL],\r\n\t\t[KT_POTENTIAL_BIS],\r\n\t\t[KT_RISIKO],\r\n\t\t[KT_RISIKO_BIS],\r\n\t\t[KT_RISIKOBW],\r\n\t\t[KT_SATZART],\r\n\t\t[KT_SELBST],\r\n\t\t[KT_SELBST_BIS],\r\n\t\t[KT_STRASSE],\r\n\t\t[KT_UST_IDENTNR],\r\n\t\t[KT_ZB],\r\n\t\t[KT_ZB_BEN], @StartDate, '99991231'\r\n\tFROM \r\n\t\t[IMP].[Alle_Konten] I\r\nFINISH:\r\n\r\n\tUPDATE STATISTICS [STG].[Konten]\r\n\r\n\tEXEC [LOG].[PACKAGE_RUN_LOG_ENTRY] \r\n\t\t@PackageName = 'HIST_STG_Konten', \r\n\t\t@TableName = '[STG].[Konten]', \r\n\t\t@StartTimeStr = @StartDateStr, \r\n\t\t@Inserted = @Inserted, \r\n\t\t@Updated = @Updated, \r\n\t\t@Deleted = @Deleted\r\nEND",
+  "useVaultID": true,
+  "useExistingHistory": false,
+  "persistSource": false,
+  "exceptionIfEmptySource": 0,
+  "useHashJoin": 0,
+  "iHistColumnReferences": [
+    {
+      "hashkey": "STG.Konten.KEY_FI_NR",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KEY_FI_NR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KEY_KONTO",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KEY_KONTO",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ABC",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ABC",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ABTEILUNG",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ABTEILUNG",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_AKTIV",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_AKTIV",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_BEDEUTUNG",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_BEDEUTUNG",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_BRANCHE",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_BRANCHE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_BRANCHE_BEN",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_BRANCHE_BEN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_DATNEU",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_DATNEU",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_DAT_AKTIV",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_DAT_AKTIV",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_EMAIL",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_EMAIL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ENTW_STATUS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ENTW_STATUS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ENTW_ZIEL",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ENTW_ZIEL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_EUROZONE",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_EUROZONE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_FI_NR",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_FI_NR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_GEHEIM",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_GEHEIM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_GEHEIM_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_GEHEIM_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_IATF",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_IATF",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_IATF_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_IATF_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_INTERCOMPANY",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_INTERCOMPANY",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_IN_AUS_EU",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_IN_AUS_EU",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ISO14001",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ISO14001",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ISO14001_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ISO14001_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ISO50001",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ISO50001",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ISO50001_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ISO50001_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ISO9001",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ISO9001",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ISO9001_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ISO9001_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_KD_GRP",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_KD_GRP",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_KD_GRP_BEN",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_KD_GRP_BEN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_KONTENART",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_KONTENART",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_KONTO",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_KONTO",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LAND",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LAND",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LANDNAME",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LANDNAME",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LB",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LB",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LB_BEN",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LB_BEN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LEITFADEN",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LEITFADEN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LEITFADEN_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LEITFADEN_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LEITFADEN_ST",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LEITFADEN_ST",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LIEF_GRP",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LIEF_GRP",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_LIEF_GRP_BEN",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_LIEF_GRP_BEN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NACHHALTIG",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NACHHALTIG",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NACHHALTIG_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NACHHALTIG_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NACHHALTIG_ST",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NACHHALTIG_ST",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NAME_1",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NAME_1",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NAME_2",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NAME_2",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NAME_BM",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NAME_BM",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NAME_NEU",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NAME_NEU",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_NAME_VT",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_NAME_VT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ORT",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ORT",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_PLZ_STR",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_PLZ_STR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_POTENTIAL",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_POTENTIAL",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_POTENTIAL_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_POTENTIAL_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_RISIKO",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_RISIKO",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_RISIKOBW",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_RISIKOBW",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_RISIKO_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_RISIKO_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_SATZART",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_SATZART",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_SELBST",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_SELBST",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_SELBST_BIS",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_SELBST_BIS",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_STRASSE",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_STRASSE",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_UST_IDENTNR",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_UST_IDENTNR",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ZB",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ZB",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    },
+    {
+      "hashkey": "STG.Konten.KT_ZB_BEN",
+      "hashkeyParent": "STG.Konten",
+      "table_column_name": "KT_ZB_BEN",
+      "scD_Type": 2,
+      "emptyValueUseOld": false
+    }
+  ],
+  "iHistCalcColumns": []
+}

@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_Diff_filtered",
+  "macroName": "DAX_Diff_filtered",
+  "languageID": 2,
+  "statement": "IF(\n    SELECTEDVALUE(:1, 0) = 1,\n    :2 - :3,\n    BLANK()\n)",
+  "use_existing": 0
+}

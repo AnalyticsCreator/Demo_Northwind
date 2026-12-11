@@ -1,0 +1,618 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "SBSFT_ARTIKEL",
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "KEY_ARTIKEL",
+      "typeID": 134,
+      "character_Maximum_Length": 130,
+      "is_Nullable": true,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.KEY_ARTIKEL_PK",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "KEY_ARTIKEL_PK",
+      "typeID": 134,
+      "character_Maximum_Length": 130,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_ABC",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_ABC",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 18,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_ABTEILUNG",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_ABTEILUNG",
+      "typeID": 134,
+      "character_Maximum_Length": 14,
+      "is_Nullable": true,
+      "orderNr": 22,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_AGR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_AGR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 52,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_AGR_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_AGR_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 53,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 15,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_BRANCHE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_BRANCHE",
+      "typeID": 134,
+      "character_Maximum_Length": 21,
+      "is_Nullable": true,
+      "orderNr": 23,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_BS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_BS",
+      "typeID": 134,
+      "character_Maximum_Length": 2,
+      "is_Nullable": true,
+      "orderNr": 30,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_BS_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_BS_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 80,
+      "is_Nullable": true,
+      "orderNr": 31,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_CH",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_CH",
+      "typeID": 134,
+      "character_Maximum_Length": 2,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_CH_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_CH_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 80,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_DATNEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_DATNEU",
+      "typeID": 107,
+      "numeric_Scale": 7,
+      "is_Nullable": true,
+      "orderNr": 40,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_DISPN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_DISPN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 42,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_DISPN_NAME",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_DISPN_NAME",
+      "typeID": 134,
+      "character_Maximum_Length": 80,
+      "is_Nullable": true,
+      "orderNr": 43,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_EGURSPR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_EGURSPR",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 36,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_EKGRP",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_EKGRP",
+      "typeID": 134,
+      "character_Maximum_Length": 5,
+      "is_Nullable": true,
+      "orderNr": 26,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_EKGRP_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_EKGRP_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 80,
+      "is_Nullable": true,
+      "orderNr": 27,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_FI_NR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_GEGRP",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_GEGRP",
+      "typeID": 134,
+      "character_Maximum_Length": 5,
+      "is_Nullable": true,
+      "orderNr": 32,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_GEGRP_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_GEGRP_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 33,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_GEWICHT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_GEWICHT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 49,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_IDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_IDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 22,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 3,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_INTERCOMPANY",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_INTERCOMPANY",
+      "typeID": 134,
+      "character_Maximum_Length": 12,
+      "is_Nullable": true,
+      "orderNr": 48,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_KDIDENTNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_KDIDENTNR",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 60,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_KDZEICHNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_KDZEICHNR",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 17,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_KEINJAHRALT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_KEINJAHRALT",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 39,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_KONTO",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_KONTO",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 58,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LAENDERCODE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LAENDERCODE",
+      "typeID": 134,
+      "character_Maximum_Length": 2,
+      "is_Nullable": true,
+      "orderNr": 35,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LGBER",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LGBER",
+      "typeID": 134,
+      "character_Maximum_Length": 6,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LGBER_BEZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LGBER_BEZ",
+      "typeID": 134,
+      "character_Maximum_Length": 25,
+      "is_Nullable": true,
+      "orderNr": 13,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LGFACH",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LGFACH",
+      "typeID": 134,
+      "character_Maximum_Length": 10,
+      "is_Nullable": true,
+      "orderNr": 14,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LGNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LGNR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 2,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LIEFAUSW",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LIEFAUSW",
+      "typeID": 134,
+      "character_Maximum_Length": 5,
+      "is_Nullable": true,
+      "orderNr": 29,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_LIEFERANT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_LIEFERANT",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 59,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_MATART",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_MATART",
+      "typeID": 134,
+      "character_Maximum_Length": 11,
+      "is_Nullable": true,
+      "orderNr": 21,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_MAXBEST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_MAXBEST",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 55,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_ME",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_ME",
+      "typeID": 134,
+      "character_Maximum_Length": 3,
+      "is_Nullable": true,
+      "orderNr": 51,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_MEG",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_MEG",
+      "typeID": 134,
+      "character_Maximum_Length": 3,
+      "is_Nullable": true,
+      "orderNr": 50,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_MINAUFL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_MINAUFL",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 56,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_MINBEST",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_MINBEST",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 54,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_NAME_BM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_NAME_BM",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 45,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_NAME_EK",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_NAME_EK",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 47,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_NAME_NEU",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_NAME_NEU",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 41,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_NAME_PM",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_NAME_PM",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 46,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_NAME_VT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_NAME_VT",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 44,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_PRODGR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_PRODGR",
+      "typeID": 134,
+      "character_Maximum_Length": 6,
+      "is_Nullable": true,
+      "orderNr": 24,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_PRODGR_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_PRODGR_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 25,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_RAHMENTEIL",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_RAHMENTEIL",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 28,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_TS",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_TS",
+      "typeID": 134,
+      "character_Maximum_Length": 1,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_TS_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_TS_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 80,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_URSPR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_URSPR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 34,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_VAR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_VAR",
+      "typeID": 134,
+      "character_Maximum_Length": 4,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_VPREIS_AKT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_VPREIS_AKT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 38,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_WARENNR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_WARENNR",
+      "typeID": 134,
+      "character_Maximum_Length": 19,
+      "is_Nullable": true,
+      "orderNr": 37,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_WERKSTOFF",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_WERKSTOFF",
+      "typeID": 134,
+      "character_Maximum_Length": 40,
+      "is_Nullable": true,
+      "orderNr": 16,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_WGR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_WGR",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 19,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_WGR_BEN",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_WGR_BEN",
+      "typeID": 134,
+      "character_Maximum_Length": 70,
+      "is_Nullable": true,
+      "orderNr": 20,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL.TS_WIZEIT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.SBSFT_ARTIKEL",
+      "column_Name": "TS_WIZEIT",
+      "typeID": 119,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 57,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}

@@ -1,0 +1,16 @@
+{
+  "hashkey": "CSV",
+  "connectorName": "CSV",
+  "connectorTypeID": 3,
+  "column_Names_First_Row": true,
+  "unicode": false,
+  "locale": "English",
+  "code_Page": 1252,
+  "format": 0,
+  "header_Row_Delimiter": "{CR}{LF}",
+  "header_Rows_To_Skip": 0,
+  "row_Delimiter": "{CR}{LF}",
+  "column_Delimiter": ";",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

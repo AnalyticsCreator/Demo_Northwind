@@ -1,0 +1,7 @@
+{
+  "hashkey": "DAX_YTD_filtered",
+  "macroName": "DAX_YTD_filtered",
+  "languageID": 4,
+  "statement": "VAR IsYTDKPI =\n    SELECTEDVALUE(:1, 0)\n\nRETURN\n    IF(\n        IsYTDKPI = 1,\n        CALCULATE(\n            :2,\n            DATESYTD('Calendar'[Date])\n        ),\n        BLANK()\n    )",
+  "use_existing": 0
+}

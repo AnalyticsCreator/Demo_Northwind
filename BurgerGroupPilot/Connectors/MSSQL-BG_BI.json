@@ -1,0 +1,9 @@
+{
+  "hashkey": "MSSQL-BG_BI",
+  "connectorName": "MSSQL-BG_BI",
+  "connectionString": "PROVIDER=MSOLEDBSQL;Data Source=DIMAPC;Initial Catalog=BG_BI;Integrated Security=SSPI",
+  "connectorTypeID": 1,
+  "quotedIdentifier": "\"",
+  "doNotAddToSSISConfiguration": false,
+  "use_existing": 0
+}

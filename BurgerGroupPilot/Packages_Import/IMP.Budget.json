@@ -1,0 +1,53 @@
+{
+  "hashkey": "IMP.Budget",
+  "hashkeyParent": "IMP_MSSQL-BG_BI1",
+  "table_hash": "IMP.Budget",
+  "source_hash": "MSSQL-BG_BI.dbo.Budget",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Budget.Actual_EUR.Actual_EUR",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "Actual_EUR",
+      "table_column_name": "Actual_EUR"
+    },
+    {
+      "hashkey": "IMP.Budget.Actual_LC.Actual_LC",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "Actual_LC",
+      "table_column_name": "Actual_LC"
+    },
+    {
+      "hashkey": "IMP.Budget.CompanyID.CompanyID",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "CompanyID",
+      "table_column_name": "CompanyID"
+    },
+    {
+      "hashkey": "IMP.Budget.Date.Date",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "Date",
+      "table_column_name": "Date"
+    },
+    {
+      "hashkey": "IMP.Budget.KPIID.KPIID",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "KPIID",
+      "table_column_name": "KPIID"
+    },
+    {
+      "hashkey": "IMP.Budget.Target_EUR.Target_EUR",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "Target_EUR",
+      "table_column_name": "Target_EUR"
+    },
+    {
+      "hashkey": "IMP.Budget.Target_LC.Target_LC",
+      "hashkeyParent": "IMP.Budget",
+      "source_column_name": "Target_LC",
+      "table_column_name": "Target_LC"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "hashkey": "IMP.Alle_Auftragsbestand",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.Alle_Auftragsbestand",
+  "source_hash": "MSSQL-BG_BI.dbo.Alle_Auftragsbestand",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_ART.AB_ART",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_ART",
+      "table_column_name": "AB_ART"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_AUFNAHME.AB_AUFNAHME",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_AUFNAHME",
+      "table_column_name": "AB_AUFNAHME"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_AUFNR.AB_AUFNR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_AUFNR",
+      "table_column_name": "AB_AUFNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_AUFPOS.AB_AUFPOS",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_AUFPOS",
+      "table_column_name": "AB_AUFPOS"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_AUF_ART.AB_AUF_ART",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_AUF_ART",
+      "table_column_name": "AB_AUF_ART"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_BEST_DAT.AB_BEST_DAT",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_BEST_DAT",
+      "table_column_name": "AB_BEST_DAT"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_BEST_NR.AB_BEST_NR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_BEST_NR",
+      "table_column_name": "AB_BEST_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_DATNEU.AB_DATNEU",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_DATNEU",
+      "table_column_name": "AB_DATNEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_FI_NR.AB_FI_NR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_FI_NR",
+      "table_column_name": "AB_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_IDENTNR.AB_IDENTNR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_IDENTNR",
+      "table_column_name": "AB_IDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_KDIDENTNR.AB_KDIDENTNR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_KDIDENTNR",
+      "table_column_name": "AB_KDIDENTNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_KONTO.AB_KONTO",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_KONTO",
+      "table_column_name": "AB_KONTO"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_LGNR.AB_LGNR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_LGNR",
+      "table_column_name": "AB_LGNR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_LIEF_TERM.AB_LIEF_TERM",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_LIEF_TERM",
+      "table_column_name": "AB_LIEF_TERM"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_MENGE.AB_MENGE",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_MENGE",
+      "table_column_name": "AB_MENGE"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_NAME_NEU.AB_NAME_NEU",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_NAME_NEU",
+      "table_column_name": "AB_NAME_NEU"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_PROJBEZ.AB_PROJBEZ",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_PROJBEZ",
+      "table_column_name": "AB_PROJBEZ"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_PROJEKT_ID.AB_PROJEKT_ID",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_PROJEKT_ID",
+      "table_column_name": "AB_PROJEKT_ID"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_RUECKST.AB_RUECKST",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_RUECKST",
+      "table_column_name": "AB_RUECKST"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_SATZART.AB_SATZART",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_SATZART",
+      "table_column_name": "AB_SATZART"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_VAR.AB_VAR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_VAR",
+      "table_column_name": "AB_VAR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_VKPREIS.AB_VKPREIS",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_VKPREIS",
+      "table_column_name": "AB_VKPREIS"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_VKPREIS_WAE.AB_VKPREIS_WAE",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_VKPREIS_WAE",
+      "table_column_name": "AB_VKPREIS_WAE"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_WAE_KURS.AB_WAE_KURS",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_WAE_KURS",
+      "table_column_name": "AB_WAE_KURS"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_WAE_KURZ.AB_WAE_KURZ",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_WAE_KURZ",
+      "table_column_name": "AB_WAE_KURZ"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_WERT.AB_WERT",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_WERT",
+      "table_column_name": "AB_WERT"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_WERT_WAE.AB_WERT_WAE",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_WERT_WAE",
+      "table_column_name": "AB_WERT_WAE"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AB_WUNSCH_TERM.AB_WUNSCH_TERM",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AB_WUNSCH_TERM",
+      "table_column_name": "AB_WUNSCH_TERM"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.AUF_MENGE.AUF_MENGE",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "AUF_MENGE",
+      "table_column_name": "AUF_MENGE"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.KEY_ARTIKEL.KEY_ARTIKEL",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "KEY_ARTIKEL",
+      "table_column_name": "KEY_ARTIKEL"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.KEY_DATUM.KEY_DATUM",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "KEY_DATUM",
+      "table_column_name": "KEY_DATUM"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.KEY_FI_NR.KEY_FI_NR",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "KEY_FI_NR",
+      "table_column_name": "KEY_FI_NR"
+    },
+    {
+      "hashkey": "IMP.Alle_Auftragsbestand.KEY_KONTO.KEY_KONTO",
+      "hashkeyParent": "IMP.Alle_Auftragsbestand",
+      "source_column_name": "KEY_KONTO",
+      "table_column_name": "KEY_KONTO"
+    }
+  ]
+}

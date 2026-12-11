@@ -1,0 +1,53 @@
+{
+  "hashkey": "IMP.ExchangeRates",
+  "hashkeyParent": "IMP_MSSQL-BG_BI2",
+  "table_hash": "IMP.ExchangeRates",
+  "source_hash": "MSSQL-BG_BI.dbo.ExchangeRates",
+  "updateStatistics": true,
+  "useLogging": true,
+  "useVariable": false,
+  "iImpColumnReferences": [
+    {
+      "hashkey": "IMP.ExchangeRates.CurType.CurType",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "CurType",
+      "table_column_name": "CurType"
+    },
+    {
+      "hashkey": "IMP.ExchangeRates.ExchangeDate.ExchangeDate",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "ExchangeDate",
+      "table_column_name": "ExchangeDate"
+    },
+    {
+      "hashkey": "IMP.ExchangeRates.From-Currency.From-Currency",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "From-Currency",
+      "table_column_name": "From-Currency"
+    },
+    {
+      "hashkey": "IMP.ExchangeRates.Rate.Rate",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "Rate",
+      "table_column_name": "Rate"
+    },
+    {
+      "hashkey": "IMP.ExchangeRates.RateValidFrom.RateValidFrom",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "RateValidFrom",
+      "table_column_name": "RateValidFrom"
+    },
+    {
+      "hashkey": "IMP.ExchangeRates.RateValidTo.RateValidTo",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "RateValidTo",
+      "table_column_name": "RateValidTo"
+    },
+    {
+      "hashkey": "IMP.ExchangeRates.To-Currency.To-Currency",
+      "hashkeyParent": "IMP.ExchangeRates",
+      "source_column_name": "To-Currency",
+      "table_column_name": "To-Currency"
+    }
+  ]
+}

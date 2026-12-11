@@ -1,0 +1,23 @@
+{
+  "hashkey": "STAR.FACT_KPI_Detail",
+  "hashkeyParent": "STAR",
+  "transTypeID": 3,
+  "schema_Name": "STAR",
+  "transformation_Name": "FACT_KPI_Detail",
+  "createDummyEntry": false,
+  "transHistTypeID": 5,
+  "viewDefinition": "CREATE VIEW [STAR].[FACT_KPI_Detail] AS\r\nSELECT\r\n\tT1.[FK_Company],\r\n\tT1.[FK_Date],\r\n\tT1.[FK_Artikel],\r\n\tT1.[FK_Konten],\r\n\tT1.[FK_Snapshot],\r\n\tT1.[Menge],\r\n\tT1.[WE],\r\n\tT1.[Wert],\r\n\tT1.[FK_KPI],\r\n\tT1.[Budget_Wert],\r\n\tT1.[Material_Total],\r\n\tT1.[FertKost_Total],\r\n\tT1.[FertKost_Var],\r\n\tT1.[FertKost_Fix],\r\n\tT1.[HerKost_Total]\r\nFROM\r\n\t[DWH].[FACT_KPI_Detail_U] T1",
+  "table_hash": "STAR.FACT_KPI_Detail",
+  "isCreated": true,
+  "isFact": true,
+  "parentTrans_hash": "DWH.FACT_KPI_Detail_U",
+  "createResultTable": false,
+  "isDistinct": false,
+  "use_existing": 0,
+  "iTransformationTables": [],
+  "iTransformationColumns": [],
+  "iTransformationReferences": [],
+  "iTransformationStandards": [],
+  "iTransformationStars": [],
+  "iTransformationSnapshots": []
+}

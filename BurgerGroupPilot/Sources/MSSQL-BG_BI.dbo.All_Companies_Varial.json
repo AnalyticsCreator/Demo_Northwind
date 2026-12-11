@@ -1,0 +1,133 @@
+{
+  "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+  "hashkeyParent": "MSSQL-BG_BI",
+  "sourceTypeID": 1,
+  "source_Schema": "dbo",
+  "source_Name": "All_Companies_Varial",
+  "saP_DQ_Transfer": "T",
+  "saP_DQ_AutoSync": false,
+  "saP_ODP_SupportDelta": false,
+  "saP_ODP_SupportFull": false,
+  "bgColor": -983041,
+  "oDataType": 0,
+  "use_existing": 0,
+  "iSourceColumns": [
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.KEY_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "KEY_FI_NR",
+      "typeID": 109,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 1,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.KEY_JAHRMONAT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "KEY_JAHRMONAT",
+      "typeID": 134,
+      "character_Maximum_Length": 81,
+      "is_Nullable": true,
+      "pK_Ordinal_Position": 1,
+      "orderNr": 2,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_EBIT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_EBIT",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 9,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_EBIT_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_EBIT_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 10,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_FI_NR",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_FI_NR",
+      "typeID": 109,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 3,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_GESAMTLEISTUNG",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_GESAMTLEISTUNG",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 11,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_GESAMTLEISTUNG_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_GESAMTLEISTUNG_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 12,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_IC_UMSATZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_IC_UMSATZ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 7,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_IC_UMSATZ_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_IC_UMSATZ_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 8,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_JAHRMONAT",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_JAHRMONAT",
+      "typeID": 109,
+      "numeric_Scale": 0,
+      "numeric_Precision": 15,
+      "is_Nullable": true,
+      "orderNr": 4,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_NETTOUMSATZ",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_NETTOUMSATZ",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 5,
+      "anonymize": 0
+    },
+    {
+      "hashkey": "MSSQL-BG_BI.dbo.All_Companies_Varial.VA_NETTOUMSATZ_WAE",
+      "hashkeyParent": "MSSQL-BG_BI.dbo.All_Companies_Varial",
+      "column_Name": "VA_NETTOUMSATZ_WAE",
+      "typeID": 110,
+      "is_Nullable": true,
+      "orderNr": 6,
+      "anonymize": 0
+    }
+  ],
+  "iSourceConstraints": []
+}
